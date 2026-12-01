@@ -768,7 +768,7 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカード（画像）自己申告、Highリーズニング設定: DeepSWE v1.1 67.7、ProgramBench 80.5、Terminal-Bench v4 33.3、Agents' Last Exam 29.5、GDPval-AA v2.1 1566、FrontierFinance 66.4、DRACO 83.3。指定欄に当たる値はカードにない。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では43.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
+  "bench_note": "モデルカード（画像）自己申告、Highリーズニング設定: DeepSWE v1.1 67.7、ProgramBench 80.5、Terminal-Bench v4 33.3、Agents' Last Exam 29.5、GDPval-AA v2.1 1566、FrontierFinance 66.4、DRACO 83.3。指定欄に当たる値はカードにない。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では43.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/1取得のAA一覧ではStep 5 Previewの行がなくなり、重み非公開扱いの「Step 5」（40.4）が載っている。正式版Step 5はStepFunのAPIドキュメントにモデルID step-5（1M文脈、テキスト・画像・動画入力）として載ったが、重みの公開は確認できない。公開重みはPreviewのままなので、aa_indexは11/28までのPreviewの照合値28.5を残す。",
   "aa_index": 28.5,
   "japanese_note": null,
   "deploy_note_ja": "FP8（約650GB）は公式表で8×H200 1ノード、または4×B300 1ノード。BF16（約1.2TB）は8×B300か2ノード16×H200。NVFP4版（約394GB）ならBlackwell 4基級でも載る。GGUF/MLXの主要コミュニティ量子化は未確認。",
@@ -9205,5 +9205,93 @@
   "confidence": "medium",
   "verified_at": "2026-11-28",
   "q4_unverified": true
+ },
+ {
+  "id": "xing4-1-preview",
+  "name": "Xing4.1-Preview",
+  "short": "Xing4.1 Preview",
+  "family": "Xing（旧TeleChat）",
+  "org": "China Telecom Artificial Intelligence Technology（中国電信のAI子会社。XingChen-AGI、旧TeleChat）",
+  "country": "CN",
+  "release": "2026-11-25",
+  "arch": "MoE（MLA＋DeepSeek Sparse Attention、専門家256中8＋共有1、45層）",
+  "total_b": 286.5,
+  "active_b": 17,
+  "native_precision": "BF16（公式FP8・NVFP4・MindSpore形式版あり）",
+  "weights_gb": 573.2,
+  "q4_gb": 184.2,
+  "context_k": 1048.576,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "license": "Apache License 2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。",
+  "hf": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+  "summary_ja": "中国電信のAI子会社がXingシリーズの旗艦として公開した285B MoE（稼働17B）のプレビュー版。Huawei Ascend 910C 8,192基とMindSporeだけで学習し、エージェント型のコーディングと長い作業向けに調整、1M文脈に対応。公表値はTerminal-Bench 2.1 80.8、GPQA Diamond 89.3で、同じ表のGLM-5.3-Flashに近い。",
+  "strengths": [
+   "coding",
+   "agent",
+   "tool-use",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": 89.34,
+   "hle": null,
+   "aime": 92.0,
+   "lcb": null,
+   "mmlu_pro": 85.2,
+   "terminal_bench2": 80.8,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（自己申告、第三者による再現なし）。terminal_bench2はTerminal-Bench 2.1（terminus-2、比較モデルはClaude Code）、aimeはAIME 2026。ほかにSWE-Bench Pro V2（Hard51）74.5、Terminal-Bench 4.0 28.7、HLE-diamond（ツールあり・テキストのみ）52.3、SciCode 53.95、AA-LCR 79.67。同じ表のGLM-5.3-FlashはTerminal-Bench 2.1 84.3、GPQA 88.8。AA指数・Nejumiは未掲載（12/1確認）。",
+  "aa_index": null,
+  "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の対応明記・評価はない。",
+  "deploy_note_ja": "BF16で約573GB（公式は80GB級GPU×8）。公式FP8は約295GB、公式NVFP4は約184GB。vLLMは公式の外部プラグイン、SGLangは本体のmainブランチで対応、Ascend向けにvLLM-Ascendの手順あり。公式はllama.cpp・KTransformersはXing4.0系のみ対応でXing4.1-Previewには使えないとしており、GGUF・MLX版は未確認。",
+  "engines": [
+   "vLLM",
+   "SGLang",
+   "Transformers",
+   "vLLM-Ascend"
+  ],
+  "supersedes": [],
+  "notes": "HFのメインリポジトリは2026-11-25 03:40 UTCにアップロード（NVFP4・FP8版のリポジトリ作成は11/23）。公式の発表日は確認できず、HFの公開日をreleaseとした。技術報告はarXiv 2611.22115。Xing4.0とは構造が違う（MLA＋DSA）。小型のXing4.0-29B-A4Bは役割（サイズ）の違う現行版として残す。FlagOSによる各社チップ向け変換版（W8A8等）は対象外。",
+  "sources": [
+   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-FP8",
+   "https://github.com/XingChen-AGI/Xing4.1-Preview",
+   "https://huggingface.co/papers/2611.22115"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-01",
+  "local_q": {
+   "summary_ja": "最小は公式NVFP4（約184GB）で、ファイル容量では256GB機に収まるが、NVFP4はBlackwell世代のGPU向けで、llama.cpp・MLXは非対応（公式）。ローカルでの実行報告はまだない。",
+   "quants": [
+    {
+     "name": "公式NVFP4",
+     "bits": 5.14,
+     "size_gb": 184.2,
+     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4"
+    },
+    {
+     "name": "公式FP8",
+     "bits": 8.22,
+     "size_gb": 294.5,
+     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-FP8"
+    },
+    {
+     "name": "BF16（公式）",
+     "bits": 16.0,
+     "size_gb": 573.2,
+     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
+    }
+   ],
+   "reports": [],
+   "note_ja": "bitsは実ファイル容量÷HF集計286.5Bの実効値。容量は12/1にHFのファイル一覧で確認。"
+  }
  }
 ]

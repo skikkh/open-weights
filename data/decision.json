@@ -2223,5 +2223,59 @@
   "availability_tier": "general",
   "verified_at": "2026-11-19",
   "release_note": "Liquid公式ブログで11/16の提供開始を確認。"
+ },
+ {
+  "id": "qwen-audio-3-1-jev",
+  "name": "Qwen-Audio-3.1-Jev（35B-A3B、ストリーミング用Tiny 0.9Bあり）",
+  "org": "Alibaba（FunAudioLLM／Qwen Audio）",
+  "country": "CN",
+  "release": "2026-11-30",
+  "license": "CC BY-NC-SA 4.0",
+  "commercial": "no",
+  "license_note": "重みはCC BY-NC-SA 4.0（非商用・継承）。付属コードは元のライセンスに従う。",
+  "hf": "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev",
+  "sources": [
+   "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev",
+   "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+   "https://github.com/QwenAudio/Qwen-Audio-Jev",
+   "https://arxiv.org/abs/2610.21614"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-01",
+  "access": "open-weight",
+  "params_b": 34.84,
+  "arch": "音声エンコーダー＋Qwen3.5-35B-A3B（MoE）＋判断ヘッド。Tinyは Qwen3.5-0.8B ベース（約0.93B）",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "classify"
+  ],
+  "spec": {
+   "inputs": "音声と自然文の質問",
+   "outputs": "選択肢と確率（Choice、最大64候補）・命題が真の確率（Noul）・段階評価（Score、最大10段階）。文章は生成しない",
+   "languages": null,
+   "other": "本体は音声全体を入力。ストリーミング入力はTiny版のみ"
+  },
+  "features": {
+   "音声入力": true,
+   "ストリーミング（Tiny）": true,
+   "日本語対応（公式明記）": false,
+   "確率・信頼度を返す": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "BF16の配布ファイルは本体約70GB、Tinyは約1.9GB（HFの実ファイル）。必要VRAMの公式値は未確認。Linux・CUDA・Transformers 5.3.0が参照環境。",
+  "quality_note": "公式カードに判断精度の数値表はなく、技術報告の値は未転記。AA判断指数には未掲載。",
+  "ja_note": "公式カードに対応言語の記載がなく、日本語音声での精度は未確認。",
+  "summary_ja": "音声を聞いて「話し声があるか」「どの種類の音か」「音質は何点か」などを、決まった型の答えと確率で返す音声専用の判断モデル。文章は生成しない。",
+  "best_for_ja": "研究・評価用途での音声の分類・品質判定（非商用ライセンス）",
+  "tools": [
+   "Transformers（trust_remote_code）",
+   "Qwen-Audio-Jev SDK"
+  ],
+  "supersedes": [],
+  "rank": null,
+  "release_note": "HFのリポジトリ作成日（2026-11-30 UTC）。公式ブログの発表日は未確認。"
  }
 ]

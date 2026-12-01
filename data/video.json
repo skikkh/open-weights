@@ -523,18 +523,18 @@
   "rec_vram_gb": null,
   "vram_note": "API・サービス提供のみ（重み公開版は別行のMAGI-2 Preview）",
   "speed_note": null,
-  "price_note": "Higgsfield API：10秒$0.80、15秒$1.20、30秒$2.40（米ドル、1秒$0.08相当）。HiggsfieldのPlus会員（月$59・1,200クレジット）では10秒25クレジット。AAの表示も$4.80／分。Sand.ai直販の単価は公開ページで確認できず",
+  "price_note": "Sand.ai API（直販、platform.sand.ai）：magi-2・1080pで1秒$0.08（米ドル、12/1確認）。ただし直販は入金（Top-up）に未対応で、開始日は公式Xで告知予定と記載。Higgsfield API：10秒$0.80、15秒$1.20、30秒$2.40（1秒$0.08相当）。HiggsfieldのPlus会員（月$59・1,200クレジット）では10秒25クレジット。AAの表示も$4.80／分",
   "bench": [
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
     "value": 1163,
-    "note": "全体1位（2位Seedance 2.5 1158）。音声なしI2Vも1153で1位。2026-11-28取得",
+    "note": "全体1位。2026-12-01取得（11/28と同値）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    },
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1150,
-    "note": "全体7位前後（首位Wan 3.0 1175）。音声なしT2Vは1144で2位。2026-11-28取得",
+    "value": 1151,
+    "note": "全体8位（首位Wan 3.0 1175）。2026-12-01取得",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    }
   ],
@@ -553,6 +553,7 @@
   "supersedes": [],
   "sources": [
    "https://sand.ai/",
+   "https://platform.sand.ai/docs/model-pricing/",
    "https://higgsfield.ai/blog/higgsfield-magi-2",
    "https://artificialanalysis.ai/video/leaderboard/image-to-video",
    "https://artificialanalysis.ai/video/leaderboard/text-to-video"
@@ -565,8 +566,8 @@
   "rank": 28,
   "series": "Sand.ai MAGI video",
   "availability_tier": "general",
-  "release_note": "公式サイトは「Introducing MAGI-2」と告知するが日付の記載なし。Higgsfieldの告知記事は11/25公開、AAの表示は2026年11月のため月まで。第三者の11/24説は未確認",
-  "verified_at": "2026-11-28"
+  "release_note": "公式サイト・APIドキュメントに日付の記載なし。Higgsfieldの告知記事は11/25、AAの表示は2026-11-24だが公式の裏付けがないため月まで（12/1再確認）",
+  "verified_at": "2026-12-01"
  },
  {
   "id": "cosmos3-super-image2video",
@@ -1506,8 +1507,21 @@
   "vram_note": null,
   "speed_note": null,
   "price_note": "BytePlus（米ドル）：100万トークンあたり動画入力なし$7.0、動画入力あり$4.3。16:9・5秒の目安は480pで約$0.34、720pで約$0.76（動画入力ありは480p $0.37〜1.45、720p $0.84〜3.25）。火山方舟は46元（動画入力あり28元）／100万トークン。",
-  "bench": [],
-  "quality_note": "AAの動画アリーナに独立した値はまだない。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
+    "value": 1122,
+    "note": "AAの表示名はDreamina Seedance 2.5 Flash (720p)。全体18位（上位版Seedance 2.5は1155）。AAへの追加は11/24で公開日ではない。2026-12-01取得",
+    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+   },
+   {
+    "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
+    "value": 1132,
+    "note": "720p版。全体8位。2026-12-01取得",
+    "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+   }
+  ],
+  "quality_note": "AAで720p版がT2V 1122（18位）、I2V 1132（8位）と、上位版に近い評価を安い価格で得ている（2026-12-01）",
   "ja_note": "火山方舟の発表で日本語を含む11言語に対応（音声・台詞の日本語品質は未確認）。",
   "license": "API（ByteDance / BytePlus利用規約）",
   "commercial": "conditional",
@@ -1522,14 +1536,20 @@
   "supersedes": [],
   "sources": [
    "https://docs.byteplus.com/en/docs/ModelArk/1099320",
-   "https://www.volcengine.com/docs/82379/1544106"
+   "https://www.volcengine.com/docs/82379/1544106",
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+   "https://artificialanalysis.ai/video/leaderboard/image-to-video"
   ],
   "confidence": "medium",
   "rank": null,
   "series": "ByteDance Seedance Flash",
   "availability_tier": "general",
-  "verified_at": "2026-11-19",
-  "release_note": "火山方舟の発表一覧で2026年11月の新発表。日付はスナップショットID（261115）から推測せず月までにしている。"
+  "verified_at": "2026-12-01",
+  "release_note": "火山方舟の発表一覧で2026年11月の新発表。日付はスナップショットID（261115）から推測せず月までにしている。",
+  "hl": {
+   "label": "AA I2V",
+   "value": 1132
+  }
  },
  {
   "id": "flux-3-video",
@@ -1904,18 +1924,18 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1144,
-    "note": "全体11位（首位Wan 3.0 1175）。2026-11-28取得",
+    "value": 1145,
+    "note": "全体11位（首位Wan 3.0 1175）。2026-12-01取得",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1139,
-    "note": "全体6位（首位MAGI-2 1163）。音声なしI2Vは1132で3位。2026-11-28取得",
+    "value": 1136,
+    "note": "全体6位（首位MAGI-2 1163）。2026-12-01取得",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
-  "quality_note": "AAのT2V（音声あり）で11位、I2V（音声あり）で6位、I2V（音声なし）で3位（2026-11-28）。前世代Kling 3.0（AAで1000前後）から大きく上がった",
+  "quality_note": "AAのT2V（音声あり）で11位、I2V（音声あり）で6位（2026-12-01）。前世代Kling 3.0（AAで1000前後）から大きく上がった",
   "ja_note": "第三者のまとめ（CometAPI、fal）では、台詞音声の対応言語に日本語を含む（中・英・日・韓・西など）。公式ページに言語一覧はなく、日本語の品質評価も見当たらない",
   "license": "API / サービス（Kling利用規約）",
   "commercial": "conditional",
@@ -1944,11 +1964,11 @@
   "rank": 24,
   "hl": {
    "label": "AA I2V",
-   "value": 1139
+   "value": 1136
   },
   "series": "Kling flagship",
   "availability_tier": "general",
-  "verified_at": "2026-11-28"
+  "verified_at": "2026-12-01"
  },
  {
   "id": "runway-gen-4-5",

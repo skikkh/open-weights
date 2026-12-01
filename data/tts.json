@@ -195,12 +195,12 @@
  },
  {
   "id": "aivisspeech-engine",
-  "name": "AivisSpeech Engine 1.2.0（AIVMXモデル）",
+  "name": "AivisSpeech Engine 1.3.0（AIVMXモデル）",
   "org": "Aivis Project",
   "country": "JP",
-  "release": "2026-04-30",
+  "release": "2026-11-29",
   "params_m": null,
-  "arch": "VITS系（Style-Bert-VITS2 / JP-Extra アーキテクチャのモデルをONNX Runtimeで推論。VOICEVOX ENGINEベースのAPI互換）",
+  "arch": "VITS系（Style-Bert-VITS2 / JP-Extra アーキテクチャのモデルをONNX Runtimeで推論。VOICEVOX ENGINE 0.26.2ベースのAPI互換）",
   "ja_support": "native",
   "voice_cloning": "preset-only",
   "features": {
@@ -211,9 +211,9 @@
    "accent_control": true
   },
   "ja_metrics": [],
-  "quality_note": "中身はStyle-Bert-VITS2系なので日本語の自然さは同等に高いという評価が多い（個人の5モデル比較で日本語の自然さ5/5・総合1位タイ）。AivisHubで多数の話者モデル（公式：まお、コハク等）を配布し、各モデルのスタイル（感情）を切り替えられる。新しい声は自前でSBV2学習→AIVMX変換が必要（録音から作るAivisBuilderは2026年中公開予定）。",
+  "quality_note": "中身はStyle-Bert-VITS2系なので日本語の自然さは同等に高いという評価が多い（個人の5モデル比較で日本語の自然さ5/5・総合1位タイ）。AivisHubで多数の話者モデル（公式：まお、コハク等）を配布し、各モデルのスタイル（感情）を切り替えられる。新しい声は自前でSBV2学習→AIVMX変換が必要（録音から作るAivisBuilderは2026年中公開予定）。1.3.0（2026-11-29）で日本語の読み推定を改善し、社内ベンチの読み誤り率を1.25%→0.64%と公表（人気・国立・上手など文脈で読みが変わる語に対応、内蔵辞書と日付・電話番号・単位等の正規化も改善）。話者モデルの形式・声づくりの仕組みは変更なし。",
   "latency_note": "個人計測でRTF 0.15（RTX 5090環境）。公式は「一般的なPCで1ユーザーが使う設計で、大量リクエストのAPIサーバー用途には最適化していない」と明記。ストリーミングは非対応（キャンセル可能な実験的エンドポイントのみ）。",
-  "hardware_note": "CPUのみで動作（空きメモリ1.5GB以上）。--use_gpuでWindowsはDirectML、LinuxはCUDA 12.x＋cuDNN 9.x。iGPUのみの環境ではCPUより遅くなりがち。Docker（cpu-latest / nvidia-latest）あり。",
+  "hardware_note": "CPUのみで動作（空きメモリ1.5GB以上）。--use_gpuでWindowsはDirectML、LinuxはCUDA 12.x＋cuDNN 9.x。iGPUのみの環境ではCPUより遅くなりがち。Docker（cpu-latest / nvidia-latest）あり。1.3.0でCPU推論のスレッド数を起動引数--cpu_num_threads（環境変数VV_CPU_NUM_THREADS）で指定可能。",
   "license": "LGPL-3.0（エンジン）／モデルはACML 1.0・ACML-NC 1.0・CC0・独自ライセンス",
   "commercial": "conditional",
   "license_note": "ソフトウェア自体は個人・法人・商用を問わず無料で利用でき、クレジット表記も不要。ただし声（モデル）ごとのライセンスに従う：ACML 1.0は営利・非営利を問わず利用可、ACML-NC 1.0は非営利限定、CC0、2025年3月31日以降は独自ライセンスも可。利用前にAivisHubの各モデルページで確認が必要。",
@@ -221,12 +221,14 @@
   "summary_ja": "Style-Bert-VITS2系の日本語音声モデルを、GPUなしのPCでも高速に動かせるようにした無料の音声合成エンジンで、AivisHubから声を選んで使う。VOICEVOX互換APIなので既存ツールとつなぎやすい。",
   "best_for_ja": "CPUだけで動く感情豊かな日本語読み上げ、配信・動画のキャラクター音声、VOICEVOX互換ツール連携",
   "supersedes": [
+   "AivisSpeech Engine 1.2.0",
    "AivisSpeech Engine 1.1.x",
    "AivisSpeech Engine 1.0.0"
   ],
   "sources": [
    "https://github.com/Aivis-Project/AivisSpeech-Engine",
    "https://github.com/Aivis-Project/AivisSpeech-Engine/releases",
+   "https://github.com/Aivis-Project/AivisSpeech-Engine/releases/tag/1.3.0",
    "https://aivis-project.com/",
    "https://github.com/Aivis-Project/ACML",
    "https://hub.aivis-project.com/",
@@ -236,11 +238,12 @@
   "rank": 4,
   "pick": "アプリですぐ使う",
   "pick_reason": "インストールするだけ。VOICEVOX互換API",
-  "voice_cloning_note": "学習済みAIVMX話者モデルを読み込んで使うエンジン。同梱声以外のモデルも導入可能だが、エンジンに参照音声を渡して新しい話者を即時クローンする機能とは異なる。Aivis Cloud APIの機能も混同しない。",
+  "voice_cloning_note": "学習済みAIVMX話者モデルを読み込んで使うエンジン。同梱声以外のモデルも導入可能だが、エンジンに参照音声を渡して新しい話者を即時クローンする機能とは異なる（1.3.0のリリースノートにも声づくり機能の追加なし）。Aivis Cloud APIの機能も混同しない。",
   "voice_cloning_sources": [
-   "https://github.com/Aivis-Project/AivisSpeech-Engine"
+   "https://github.com/Aivis-Project/AivisSpeech-Engine",
+   "https://github.com/Aivis-Project/AivisSpeech-Engine/releases/tag/1.3.0"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-01"
  },
  {
   "id": "irodori-tts-v4-large",
@@ -551,10 +554,10 @@
  },
  {
   "id": "voicevox",
-  "name": "VOICEVOX（ENGINE 0.26.0 / CORE 0.17.1）",
+  "name": "VOICEVOX（ENGINE 0.26.2 / CORE 0.17.1）",
   "org": "VOICEVOX（ヒホ／Hiroshiba）",
   "country": "JP",
-  "release": "2026-10-23",
+  "release": "2026-11-14",
   "params_m": null,
   "arch": "OpenJTalk系の日本語言語処理＋音素長・ピッチ予測＋ニューラル音声合成（ONNX Runtime、VVM音声モデル）",
   "ja_support": "native",
@@ -568,7 +571,7 @@
   },
   "ja_metrics": [],
   "quality_note": "アクセント句・アクセント位置・イントネーションを細かく手で直せるため読みの破綻が起きにくく、実用面の安定感が強み。一方、自然さは最新モデルより劣るという評価が多い（個人比較で日本語の自然さ3/5）。キャラクターごとにノーマル・あまあま等のスタイルがある。2026年もずんだもん等に加え新キャラクターを継続追加。",
-  "latency_note": "個人計測でRTF 0.12（CPU動作）。ENGINE 0.26.0が2026年10月に正式版となりストリーミング音声合成APIが入った。CORE 0.17.1のstreaming_synthesisは約0.3秒ずつ音声を出し、再生を0.数秒で始められる（新しいVVM形式v2が必要、Java/C APIは未対応）。",
+  "latency_note": "個人計測でRTF 0.12（CPU動作）。ENGINE 0.26.0が2026年10月に正式版となりストリーミング音声合成APIが入った。CORE 0.17.1のstreaming_synthesisは約0.3秒ずつ音声を出し、再生を0.数秒で始められる（新しいVVM形式v2が必要、Java/C APIは未対応）。ENGINE 0.26.1（10/31）・0.26.2（11/14）とアプリ0.26.2（11/1）・0.26.3（11/15）は一部Windows環境で合成・起動できない問題などの修正版で、合成方式・速度の変更はない。",
   "hardware_note": "CPUで実用速度。GPU（CUDA/DirectML）も任意。Windows/macOS/Linux、C API・Python wheel・各種言語ラッパーあり。ENGINE 0.26.0でWindows/Linuxは高性能CPUコアを優先して使う。",
   "license": "VOICEVOXソフトウェア利用規約＋音声ライブラリ（キャラクター）ごとの規約／CORE（0.16以降）はMIT",
   "commercial": "conditional",
@@ -577,12 +580,14 @@
   "summary_ja": "ずんだもんなどのキャラクター声で知られる無料の日本語読み上げソフトで、CPUだけで速く動き、アクセントを手作業で細かく直せる。声は収録済みのキャラクターから選ぶ方式。",
   "best_for_ja": "動画・配信の読み上げ、アクセントを確実に制御したい用途、CPUのみの環境",
   "supersedes": [
-   "VOICEVOX ENGINE 0.25.2以前",
+   "VOICEVOX ENGINE 0.26.1以前",
    "VOICEVOX CORE 0.17.0以前"
   ],
   "sources": [
    "https://github.com/VOICEVOX/voicevox_engine/releases",
    "https://github.com/VOICEVOX/voicevox_core/releases",
+   "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.2",
+   "https://github.com/VOICEVOX/voicevox/releases/tag/0.26.3",
    "https://github.com/VOICEVOX/voicevox/releases/tag/0.26.1",
    "https://github.com/VOICEVOX/voicevox_core/releases/tag/0.17.1",
    "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.0",
@@ -592,11 +597,12 @@
   ],
   "confidence": "high",
   "rank": 10,
-  "voice_cloning_note": "公開VVMに含まれる学習済みキャラクター・スタイルを選ぶ方式。任意の録音を入力して未学習話者の声を即時クローンする公開APIではない。",
+  "voice_cloning_note": "公開VVMに含まれる学習済みキャラクター・スタイルを選ぶ方式。任意の録音を入力して未学習話者の声を即時クローンする公開APIではない（ENGINE 0.26.2・アプリ0.26.3は不具合修正のみで、声づくり機能の追加なし）。",
   "voice_cloning_sources": [
-   "https://github.com/VOICEVOX/voicevox_engine"
+   "https://github.com/VOICEVOX/voicevox_engine",
+   "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.2"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-01"
  },
  {
   "id": "drama-3-japanese",

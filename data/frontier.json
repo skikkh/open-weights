@@ -108,7 +108,7 @@
    "https://developers.openai.com/api/docs/pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -139,7 +139,7 @@
    "https://developers.openai.com/api/docs/pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -169,7 +169,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -197,7 +197,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6-luna"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -222,7 +222,7 @@
   "sources": [
    "https://www.anthropic.com/claude-opus-5-5"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -239,14 +239,14 @@
   "access": "api",
   "summary_ja": "日常業務・明確に区切れる開発・文書作成を速度と費用のバランスで選ぶ版。",
   "availability_ja": "提供中（利用枠・地域・契約条件は公式で確認）",
-  "price_note": "100万トークンあたり入力$2／出力$10。キャッシュ読み取りは10/7の値下げを反映した最新の公式料金を確認。",
+  "price_note": "100万トークンあたり入力$2／出力$10（米ドル）。キャッシュ書き込み5分$2.50・1時間$4、キャッシュ読み取り$0.10。Batchは半額。サブスクリプション料金とは別。",
   "detail_note": null,
   "context_note": null,
   "hf": "https://www.anthropic.com/claude-sonnet-5-5",
   "sources": [
    "https://www.anthropic.com/claude-sonnet-5-5"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -263,7 +263,7 @@
   "access": "api",
   "summary_ja": "深い推論・コード・複数段階のエージェント作業向け。",
   "availability_ja": "提供中（利用枠・地域・契約条件は公式で確認）",
-  "price_note": "2026/11/30まで100万トークンあたり入力$2／出力$10。12/1以降は$4／$20。検索等の利用料は別。",
+  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$4・出力$20（思考トークン込み）・キャッシュ$0.20（暗黙キャッシュのみ）。11/30までの導入価格$2・$10・$0.10から12/1に通常単価へ。Batch・Flexは入力$2／出力$10、Priorityは$7.20／$36。検索等の利用料は別。",
   "detail_note": "公式はCarbonと併用する効率重視の現行役割としてArgonを案内。通常の開発・知識作業向け。",
   "context_note": "入出力を合わせ1,048,576トークン。長い出力には専用の実行設定が必要。",
   "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
@@ -271,9 +271,10 @@
    "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
    "https://ai.google.dev/gemini-api/docs/latest-model",
-   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+   "https://ai.google.dev/gemini-api/docs/pricing"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -302,7 +303,7 @@
    "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-11-13",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -326,7 +327,7 @@
   "summary_ja": "HydrogenとCarbonの間に置かれたGemini 4。複雑な開発・知識作業・科学の作業を速く仕上げる高頻度用途向け。",
   "availability_ja": "11/18にGemini APIの有料枠で一般提供（無料枠なし）。Google AI Pro／Ultraのプランでも利用可。",
   "price_note": "有料枠の100万トークンあたり（米ドル）：入力$3、出力$15（思考トークン込み）、キャッシュ$0.15（暗黙キャッシュのみ）。Batch・Flexは入力$1.50／出力$7.50。検索グラウンディングは月5,000件まで無料、以降$14／1,000件。",
-  "detail_note": "思考レベルはlow／medium／high（既定）／xhigh。公式は最難関はCarbon、日常作業はHydrogenと使い分けを案内しており、Argon・Hydrogenの後継ではない別の役割として追加。AA Intelligence Index v5.0.2は61.6（xhigh、11/25照合）。",
+  "detail_note": "思考レベルはlow／medium／high（既定）／xhigh。公式は最難関はCarbon、日常作業はHydrogenと使い分けを案内しており、Argon・Hydrogenの後継ではない別の役割として追加。AA Intelligence Index v5.0.2は61.5（xhigh、12/1照合）。",
   "context_note": "入出力を合わせ1,048,576トークン。同期出力は既定64K、long decodeで最大1M。",
   "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
   "sources": [
@@ -335,7 +336,7 @@
    "https://ai.google.dev/gemini-api/docs/pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -755,7 +756,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "claude-haiku-5-5",
@@ -777,7 +778,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-11-25",
+  "verified_at": "2026-12-01",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "grok-4-7",
@@ -803,7 +804,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-12-01",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-api",
@@ -832,7 +833,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-12-01",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-highspeed-api",
@@ -861,7 +862,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "local_note": "同名系列の公開重みは公開モデル側に掲載。ここでは有料API経路を比較。",
   "availability_ja": "DeepSeek APIで提供中。",
   "id": "deepseek-v4-1-flash-1017-api",
@@ -871,7 +872,7 @@
   "release": "2026-10-17",
   "summary_ja": "DeepSeek APIの現行Flash更新版。旧Proエイリアスの自動転送と、独立した新モデルを区別する。",
   "hf": "https://api-docs.deepseek.com/news/news261017/",
-  "price_note": "最新の公式API料金表を確認。キャッシュの有無と入力・出力で単価が異なる。",
+  "price_note": "DeepSeek APIの100万トークンあたり（米ドル）：ピーク時間は入力$0.30・キャッシュ入力$0.006・出力$1.20、オフピーク（UTCの平日01–04時・06–10時以外、土日・中国の祝日）は半額。モデル名はdeepseek-flash。",
   "detail_note": "旧deepseek-v4-proエイリアスはV4.1系へ転送される。旧Proを現行の別モデルとして二重掲載しない。",
   "sources": [
    "https://api-docs.deepseek.com/news/news261017/",
@@ -892,14 +893,15 @@
   "access": "api",
   "summary_ja": "長時間の開発・科学推論・知識作業向けのGemini 4上位モデル。Argonより難しいタスク向け。",
   "availability_ja": "11/10に有料Gemini APIの開発者向け一般提供を開始。AI Ultra等にも展開。",
-  "price_note": "11/30まで100万トークン当たり入力$2・出力$10・キャッシュ$0.10。12/1以降は$4・$20・$0.20。",
+  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$4・出力$20（思考トークン込み）・キャッシュ$0.20（暗黙キャッシュのみ）。11/30までの導入価格$2・$10・$0.10から12/1に通常単価へ。Batch・Flexは入力$2／出力$10、Priorityは$7.20／$36。検索等の利用料は別。",
   "hf": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
   "sources": [
    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
-   "https://aistudio.google.com/docs/pricing"
+   "https://aistudio.google.com/docs/pricing",
+   "https://ai.google.dev/gemini-api/docs/pricing"
   ],
-  "verified_at": "2026-11-12",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -925,7 +927,7 @@
    "https://research.meta.ai/blog/muse-wonder",
    "https://dev.meta.ai/docs/models"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -975,7 +977,7 @@
    "https://dev.meta.ai/docs/models",
    "https://dev.meta.ai/products/meta-model-api"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -999,7 +1001,7 @@
   "summary_ja": "Muse系列で最小・最安の新しい段（Wonder＞Spark＞Ember）。大量の定型処理を安く回す用途で、上位モデルと組み合わせる前提。",
   "availability_ja": "Meta Model API（muse-ember-1.0、Standard modeのみ）とMuse Codeで提供。公式ブログはGoogle Cloud・Oracle Cloudでの提供も案内。",
   "price_note": "100万トークンあたり（米ドル）：入力20万トークン以下は入力$0.10／キャッシュ入力$0.004／出力$0.50、20万トークン超は$0.30／$0.012／$1.50（超えたリクエストは全量が高い方の料金）。",
-  "context_note": "1,048,576トークン、最大出力524,288トークン。入力はテキスト・画像・動画・音声・PDF。effortはminimal〜max（既定max）。AA Intelligence Index v5.0.1は36.0（Max）。",
+  "context_note": "1,048,576トークン、最大出力524,288トークン。入力はテキスト・画像・動画・音声・PDF。effortはminimal〜max（既定max）。AA Intelligence Index v5.0.2は36.1（Max、12/1照合）。",
   "detail_note": "Sparkの後継ではなく別の段として掲載。Muse Wonder Fullを使って学習した初のモデル。",
   "hf": "https://dev.meta.ai/docs/muse-ember",
   "sources": [
@@ -1007,7 +1009,7 @@
    "https://dev.meta.ai/docs/muse-ember",
    "https://dev.meta.ai/docs/pricing-rate-limits"
   ],
-  "verified_at": "2026-11-10",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの公開は確認できない（公式の重み公開モデル一覧に含まれない）。掲載する提供経路はAPI・サービス。",
@@ -1033,7 +1035,7 @@
    "https://platform.claude.com/docs/en/about-claude/models/overview",
    "https://platform.claude.com/docs/en/about-claude/pricing"
   ],
-  "verified_at": "2026-11-10",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1063,7 +1065,7 @@
    "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1089,13 +1091,13 @@
   "access": "api",
   "summary_ja": "費用と速度を重視するQwenのマルチモーダルAPI。",
   "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
+  "price_note": "Model Studio International（シンガポール）は100万トークンあたり入力$0.15／出力$0.47（思考・非思考同額、入力1Mまで）。中国（北京）は$0.113／$0.382で別条件。",
   "hf": "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
   "sources": [
    "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1125,7 +1127,7 @@
    "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
    "https://docs.inceptionlabs.ai/support/wind-down"
   ],
-  "verified_at": "2026-11-16",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1144,16 +1146,17 @@
   "series": "Upstage Solar Pro",
   "org": "Upstage",
   "country": "KR",
-  "release": null,
+  "release": "2026-08-06",
   "access": "api",
   "summary_ja": "企業向けエージェントの旗艦。",
   "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
   "price_note": "100万トークンあたり入力$0.15／キャッシュ$0.03／出力$0.60（公式料金表の「別途告知まで50%割引」、10/20開始・終了日なし）。定価は$0.30／$0.06／$1.20。Contributorモード（データ提供条件つき）は別単価。VAT別。",
   "hf": "https://www.upstage.ai/pricing/api",
   "sources": [
-   "https://www.upstage.ai/pricing/api"
+   "https://www.upstage.ai/pricing/api",
+   "https://console.upstage.ai/docs/models/solar-pro-4"
   ],
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1162,7 +1165,7 @@
    "Solar Pro 3"
   ],
   "availability_tier": "general",
-  "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。"
+  "release_note": "公式モデルページでsolar-pro-4-260806が「Released on 2026-08-06」。料金表の無料期間も8/6（KST）開始。"
  },
  {
   "id": "solar-mini-4",
@@ -1171,16 +1174,17 @@
   "series": "Upstage Solar Mini",
   "org": "Upstage",
   "country": "KR",
-  "release": null,
+  "release": "2026-09-22",
   "access": "api",
   "summary_ja": "企業向けエージェントの小型・低価格版。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
+  "availability_ja": "Upstage Console・APIで提供中。公式料金表に提供終了は2026-12-30（KST）と記載。後継Solar Mini 4.5は12/3に正式提供予定。",
   "price_note": "100万トークンあたり入力$0.05／キャッシュ$0.005／出力$0.20（公式料金表の「別途告知まで50%割引」、10/11開始・終了日なし）。定価は$0.10／$0.01／$0.40。VAT別。",
   "hf": "https://www.upstage.ai/pricing/api",
   "sources": [
-   "https://www.upstage.ai/pricing/api"
+   "https://www.upstage.ai/pricing/api",
+   "https://console.upstage.ai/docs/models/solar-mini-4"
   ],
-  "verified_at": "2026-11-28",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1189,8 +1193,8 @@
    "Solar Mini 3"
   ],
   "availability_tier": "general",
-  "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。",
-  "detail_note": "後継のSolar Mini 4.5は11/23からプレビュー（solar-mini-4-5-preview）、12/3に正式提供予定と公式ドキュメントに記載。正式提供後に置換を判断。"
+  "release_note": "公式モデルページでsolar-mini-4-260922が「Released on 2026-09-22」。料金表の割引スケジュールも同日開始。",
+  "detail_note": "後継のSolar Mini 4.5は11/23からプレビュー（solar-mini-4-5-preview）、12/3に正式提供予定と公式ドキュメントに記載（正式提供後はプレビューのIDもsolar-mini-4-5へ転送）。正式提供後に置換を判断。Solar Mini 4は12/30（KST）に提供終了予定。"
  },
  {
   "id": "deepseek-asr-api",
@@ -2261,6 +2265,40 @@
   "availability_tier": "general"
  },
  {
+  "id": "phonic-1-1",
+  "name": "Phonic-1.1",
+  "category": "s2s",
+  "series": "Phonic speech-to-speech",
+  "org": "Phonic",
+  "country": "US",
+  "release": "2026-11-23",
+  "access": "api",
+  "summary_ja": "音声を直接聞いて音声で答える音声対話（Speech to Speech）モデル。話者が言い終わったかの判断（ターンテイキング）と、通話中のツール呼び出しに強い電話・音声エージェント向け。1.1は旧Phonic-1より話し終わりの判断・自然さ・指示理解を改善。",
+  "availability_ja": "11/23公開（公式ブログ「available today」）。APIのエージェント設定でmodelにphonic-1.1を指定できる（ほかにphonic-1、phonic-0.5）。GA／プレビューの表記はなく、通常提供として扱う。intelligence_levelでstandard（低遅延）とhigh（高性能）を選べ、AAの「Phonic 1.1 (High)」は後者。",
+  "price_note": "通話1分あたり（米ドル、LLM込みでトークン課金なし）：Starter $0.07（最低料金なし）、Pro $0.065（月$200の最低利用）、Enterpriseは個別見積もり。",
+  "detail_note": "旧Phonic-1（公式ブログでは1.1の3週間前に公開）の後継で同じ役割。AAの音声対話指数（12/1取得）でPhonic 1.1 (High)は89.1。指数は英語中心の評価で、日本語の品質を示すものではない。旧版の評価値は引き継がない。",
+  "context_note": null,
+  "hf": "https://phonic.ai/blog/phonic-1-1",
+  "sources": [
+   "https://phonic.ai/blog/phonic-1-1",
+   "https://docs.phonic.ai/api-reference/agents/create",
+   "https://docs.phonic.ai/docs/build/agents/supported_languages",
+   "https://phonic.ai/pricing",
+   "https://phonic.ai/legal/terms-of-service",
+   "https://artificialanalysis.ai/speech-to-speech"
+  ],
+  "verified_at": "2026-12-01",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。Enterpriseプランはオンプレミス／VPCでの導入を個別契約で提供。",
+  "commercial": "conditional",
+  "license": "提供元の利用規約",
+  "availability_tier": "general",
+  "release_note": "公式ブログの日付（2026-11-23）で提供開始を確認。",
+  "ja_note": "公式の対応言語表（51言語）に日本語（ja）を明記。会話中の言語切り替えに対応。日本語の評価値は公式記載なし。",
+  "supersedes": [
+   "Phonic-1"
+  ]
+ },
+ {
   "id": "muse-image",
   "name": "Muse Image",
   "category": "image",
@@ -2564,14 +2602,16 @@
   "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
   "hf": "https://docs.platform.pixverse.ai/changelog-2394996m0",
   "sources": [
-   "https://docs.platform.pixverse.ai/changelog-2394996m0"
+   "https://docs.platform.pixverse.ai/changelog-2394996m0",
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+   "https://artificialanalysis.ai/video/leaderboard/image-to-video"
   ],
   "verified_at": "2026-11-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
   "supersedes": [],
-  "detail_note": "Maxの10/22は公式ドキュメントの対応追加日。初提供日と断定しない。",
+  "detail_note": "Maxの10/22は公式ドキュメントの対応追加日。初提供日と断定しない。AAでT2V 1041（23位）、I2V 1051（21位）。AAへの追加は11/23（2026-12-01取得）",
   "availability_tier": "general",
   "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。"
  },
@@ -3045,7 +3085,7 @@
  },
  {
   "access": "api",
-  "verified_at": "2026-11-22",
+  "verified_at": "2026-12-01",
   "commercial": "conditional",
   "license": "提供元の利用規約",
   "availability_tier": "general",
@@ -3059,7 +3099,7 @@
   "release": "2026-11-04",
   "summary_ja": "混元Hy4の正式版。previewから画像理解・PC操作・長いエージェント作業を強化した。",
   "availability_ja": "Tencent Cloud ADP・TokenHub、WorkBuddy等で提供。",
-  "price_note": "ADPでは2026年12月31日までモデル呼び出し50%割引を案内。正式版の通常単価は公式料金表で確認が必要。previewの料金をそのまま転記しない。",
+  "price_note": "Tencent TokenHubの100万トークンあたり（中国元）：目録価格は入力6・出力18・キャッシュ0.3。2026-12-31 23:59（北京時間）まで目録価格の50%（入力3・出力9・キャッシュ0.15）で精算。previewの料金をそのまま転記しない。",
   "detail_note": "正式版の重みは11月に公開（11/22確認、公開側のHy4行）。旧Hy4 previewの量子化・速度は流用しない。AA v5.0.1は34.6（11/22照合）。",
   "context_note": "約105万トークン。出力最大65,536トークン。入口による違いを公式資料で確認。",
   "hf": "https://adp.tencent.com/zh/blog/tencent-cloud-adp-hunyuan-hy4-release",
@@ -3067,7 +3107,8 @@
    "https://adp.tencent.com/zh/blog/tencent-cloud-adp-hunyuan-hy4-release",
    "https://cloud.tencent.com/document/product/1823/130675",
    "https://cloud.tencent.com/document/product/1823/130051",
-   "https://artificialanalysis.ai/models/hunyuan-dev1030-aa"
+   "https://artificialanalysis.ai/models/hunyuan-dev1030-aa",
+   "https://cloud.tencent.com/document/product/1823/130055"
   ]
  },
  {
@@ -3236,7 +3277,7 @@
    "https://developers.openai.com/api/docs/models/gpt-6-cyber",
    "https://developers.openai.com/api/docs/changelog"
   ],
-  "verified_at": "2026-11-07",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3262,11 +3303,40 @@
    "https://developers.openai.com/api/docs/changelog",
    "https://developers.openai.com/api/docs/pricing"
   ],
-  "verified_at": "2026-11-22",
+  "verified_at": "2026-12-01",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
   "availability_tier": "limited"
+ },
+ {
+  "id": "step-5",
+  "name": "Step 5",
+  "category": "llm",
+  "series": "StepFun Step flagship",
+  "org": "StepFun（階躍星辰）",
+  "country": "CN",
+  "release": null,
+  "access": "api",
+  "summary_ja": "StepFunの現行旗艦。コーディング・エージェント作業・長文書の分析向けで、テキスト・画像・動画を入力できる。",
+  "availability_ja": "StepFun公式API（step-5、Chat Completions／Messages／Responses）とOpenRouter（StepFun経路）で提供中。",
+  "price_note": "StepFun公式APIの100万トークンあたり（米ドル）：入力$1（キャッシュ書込込み）・キャッシュ入力$0.10・出力$2.70（推論過程を含む）。Step 5 Previewと同額。",
+  "detail_note": "推論強度はlow〜maxの5段階。AA Intelligence Index v5.0.2は40.4（12/1照合、AAでは重み非公開）。総・稼働パラメータ数は公式モデルページに記載がなく、掲載しない。",
+  "context_note": "1Mトークン、最大出力64Kトークン。",
+  "local_note": "12/1時点でHugging Face（stepfun-ai）に重みはなく、重み公開予定も公式資料で未確認。公開重みのStep 5 Previewは公開側に掲載。",
+  "hf": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+  "sources": [
+   "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+   "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+   "https://openrouter.ai/api/v1/models/stepfun/step-5/endpoints",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "verified_at": "2026-12-01",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "supersedes": [],
+  "availability_tier": "general",
+  "release_note": "公式の提供開始日は未確認。OpenRouterの掲載とAAの記載は11/30だが、デビュー日として転記しない。"
  },
  {
   "id": "minimax-h3-image-highspeed",

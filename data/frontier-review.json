@@ -1,14 +1,14 @@
 {
- "as_of": "2026-11-28",
- "scope_ja": "AAの12一覧とSTTストリーミング一覧を11/28に再取得し、行名を台帳と照合（sha256は取得HTML全体から計算、表の行数は<tr>数から見出し1行を引いた値。LLM・判断・STTは前回の行数のまま）。LLM指数はv5.0.2、判断指数はv2.1のまま。新規はQuasar 1.2 358B、Ming-Image-0.2-Design、MAGI-2、Migu Music v1.0、d1.3-ultra、STTストリーミングのMuse Voice Transcribe・Speechmatics Agent STT（Linden 1）・Conv 2.0・Yoob・Rhythm・Alebexほか。候補発見の範囲であり、全候補の一次情報確認や全世界の網羅を意味しない。",
+ "as_of": "2026-12-01",
+ "scope_ja": "AAの12一覧とSTTストリーミング一覧を12/1に再取得し、行名を台帳と照合（LLMのsha256は12/1取得HTML全体から計算。他の一覧のsha256は11/28のまま、行数は各担当が埋め込みデータから数えた値。LLM・STT・音声対話の行数は数え方が揃わないため前回値のまま）。LLM指数はv5.0.2、判断指数はv2.1のまま。新規はStep 5、Mi:dm K 3.0 Pro、Kling 4.0・Seedance 2.5 Flash・PixVerse V6 Max（いずれも掲載済み行のAA追加）ほか。候補発見の範囲であり、全候補の一次情報確認や全世界の網羅を意味しない。",
  "boards": [
   {
    "id": "llm",
    "category": "llm",
    "url": "https://artificialanalysis.ai/leaderboards/models",
    "rows": 290,
-   "snapshot_sha256": "d320e62dde3ddef910995adbb536e91bb5d5eefeb83e68a8d1e22fc7d45a96d1",
-   "checked_at": "2026-11-28"
+   "snapshot_sha256": "9f6f3c6bddfcd4bc042795ed34c409f3b5f9aae786603e9cb7f20daf02be3018",
+   "checked_at": "2026-12-01"
   },
   {
    "id": "image",
@@ -16,7 +16,7 @@
    "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
    "rows": 118,
    "snapshot_sha256": "6c81b64663e64fd83a1c19849491bc04435a67f1cecad77e8f50d34e974ffd4d",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "editing",
@@ -24,39 +24,39 @@
    "url": "https://artificialanalysis.ai/image/leaderboard/editing",
    "rows": 87,
    "snapshot_sha256": "e74e7c2731eaeb7f39d96962c8a9854369b1c3a429ce44f94d241afbe0c1daac",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "video",
    "category": "video",
    "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-   "rows": 39,
+   "rows": 44,
    "snapshot_sha256": "07399d3f0cbf4ea13737533d843c410e88d610e011305cdc4c2cff7d51d7e4b2",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "video-image",
    "category": "video",
    "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-   "rows": 40,
+   "rows": 45,
    "snapshot_sha256": "73c33b7afaaa28098aa0dacddeef77aff8521f0d2aa23e1aba65585e4d7e6450",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "provider",
    "category": "tts",
    "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-   "rows": 106,
+   "rows": 107,
    "snapshot_sha256": "73cc9643cea417f66d95d153828d67b9a160890c6b0c241a31264922018d3f08",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "controlled",
    "category": "tts",
    "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
-   "rows": 52,
+   "rows": 53,
    "snapshot_sha256": "50e4df09aad5b78097d595505cce2a7379b96596161ad0ee20ea3eef3c749fba",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "asr",
@@ -64,7 +64,7 @@
    "url": "https://artificialanalysis.ai/speech-to-text",
    "rows": 66,
    "snapshot_sha256": "6ab68efff7b1bea7b65e972e9da6db6f20e2ad63a4630dea238c83ff7caa9e5e",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "speech",
@@ -72,7 +72,7 @@
    "url": "https://artificialanalysis.ai/speech-to-speech",
    "rows": 58,
    "snapshot_sha256": "065c65826dd9aa385258c439e4a49104225b3871e494d149a12b0486164626c9",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "music-vocals",
@@ -80,7 +80,7 @@
    "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
    "rows": 15,
    "snapshot_sha256": "d22ef36d62db7265eb9b2ea3ce2877268491fc74a5e1ae5d9663daa729e5ad2d",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "music-instrumental",
@@ -88,15 +88,15 @@
    "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
    "rows": 19,
    "snapshot_sha256": "c3c56fa85573d0447210af61d27393943142196d6322fcc4b0819624ee7a81e2",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   },
   {
    "id": "decision-new",
    "category": "decision",
    "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
-   "rows": 30,
+   "rows": 31,
    "snapshot_sha256": "d57cbdbd27641703f743202543b9674461a129e1739eceaf0a75e48bcaa7eb5e",
-   "checked_at": "2026-11-28"
+   "checked_at": "2026-12-01"
   }
  ],
  "candidates": [
@@ -1416,7 +1416,7 @@
    "model_ids": [
     "recraft-v4-1-flash-v2"
    ],
-   "reason": "公式モデル一覧の履歴で「2026年11月 V4.1 Flash V2 がV4.1 Flashを置換」と明記（11/28確認）。提供終了の具体日は記載なし。",
+   "reason": "公式モデル一覧の履歴で「2026年11月 V4.1 Flash V2 がV4.1 Flashを置換」と明記（11/28確認）。提供終了の具体日は記載なし。 12/1：公式モデル一覧に変化なし（提供終了日の記載なし）。",
    "sources": [
     "https://www.recraft.ai/docs/api-reference/models/overview.md"
    ]
@@ -2733,12 +2733,14 @@
    "category": "video",
    "name": "Hyperflow H3",
    "boards": [
+    "video",
     "video-image"
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Video Rebirth（国未確認）。HFでhyperflow-h3-flash（13.7B／13.9B、MiniMax H3 community license、11/6）を確認したが、MiniMax-H3の圧縮・少ステップ化した派生物で、日本語の記載なし。公開側の掲載基準（派生の扱い）を次回判断。 11/16時点で公式リポジトリに変化なし（第三者の量子化が増えたのみ）。",
+   "reason": "Video Rebirth（国未確認）。HFでhyperflow-h3-flash（13.7B／13.9B、MiniMax H3 community license、11/6）を確認したが、MiniMax-H3の圧縮・少ステップ化した派生物で、日本語の記載なし。公開側の掲載基準（派生の扱い）を次回判断。 11/16時点で公式リポジトリに変化なし（第三者の量子化が増えたのみ）。 12/1：AAのT2V一覧にも追加（11/17追加、4位1158、MiniMax H3の派生表示）、I2Vは11位1121。開発元の国・提供形態の公式確認は未了のため保留を継続。",
    "sources": [
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
     "https://artificialanalysis.ai/video/leaderboard/image-to-video",
     "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash"
    ]
@@ -3872,11 +3874,12 @@
    "boards": [
     "provider"
    ],
-   "disposition": "要確認",
+   "disposition": "旧版",
    "model_ids": [],
-   "reason": "AAで候補を確認。最新版・提供・日本語対応の一次情報を次回も追跡。",
+   "reason": "Microsoftの現行TTSはMAI-Voice-2.1／2.1-Flash（Azure Speech、パブリックプレビュー）。2.1系の公式の声一覧（23言語・28ロケール）に日本語（ja-JP）がないため、現行版も日本語対象外として記録。",
    "sources": [
-    "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice"
+    "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-voices"
    ]
   },
   {
@@ -4048,7 +4051,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "KugelAudio（ドイツ・ベルリン、サービス名elbic）。現行既定はKugel 3.5（Kugel 3の改良版、kugel-3も継続提供）。TTSは24言語とあるが一覧未確認で、テキスト正規化の対応表に日本語があるだけでは日本語音声合成の根拠にならないため保留。",
+   "reason": "KugelAudio（ドイツ・ベルリン、サービス名elbic）。現行既定はKugel 3.5（Kugel 3の改良版、kugel-3も継続提供）。12/1のモデル一覧でTTSは「39言語」に増えたが言語名の一覧がなく、テキスト正規化の対応表に日本語があるだけでは日本語音声合成の根拠にならないため保留。",
    "sources": [
     "https://docs.elbic.com/models",
     "https://docs.elbic.com/features/text-processing",
@@ -4334,7 +4337,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "StepFun。公式のTTS・ASR言語表に日本語はあるが「中国語・英語以外はプレビュー」と明記（11/28確認）。正式対応まで保留。",
+   "reason": "StepFun。公式のTTS・ASR言語表に日本語はあるが「中国語・英語以外はプレビュー」と明記（11/28確認）。正式対応まで保留。（12/1も変化なし）",
    "sources": [
     "https://platform.stepfun.ai/docs/en/guides/models/audio",
     "https://artificialanalysis.ai/speech-to-text"
@@ -4796,10 +4799,11 @@
    "model_ids": [
     "assemblyai-stt-3-7"
    ],
-   "reason": "11/17提供のAssemblyAI-STT-3.7に置換。Universal-3.5 Pro（録音）は非推奨で廃止日は未定（11/28の公式変更履歴も「to be announced」）。Universal-3.5 Pro Realtimeは2027-02-01に廃止。",
+   "reason": "11/17提供のAssemblyAI-STT-3.7に置換。Universal-3.5 Pro（録音）は非推奨で廃止日は未定（12/1の公式のモデル版・廃止表も「To be announced」）。既存アカウントでspeech_models未指定の既定モデルは12/8からassemblyai-stt-3-7へ切り替わる（廃止ではない）。Universal-3.5 Pro Realtimeは2027-02-01に廃止。",
    "sources": [
     "https://artificialanalysis.ai/speech-to-text",
-    "https://www.assemblyai.com/roadmap"
+    "https://www.assemblyai.com/roadmap",
+    "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
    ]
   },
   {
@@ -5137,11 +5141,12 @@
    "model_ids": [
     "gpt-live-1-1"
    ],
-   "reason": "11/19提供開始のGPT-Live-1.1に置換（OpenAI API変更履歴）。旧GPT-Live-1は11/28時点でもモデルページが残り、公式の非推奨一覧に終了日の記載なし。旧版のAA評価は引き継がない。",
+   "reason": "11/19提供開始のGPT-Live-1.1に置換（OpenAI API変更履歴）。旧GPT-Live-1は12/1時点でもモデルページが残り、公式の非推奨一覧に終了日の記載なし。旧版のAA評価は引き継がない。",
    "sources": [
     "https://artificialanalysis.ai/speech-to-speech",
     "https://developers.openai.com/api/docs/models/gpt-live-1",
-    "https://developers.openai.com/api/docs/changelog"
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/api/docs/deprecations"
    ]
   },
   {
@@ -5154,11 +5159,12 @@
    "model_ids": [
     "gpt-live-1-1"
    ],
-   "reason": "11/19提供開始のGPT-Live-1.1に置換（OpenAI API変更履歴）。旧GPT-Live-1は11/28時点でもモデルページが残り、公式の非推奨一覧に終了日の記載なし。旧版のAA評価は引き継がない。",
+   "reason": "11/19提供開始のGPT-Live-1.1に置換（OpenAI API変更履歴）。旧GPT-Live-1は12/1時点でもモデルページが残り、公式の非推奨一覧に終了日の記載なし。旧版のAA評価は引き継がない。",
    "sources": [
     "https://artificialanalysis.ai/speech-to-speech",
     "https://developers.openai.com/api/docs/models/gpt-live-1",
-    "https://developers.openai.com/api/docs/changelog"
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/api/docs/deprecations"
    ]
   },
   {
@@ -5168,8 +5174,10 @@
     "speech"
    ],
    "disposition": "旧版",
-   "model_ids": [],
-   "reason": "11/23公開のPhonic-1.1（公式ブログで後継と説明）。1.1自体は国の確認待ちで要確認。",
+   "model_ids": [
+    "phonic-1-1"
+   ],
+   "reason": "11/23公開のPhonic-1.1（公式ブログで後継と説明）に集約し、12/1にPhonic-1.1を有料行へ追加。旧Phonic-1もAPIで選択可能だが別行にしない。旧版の評価値は引き継がない。",
    "sources": [
     "https://phonic.ai/blog/phonic-1-1",
     "https://artificialanalysis.ai/speech-to-speech"
@@ -6525,7 +6533,7 @@
    "model_ids": [
     "step-5-preview"
    ],
-   "reason": "対応する掲載行に統合。推論強度は別モデルとして増やさない。",
+   "reason": "対応する掲載行に統合。12/1取得のAA一覧からは行が消え、重み非公開の「Step 5」が追加された（別項目で要確認）。掲載行のAA値28.5は11/28までの照合値。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -7888,9 +7896,11 @@
    "boards": [
     "llm"
    ],
-   "disposition": "要確認",
-   "model_ids": [],
-   "reason": "11/5にAAの候補として取得。過去版・設定違いも含むため、新しい公開と断定せず一次情報を追跡。",
+   "disposition": "掲載",
+   "model_ids": [
+    "nvidia-nemotron-3-5-bolt-e4b"
+   ],
+   "reason": "NVIDIAの公開重み（BF16／4GB版）。掲載中の「Nemotron 3.5 Bolt E4B（BF16 / 4GB版）」行に統合（12/1にAAの表記名と照合）。AA指数は未表示。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -10310,7 +10320,7 @@
    "model_ids": [
     "vidu-q4-preview"
    ],
-   "reason": "AAのI2V一覧に11/3追加（Elo 1028.4）。既存行に本体の値を反映。AAの公開日10/7とAA掲載日を混同しない。",
+   "reason": "AAのI2V一覧に11/3追加（Elo 1028.4）。既存行に本体の値を反映。AAの公開日10/7とAA掲載日を混同しない。 12/1：公式料金ページはviduq4-previewのまま（4K 78クレジット／秒）。正式版の告知はなし。I2V・R2Vの30%割引（11/30まで）終了後の単価は、公開ページの表が一部しか取得できず未確認。",
    "sources": [
     "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    ]
@@ -11069,7 +11079,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Anthropic（11/9、Fable 5.2と同時）。11/28も認証プログラム承認組織のみ（入力$8／出力$40、キャッシュ書込5分$10・1時間$16、Batch半額）。リリースノートに一般提供の告知なし。一般提供の旗艦Fable 5.2とは別系列の限定モデルとして保留を継続。",
+   "reason": "Anthropic（11/9、Fable 5.2と同時）。11/28も認証プログラム承認組織のみ（入力$8／出力$40、キャッシュ書込5分$10・1時間$16、Batch半額）。リリースノートに一般提供の告知なし。一般提供の旗艦Fable 5.2とは別系列の限定モデルとして保留を継続。 12/1：料金表・モデル一覧とも「limited availability」のまま、リリースノート（11/30まで）に一般提供の告知なし。",
    "sources": [
     "https://platform.claude.com/docs/en/release-notes/overview",
     "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -11094,7 +11104,7 @@
    "model_ids": [
     "ernie-5-5-flash-preview"
    ],
-   "reason": "Baidu（中国、11/11）。千帆APIのpreview（事後学習の中間版）、280B（稼働14B）、1M文脈。11/23にHFで重み公開（Apache-2.0、予告どおり）。公開側に掲載。AA v5.0.2は31.3、Nejumi 0.8173（11/28反映）。千帆の公式料金は未確認（OpenRouter等の第三者表示は入力$0.28・出力$1.13／100万トークン）。",
+   "reason": "Baidu（中国、11/11）。千帆APIのpreview（事後学習の中間版）、280B（稼働14B）、1M文脈。11/23にHFで重み公開（Apache-2.0、予告どおり）。公開側に掲載。AA v5.0.2は31.3、Nejumi 0.8173（11/28反映）。千帆の公式料金は未確認（OpenRouter等の第三者表示は入力$0.28・出力$1.13／100万トークン）。 12/1：千帆の公式料金表（模型服务计费、11/11更新）でERNIE-5.5-Flash-Previewの単価を確認。高峰時段（8–22時）は活動価で入力1・キャッシュ0.1・出力4中国元／100万トークン（原価2／0.2／8）、空闲時段は半額。活動価の終了日は記載なし。料金比較に千帆経路として追加。",
    "sources": [
     "https://ernie.baidu.com/zh/release/ernie-5-5-flash-preview/",
     "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
@@ -11117,7 +11127,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "SB Intuitions。公式ドキュメント（docs.sarashina.ai、11/22）でsarashina3-miniの後継と明記され、3-miniは11/27以降に提供終了予定。無償ベータで料金・提供開始日の記載がないため、jp_reference_modelsへの追加は保留を継続。",
+   "reason": "SB Intuitions。公式ドキュメント（docs.sarashina.ai、11/22）でsarashina3-miniの後継と明記され、3-miniは11/27以降に提供終了予定。無償ベータで料金・提供開始日の記載がないため、jp_reference_modelsへの追加は保留を継続。 12/1もモデル一覧は3-miniを「2026年11月27日以降に提供終了予定」のまま掲載、料金・提供開始日の記載なし。",
    "sources": [
     "https://docs.sarashina.ai/models",
     "https://docs.sarashina.ai/"
@@ -11225,7 +11235,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "11/11のSummit記事で言及のみ。モデル一覧はscribe_v2_medicalのままで、提供日・ID・料金・日本語対応を確認できない。提供確認後に既存行の置換を判断。",
+   "reason": "11/11のSummit記事で言及のみ。モデル一覧はscribe_v2_medicalのままで、提供日・ID・料金・日本語対応を確認できない。提供確認後に既存行の置換を判断。（12/1もモデル一覧はscribe_v2_medicalのまま）",
    "sources": [
     "https://elevenlabs.io/blog/nyc-summit"
    ]
@@ -11258,7 +11268,7 @@
   },
   {
    "category": "image",
-   "name": "Kling Image 4.0 (preview)",
+   "name": "Kling Image 4.0",
    "boards": [
     "image",
     "editing"
@@ -11267,7 +11277,7 @@
    "model_ids": [
     "kling-image-4-0"
    ],
-   "reason": "11/17に正式提供（Kling公式の料金表）。2K $0.063／枚など。AAの表示名は(preview)のまま。 11/25：AAの表記変更・追加（Seedance 2.5 Flash (720p)、PixVerse V6 Max、Kling Image 4.0）を確認。掲載済み。",
+   "reason": "11/17に正式提供（Kling公式の料金表）。2K $0.063／枚など。AAの表示名は(preview)のまま。 11/25：AAの表記変更・追加（Seedance 2.5 Flash (720p)、PixVerse V6 Max、Kling Image 4.0）を確認。掲載済み。 12/1：AAの表示名から(preview)が外れたため台帳名を「Kling Image 4.0」に変更（T2I 1181、編集1185）。",
    "sources": [
     "https://artificialanalysis.ai/image/leaderboard/text-to-image",
     "https://kling.ai/document-api/pricing/base/image.md"
@@ -11410,7 +11420,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "OpenAI。11/28も料金表は「Legal model configurations」（gpt-6.2-astra-law、$8／$40、長文$16／$60、販促価格は少なくとも12/31まで）でTrusted Accessの申請制。変更履歴に一般提供の告知なし。掲載しない。",
+   "reason": "OpenAI。11/28も料金表は「Legal model configurations」（gpt-6.2-astra-law、$8／$40、長文$16／$60、販促価格は少なくとも12/31まで）でTrusted Accessの申請制。変更履歴に一般提供の告知なし。掲載しない。 12/1：料金表は変化なし（販促価格は少なくとも12/31まで）、変更履歴の最新は11/24。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://openai.com/index/astra-for-law/",
@@ -11579,7 +11589,7 @@
    "model_ids": [
     "mai-image-2-7"
    ],
-   "reason": "11/17（Ignite）に生成・編集で提供開始。Microsoft Learn（11/24更新）でもMAI-Image-2.7／2.7-Flashとも(Preview)のままで、一般提供は未確認（11/28）。約$35／1,000枚。",
+   "reason": "11/17（Ignite）に生成・編集で提供開始。Microsoft Learn（11/24更新）でもMAI-Image-2.7／2.7-Flashとも(Preview)のままで、一般提供は未確認（11/28）。約$35／1,000枚。 12/1：Microsoft Learn（MAI-Imageの使い方ページ、11/24更新）でも2.7／2.7-Flashとも(Preview)のまま。",
    "sources": [
     "https://microsoft.ai/news/introducing-mai-image-2-7/",
     "https://ai.azure.com/catalog/models/MAI-Image-2.7"
@@ -11797,7 +11807,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "ElevenLabs。11/23に全ElevenAgentsワークスペース（EUデータ所在地を含む）で利用可能になったが、公式モデル一覧は「ElevenAgents専用でSpeech to Text APIからは使えない」と明記。単体APIがないため保留。",
+   "reason": "ElevenLabs。11/23に全ElevenAgentsワークスペース（EUデータ所在地を含む）で利用可能になったが、公式モデル一覧は「ElevenAgents専用でSpeech to Text APIからは使えない」と明記。単体APIがないため保留。（12/1の公式モデル一覧・変更履歴（最新11/23）も同じ）",
    "sources": [
     "https://elevenlabs.io/docs/changelog",
     "https://elevenlabs.io/docs/overview/models"
@@ -11951,7 +11961,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Microsoft（11/17）。GitHub Copilotでの提供（Code 2は$0.50／$2.50、Flashは$0.05／$0.25、2027-05-17まで）。11/28時点でFoundryの「Azureが直接販売するモデル」一覧はMAI-Code-1.1-Flashまでで、Foundryカタログのページもデータなし。一般API提供は一次資料で未確認のため保留。",
+   "reason": "Microsoft（11/17）。GitHub Copilotでの提供（Code 2は$0.50／$2.50、Flashは$0.05／$0.25、2027-05-17まで）。11/28時点でFoundryの「Azureが直接販売するモデル」一覧はMAI-Code-1.1-Flashまでで、Foundryカタログのページもデータなし。一般API提供は一次資料で未確認のため保留。 12/1：Foundryの「Azureが直接販売するモデル」一覧は引き続きMAI-Code-1.1-Flashまで。GitHub Copilotの販促価格（2027-05-17まで）は変化なし。保留を継続。",
    "sources": [
     "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
     "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
@@ -12034,7 +12044,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "StepFun（中国）。11/23に課金開始（$14／100万課金文字、日本語は1文字=2.5文字換算、クローン・Voice Designは1声$1.50）。11/28も公式は「中国語・英語以外はプレビュー」のままで、日本語（ja）はプレビュー、クローン声は日本語不可のため保留を継続。",
+   "reason": "StepFun（中国）。11/23に課金開始（$14／100万課金文字、日本語は1文字=2.5文字換算、クローン・Voice Designは1声$1.50）。11/28も公式は「中国語・英語以外はプレビュー」のままで、日本語（ja）はプレビュー、クローン声は日本語不可のため保留を継続。（12/1も公式の言語表は「中国語・英語以外はプレビュー」のまま）",
    "sources": [
     "https://platform.stepfun.ai/docs/en/guides/models/audio",
     "https://platform.stepfun.ai/docs/en/guides/pricing/details"
@@ -12077,7 +12087,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "SB Intuitions（日本）。sarashina3.2-tts、既定3話者（ja_f_1、ja_f_2、ja_m_1）のみで参照音声の入力口なし（クローン不可）、入力700文字まで。11/28もモデル一覧・APIリファレンスに料金・提供開始日の記載なしのため保留。",
+   "reason": "SB Intuitions（日本）。sarashina3.2-tts、既定3話者（ja_f_1、ja_f_2、ja_m_1）のみで参照音声の入力口なし（クローン不可）、入力700文字まで。11/28もモデル一覧・APIリファレンスに料金・提供開始日の記載なしのため保留。（12/1もモデル一覧・APIリファレンスに料金・提供開始日の記載なし）",
    "sources": [
     "https://docs.sarashina.ai/api-reference/speech-synthesis"
    ]
@@ -12088,7 +12098,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "SB Intuitions（日本）。sarashina3.2-asr、日本語専用、0.1〜60秒・2MiBまで、キーワード補正。11/28もモデル一覧・APIリファレンスに料金・提供開始日の記載なしのため保留。",
+   "reason": "SB Intuitions（日本）。sarashina3.2-asr、日本語専用、0.1〜60秒・2MiBまで、キーワード補正。11/28もモデル一覧・APIリファレンスに料金・提供開始日の記載なしのため保留。（12/1も変化なし）",
    "sources": [
     "https://docs.sarashina.ai/api-reference/speech-recognition"
    ]
@@ -12134,7 +12144,7 @@
    "model_ids": [
     "kling-4-0"
    ],
-   "reason": "公式API更新履歴：11/4 Kling 4.0 Flash、11/14 4:3・3:4、11/19 4K・HDR出力に対応。video.jsonの仕様・AA値（T2V 1144、I2V 1139、11/28）を更新。",
+   "reason": "公式API更新履歴：11/4 Kling 4.0 Flash、11/14 4:3・3:4、11/19 4K・HDR出力に対応。video.jsonの仕様・AA値（T2V 1144、I2V 1139、11/28）を更新。 12/1：公式API更新履歴は11/19が最新。AA値をT2V 1145、I2V 1136に更新。",
    "sources": [
     "https://kling.ai/document-api/updates/api.md",
     "https://kling.ai/document-api/pricing/base/video.md",
@@ -12249,7 +12259,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "China Telecom AI。AAのSTT一覧に新規（AA上の公開日11/15、$1.51／1,000分）。11/28も公式情報（TeleAIの発表・文書）を見つけられず、日本語対応を確認できないため保留。",
+   "reason": "China Telecom AI。AAのSTT一覧に新規（AA上の公開日11/15、$1.51／1,000分）。11/28も公式情報（TeleAIの発表・文書）を見つけられず、日本語対応を確認できないため保留。（12/1も検索で公式情報を見つけられず）",
    "sources": [
     "https://artificialanalysis.ai/speech-to-text"
    ]
@@ -12260,13 +12270,17 @@
    "boards": [
     "speech"
    ],
-   "disposition": "要確認",
-   "model_ids": [],
-   "reason": "Phonic Inc.。11/23公開（公式ブログ、AAの音声対話指数1位と説明）。公式の対応言語表（51言語）に日本語（ja）、料金はStarter $0.07/分・Pro $0.065/分（月$200最低、LLM込み）。モデルIDとGA/プレビューの別は未記載。国は報道（TechCrunch等）で米国サンフランシスコだが公式サイトで所在地を確認できないため保留（追加する場合はs2sの有料行）。",
+   "disposition": "掲載",
+   "model_ids": [
+    "phonic-1-1"
+   ],
+   "reason": "Phonic Inc.（米国。利用規約・プライバシーポリシーの所在地はサンフランシスコ、準拠法はカリフォルニア州）。11/23公開（公式ブログ）。APIのmodelにphonic-1.1を指定可能、公式の対応言語表（51言語）に日本語（ja）、料金はStarter $0.07/分・Pro $0.065/分（月$200最低、LLM込み）。12/1にs2sの有料行として追加。AAの英語中心の指数を日本語品質としない。",
    "sources": [
     "https://phonic.ai/blog/phonic-1-1",
+    "https://docs.phonic.ai/api-reference/agents/create",
     "https://docs.phonic.ai/docs/build/agents/supported_languages",
     "https://phonic.ai/pricing",
+    "https://phonic.ai/legal/terms-of-service",
     "https://artificialanalysis.ai/speech-to-speech"
    ]
   },
@@ -12303,7 +12317,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Alibaba（11/23）。全二重の音声対話で、裏で別モデルが作業中も会話を続ける。セッション秒課金（シンガポール$0.000710／秒、北京$0.000471／秒、最低3秒、別途バックエンド料金）。11/28もページ（最終更新11/23）に対応言語・声の一覧がなく日本語未確認のため保留。",
+   "reason": "Alibaba（11/23）。全二重の音声対話で、裏で別モデルが作業中も会話を続ける。セッション秒課金（シンガポール$0.000710／秒、北京$0.000471／秒、最低3秒、別途バックエンド料金）。11/28もページ（最終更新11/23）に対応言語・声の一覧がなく日本語未確認のため保留。（12/1もページの最終更新は11/23のままで対応言語の記載なし）",
    "sources": [
     "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-3-1-live"
    ]
@@ -12338,7 +12352,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "OpenAI（11/24、Responses API）。既存モデルに臨床向けの仕組みと医療情報検索を組み合わせた構成で料金は元モデルと同じ（販促価格は少なくとも12/31まで）。11/28時点で変更履歴の最新は11/24。新モデルではないため別行にしない。",
+   "reason": "OpenAI（11/24、Responses API）。既存モデルに臨床向けの仕組みと医療情報検索を組み合わせた構成で料金は元モデルと同じ（販促価格は少なくとも12/31まで）。11/28時点で変更履歴の最新は11/24。新モデルではないため別行にしない。 12/1：変更履歴の最新は11/24のまま。料金表は変化なし。",
    "sources": [
     "https://developers.openai.com/api/docs/changelog",
     "https://developers.openai.com/api/docs/pricing"
@@ -12405,12 +12419,13 @@
    "model_ids": [
     "magi-2"
    ],
-   "reason": "Sand.aiの製品版（API・サービス）。公式サイトで「Introducing MAGI-2」（最長30秒・1080p音声付き）。Higgsfieldの告知は11/25、API 1秒$0.08相当（AA表示$4.80／分）。重み公開は公式で確認できず、重み公開版のMAGI-2 Preview（8/5）とは別行で保持。AA I2V 1位1163、T2V 1150（11/28）。公開日は月まで。",
+   "reason": "Sand.aiの製品版（API・サービス）。公式サイトで「Introducing MAGI-2」（最長30秒・1080p音声付き）。Higgsfieldの告知は11/25、API 1秒$0.08相当（AA表示$4.80／分）。重み公開は公式で確認できず、重み公開版のMAGI-2 Preview（8/5）とは別行で保持。AA I2V 1位1163、T2V 1150（11/28）。公開日は月まで。 12/1：Sand.ai APIの公式料金ページでmagi-2・1080p $0.08／秒を確認（入金は未対応）。公式の公開日は依然として記載なし。",
    "sources": [
     "https://artificialanalysis.ai/video/leaderboard/image-to-video",
     "https://artificialanalysis.ai/video/leaderboard/text-to-video",
     "https://sand.ai/",
-    "https://higgsfield.ai/blog/higgsfield-magi-2"
+    "https://higgsfield.ai/blog/higgsfield-magi-2",
+    "https://platform.sand.ai/docs/model-pricing/"
    ]
   },
   {
@@ -12421,7 +12436,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "AAボーカル5位（Elo 1092±20、11/28取得、価格表示なし）。中国移動傘下の咪咕（Migu）とみられるが、モデル名・提供形態（API／アプリ）・提供開始日・日本語歌詞対応を公式で確認できず保留。11月の移動網絡大会で総合創作製品「Migu GC」を発表との報道はあるが、同一物か未確認。",
+   "reason": "AAボーカル5位（Elo 1092±20、11/28取得、価格表示なし）。中国移動傘下の咪咕（Migu）とみられるが、モデル名・提供形態（API／アプリ）・提供開始日・日本語歌詞対応を公式で確認できず保留。11月の移動網絡大会で総合創作製品「Migu GC」を発表との報道はあるが、同一物か未確認。 12/1：AAボーカル5位（1093、AAの公開日表示11/25）。咪咕の公式発表・提供ページは検索で見つからず保留を継続。",
    "sources": [
     "https://artificialanalysis.ai/music/leaderboard/vocals",
     "https://www.stdaily.com/web/gdxw/2026-11/11/content_611702.html"
@@ -12435,10 +12450,11 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Liquid AI。AA判断指数v2.1で76.4（判断モデル1位、11/28取得）。Liquid公式ブログ・OpenRouter・Vercelに告知・提供ページがなく、提供開始日・料金を確認できないため保留。d1.2-ultraを現行版として維持。",
+   "reason": "Liquid AI。AA判断指数v2.1で76.4（判断モデル1位、11/28取得）。Liquid公式ブログ・OpenRouter・Vercelに告知・提供ページがなく、提供開始日・料金を確認できないため保留。d1.2-ultraを現行版として維持。 12/1：AA判断指数v2.1で76.4（判断モデル1位）のまま。Liquid公式ブログ・docs.liquid.ai（llms.txt）・Vercel（d1.3-ultraのページは404）・OpenRouterのいずれにも記載がなく保留を継続。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
-    "https://www.liquid.ai/blog"
+    "https://www.liquid.ai/blog",
+    "https://docs.liquid.ai/llms.txt"
    ]
   },
   {
@@ -12462,7 +12478,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Upstage（韓国）、11/23公開のプレビュー（solar-mini-4-5-preview、35B／稼働3B、512K文脈、最大出力128K、英語・韓国語・日本語の入出力）。プレビュー中は定価$0.10／$0.40の90%割引。12/3に正式版solar-mini-4-5へ自動移行と公式記載。同役割のプレビュー併載はビルドで不可のため、正式提供後にSolar Mini 4を置換。",
+   "reason": "Upstage（韓国）、11/23公開のプレビュー（solar-mini-4-5-preview、35B／稼働3B、512K文脈、最大出力128K、英語・韓国語・日本語の入出力）。プレビュー中は定価$0.10／$0.40の90%割引。12/3に正式版solar-mini-4-5へ自動移行と公式記載。同役割のプレビュー併載はビルドで不可のため、正式提供後にSolar Mini 4を置換。 12/1：公式モデルページは引き続き「12/3に正式提供、solar-mini-4-5-previewは自動転送」。料金表の内部スケジュールは12/4〜12/15も$0.01／$0.04（90%割引）、12/16から$0.05／$0.005／$0.20（定価$0.10／$0.40の50%）。料金表にSolar Mini 4の提供終了は12/30（KST）と追記あり。",
    "sources": [
     "https://console.upstage.ai/docs/models/solar-mini-4-5-preview",
     "https://www.upstage.ai/pricing/api"
@@ -12587,9 +12603,10 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Sprag。公式モデル一覧は「30言語＋中国語方言22種を認識」と記載するが、Rhythmの言語一覧に日本語の明記を確認できない（サイトの10言語一覧はTTSの出力言語）。料金はリアルタイム$0.09375/時間（公式、AA表示の$5/1,000分と異なる）。国も未確認。",
+   "reason": "Sprag。モデルページ（rhythm、11/30更新）の言語一覧に日本語を明記（30言語＋中国語方言22種）。ただし同ページは対応範囲を「upstream」（上流モデル）の表記として説明し、開発元のモデル名を示していない。言語一覧が公開モデルQwen3-ASRと同一で、他社モデルのホスティングの可能性があるが公式記載はない。開発元と国を確認できないため保留（提供業者違いなら別行にしない）。料金はリアルタイム$0.09375/時間（公式、AA表示の$5/1,000分と異なる）。",
    "sources": [
-    "https://sprag.ai/models",
+    "https://sprag.ai/models/rhythm.md",
+    "https://sprag.ai/docs/stt/misc/languages.md",
     "https://sprag.ai/pricing",
     "https://artificialanalysis.ai/speech-to-text"
    ]
@@ -12656,7 +12673,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "AAのSTTストリーミング一覧の行（gpt-realtime-whisper、$0.017/分）。公式モデルページは提供中で、掲載中のGPT-Live-Transcribeと同額・同じ役割。後継関係・日本語の明記を公式で確認できないため別行は作らず保留。",
+   "reason": "AAのSTTストリーミング一覧の行（gpt-realtime-whisper、$0.017/分）。公式モデルページは提供中で、掲載中のGPT-Live-Transcribeと同額・同じ役割。後継関係・日本語の明記を公式で確認できないため別行は作らず保留。（12/1もモデルページは提供中で後継関係の記載なし（知識カットオフ2024-09の表記））",
    "sources": [
     "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
    ]
@@ -12724,12 +12741,14 @@
    "category": "asr",
    "name": "Speechmatics Oak 1（医療向け）",
    "boards": [],
-   "disposition": "要確認",
+   "disposition": "選定範囲外",
    "model_ids": [],
-   "reason": "Melia 1と同じ基礎精度で医療用語を強化したモデル（バッチ・リアルタイム）。11/27に放射線科等の語彙を追加。Melia 1と同じく個別言語表の言語が対象と読めるが、日本語での提供を明記した記載と料金を確認できないため保留。",
+   "reason": "Speechmatics（英国）の医療向け多言語モデル（oak-1、バッチ・リアルタイム、全リージョン）。料金はセルフサーブでバッチ$0.20/時間・リアルタイム$0.31/時間。公式の言語ページは「個別言語表の言語はすべて書き起こす」とし日本語（ja）を含むが、医療用語の強化（uplift）対象は英・独・仏・西・蘭・北欧・波・アラビア語等で日本語なし。日本語では掲載中のMelia 1と同じ用途になるため別行にしない（12/1確認）。",
    "sources": [
-    "https://docs.speechmatics.com/release-notes",
-    "https://docs.speechmatics.com/speech-to-text/languages"
+    "https://docs.speechmatics.com/speech-to-text/models",
+    "https://docs.speechmatics.com/speech-to-text/languages",
+    "https://www.speechmatics.com/pricing",
+    "https://docs.speechmatics.com/release-notes"
    ]
   },
   {
@@ -12768,7 +12787,7 @@
    "model_ids": [
     "gigachat-4-708b-a41b"
    ],
-   "reason": "Sber（ロシア）、11/26に重み公開（HF公開コミット・公式ブログとも11/26）、708B／稼働41B、MIT、1M文脈、即答・推論の切替型。AA・Nejumi未掲載。大型LLMとして追加。",
+   "reason": "Sber（ロシア）、11/26に重み公開（HF公開コミット・公式ブログとも11/26）、708B／稼働41B、MIT、1M文脈、即答・推論の切替型。AA・Nejumi未掲載。大型LLMとして追加。 12/1もAA・Nejumi未掲載、llama.cppの対応PR（#32767）は下書きのまま未統合。",
    "sources": [
     "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
     "https://giga.chat/blog/en"
@@ -12806,7 +12825,7 @@
    "boards": [],
    "disposition": "公開側の候補",
    "model_ids": [],
-   "reason": "上海AI Lab（中国、HF作成11/27）、Intern-S2-Previewを医療向けに追加学習した35B／稼働3Bのマルチモーダル版。ライセンス表記なし。派生モデルでライセンス未記載のため保留。",
+   "reason": "上海AI Lab（中国、HF作成11/27）、Intern-S2-Previewを医療向けに追加学習した35B／稼働3Bのマルチモーダル版。ライセンス表記なし。派生モデルでライセンス未記載のため保留。 12/1もライセンス表記・LICENSEファイルなし（HF更新は11/27が最後）。",
    "sources": [
     "https://huggingface.co/internlm/Sage-Med-Preview"
    ]
@@ -12835,9 +12854,265 @@
     "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
     "https://huggingface.co/FreedomIntelligence/HuatuoGPT-Vision-2-27B"
    ]
+  },
+  {
+   "category": "llm",
+   "name": "Xing4.1-Preview",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "xing4-1-preview"
+   ],
+   "reason": "China Telecom AI（中国、XingChen-AGI）、HFメインリポジトリは11/25アップロード（前回の確認で見落とし、12/1に人気上位から発見）。285B／稼働17B、Apache-2.0、1M文脈、英語・中国語。大型LLMとして追加。AA・Nejumi未掲載。",
+   "sources": [
+    "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+    "https://huggingface.co/papers/2611.22115"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Step 5",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "step-5"
+   ],
+   "reason": "StepFun（中国）。12/1取得のAA一覧に重み非公開・指数40.4で掲載（Step 5 Previewの行は消えた）。StepFunのAPIドキュメントにモデルID step-5があり、有料LLMの行（step-5）に統合。重み公開は未確認のため、公開重みのStep 5 Preview（掲載中）は維持し、AA値を流用しない。 12/1（有料LLM担当）：StepFun公式の料金表（step-5：入力$1・キャッシュ$0.10・出力$2.70）とモデルページでAPI提供を確認し、有料LLMにstep-5行を追加（releaseは公式日未確認のためnull）。OpenRouterも11/30からStepFun経路で提供。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://platform.stepfun.ai/docs/en/guides/models/step-5.md",
+    "https://www.ai-club.cn/news-article/70909",
+    "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "GLM-5.3-Flash (Max)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "glm-5-3-flash"
+   ],
+   "reason": "12/1取得のAA一覧の表記名（推論強度・量子化・文脈設定の違い）。対応する掲載行に統合し、別モデルとして増やさない。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "DeepSeek V4 Pro 0813 (High)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "deepseek-v4-pro-0813"
+   ],
+   "reason": "12/1取得のAA一覧の表記名（推論強度・量子化・文脈設定の違い）。対応する掲載行に統合し、別モデルとして増やさない。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Inkling (High)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "tml-inkling"
+   ],
+   "reason": "12/1取得のAA一覧の表記名（推論強度・量子化・文脈設定の違い）。対応する掲載行に統合し、別モデルとして増やさない。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Nemotron 3.5 Bolt E4B (Q4_K_M) (64K Context)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "nvidia-nemotron-3-5-bolt-e4b"
+   ],
+   "reason": "12/1取得のAA一覧の表記名（推論強度・量子化・文脈設定の違い）。対応する掲載行に統合し、別モデルとして増やさない。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ]
+  },
+  {
+   "category": "video",
+   "name": "Kling 4.0",
+   "boards": [
+    "video",
+    "video-image"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "kling-4-0"
+   ],
+   "reason": "AAのT2V・I2V一覧の表示名（11/25追加）。T2V 11位1145、I2V 6位1136（12/1取得）。AAの公開日表示10/15は公式の全ユーザー公開日と一致。",
+   "sources": [
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+    "https://kling.ai/document-api/updates/api.md"
+   ]
+  },
+  {
+   "category": "video",
+   "name": "Dreamina Seedance 2.5 Flash (720p)",
+   "boards": [
+    "video",
+    "video-image"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "seedance-2-5-flash"
+   ],
+   "reason": "AAのT2V・I2V一覧の表示名（11/24追加）。720p版でT2V 18位1122、I2V 8位1132（12/1取得）。AAの公開日表示11/12は公式で未確認のため、掲載行の公開日は月までのまま。",
+   "sources": [
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+    "https://docs.byteplus.com/en/docs/ModelArk/1099320"
+   ]
+  },
+  {
+   "category": "video",
+   "name": "PixVerse V6 Max",
+   "boards": [
+    "video",
+    "video-image"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "pixverse-v6-max"
+   ],
+   "reason": "AAのT2V・I2V一覧に11/23追加。T2V 23位1041、I2V 21位1051（12/1取得）。AAの公開日表示10/22は公式ドキュメントの対応追加日と同じで、初提供日とは断定しない。",
+   "sources": [
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+    "https://docs.platform.pixverse.ai/changelog-2394996m0"
+   ]
+  },
+  {
+   "category": "image",
+   "name": "SenseNova-U1.6-8B-MoT",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "sensenova-u1-6"
+   ],
+   "reason": "SenseTime。GitHubのNewsで11/24公開、Apache-2.0、8B-MoTの統合マルチモーダル（生成・編集・自己修正）。11/28の確認で見落としていたため12/1に追加。AA未掲載。",
+   "sources": [
+    "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+    "https://github.com/OpenSenseNova/SenseNova-U1"
+   ]
+  },
+  {
+   "category": "image",
+   "name": "Nemotron-Labs-Image-30B-A3B",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "nemotron-labs-image-30b-a3b"
+   ],
+   "reason": "NVIDIA。11/24に重みを公開（HFの公開用コミット）。自己回帰型30B-A3B、NVIDIA License（非商用）。11/28の確認で見落としていたため12/1に追加。AA未掲載。",
+   "sources": [
+    "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Mi:dm K 3.0 Pro",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "KT（韓国）。12/1にAAへ追加（AAの記載日11/29、重み非公開、指数v5.0.2は10.6）。KTの公式発表・API提供・料金を一次資料で確認できず（検索でも旧版Mi:dm K 2.5 Proの情報のみ）。提供形態が確認できるまで保留。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "MAI-Voice-2.1／MAI-Voice-2.1-Flash（Microsoft）",
+   "boards": [],
+   "disposition": "日本語対象外",
+   "model_ids": [],
+   "reason": "Microsoft AI（米国）のTTS。Azure Speech（Foundry）でパブリックプレビュー、Japan Eastを含む各リージョンで提供。参照音声5〜60秒の即時クローン（同意済みの声に限る審査制）あり。公式の声一覧は23言語・28ロケールで日本語（ja-JP）を含まない（12/1確認）。日本語追加を追跡。",
+   "sources": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-voices"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "Kugel Fluid 1（KugelAudio）",
+   "boards": [],
+   "disposition": "日本語対象外",
+   "model_ids": [],
+   "reason": "KugelAudio（ドイツ・ベルリン）のAPI専用の音声対話（fluid-1、ベータ）。公式の対応は独・英・仏・西・伊・葡・蘭・波の8言語で、それ以外は「unsupported_language」で拒否と明記。",
+   "sources": [
+    "https://docs.elbic.com/models",
+    "https://docs.elbic.com/speech-to-speech/during-a-call"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "RightNow Duplex v0（RightNowAI）",
+   "boards": [],
+   "disposition": "日本語対象外",
+   "model_ids": [],
+   "reason": "HF 11/30、Apache-2.0の全二重音声対話モデル。モデルカードに「English and synthetic callers only」と明記。",
+   "sources": [
+    "https://huggingface.co/RightNowAI/duplex-v0"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "Sage-Interaction（InternLM）",
+   "boards": [],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "上海AI Lab InternLM（中国）、HF 11/23。MiniCPM-o 4.5ベースの9B全二重音声・映像対話モデル（裏の別モデルへ作業を委譲）。モデルカードに対応言語・ライセンスの記載がなく、日本語対応を確認できないため保留。",
+   "sources": [
+    "https://huggingface.co/internlm/Sage-Interaction"
+   ]
+  },
+  {
+   "category": "asr",
+   "name": "ishiki-asr-1.0（Ishiki Labs）",
+   "boards": [],
+   "disposition": "日本語対象外",
+   "model_ids": [],
+   "reason": "HF 11/22、CC BY 4.0。Qwen3-ASR・Whisper等の公開モデルを重み空間で統合した13.31Bの英語ASRとモデルカードに明記。",
+   "sources": [
+    "https://huggingface.co/ishiki-labs/ishiki-asr-1.0"
+   ]
+  },
+  {
+   "category": "decision",
+   "name": "Qwen-Audio-3.1-Jev／Jev-Tiny",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "qwen-audio-3-1-jev"
+   ],
+   "reason": "12/1追加。HF（FunAudioLLM、11/30）の音声判断モデル。CC BY-NC-SA 4.0、対応言語の記載なし。Tinyはストリーミング用で同じ行に記載。",
+   "sources": [
+    "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev",
+    "https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny"
+   ]
   }
  ],
- "follow_up_ja": "次回12/1も全カテゴリを確認。LLM：Sarashina3-mini（docs.sarashina.aiは11/28時点でも「11/27以降に提供終了予定」のまま）の実際の終了、Sarashina3.2 mini thinkingの料金・正式提供開始日（無償ベータのまま）、ERNIE 5.5 Flash Previewの千帆公式料金、Hy4正式版の公開日（HF履歴は11/20と11/26の2コミットのみ）、GigaChat 4のAA・Nejumi掲載とllama.cpp本体への統合（PR #32767）、GigaChat 4 708Bの有志低ビット版の実測、Quasar 1.2の公式発表、Sage-Med-Previewのライセンス、MemT-1.0-Pro・DaisyRose-27B（派生）、Fern 0.1の提供開始（11/28も Coming soon）、Raon-1 miniのAA掲載、Mistral Large 4のNejumi（公開重み0.7968とAPI 0.8145の扱い）。 12/1：Gemini 4 Carbon／Argonの値上げ（$4／$20、Batch $2／$10）が発効するので、pricing.jsonのfuture_ratesを通常単価へ移し、frontierのprice_noteを直す。12/3：Solar Mini 4.5の正式提供を確認し、Solar Mini 4を置換（料金の参照先idも更新）。Mercury APIは12/28で終了するので、12/28より後の更新でmercury-3行と料金経路を削除。GPT-Live 1の終了日は11/28時点でOpenAIの非推奨ページに記載なし。MAI Code 2のFoundry API、ERNIE 5.5 Flash Previewの千帆公式料金、Claude Mythos 5.2の一般提供、Astra for Law／医療向け構成の一般提供、Upstage・Mercury・OpenAI専門構成の割引終了日（OpenAIは少なくとも12/31まで）を追跡。Hy4の50%割引は12/31まで（2027/1/1から6／18元）。 音声：Phonic 1.1の開発元所在国（公式）、Sarashina3.2 TTS／ASRの料金・提供開始日、StepAudio 3 TTS／ASRの日本語正式対応、qwen-audio-3.1-liveの対応言語、Xing-Audio4.0-ASRの公式情報、Hume Audio Decisionsの単価・言語、GPT-Live 1の終了日、Universal-3.5 Pro（録音）の廃止日、GPT-Realtime-WhisperとGPT-Live-Transcribeの関係、Sprag Rhythmの言語一覧・国、Kugel 3.5の日本語、Speechmatics Oak 1の日本語・料金、Scribe v3 Live MedicalのAPI提供。 MAGI-2の公式公開日・Sand.ai直販単価・重み公開予定、d1.3-ultraの公式発表と料金、Migu Music v1.0の提供元・提供形態、MAI-Image-2.7／2.7-Flashの一般提供、Midjourney V9（公式は12月中旬までを目標と報道）、FLUX 3 Devの重み公開、Vidu Q4 Previewの正式版と割引（11/30まで）終了後の単価、Recraft V4.1 Flash初代の提供終了日を追跡。",
+ "follow_up_ja": "次回12/4も全カテゴリを確認。LLM：Step 5の公式発表日・重み公開の有無（公開されればStep 5 Previewを置換）、Xing4.1-Previewの公式発表日・正式版・AA／Nejumi掲載・量子化版、Sarashina3-miniの実際の提供終了とSarashina3.2 mini thinkingの料金・正式提供、Hy4正式版の公開日、GigaChat 4のAA／Nejumi掲載とllama.cpp統合（PR #32767）、Quasar 1.2の公式発表、Sage-Med-Previewのライセンス、Sage S2.1 Flash、Fern 0.1の提供開始、Raon-1 miniのAA掲載、Mistral Large 4のNejumi（公開重み0.7968とAPI 0.8145の扱い）。 有料LLM：12/3にSolar Mini 4.5の正式提供を確認しSolar Mini 4を置換（料金の参照先idも更新。料金表の予定は12/4〜12/15が$0.01／$0.04、12/16から$0.05／$0.005／$0.20。Solar Mini 4は12/30 KSTに提供終了予定）。Step 5の公式提供開始日、Mi:dm K 3.0 Proの公式発表、ERNIE 5.5 Flash Previewの千帆活動価の終了日、MAI Code 2のFoundry API、Claude Mythos 5.2の一般提供、Astra for Law・医療向け構成と販促価格（少なくとも12/31まで）、Hy4の50%割引（12/31まで）、Mercury APIの12/28終了（12/28より後の更新でmercury-3と料金経路を削除）、OpenRouterのDeepInfra GLM-5.3 flex経路の扱い、PLaMoの料金ページ。 音声：Phonic-1.1が既定モデルになったか、Sarashina3.2 TTS／ASRの料金・提供開始日、StepAudio 3 TTS／ASRの日本語正式対応、qwen-audio-3.1-liveの対応言語、Xing-Audio4.0-ASR、GPT-Live 1の終了日、Universal-3.5 Pro（録音）の廃止日と12/8の既定モデル切替、GPT-Realtime-WhisperとGPT-Live-Transcribeの関係、Sprag Rhythmの元モデル・国、Kugel 3.5の言語一覧、MAI-Voice-2.1の日本語・一般提供、Scribe v3 Live Medical、Soniox v5の12/15廃止、Sage-Interaction、GPT-SoVITS・CosyVoiceの更新、Hume Audio Decisions（判断）の言語。 メディア・判断：d1.3-ultraの公式発表と料金、Migu Music v1.0、MAGI-2の公式公開日・Sand.ai直販の入金開始・重み公開予定、MAI-Image-2.7／2.7-Flashの一般提供、Midjourney V9（12月中旬目標と報道）、FLUX 3 Devの重み公開、Vidu Q4 Previewの正式版と割引終了後の単価、Recraft V4.1 Flash初代の提供終了日、Hyperflow H3の開発元の国と提供形態、ACE Music v1、SenseNova-U1.6とNemotron-Labs-ImageのAA掲載、Qwen-Audio-3.1-Jevの対応言語・技術報告の値。",
  "added_model_ids": [
   "agnes-video-2-5",
   "agnes-video-2-5-flash",
@@ -12965,7 +13240,13 @@
   "muse-voice-transcribe",
   "speechmatics-agent-stt-linden-1",
   "rime-stt",
-  "magi-2"
+  "magi-2",
+  "phonic-1-1",
+  "step-5",
+  "sensenova-u1-6",
+  "nemotron-labs-image-30b-a3b",
+  "qwen-audio-3-1-jev",
+  "xing4-1-preview"
  ],
  "known_date_conflicts": [
   {

@@ -45,10 +45,10 @@ test("無料と0リクエストを正しく扱う", () => {
  assert.equal(estimate(quote("gpt-6.2-sol", "openai"), usage(1000, 1000, 0, 0)).total, 0);
 });
 test("導入価格の終了日", () => {
- const q = quote("gemini-4-carbon", "google");
- assert.equal(estimate(q, usage(1000), "2026-11-30").rates.input, 2);
- assert.equal(estimate(q, usage(1000), "2026-12-01").rates.input, 4);
- assert.equal(estimate(quote("tencent-hy4-api", "tencent"), usage(1000), "2027-01-01").rates.input, 6);
+ assert.equal(estimate(quote("gemini-4-carbon", "google"), usage(1000), "2026-12-01").rates.input, 4);
+ const q = quote("tencent-hy4-api", "tencent");
+ assert.equal(estimate(q, usage(1000), "2026-12-31").rates.input, 3);
+ assert.equal(estimate(q, usage(1000), "2027-01-01").rates.input, 6);
 });
 test("長文・出力上限を越える見積を出さない", () => {
  const q = { status: "available", rates: { input: 1, output: 1 }, context: 100, max_output: 20 };
@@ -72,7 +72,7 @@ test("換算レートなし・ゼロで異通貨を比較しない", () => {
 });
 test("OpenRouterの1トークン単価を100万に変換", () => {
  const q = data.quotes.find(q => q.model_id === "kimi-k3-1-pro-api" && q.provider_id === "or-relace");
- near(q.rates.input, .2403); near(q.rates.output, 8.4023);
+ near(q.rates.input, .2403); near(q.rates.output, 8.1523);
 });
 test("同じモデルを複数の提供元で比較", () => {
  const q = data.quotes.filter(q => q.model_id === "kimi-k3-1-pro-api");

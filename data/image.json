@@ -2499,15 +2499,15 @@
   "price_note": "Kling API（米ドル）：出力1枚あたり2K $0.063（16 Units）、4K $0.094（24 Units）、8K $0.157（40 Units）。縦長画像・EC詳細ページは$0.235〜0.862／枚。参照画像・要素の入力は1枚$0.003（0.8 Units）。",
   "bench": [
    {
-    "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1180,
-    "note": "AAの表示名はKling Image 4.0 (preview)、2K画像で計測（2026-11-19取得）",
+    "metric": "Artificial Analysis Text-to-Image Arena ELO（AA-Image-T2I v2.1）",
+    "value": 1181,
+    "note": "全体7位。2K画像を1024pxに縮小して計測。AAの表示名は12/1時点で「Kling Image 4.0」（以前は(preview)付き）。2026-12-01取得",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
-    "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1183,
-    "note": "2026-11-19取得",
+    "metric": "Artificial Analysis Image Editing Arena ELO（AA-Image-Editing v2.1）",
+    "value": 1185,
+    "note": "全体6位。2026-12-01取得",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -2533,10 +2533,10 @@
   "rank": null,
   "series": "Kling Image",
   "availability_tier": "general",
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-01",
   "hl": {
    "label": "AA Arena",
-   "value": 1180
+   "value": 1181
   }
  },
  {
@@ -2600,5 +2600,124 @@
   "series": "Canva Craft",
   "availability_tier": "general",
   "verified_at": "2026-11-19"
+ },
+ {
+  "id": "sensenova-u1-6",
+  "name": "SenseNova-U1.6-8B-MoT",
+  "org": "SenseTime（商湯科技）",
+  "country": "CN",
+  "access": "open-weight",
+  "release": "2026-11-24",
+  "params_b": 8,
+  "arch": "NEO-unifyに基づくネイティブ統合マルチモーダルモデル（8B-MoT）。1つのモデルで画像の理解・生成・編集と、文章と画像が交互に並ぶ出力を行う",
+  "tasks": [
+   "t2i",
+   "edit",
+   "multi-ref"
+  ],
+  "spec": {
+   "max_resolution": null,
+   "other": "U1.5の後継で、人物写真・ポスター・イラストの美しさと表現を強化。インフォグラフィックを生成したあとにモデル自身がプロンプトと照合し、文字の誤りを直す「ネイティブ自己修正」を追加。4ステップ・8ステップの蒸留LoRA、FP8／INT8変換版、GGUF（Q4_0／Q6_K／Q8_0）を公式に配布。ComfyUIが公式対応"
+  },
+  "features": {
+   "画像編集": true,
+   "自己修正（文字の誤りを再生成で修正）": true,
+   "少ステップLoRA（4／8ステップ）": true,
+   "商用利用可": true
+  },
+  "min_vram_gb": 24,
+  "rec_vram_gb": 24,
+  "vram_note": "公式の`balanced`設定でVRAM 24GB・メインメモリ64GBが目安。重みのディスク容量は約35GB。公式のFP8／INT8変換版とGGUF版もある",
+  "speed_note": "公式の4ステップ・8ステップLoRAで高速化できる。公式の時間計測は未確認",
+  "bench": [],
+  "quality_note": "公式の主観評価で美しさがU1.5より10%向上、UltraTextBenchの高密度インフォグラフィック課題で自己修正により平均7%（相対）改善（いずれも開発元の評価）。密な文字・小さな人体部位・長文や複数参照の編集はまだ不安定と公式が明記。AAのアリーナには未掲載（12/1確認）",
+  "ja_note": "モデルカードの対応言語は英語・中国語。日本語の文字描画は未確認",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache 2.0（HFのモデルカード。GitHubのコードも同じ）",
+  "hf": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+  "tools": [
+   "公式推論スクリプト（SenseNova-U1）",
+   "ComfyUI"
+  ],
+  "summary_ja": "中国SenseTimeの、画像の理解・生成・編集を1つにまとめた8Bモデルの新版です。ポスターやイラストの見栄えが上がり、作ったインフォグラフィックの文字の誤りを自分で見直して直せます。Apache 2.0で商用にも使えます。",
+  "best_for_ja": "ポスター・インフォグラフィック・人物写真風の画像を24GB級のGPUで作りたい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+   "https://github.com/OpenSenseNova/SenseNova-U1",
+   "https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.6_model.md"
+  ],
+  "confidence": "high",
+  "rank": 13,
+  "release_note": "GitHubのNewsで2026-11-24公開。HFのリポジトリ作成日（11/16）は非公開期間を含むため使わない",
+  "verified_at": "2026-12-01"
+ },
+ {
+  "id": "nemotron-labs-image-30b-a3b",
+  "name": "Nemotron-Labs-Image-30B-A3B",
+  "org": "NVIDIA",
+  "country": "US",
+  "access": "open-weight",
+  "release": "2026-11-24",
+  "params_b": 30,
+  "arch": "自己回帰型（拡散ではない）のMoE画像生成モデル。総30B・稼働3B、Nemotron 3 Nanoから初期化。画像は約642Mの専用トークナイザー（16×16パッチ、196,560語の固定コードブック）で離散トークンとして生成・復元する",
+  "tasks": [
+   "t2i"
+  ],
+  "spec": {
+   "max_resolution": "任意解像度（16の倍数）。推奨は1024×1024、1184×880、1248×832、880×1184",
+   "other": "NVIDIAの研究枠組み「Nemotron-Labs-VisualCreation（Pixel as Code）」の画像生成部品。枠組み全体はWebページ・スライド・図表などの編集可能な成果物も作るが、構造化コード用のVisionCodeモデルは法務確認後に公開予定で、今回の公開は画像生成モデルとトークナイザーのみ"
+  },
+  "features": {
+   "自己回帰（非拡散）": true,
+   "長文テキスト描画": true,
+   "指示で編集": false,
+   "商用利用可": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": 320,
+  "vram_note": "公式の推論例はNVIDIA H100 80GB×4枚。重みは合計約133GB。量子化版・ComfyUI対応は未確認",
+  "speed_note": "トークナイザーの符号化41.3ms・復元37.1ms（A100、バッチ1、公式）。画像トークン生成を含む全体の時間は未公表",
+  "bench": [
+   {
+    "metric": "GenEval",
+    "value": 92.86,
+    "note": "VisualCreation枠組み全体の最良構成の値で、単体の生成モデルの値ではない（モデルカード）。同表のGPT Image 2は89.00",
+    "source": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+   },
+   {
+    "metric": "LongTextBench",
+    "value": 97.98,
+    "note": "枠組み全体の値。GPT Image 2 96.00、Nano Banana Pro 97.60、SenseNova-U1.5 98.80（モデルカード）",
+    "source": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+   },
+   {
+    "metric": "GenEval2（Soft-TIFA GM）",
+    "value": 65.43,
+    "note": "枠組み全体の値。GPT Image 2の81.00を下回る（モデルカード）",
+    "source": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+   }
+  ],
+  "quality_note": "開発元の表では文字・構図系のベンチ（GenEval、LongTextBench、CVTG-2K、BizGenEval）でGPT Image 2やNano Banana Proを上回る一方、GenEval2やQwen-Image-Benchでは下回る。値は選別・検査を含む枠組み全体のもので、単体生成の第三者評価はない。AAのアリーナには未掲載（12/1確認）",
+  "ja_note": "評価は英語設定。日本語の文字描画は未確認",
+  "license": "NVIDIA License（非商用）",
+  "commercial": "no",
+  "license_note": "NVIDIA Licenseの3.3項で、研究・評価目的の非商用利用に限定（NVIDIAと関連会社を除く）",
+  "hf": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+  "tools": [
+   "公式推論スクリプト（Transformers＋vLLM）"
+  ],
+  "summary_ja": "米NVIDIAが公開した、拡散ではなく自己回帰で画像を描く30B（稼働3B）の研究用モデルです。文字の多い画像に強いと開発元は報告していますが、非商用ライセンスで、推論にはH100 4枚が必要です。",
+  "best_for_ja": "自己回帰型の画像生成や、画像とコードを組み合わせた制作の研究・評価",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+   "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/LICENSE"
+  ],
+  "confidence": "medium",
+  "rank": 20,
+  "release_note": "HFのリポジトリは9/24作成の非公開期間を含む。公開用スナップショットのコミットは2026-11-24で、公開日はこれと第三者の報道（11/24）による。NVIDIAの公式発表記事は未確認",
+  "verified_at": "2026-12-01"
  }
 ]
