@@ -108,8 +108,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1042,
-    "note": "全体22位・オープンウェイト2位（FLUX 3 Image Kleinの1043と僅差。AA-Image-T2I v2.1、2026-10-25閲覧）",
+    "value": 1047,
+    "note": "全体22位・オープンウェイト2位（FLUX 3 Image Kleinの1043と僅差。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -174,7 +174,7 @@
   "pick_reason": "AA Arena オープン上位。非商用",
   "hl": {
    "label": "AA Arena",
-   "value": 1042
+   "value": 1047
   }
  },
  {
@@ -284,14 +284,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1029,
-    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）",
+    "value": 1024,
+    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1064,
-    "note": "全体25〜34位（API版の計測値、2026-10-25閲覧）",
+    "value": 1061,
+    "note": "全体25〜34位（API版の計測値、2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    }
   ],
@@ -321,7 +321,7 @@
   "rank": 5,
   "hl": {
    "label": "AA Arena",
-   "value": 1029
+   "value": 1024
   }
  },
  {
@@ -365,14 +365,14 @@
    },
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1043,
-    "note": "全体21位・オープンウェイト1位（Qwen-Image-2.1の1042をわずかに上回る。AA-Image-T2I v2.1、2026-10-25閲覧）",
+    "value": 1039,
+    "note": "全体21位・オープンウェイト1位（Qwen-Image-2.1の1042をわずかに上回る。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1072,
-    "note": "全体23〜31位・オープンウェイト3位（FIBO 2.0 1088、Qwen-Image-2.1 1081に次ぐ。2026-10-25閲覧）",
+    "value": 1068,
+    "note": "全体23〜31位・オープンウェイト3位（FIBO 2.0 1088、Qwen-Image-2.1 1081に次ぐ。2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -412,7 +412,7 @@
   "pick_reason": "AA T2Iでオープン上位。BFL の最新世代の軽量版",
   "hl": {
    "label": "AA Arena",
-   "value": 1043
+   "value": 1039
   }
  },
  {
@@ -798,8 +798,8 @@
    },
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 987,
-    "note": "全体54位",
+    "value": 983,
+    "note": "全体54位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -874,14 +874,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 974,
-    "note": "全体61位（Dev版は810で98位）。後継のHiDream-O1-Image-1.5（1016）はAPIのみ",
+    "value": 978,
+    "note": "全体61位（Dev版は810で98位）。後継のHiDream-O1-Image-1.5（1016）はAPIのみ。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 956,
-    "note": "全体51〜56位",
+    "value": 950,
+    "note": "全体51〜56位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -938,7 +938,7 @@
   "rank": 12,
   "hl": {
    "label": "AA Arena",
-   "value": 974
+   "value": 978
   }
  },
  {
@@ -1611,8 +1611,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1215,
-    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明",
+    "value": 1218,
+    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    },
    {
@@ -1652,7 +1652,7 @@
   "confidence": "high",
   "hl": {
    "label": "AA 編集",
-   "value": 1215
+   "value": 1218
   },
   "rank": 19,
   "series": "Microsoft MAI Image generation",
@@ -1689,8 +1689,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1176,
-    "note": "全体4位",
+    "value": 1172,
+    "note": "全体4位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -1736,7 +1736,7 @@
   "rank": 20,
   "hl": {
    "label": "AA Arena",
-   "value": 1176
+   "value": 1172
   },
   "series": "Google Nano Banana standard",
   "availability_tier": "general"
@@ -1974,14 +1974,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1100,
-    "note": "全体16位",
+    "value": 1103,
+    "note": "全体16位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1131,
-    "note": "全体7〜13位",
+    "value": 1135,
+    "note": "全体7〜13位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -2027,88 +2027,91 @@
   "rank": 24,
   "hl": {
    "label": "AA Arena",
-   "value": 1100
+   "value": 1103
   },
   "series": "ByteDance Seedream Pro",
   "availability_tier": "general"
  },
  {
-  "id": "flux-3-image",
-  "name": "FLUX 3 Image",
+  "id": "flux-3-1-image",
+  "name": "FLUX 3.1 Image",
   "org": "Black Forest Labs",
   "country": "DE",
   "access": "api",
-  "release": "2026-10-01",
+  "release": "2026-12-03",
   "params_b": null,
-  "arch": "非公開（FLUX 3世代のマルチモーダル・フローモデル）",
+  "arch": "非公開（FLUX 3.1世代のマルチモーダル・フローモデル）",
   "tasks": [
    "t2i",
    "edit",
    "multi-ref",
+   "inpaint",
    "control"
   ],
   "spec": {
-   "max_resolution": "4K（768/1K/1.5K/2K/4Kの区分）",
-   "other": "生成と局所編集を単一エンドポイントで扱う。参照画像は最大10枚。プロンプトでバウンディングボックスのレイアウトを指定できる。小型版のFLUX 3 Image Kleinは重みを公開しているが、本モデルの重みは非公開（商用の重みライセンス提供が報じられている）。"
+   "max_resolution": "4K（16.8MP）。0.25〜16.82MPの任意サイズ、縦横比8:1まで",
+   "other": "生成・局所／全体編集・複数参照（最大10枚、マスク併用時9枚）・塗りマスク・バウンディングボックス（1〜32個）を1つのエンドポイントで扱う。quality（既定）とfastの2モード。Web検索による補強（grounding）を選べる。重み公開の記載なし。"
   },
   "features": {
    "複数参照画像(最大10枚)": true,
    "バウンディングボックス配置指定": true,
-   "4K出力": true
+   "4K出力": true,
+   "塗りマスク編集": true,
+   "高速モード": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": null,
-  "speed_note": null,
-  "price_note": "AA掲載価格は$48/1000枚（1K）。第三者のまとめでは、公式は768で約$0.041、1Kで$0.048、2Kで$0.100、4Kで$0.607/枚だが、OpenRouterの表示価格は約半額と食い違う。",
+  "speed_note": "公式ブログでは1MPで約3秒。4Kは図で13〜20秒程度。",
+  "price_note": "公式料金（米ドル／1枚、出力のメガピクセル区分、生成と編集は同額）: quality 1MP $0.030・2MP $0.042・4MP $0.060・8MP $0.130・12MP $0.203・16MP $0.280、fast 1MP $0.015・4MP $0.040・16MP $0.110。発売記念で12/3〜17は50%引き、12/17〜31は25%引き。",
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1117,
-    "note": "全体13位",
-    "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
+    "value": 1185,
+    "note": "Quality 1184.5（Fastは1183.5）。2026-12-04取得",
+    "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1122,
-    "note": "全体8〜16位（2026-10-25閲覧）",
+    "value": 1171,
+    "note": "Quality 1170.9（Fastは1162.6）。2026-12-04取得",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
-  "quality_note": "AA T2Iで、FLUX.2 [max]（1021）から約95点上昇し13位。編集アリーナへの掲載はまだない。",
+  "quality_note": "AA T2Iで、FLUX 3 Image（1114）から約70点上昇。モード違い（Quality／Fast）はAA上で別行だが同じモデルとして1行にまとめた。",
   "ja_note": null,
   "license": "API（BFL利用規約）",
   "commercial": "yes",
-  "license_note": "BFL APIの出力は商用利用可とされる。規約本文の個別精査は未実施。",
+  "license_note": "BFL APIの出力は商用利用可とされる。規約本文の個別精査は未実施。旧FLUX 3 Imageは料金表に残っており、廃止告知はない。",
   "hf": "https://bfl.ai/",
   "tools": [
-   "BFL API",
-   "OpenRouter",
-   "Vercel AI Gateway",
-   "fal"
+   "BFL API"
   ],
-  "summary_ja": "BFLのFLUX 3世代の旗艦画像モデル。最大10枚の参照と4K出力に対応する。",
-  "best_for_ja": "参照画像を多用する商品・キャラクターの合成、4Kの高解像度出力",
+  "summary_ja": "BFLの旗艦画像モデルの最新版。生成と編集、最大10枚の参照、塗りマスク、配置指定を1つのAPIで扱い、4Kまで出力できる。速い fast モードもある。",
+  "best_for_ja": "参照画像を多用する商品・キャラクターの合成、レイアウト指定の編集、4Kの高解像度出力",
   "supersedes": [
+   "FLUX 3 Image",
    "FLUX.2 [max]",
    "FLUX.2 [pro]",
    "FLUX.2 [flex]",
    "FLUX.1 Kontext [max]"
   ],
   "sources": [
-   "https://openrouter.ai/black-forest-labs/flux-3-image",
-   "https://kingy.ai/ai-launch-tracker/flux-3-image-2026-10-01/",
-   "https://bfl.ai/blog",
-   "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
+   "https://docs.bfl.ml/release-notes.md",
+   "https://docs.bfl.ml/flux_3_1/flux31_image_overview.md",
+   "https://bfl.ai/blog/flux-3-1",
+   "https://bfl.ai/pricing",
+   "https://artificialanalysis.ai/image/leaderboard/text-to-image"
   ],
-  "confidence": "medium",
+  "confidence": "high",
   "rank": 25,
   "hl": {
    "label": "AA Arena",
-   "value": 1117
+   "value": 1185
   },
   "series": "BFL FLUX Image flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-04"
  },
  {
   "id": "qwen-image-3-0-pro",
@@ -2136,8 +2139,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1095,
-    "note": "全体17位（2026-10-20確認）",
+    "value": 1091,
+    "note": "全体17位（2026-10-20確認）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -2185,7 +2188,7 @@
   "rank": 26,
   "hl": {
    "label": "AA Arena",
-   "value": 1095
+   "value": 1091
   },
   "series": "Alibaba Qwen Image flagship Pro",
   "availability_tier": "general"

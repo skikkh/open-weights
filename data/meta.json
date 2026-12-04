@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-01",
- "next_update": "2026-12-04",
+ "updated_at": "2026-12-04",
+ "next_update": "2026-12-07",
  "rules": [
   "上部で公開モデル中心とフロンティア・有料を切り替えます。公開モデル側の汎用カテゴリは重み配布ありを、有料側はAPI・サービスを掲載。国産LLMではAPIモデルも通常一覧に含めます。",
   "同じ系列・役割は最新の提供版だけを載せます。High／Max等の推論設定やAPI名の別名で件数を増やしません。限定後継の一般提供までは現行の一般提供版を残します。",
@@ -13,6 +13,19 @@
   "3日ごとに最新情報を調べ直して更新します。"
  ],
  "changelog": [
+  {
+   "date": "2026-12-04",
+   "items": [
+    "追加（大型LLM）: Amazon Ergo（Amazon・米国、12/1、総1.1T／稼働55B、MXFP4で約626GB、1M文脈、独自ライセンス〈MaaS事業で年商2,000万ドル超は別契約〉、AA v5.0.2で38.0、Nejumi 0.8295）。料金比較にBedrockの単価（入力$1・出力$3）も追加。",
+    "追加（ローカルLLM）: MiniCPM5-15B-A2.5B（OpenBMB・中国、12/3、Apache-2.0、4bit約9GB、AA 10.9）。置換: Recursive Flint → Flint 1.1（12/2、自己申告でSWE-bench Verified 76.6）。",
+    "追加（有料LLM）: GLM-5.4（Z.ai、12/2 API提供、入力$1.4・出力$4.4、重みは未確認）、MiniMax M4（12/3 API提供、入力$0.80・出力$3.10、公式は重み公開の旗艦と説明するがHFに未公開）。置換: Solar Mini 4 → Solar Mini 4.5（12/3正式提供、12/15まで90%割引、12/16から入力$0.05・出力$0.20）。",
+    "更新（有料LLM）: Gemini 4 Argonは12/1に非推奨、12/15からCarbonへ自動転送と追記。料金比較でOpenRouterのnovita経路2件を単価未確認に、Wafer経路のGLM-5.3を更新、PLaMoの128K条件を追記。",
+    "置換（有料音声対話）: Gemini 3.8 Live／3.8 Live Extended Thinking → Gemini 4 Live（12/2、公式が両方の後継と案内）。追加: Gemini 4 Live Translate（12/2、日本語を含む70以上の言語の同時通訳）。GPT-Live-1は2027-06-01に提供終了予定と追記。",
+    "追加（有料TTS）: Fish Audio S3 Pro（12/2、日本語Native、参照音声による即時クローン、$15／100万UTF-8バイト）。旧S2.1 Proの後継をDrama 3からS3 Proへ付け替え。置換（有料ASR）: MAI-Transcribe-2 → MAI-Transcribe-2.5（12/3、日本語を含む65言語、$0.10／時間）。更新: Azure LLM Speechの現行版を11-2026に、AivisSpeech Engine 1.3.1（12/4、不具合修正）、GigaChat 4 37Bのライセンス改定（12/2、組織の非商用利用も可に）。",
+    "置換（画像・有料）: FLUX 3 Image → FLUX 3.1 Image（BFL、12/3一般提供、最大4K、quality／fast、12/17まで50%引き）。更新: Hy4 FlashのAA指数24.3、画像・動画・音楽のAA値（Qwen-Image-2.1、Seedream 5.0 Pro、MiniMax H3、Seedance 2.5、Eleven Music v2.5ほか）。",
+    "保留: Sarashina3.2v nano thinking（料金不明）、MedGemma 2、InfiX-V1、Mi:dm K 3.0 Pro、Hy3D 3.6（公式ページ未確認）、LemonDecider-4B-preview、WeGen2（ライセンス不明）、HiDream-O1-Video-1.1、Seed TTS 3.0（日本語未確認）、Fish Transcribe 2、MAI Realtime 1（限定プレビュー）、LingX-Live-1、Libra-TTS、d1.3-ultra。"
+   ]
+  },
   {
    "date": "2026-12-01",
    "items": [
@@ -289,9 +302,9 @@
  "leaderboards": [
   {
    "name": "Artificial Analysis Intelligence Index v5.0.2",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-04",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "note": "9評価の合成点。v5.0.2の表を12/1に再取得し、掲載値と0.1以上違うもの（未掲載→掲載を含む）だけを更新。旧v4系とは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
+   "note": "9評価の合成点。v5.0.2の表を12/4に再取得し、掲載値と0.1以上違うもの（未掲載→掲載を含む）だけを更新。旧v4系とは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
   },
   {
    "name": "Artificial Analysis：Laptops & Workstations",
@@ -301,9 +314,9 @@
   },
   {
    "name": "Nejumi LLM Leaderboard 4（日本語総合）",
-   "as_of": "2026-11-25",
+   "as_of": "2026-12-02",
    "url": "https://nejumi.ai/",
-   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/1時点でも最新実行は11/25。"
+   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/4時点の最新実行は12/2（Amazon Ergo）。国産モデルの新しい値はなし。"
   },
   {
    "name": "LMArena Text（日本語カテゴリ含む）",
@@ -326,11 +339,11 @@
  ],
  "jp_note": "参考：Nejumi Leaderboard 4 では、海外オープンの最上位 Qwen3.8-2.4T-A95B が 0.860、Kimi K3.1 Pro が 0.856 です。国産の最上位 llm-jp-4.1-33b-thinking は 0.721 で、総合点では中国系の大型MoEと差があります。一方、日本固有の知識を問う JamC-QA では、国産や日本語追加学習のモデルが健闘しています。",
  "closed_refs": {
-  "llm": "Claude Fable 5.2（AA v5.0.2で64.8、11/9一般提供）、GPT-6.2 Astra（62.2、11/17提供開始）、Gemini 4 Neon（61.6、11/18一般提供）、Gemini 4 Carbon（60.1）、Claude Opus 5.5（59.1）、GPT-6.2 Sol（57.3、11/17）、Claude Sonnet 5.5（54.7）、Gemini 4 Hydrogen（54.1）、GPT-6.1 Terra（51.3）、Gemini 4 Argon（50.5）、Muse Wonder Full（49.9）、Qwen4-Max（42.8、11/16提供開始）など。重み公開済みのKimi K3.1 ProのAPI評価は46.5、DeepSeek V4.1 Flash 1017は32.4（2026-12-01取得）。",
-  "jp": "PLaMo 3.1 Prime（PFN、10/27提供開始。国産LLM一覧に詳細）、Sarashina3 mini / nano（SB Intuitions）、tsuzumi 2（NTT）、Takane（富士通）、cotomi v3（NEC）、Sakana Namazu / Fugu（Sakana AI）は重み非公開です（API・オンプレ提供）。",
+  "llm": "Claude Fable 5.2（AA v5.0.2で64.8、11/9一般提供）、GPT-6.2 Astra（62.2、11/17提供開始）、Gemini 4 Neon（61.6、11/18一般提供）、Gemini 4 Carbon（60.1）、Claude Opus 5.5（59.1）、GPT-6.2 Sol（57.3、11/17）、Claude Sonnet 5.5（54.7）、Gemini 4 Hydrogen（54.1）、GPT-6.1 Terra（51.3）、Gemini 4 Argon（50.5）、Muse Wonder Full（49.9）、Qwen4-Max（42.8、11/16提供開始）など。12/2にGLM-5.4（API、AA未掲載）、12/3にMiniMax M4（API、重み公開予定と公式説明・未公開）が提供開始。重み公開済みのKimi K3.1 ProのAPI評価は46.5、DeepSeek V4.1 Flash 1017は32.4（2026-12-04取得）。",
+  "jp": "PLaMo 3.1 Prime（PFN、10/27提供開始。国産LLM一覧に詳細）、Sarashina3.2 mini thinking・3.2v nano thinking（SB Intuitions、3 miniは11/27提供終了）、tsuzumi 2（NTT）、Takane（富士通）、cotomi v3（NEC）、Sakana Namazu / Fugu（Sakana AI）は重み非公開です（API・オンプレ提供）。",
   "asr": "OpenAI GPT-Transcribe / GPT-Live-Transcribe、Google Chirp 3、ElevenLabs Scribe v3 / v3 Live（11/9）、Soniox v6（11/3）、AmiVoice API、Azure AI Speech、Mistral Voxtral Mini / Small Transcribe 3・Mini Transcribe Realtime 3（10/20 API Public Preview）など。",
-  "tts": "Eleven v4／Turbo、Gemini 3.8 Flash TTS／Flash-Lite TTS、Sonic 3.6、Fish Audio Drama 3 API、Aivis Cloud API、Mistral Voxtral Mini TTS 3など。日本語対応を確認したCoda v2とFalcon 2.1も有料TTS一覧に掲載。",
-  "s2s": "OpenAI GPT-Live-1（ChatGPT）・gpt-realtime-2・gpt-realtime-translate、Google Gemini Live 系、Alibaba Qwen3.5-Omni Plus / Flash（API）など。"
+  "tts": "Eleven v4／Turbo、Gemini 3.8 Flash TTS／Flash-Lite TTS、Sonic 3.6、Fish Audio S3 Pro（12/2）・Drama 3 API、Aivis Cloud API、Mistral Voxtral Mini TTS 3など。日本語対応を確認したCoda v2とFalcon 2.1も有料TTS一覧に掲載。",
+  "s2s": "OpenAI GPT-Live-1（ChatGPT）・gpt-realtime-2・gpt-realtime-translate、Google Gemini 4 Live・Gemini 4 Live Translate（12/2）、Alibaba Qwen3.5-Omni Plus / Flash（API）など。"
  },
  "footer": "各モデルの公式発表・Hugging Face・各種リーダーボードをもとにまとめています。数値は出典ごとに条件が違うので目安として使い、導入前に必ず公式情報とライセンスを確認してください。3日ごとに自動で更新しています。",
  "llm_reference_models": [

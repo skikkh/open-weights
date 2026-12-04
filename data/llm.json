@@ -1,5 +1,103 @@
 [
  {
+  "id": "amazon-ergo",
+  "name": "Amazon Ergo",
+  "short": "Ergo",
+  "family": "Ergo",
+  "org": "Amazon（Frontier Model Research。HF: Amazon-FMR）",
+  "country": "US",
+  "release": "2026-12-01",
+  "arch": "MoE（専門家256中8＋共有1）",
+  "total_b": 1100,
+  "active_b": 55,
+  "native_precision": "MXFP4（公式の標準配布。MXFP8版・BF16版も別配布）",
+  "weights_gb": 626.1,
+  "q4_gb": 626.1,
+  "context_k": 1048.576,
+  "modality": [
+   "text"
+  ],
+  "mode": "thinking",
+  "license": "Amazon Ergo Open-Weights License",
+  "commercial": "conditional",
+  "license_note": "無料で利用・改変・再配布・商用組み込みが可能。ただしモデルをAPI等で提供する事業（Model as a Service）を営み、グループ合計の直近12か月の売上が2,000万米ドルを超える場合はAmazonとの別契約が必要。利用規定（AUP）と学習データ復元の禁止も条件。原文を確認。",
+  "hf": "https://huggingface.co/Amazon-FMR/Ergo",
+  "summary_ja": "Amazonが初めて公開した大型の重み公開モデル。総1.1T・稼働55BのMoEで、常に推論するテキスト専用モデル。1M文脈で、コード作業やエージェント用途を重視する。Bedrockでも同日に提供開始。",
+  "strengths": [
+   "coding",
+   "agent",
+   "reasoning",
+   "tool-use",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。",
+  "aa_index": 38.0,
+  "japanese_note": "モデルカードの言語表記は英語のみ。Nejumi Leaderboard 4では0.8295（推論あり設定）。",
+  "deploy_note_ja": "公式MXFP4で約626GB、MXFP8で約1,167GB、BF16で約2,216GB。GPUサーバー（B300×8級）が目安で、一般的なPCには載らない。2bit級のGGUF（約361〜368GB）なら512GBのMac Studio級に収まる計算だが、実測の報告は未確認。推測デコード用の小型モデルErgo-dspark（3.24B）も同時配布。",
+  "engines": [
+   "SGLang",
+   "vLLM",
+   "llama.cpp"
+  ],
+  "supersedes": [],
+  "notes": "HFカード・Bedrock提供開始・公式ブログがいずれも12/1（HFリポジトリ作成は11/23、非公開期間を含む）。知識カットオフはHFカードが2026年6月、Bedrockが2026年5月と食い違う。Bedrock料金（Global）は入力$1.00・出力$3.00／100万トークン。",
+  "local_q": {
+   "summary_ja": "公式MXFP4でも約626GBと大きい。2bit級のGGUF（約361〜368GB）が出ているが、ローカル実行の速度報告はまだ確認できていない。",
+   "quants": [
+    {
+     "name": "MXFP4（ggml-org GGUF）",
+     "bits": 4,
+     "size_gb": 622.0,
+     "source": "https://huggingface.co/ggml-org/Ergo-GGUF"
+    },
+    {
+     "name": "Q3i（inferencerlabs MLX）",
+     "bits": 3,
+     "size_gb": 435.8,
+     "source": "https://huggingface.co/inferencerlabs/Ergo-MLX-Q3i"
+    },
+    {
+     "name": "IQ2_XXS-Q2_K（antirez GGUF）",
+     "bits": 2,
+     "size_gb": 368.1,
+     "source": "https://huggingface.co/antirez/ergo-gguf"
+    },
+    {
+     "name": "IQ2_S（Firworks GGUF）",
+     "bits": 2,
+     "size_gb": 361.2,
+     "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
+    }
+   ],
+   "reports": []
+  },
+  "sources": [
+   "https://huggingface.co/Amazon-FMR/Ergo",
+   "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+   "https://www.aboutamazon.com/amazon-ergo",
+   "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
+  ],
+  "confidence": "high",
+  "jp_bench": {
+   "nejumi": 0.8295
+  },
+  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-02実行、reasoning-enabled）",
+  "verified_at": "2026-12-04"
+ },
+ {
   "id": "kimi-k3-1-pro",
   "name": "Kimi K3.1 Pro",
   "short": "Kimi K3.1 Pro",
@@ -1598,8 +1696,8 @@
    "efficiency"
   ],
   "bench": {},
-  "bench_note": "モデルカードのベンチは画像中心のため数値は転記していない。",
-  "aa_index": null,
+  "bench_note": "モデルカードのベンチは画像中心のため数値は転記していない。 aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得、表記名Tencent Hy4 Flash）24.3。",
+  "aa_index": 24.3,
   "japanese_note": "モデルカードに日本語対応の記載なし。",
   "deploy_note_ja": "BF16で約440GB。公式GGUF（AngelSlim）はQ4_K_Mで約168GB、IQ2_AHで約135GB（いずれも2分割の合計、画像用mmproj約1GBは別）。0.85Bの投機的デコード用ドラフター（DFly2）を内蔵。",
   "engines": [
@@ -5407,19 +5505,19 @@
   "confidence": "medium"
  },
  {
-  "id": "recursive-flint",
-  "name": "Recursive Flint",
-  "short": "Flint",
+  "id": "recursive-flint-1-1",
+  "name": "Recursive Flint 1.1",
+  "short": "Flint 1.1",
   "family": "Flint",
   "org": "Recursive Superintelligence, Inc.",
   "country": "GB",
-  "release": "2026-10-21",
+  "release": "2026-12-02",
   "arch": "MoE",
   "total_b": 39.8,
   "active_b": 2.5,
-  "native_precision": "BF16（公式int4、NVFP4、GGUF版あり）",
+  "native_precision": "BF16（公式INT4〈量子化前提の学習〉・NVFP4、GGUF版あり）",
   "weights_gb": 80,
-  "q4_gb": 22.6,
+  "q4_gb": 25.1,
   "context_k": 262,
   "modality": [
    "text"
@@ -5428,8 +5526,8 @@
   "license": "Apache-2.0",
   "commercial": "yes",
   "license_note": "Apache-2.0。ホストAPIの規約は重みのライセンスとは別。",
-  "hf": "https://huggingface.co/RecursiveSI/flint",
-  "summary_ja": "Richard Socher率いるRecursiveがゼロから学習した、コーディングエージェント向けの40B MoE（アクティブ2.5B）です。ノートPCでも高速に動くことを売りにしています。",
+  "hf": "https://huggingface.co/RecursiveSI/flint-v1.1",
+  "summary_ja": "Recursiveのコーディングエージェント向け40B MoE（稼働2.5B）の改良版。同じ事前学習モデルを事後学習し直し、SWE-benchやTerminal-Benchの自己申告値が上がった。",
   "strengths": [
    "coding",
    "agent",
@@ -5438,20 +5536,20 @@
    "long-context"
   ],
   "bench": {
-   "swe_verified": 74.2,
+   "swe_verified": 76.6,
    "gpqa": null,
    "hle": null,
    "aime": null,
    "lcb": null,
    "mmlu_pro": null,
-   "terminal_bench2": 54.9,
+   "terminal_bench2": 64.5,
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（ベンダー自己申告、5回以上の平均）。terminal_bench2はTerminal-Bench 2.1。ほかにSWE-bench Pro v2 89.7%。AA指数は未掲載。",
+  "bench_note": "公式モデルカード（ベンダー自己申告、5回平均）。terminal_bench2はTerminal-Bench 2.1。ほかにSWE-bench Pro v2 91.5、MCP-Atlas 66.8、IFEval 96.2。AA指数は未掲載（12/4確認）。",
   "aa_index": null,
   "japanese_note": "対応言語の記載がなく、日本語の評価は見当たらない。",
-  "deploy_note_ja": "公式int4版（22.6GB）やunslothのUD-Q4_K_XL（25.1GB）なら32GBのMacや24〜32GB GPUで動く。公式ブログではM4 ProのMacBook Proで毎秒125トークン超、RTX Sparkで150トークン超とうたう。BF16（約80GB）はH200かB300 1枚。",
+  "deploy_note_ja": "公式INT4（MLX形式、25.1GB）やNVFP4（22.9GB）、unslothのUD-Q4_K_XL（25.1GB）・UD-Q3_K_XL（18.5GB）なら32GBのMacや24〜32GB GPUで動く。速度の公式値は旧版のもので、1.1の実測は未確認。BF16（約80GB）はH200かB300 1枚。",
   "local_runtimes": [
    "llama.cpp",
    "LM Studio",
@@ -5462,14 +5560,18 @@
    "vLLM",
    "llama.cpp"
   ],
-  "supersedes": [],
-  "sources": [
-   "https://huggingface.co/RecursiveSI/flint",
-   "https://www.recursive.com/updates/introducing-recursive-flint",
-   "https://huggingface.co/unsloth/flint-GGUF",
-   "https://tech.eu/2026/05/13/recursive-superintelligence-emerges-from-stealth-with-650m-raise/"
+  "supersedes": [
+   "Recursive Flint"
   ],
-  "confidence": "medium"
+  "sources": [
+   "https://huggingface.co/RecursiveSI/flint-v1.1",
+   "https://huggingface.co/unsloth/flint-v1.1-GGUF",
+   "https://huggingface.co/ggml-org/flint-v1.1-GGUF",
+   "https://www.recursive.com/updates/introducing-recursive-flint"
+  ],
+  "confidence": "medium",
+  "notes": "HFへの公開コミットは2026-12-02 17:08 UTC。公式ブログは未確認。知識カットオフは2026年6月。",
+  "verified_at": "2026-12-04"
  },
  {
   "id": "nvidia-nemotron-3-5-lightning-30b-a3b",
@@ -9115,9 +9217,9 @@
    "text"
   ],
   "mode": "hybrid",
-  "license": "Noncommercial License for individuals 1.0",
+  "license": "Noncommercial License 1.0",
   "commercial": "no",
-  "license_note": "非商用目的に限り利用・改変・再配布を許可。商用目的で出力を生成することも禁止。上位の708B版はMITで、ライセンスが違う。",
+  "license_note": "非商用目的に限り、個人・組織とも利用・改変・再配布を許可（12/2の改定で、非営利・教育・研究・政府機関等の利用制限を削除し、特許ライセンス条項を追加）。商用利用は不可。上位の708B版はMITで、ライセンスが違う。",
   "hf": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
   "summary_ja": "GigaChat 4の小型版（総37B、稼働4B）。即答と推論を1つのモデルで切り替え、1M文脈に対応。ライセンスは非商用限定。",
   "strengths": [
@@ -9155,7 +9257,7 @@
    "https://huggingface.co/api/models/ai-sage/GigaChat4-37B-A4B?blobs=true"
   ],
   "confidence": "high",
-  "verified_at": "2026-11-28"
+  "verified_at": "2026-12-04"
  },
  {
   "id": "gigachat-3-5-omni-432b-a28b",
@@ -9293,5 +9395,70 @@
    "reports": [],
    "note_ja": "bitsは実ファイル容量÷HF集計286.5Bの実効値。容量は12/1にHFのファイル一覧で確認。"
   }
+ },
+ {
+  "id": "minicpm5-15b-a2-5b",
+  "name": "MiniCPM5-15B-A2.5B",
+  "short": "MiniCPM5 15B",
+  "family": "MiniCPM",
+  "org": "OpenBMB（面壁智能・清華大学THUNLP）",
+  "country": "CN",
+  "release": "2026-12-03",
+  "arch": "MoE（専門家160中16＋共有1）",
+  "total_b": 15.0,
+  "active_b": 2.5,
+  "native_precision": "BF16",
+  "weights_gb": 30.0,
+  "q4_gb": 9.1,
+  "context_k": 524.288,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。",
+  "hf": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+  "summary_ja": "OpenBMBの小型MoE（総15B、稼働2.5B）。即答と推論を切り替えられ、512K文脈に対応。4bitで約9GBと軽く、ノートPCでも動かしやすい。",
+  "strengths": [
+   "efficiency",
+   "reasoning",
+   "coding",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": 68.4,
+   "gpqa": 84.4,
+   "hle": null,
+   "aime": 97.3,
+   "lcb": 82.1,
+   "mmlu_pro": 83.5,
+   "terminal_bench2": 50.2,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカードの自己申告（推論モード）。AIMEはAIME 2025（AIME 2026は95.8）、LCBはv6、terminal_bench2はTerminal-Bench v2.1。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）10.9。",
+  "aa_index": 10.9,
+  "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の評価は見当たらない。",
+  "deploy_note_ja": "公式GGUFのQ4_K_Mが約9.1GB、Q8_0が約16GB。16GBのMacや12GB以上のGPUで動く。公式GPTQ 4bit（8.6GB）・MLX 4bit（9.2GB）もあり。llama.cppはb12847以降が必要。",
+  "local_runtimes": [
+   "llama.cpp",
+   "LM Studio",
+   "Ollama"
+  ],
+  "engines": [
+   "vLLM",
+   "SGLang",
+   "llama.cpp"
+  ],
+  "supersedes": [],
+  "notes": "公式GitHubのNewsで2026-12-03公開（HFリポジトリ作成は11/18、非公開期間を含む）。国は開発元（modelbest.cn）と清華大学から判断。",
+  "sources": [
+   "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+   "https://github.com/OpenBMB/MiniCPM",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-04"
  }
 ]

@@ -1442,8 +1442,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1015,
-    "note": "7位。2026-10-25取得",
+    "value": 1019,
+    "note": "7位。2026-10-25取得。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
@@ -1480,7 +1480,7 @@
   "rank": 18,
   "hl": {
    "label": "AA Arena",
-   "value": 1015
+   "value": 1019
   },
   "series": "ElevenLabs Music",
   "availability_tier": "general"
