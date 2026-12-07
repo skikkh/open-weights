@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-04",
- "next_update": "2026-12-07",
+ "updated_at": "2026-12-07",
+ "next_update": "2026-12-10",
  "rules": [
   "上部で公開モデル中心とフロンティア・有料を切り替えます。公開モデル側の汎用カテゴリは重み配布ありを、有料側はAPI・サービスを掲載。国産LLMではAPIモデルも通常一覧に含めます。",
   "同じ系列・役割は最新の提供版だけを載せます。High／Max等の推論設定やAPI名の別名で件数を増やしません。限定後継の一般提供までは現行の一般提供版を残します。",
@@ -13,6 +13,20 @@
   "3日ごとに最新情報を調べ直して更新します。"
  ],
  "changelog": [
+  {
+   "date": "2026-12-07",
+   "items": [
+    "置換（ローカルLLM）: Qwen3.6-35B-A3B → Qwen4-35B-A3B（Alibaba・中国、12/4、Apache-2.0、総35B／稼働3B＋N-gram埋め込み、1M文脈、画像・動画入力、4bitで約33GB、AA v5.0.2で24.7）。",
+    "追加（ローカルLLM）: MedGemma 2 26B-A4B／E4B（Google・米国、12/3、Gemma 4ベースの医療向け、HAI-DEF規約）。追加（大型LLM）: InfiX-V1-base（InfiX・香港、12/1、MIT、総209.6B／稼働14.4Bのベースモデル）。",
+    "更新（LLM）: AAのLaptops & Workstations実測を12/7取得分に（Qwen4 35B A3B・Inkling 2 Miniを追加、Qwen3.8 27B等を再計測）。Amazon Ergoに初のローカル実行報告（M3 Ultra 512GBで3bit級MLXが約12.9 tok/s、開発者の自己申告）。GLM-5.3・Qwen3.8 27BはAAで廃止扱いになったため、AA値は12/4までの照合値と注記。",
+    "更新（有料LLM）: Step 5の公開日を12/1に（科技日報の報道。StepFunの発表文は未取得）。GLM-5.4・MiniMax M4のAA値（41.7・46.7）、GLM-5.4とGPT-6-CyberのAmazon Bedrock提供を追記。料金比較: OpenRouterのDeepInfra Flex経路（GLM-5.3）を追加、Relace（DeepSeek V4.1 Flash）とWafer（Kimi K3.1 Pro）の単価を更新、37モデル・87経路を12/7に照合。",
+    "追加（有料TTS）: Seed TTS 3.0（ByteDance・中国、12/1、BytePlus公式の言語表で日本語の合成と参照音声による声の登録に対応、$20／100万課金文字はOpenRouterの表示）。追加（TTS・公開）: VoXtream3（KTHの研究者・スウェーデン、12/6、80言語のストリーミングTTS、参照音声によるゼロショット、非商用）。",
+    "更新（音声）: Azure LLM Speechの料金・日本語の言語表を再確認、MAI-Transcribe-2.5はGA表記がなくプレビュー扱いを維持、AssemblyAIの12/8既定切替を追記。TTS 6行の声づくり区分を再確認（変更なし）。",
+    "置換（3D・有料）: Meshy 7.1 → Meshy 7.5（公式APIで12/4に既定版）、Hunyuan 3D 3.1 → Hy3D 3.6（Tencent Cloud、最大200万面・8K PBR）、Tripo H3.1 → Tripo H3.5（公式APIの最新モデル v3.5-20261108）。追加（画像・有料）: Recraft V4 Styles／Styles Pro（画風一致専用、8月公開の見落とし分）。",
+    "更新: 画像・動画・音楽のAA値（48値）、Microsoft-Decision-1.1の代表値の誤り（旧1.0の54→67.8）を修正。",
+    "保留: Ling 3.2 Flash（Antの一次資料が未確認）、Mi:dm K 3.0 Pro、Claude Mythos 5.2（限定提供）、MAI Code 2、Sarashina3.2系の料金、Fish Transcribe 2（日本語の言語表なし）、MAI Realtime 1、LingX-Live-1、d1.3-ultra（Liquid公式に記載なし）、WeMM-Decision、Alibaba decision-model、Vidu i2.5、HiDream-O1-Video-1.1、Midjourney V9。日本語対象外: SILMA TTS v2、Gradium TTS、Search-ASR、Raon Speech。"
+   ]
+  },
   {
    "date": "2026-12-04",
    "items": [
@@ -302,13 +316,13 @@
  "leaderboards": [
   {
    "name": "Artificial Analysis Intelligence Index v5.0.2",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-07",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "note": "9評価の合成点。v5.0.2の表を12/4に再取得し、掲載値と0.1以上違うもの（未掲載→掲載を含む）だけを更新。旧v4系とは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
+   "note": "9評価の合成点。v5.0.2の表を12/7に再取得（294モデル）し、掲載値と0.1以上違うもの（未掲載→掲載を含む）だけを更新。旧v4系とは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。 GLM-5.3・Qwen3.8 27BはAAでdeprecated扱いになり、掲載行の値は12/4までの照合値。"
   },
   {
    "name": "Artificial Analysis：Laptops & Workstations",
-   "as_of": "2026-10",
+   "as_of": "2026-12-07",
    "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
    "note": "ローカル機で同じエージェント作業を終えるまでの完了時間。ローカルLLMページの実測表の出典。"
   },
@@ -316,7 +330,7 @@
    "name": "Nejumi LLM Leaderboard 4（日本語総合）",
    "as_of": "2026-12-02",
    "url": "https://nejumi.ai/",
-   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/4時点の最新実行は12/2（Amazon Ergo）。国産モデルの新しい値はなし。"
+   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/7時点の最新実行は12/2（Amazon Ergo）。国産モデルの新しい値はなし。"
   },
   {
    "name": "LMArena Text（日本語カテゴリ含む）",

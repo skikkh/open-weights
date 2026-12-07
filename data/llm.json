@@ -1,5 +1,267 @@
 [
  {
+  "id": "qwen4-35b-a3b",
+  "name": "Qwen4-35B-A3B",
+  "short": "Qwen4 35B-A3B",
+  "family": "Qwen4",
+  "org": "Alibaba（Qwen）",
+  "country": "CN",
+  "release": "2026-12-04",
+  "arch": "MoE（Gated DeltaNetとQwen Sparse Attentionのハイブリッド、N-gram埋め込み、Gated Residual。専門家256中8＋共有1）",
+  "total_b": 35,
+  "active_b": 3,
+  "native_precision": "BF16（公式FP8版あり）",
+  "weights_gb": 113.7,
+  "q4_gb": 32.9,
+  "context_k": 1048.576,
+  "modality": [
+   "text",
+   "image",
+   "video"
+  ],
+  "mode": "hybrid",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0（LICENSEは12/4に追加）。Qwen3.8-Flash-NextのQwen Community Licenseと違い、MaaS事業者の別契約条項はない。",
+  "hf": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "summary_ja": "Qwen4世代で最初の重み公開モデル。総35B・稼働3BのMoEで、画像・動画入力と1M文脈に対応。Qwen3.8-Flash-Nextで先行公開した構造（線形注意＋疎注意、N-gram埋め込み）を製品版にした小型機。4bitで約33GB、N-gram表をSSDやメインメモリに逃がせばさらに軽くなる。",
+  "strengths": [
+   "efficiency",
+   "coding",
+   "agent",
+   "vision",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。",
+  "aa_index": 24.7,
+  "japanese_note": "モデルカードに対応言語の記載なし。日本語の評価（Nejumi等）は未確認。コミュニティから日本語など英中以外の出力に簡体字や英単語が混ざるとの報告があり、出力層を補正する有志LoRAが公開されている（公式の確認ではない）。",
+  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（UD-Q4_K_M、65K文脈、MTP）で生成はRTX Spark Laptop 82.3 tok/s、DGX Spark 73.0 tok/s、RTX 5090 274.4 tok/s。MacBook Pro（M5 Pro 64GB）とRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
+  "local_runtimes": [
+   "llama.cpp",
+   "Ollama",
+   "MLX",
+   "vLLM"
+  ],
+  "engines": [
+   "vLLM",
+   "SGLang",
+   "TokenSpeed",
+   "Transformers",
+   "llama.cpp",
+   "MLX"
+  ],
+  "supersedes": [
+   "Qwen3.6-35B-A3B"
+  ],
+  "notes": "HFブログ（Hugging Face、公開2026-12-04 00:00 UTC）とvLLM等のday-0対応が12/4。HFリポジトリ作成は12/3 02:45 UTC（非公開期間を含む）。総パラメータは公称の本体35B（Qwen3.8-Flash-Nextと同じく、N-gram埋め込み約20.5BとMTP約2Bを除く）。HFブログは稼働約3.8Bと記載、カードは3B。API版はQwen Cloudのqwen4-35b-a3b。",
+  "sources": [
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE",
+   "https://huggingface.co/blog/qwen4",
+   "https://qwen.ai/blog?id=qwen4-35b-a3b",
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+   "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations"
+  ],
+  "confidence": "high",
+  "verified_at": "2026-12-07"
+ },
+ {
+  "id": "medgemma-2-26b-a4b",
+  "name": "MedGemma 2 26B-A4B",
+  "short": "MedGemma 2 26B",
+  "family": "MedGemma",
+  "org": "Google（Google Research / Health AI）",
+  "country": "US",
+  "release": "2026-12-03",
+  "arch": "MoE（Gemma 4 26B A4Bと同じ構造。専門家128中8＋共有1）",
+  "total_b": 25.2,
+  "active_b": 3.8,
+  "native_precision": "BF16",
+  "weights_gb": 51.6,
+  "q4_unverified": true,
+  "context_k": 128,
+  "modality": [
+   "text",
+   "image",
+   "video"
+  ],
+  "mode": "hybrid",
+  "license": "Health AI Developer Foundations Terms of Use",
+  "commercial": "conditional",
+  "license_note": "HAI-DEF利用規約。HFで規約への同意（ゲート）が必要。禁止用途ポリシーあり。出力を臨床の診断・治療判断に直接使わず、独立した検証が必要と明記。原文を確認。",
+  "hf": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+  "summary_ja": "Gemma 4 26B A4Bを医療データで事後学習した医療向けモデル。画像（CT等の3Dボリューム、病理・皮膚・眼科画像）とテキストを読み、ツール呼び出し・根拠の引用・電子カルテ（FHIR）を使う臨床業務を想定。汎用のGemma 4とは用途が違う専門モデル。",
+  "strengths": [
+   "vision",
+   "tool-use",
+   "reasoning",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式カードは医療系評価（MedAgentBench、AgentEHR、MedCalc-Bench-Verified等）中心で標準項目の値はなし。公式ブログはGemma 4比でMedAgentBench +6%、AgentEHR F1 +31%、MedCalc-Bench-Verified +10%と説明。AA指数は未掲載。",
+  "aa_index": null,
+  "japanese_note": "対応言語の記載なし。日本語の医療評価は見当たらない。",
+  "deploy_note_ja": "BF16で約52GB、公式ブログは16bitでの推論メモリ約58GBと説明。院内サーバー・プライベートクラウド向けの位置づけ。公式の4bit版は未確認。",
+  "engines": [
+   "Transformers",
+   "vLLM"
+  ],
+  "supersedes": [],
+  "notes": "モデルカードのRelease notesと公式ブログ（Google Research、12/3）で初公開12/3。HFリポジトリ作成は12/1。カードは文脈を最大256K対応としつつ、検証は128Kまでと記載（context_kは検証値の128）。",
+  "sources": [
+   "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+   "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
+   "https://blog.google/innovation-and-ai/technology/health/medgemma-2",
+   "https://developers.google.com/health-ai-developer-foundations/terms"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-07"
+ },
+ {
+  "id": "medgemma-2-e4b",
+  "name": "MedGemma 2 E4B",
+  "short": "MedGemma 2 E4B",
+  "family": "MedGemma",
+  "org": "Google（Google Research / Health AI）",
+  "country": "US",
+  "release": "2026-12-03",
+  "arch": "Dense（Gemma 4 E4Bと同じ構造、層ごとの埋め込み込み）",
+  "total_b": 7.996,
+  "active_b": null,
+  "native_precision": "BF16",
+  "weights_gb": 16.0,
+  "q4_unverified": true,
+  "context_k": 128,
+  "modality": [
+   "text",
+   "image",
+   "video",
+   "audio"
+  ],
+  "mode": "hybrid",
+  "license": "Health AI Developer Foundations Terms of Use",
+  "commercial": "conditional",
+  "license_note": "HAI-DEF利用規約。HFで規約への同意（ゲート）が必要。禁止用途ポリシーあり。出力を臨床の診断・治療判断に直接使わず、独立した検証が必要と明記。原文を確認。",
+  "hf": "https://huggingface.co/google/medgemma-2-E4B-it",
+  "summary_ja": "Gemma 4 E4Bを医療データで事後学習した小型の医療向けモデル（実効4B）。画像・音声（医療音声はこの版のみ）とテキストを読み、端末・ノートPCでの医療アプリ開発を想定。",
+  "strengths": [
+   "vision",
+   "tool-use",
+   "reasoning",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式カードは医療系評価中心で標準項目の値はなし。公式ブログはGemma 4 E4B比でMedAgentBench +9%、AgentEHR F1 2.5倍超、MedCalc-Bench-Verified +56%と説明。AA指数は未掲載。",
+  "aa_index": null,
+  "japanese_note": "対応言語の記載なし。日本語の医療評価は見当たらない。",
+  "deploy_note_ja": "BF16で約16GB（公式ブログは16bitで推論メモリ約18GB、4/8bit混合で約4〜5GB）。16GB級のMacや8GB以上のGPUが目安。公式の量子化版の実ファイルは未確認。",
+  "engines": [
+   "Transformers",
+   "vLLM"
+  ],
+  "supersedes": [],
+  "notes": "モデルカードのRelease notesと公式ブログで初公開12/3（HFリポジトリ作成は12/1）。総パラメータは層ごとの埋め込み込みの約8.0B（HF集計7.996B）、実効4.5B。文脈は128Kで検証。",
+  "sources": [
+   "https://huggingface.co/google/medgemma-2-E4B-it",
+   "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
+   "https://developers.google.com/health-ai-developer-foundations/terms"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-07"
+ },
+ {
+  "id": "infix-v1-base",
+  "name": "InfiX-V1-base",
+  "short": "InfiX-V1 base",
+  "family": "InfiX",
+  "org": "InfiX（InfiX AI。創業者は香港理工大学のHongxia Yang教授）",
+  "country": "HK",
+  "release": "2026-12-01",
+  "arch": "MoE（専門家288中13＋共有1、スライディング窓注意と全注意のハイブリッド）",
+  "total_b": 209.6,
+  "active_b": 14.4,
+  "native_precision": "BF16",
+  "weights_gb": 421.3,
+  "q4_unverified": true,
+  "context_k": 256,
+  "modality": [
+   "text"
+  ],
+  "mode": "base",
+  "license": "MIT",
+  "commercial": "yes",
+  "license_note": "MIT。",
+  "hf": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+  "summary_ja": "香港のInfiXが段階的にモデルを大きくしながら事前学習した総209.6B（稼働14.4B）のMoEのベースモデル。指示調整前で、追加学習・研究の出発点向け。13.36Tトークン（中国語・英語中心）で学習。",
+  "strengths": [
+   "efficiency",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": 60.61,
+   "hle": null,
+   "aime": null,
+   "lcb": 41.98,
+   "mmlu_pro": 69.37,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカードのベースモデル評価（自社枠組み、貪欲デコード）。MMLU-Redux 91.13、GSM8K 96.29、MATH 64.10、HumanEval+ 84.76、C-Eval 93.31。指示調整済みモデルの値と直接比べない。AA指数は未掲載。",
+  "aa_index": null,
+  "japanese_note": "学習データは中国語・英語中心と記載。日本語の評価は見当たらない。",
+  "deploy_note_ja": "BF16で約421GB（HF実ファイル合計）。GPUサーバー向け。ベースモデルなのでチャット用途には指示調整が必要。量子化版の実ファイルは未確認。",
+  "engines": [
+   "SGLang",
+   "Transformers"
+  ],
+  "supersedes": [],
+  "notes": "カードの公開日は2026-12-01（HFリポジトリ作成は11/20、非公開期間を含む）。1Mまで拡張可能と記載。国は公式サイトの創業者紹介（香港理工大学の教授）とFII Instituteの投資家向け資料（本社：香港）から判断。公式サイトでは事後学習版をInfiX-V1-previewとしてAPI提供（重みは未確認）。",
+  "sources": [
+   "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+   "https://huggingface.co/InfiX-ai/InfiX-V1-base/blob/main/LICENSE",
+   "https://infix.io/about",
+   "https://fii-institute.org/wp-content/uploads/2025/10/InfiX.ai_-Investor-Briefing_FII9-FundraisingRoadshow.pdf"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-07"
+ },
+ {
   "id": "amazon-ergo",
   "name": "Amazon Ergo",
   "short": "Ergo",
@@ -44,7 +306,7 @@
   "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。",
   "aa_index": 38.0,
   "japanese_note": "モデルカードの言語表記は英語のみ。Nejumi Leaderboard 4では0.8295（推論あり設定）。",
-  "deploy_note_ja": "公式MXFP4で約626GB、MXFP8で約1,167GB、BF16で約2,216GB。GPUサーバー（B300×8級）が目安で、一般的なPCには載らない。2bit級のGGUF（約361〜368GB）なら512GBのMac Studio級に収まる計算だが、実測の報告は未確認。推測デコード用の小型モデルErgo-dspark（3.24B）も同時配布。",
+  "deploy_note_ja": "公式MXFP4で約626GB、MXFP8で約1,167GB、BF16で約2,216GB。GPUサーバー（B300×8級）が目安で、一般的なPCには載らない。2bit級のGGUF（約361〜368GB）や3bit級のMLX（約436GB）なら、512GBのMac Studio級に収まる。M3 Ultraで3bit級MLXが約12.9 tok/s（500トークン生成、Inferencer、開発者の自己申告）。推測デコード用の小型モデルErgo-dspark（3.24B）も同時配布。",
   "engines": [
    "SGLang",
    "vLLM",
@@ -53,7 +315,7 @@
   "supersedes": [],
   "notes": "HFカード・Bedrock提供開始・公式ブログがいずれも12/1（HFリポジトリ作成は11/23、非公開期間を含む）。知識カットオフはHFカードが2026年6月、Bedrockが2026年5月と食い違う。Bedrock料金（Global）は入力$1.00・出力$3.00／100万トークン。",
   "local_q": {
-   "summary_ja": "公式MXFP4でも約626GBと大きい。2bit級のGGUF（約361〜368GB）が出ているが、ローカル実行の速度報告はまだ確認できていない。",
+   "summary_ja": "公式MXFP4でも約626GBと大きい。3bit級のMLX版（約436GB）なら、512GBのMac Studio（M3 Ultra）で約13 tok/sという開発者の報告がある。2bit級のGGUF（約361〜368GB）もある。",
    "quants": [
     {
      "name": "MXFP4（ggml-org GGUF）",
@@ -80,7 +342,20 @@
      "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
     }
    ],
-   "reports": []
+   "reports": [
+    {
+     "hardware": "Mac Studio（M3 Ultra 512GB）",
+     "quant": "Q3i（inferencerlabs MLX、約3bit、使用メモリ約437GiB）",
+     "gen_tok_s": 12.9,
+     "source": "https://huggingface.co/inferencerlabs/Ergo-MLX-Q3i"
+    },
+    {
+     "hardware": "CPUのみ（Xeon E5-2690 v3×2、DDR4）",
+     "quant": "IQ2_S（Firworks GGUF）",
+     "gen_tok_s": 2.07,
+     "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
+    }
+   ]
   },
   "sources": [
    "https://huggingface.co/Amazon-FMR/Ergo",
@@ -212,7 +487,7 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカード自己申告（reasoning_effort=max）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code 2.1.207ハーネス）。その他: Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、CyberGym 84.5、HLE w/ tools 62.5、AutomationBench 48.2、GDPval-AA v2 1769。ツールなしHLEとGPQAは自社カードに記載なし。AA指数v4.3.2（2026-10-20取得、Max設定。lowは34.3）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では44.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し31.7→31.6に更新。",
+  "bench_note": "モデルカード自己申告（reasoning_effort=max）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code 2.1.207ハーネス）。その他: Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、CyberGym 84.5、HLE w/ tools 62.5、AutomationBench 48.2、GDPval-AA v2 1769。ツールなしHLEとGPQAは自社カードに記載なし。AA指数v4.3.2（2026-10-20取得、Max設定。lowは34.3）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では44.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し31.7→31.6に更新。 12/7取得のAA一覧では、GLM-5.3がdeprecated扱いで外れ、GLM-5.4 (Max)（重み非公開）が載った。公開重みは5.3のままなので、aa_indexは12/4までの照合値31.6を残す。",
   "aa_index": 31.6,
   "japanese_note": "5.3自体の日本語評価は未確認。前世代GLM-5はNejumi Leaderboard 4（2026/3/6版）で総合0.7884（全体19位）という参考値がある。",
   "deploy_note_ja": "FP8で約756GB。8×H200（約1.13TB）1ノードが目安で、BF16（約1.5TB）なら8×B300か2ノード。unslothのGGUFがあり、UD-Q4_K_XL 約467GBは512GB級Mac、UD-Q2_K_XL 約254GB／UD-IQ1_S 約217GBは256GB級機が目安。KTransformersでCPU+GPUのハイブリッド推論、Ascend NPU（vLLM-Ascend/xLLM）にも対応。",
@@ -1832,7 +2107,7 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "自己申告。Terminal-Bench 2.1（Terminus）73.0、SWE-bench Pro 61.7、DeepSWE 1.1 42.2は27Bのカード。GPQA/HLE/LiveCodeBench v6はQwen3.8-Flash-Nextのカード比較表の値。AA指数v4.3.2（2026-10-20取得、xhigh設定。mediumは27.6）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では33.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
+  "bench_note": "自己申告。Terminal-Bench 2.1（Terminus）73.0、SWE-bench Pro 61.7、DeepSWE 1.1 42.2は27Bのカード。GPQA/HLE/LiveCodeBench v6はQwen3.8-Flash-Nextのカード比較表の値。AA指数v4.3.2（2026-10-20取得、xhigh設定。mediumは27.6）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では33.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/7取得のAA一覧では、Qwen3.8 27Bがdeprecated扱いで外れた（AAのLaptops & Workstationsには20.1のまま載っている）。aa_indexは12/4までの照合値20.1を残す。",
   "aa_index": 20.1,
   "japanese_note": "3.8-27B自体の日本語評価は未確認。前世代Qwen3.5-27BはNejumi Leaderboard 4（2026/3/6版）で総合0.8049（全体11位）と、中型としては上位だった。",
   "deploy_note_ja": "Q4_K_M（Unsloth UD-Q4_K_M 16.5GB、Q4_K_M一般版で約17GB）でRTX 3090/4090（24GB）に載る。llama.cpp実測（Q4、MTPなし、4kコンテキスト）で生成速度はRTX 3090が約40 tok/s、RTX 4090が約46 tok/s（64kで約38 tok/s）、RTX 5090が約75 tok/s。RTX 5090ではNVFP4+MTPで79 tok/s、SGLang+NVFP4で200 tok/s超の報告がある。MacはM5 Max（llama.cpp、4k）で約31 tok/s、MLX 4bitで約33 tok/s。32GB以上のMacで4bit、64GBのMacならQ8（29GB）も動く。DGX SparkではQ4で約12 tok/s（MTPなし）。Ollama公式ライブラリにqwen3.8:27bがある。",
@@ -5124,89 +5399,6 @@
    "https://www.nii.ac.jp/news/release/2026/0403.html"
   ],
   "confidence": "high"
- },
- {
-  "id": "qwen3-6-35b-a3b",
-  "name": "Qwen3.6-35B-A3B",
-  "short": "Qwen3.6 35B-A3B",
-  "family": "Qwen3.6",
-  "org": "Alibaba（Qwen）",
-  "country": "CN",
-  "release": "2026-04-16",
-  "arch": "MoE",
-  "total_b": 35,
-  "active_b": 3,
-  "native_precision": "BF16",
-  "weights_gb": 69.4,
-  "q4_gb": 22.1,
-  "context_k": 262,
-  "modality": [
-   "text",
-   "image",
-   "video"
-  ],
-  "mode": "hybrid",
-  "license": "Apache-2.0",
-  "commercial": "yes",
-  "license_note": null,
-  "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
-  "summary_ja": "アクティブ3BのMoEなので非常に速く、エージェント型コーディングの性能も高い。Qwen3.8世代には同クラスのMoEが出ていないため、2026年10月時点でもQwenの小型MoEはこれが最新。",
-  "strengths": [
-   "coding",
-   "agent",
-   "efficiency",
-   "vision",
-   "long-context",
-   "japanese"
-  ],
-  "bench": {
-   "swe_verified": 73.4,
-   "gpqa": 86.0,
-   "hle": 21.4,
-   "aime": 92.7,
-   "lcb": 80.4,
-   "mmlu_pro": 85.2,
-   "terminal_bench2": 51.5,
-   "tau2": null,
-   "browsecomp": null
-  },
-  "bench_note": "公式モデルカード（thinking）。terminal_bench2はTerminal-Bench 2.0。AIMEはAIME 2026、LCBはv6。TAU3-Benchは67.2（tau2ではないためnull）。NVIDIAの測定（Nemotron 3.5 Lightningカード）ではSWE-bench Verified 70.12、BrowseComp 48.74。aa_indexはAA v4.3.2（Reasoning。非推論は15）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では18。v5とは尺度が違い比べられない）。",
-  "aa_index": null,
-  "japanese_note": "Nejumi Leaderboard 4（2026-09-01時点）で総合0.7978。40B以下ではQwen3.8-27B、Gemma 4 31Bに次ぐ。前世代Qwen3.5-35B-A3BはSwallowで日本語平均0.604。",
-  "deploy_note_ja": "Unsloth UD-Q4_K_M は22.1GBで、24GB GPUには短いコンテキストでぎりぎり載る（足りない分はMoEのエキスパートをCPUへ逃がせる）。M4 Max（48〜128GB）のoMLX 4bitで生成約106〜108 tok/s（4k、コミュニティ計測）と非常に速い。Q8_0は36.9GBで、64GBのMacに向く。Ollama公式（qwen3.6:35b）、LM Studioにも対応。",
-  "local_runtimes": [
-   "Ollama",
-   "LM Studio",
-   "llama.cpp",
-   "MLX",
-   "vLLM"
-  ],
-  "engines": [
-   "SGLang",
-   "vLLM",
-   "KTransformers",
-   "Transformers",
-   "llama.cpp",
-   "MLX"
-  ],
-  "supersedes": [
-   "Qwen3.5-35B-A3B",
-   "Qwen3-30B-A3B"
-  ],
-  "sources": [
-   "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
-   "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
-   "https://artificialanalysis.ai/models/qwen3-6-35b-a3b",
-   "https://omlx.ai/benchmarks/fqabp6rx",
-   "https://omlx.ai/benchmarks/nwx2bl2h",
-   "https://journal.qualiteg.com/llm-ranking-2026/",
-   "https://codersera.com/blog/qwen-3-8-model-lineup-2026"
-  ],
-  "confidence": "high",
-  "jp_bench": {
-   "nejumi": 0.7978
-  },
-  "jp_bench_note": "Nejumi Leaderboard 4（Qualiteg による集計、2026-09-01 時点）"
  },
  {
   "id": "google-gemma-4-26b-a4b",

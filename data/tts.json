@@ -772,7 +772,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/openbmb/VoxCPM2"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-07"
  },
  {
   "id": "indextts-2-5",
@@ -1372,7 +1372,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-07"
  },
  {
   "id": "ming-3-0-tts-0-5b",
@@ -1427,7 +1427,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-07"
  },
  {
   "id": "ming-3-0-tts-tiny",
@@ -1482,7 +1482,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-07"
  },
  {
   "id": "qwen3-tts-1-7b-customvoice",
@@ -1711,7 +1711,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/Zyphra/ZONOS3-Mini"
   ],
-  "voice_cloning_verified_at": "2026-11-13",
+  "voice_cloning_verified_at": "2026-12-07",
   "features": {
    "streaming": true,
    "emotion_control": true,
@@ -1832,7 +1832,7 @@
   "voice_cloning_sources": [
    "https://huggingface.co/KittenML/kitten-tts-2-mini"
   ],
-  "voice_cloning_verified_at": "2026-11-16",
+  "voice_cloning_verified_at": "2026-12-07",
   "features": {
    "streaming": false,
    "emotion_control": false,
@@ -1897,5 +1897,48 @@
   ],
   "confidence": "medium",
   "rank": 37
+ },
+ {
+  "id": "voxtream3",
+  "name": "VoXtream3",
+  "org": "Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze（KTH王立工科大学 音声・音楽・聴覚学科。所属は前版VoXtream2の論文による）",
+  "country": "SE",
+  "release": "2026-12-06",
+  "params_m": 473,
+  "arch": "フルストリーミングの自己回帰TTS（音素トランスフォーマ＋時間方向トランスフォーマ＋深さ方向トランスフォーマ、MoGヘッド）。Mimiコーデック（24kHz）のトークンを生成。音素化はOpen JTalk（pyopenjtalk）など言語別のフロントエンド。params_mはmodel.safetensors（BF16）の集計で、Mimiコーデック本体・話者埋め込み器は含まない",
+  "ja_support": "multilingual",
+  "voice_cloning": "zero-shot",
+  "voice_cloning_note": "3〜15秒（最大20秒まで使用）の参照音声1本から声をまねる。書き起こしの入力はなく、参照の言語と合成する言語が違ってもよい（公式カード）。対象話者の追加学習は不要。既定の話者は持たず、各言語の男女1声ずつの例示用参照音声（日本語を含む）が別データセットで配布される。文章からの声づくりはない。",
+  "voice_cloning_sources": [
+   "https://huggingface.co/herimor/voxtream3",
+   "https://huggingface.co/datasets/herimor/voxtream3-prompts"
+  ],
+  "voice_cloning_verified_at": "2026-12-07",
+  "features": {
+   "streaming": true,
+   "emotion_control": false,
+   "instruction_control": false,
+   "dialogue": false,
+   "accent_control": false
+  },
+  "ja_metrics": [],
+  "quality_note": "公式は80言語対応とし、カードの言語一覧・config.jsonの言語表に日本語（ja）があり、PyPIパッケージ0.3.0に日本語用の音素化（pyopenjtalk）が入っている。公式の評価はSEED test-en（英語、WER 1.14%・話者類似度0.718・UTMOS 3.96）と「FLEURSの72言語中71言語でCER 10%未満」という総括のみで、日本語単独の値はない。英語の値を日本語品質に転用しない。論文は未公開（カードに「coming soon」）。",
+  "latency_note": "公式カードでは最初の音声パケットまで20ms、RTX 3090で実時間の10倍超。テキストを1語ずつ受けながら話し始められ、話速（音節／秒）を発話中に変更できる。",
+  "hardware_note": "model.safetensors（BF16）約0.95GB。GGUF（q8_0）とllama.cppで、CPU 1コアでもリアルタイムのストリーミングが可能と公式に記載。日本語の音声化にはpyopenjtalkが必要。",
+  "license": "CC-BY-NC-4.0",
+  "commercial": "no",
+  "license_note": "重みはCC-BY-NC-4.0（HFカード）。学習データの一部が非商用限定とカードに明記。推論コード（PyPIのvoxtream）はMIT。本人の同意のない声の生成は禁止と明記。",
+  "hf": "https://huggingface.co/herimor/voxtream3",
+  "summary_ja": "スウェーデンKTHの研究者による80言語のストリーミングTTS。短い参照音声から声をまね、テキストの入力途中から話し始められる。CPUでもリアルタイムで動く。非商用ライセンス。",
+  "best_for_ja": "研究・個人用途で、日本語を含む多言語の低遅延ストリーミングと声のクローンを試したい場合（日本語品質は要確認）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/herimor/voxtream3",
+   "https://huggingface.co/herimor/voxtream3/blob/main/config.json",
+   "https://pypi.org/project/voxtream/0.3.0/",
+   "https://arxiv.org/abs/2603.13518"
+  ],
+  "confidence": "medium",
+  "rank": 38
  }
 ]

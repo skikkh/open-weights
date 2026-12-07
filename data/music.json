@@ -626,8 +626,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 996,
-    "note": "±21。MiniMax Music 3.0=1000、Stable Audio 3 Large=1014、Stable Audio 2.5=984、MusicGen=868。2026-10-20取得",
+    "value": 991,
+    "note": "±21。MiniMax Music 3.0=1000、Stable Audio 3 Large=1014、Stable Audio 2.5=984、MusicGen=868。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -665,7 +665,7 @@
   "pick_reason": "年商100万ドル未満は無料",
   "hl": {
    "label": "AA Arena",
-   "value": 996
+   "value": 991
   }
  },
  {
@@ -704,8 +704,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 946,
-    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得",
+    "value": 941,
+    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -740,7 +740,7 @@
   "rank": 9,
   "hl": {
    "label": "AA Arena",
-   "value": 946
+   "value": 941
   }
  },
  {
@@ -1277,8 +1277,8 @@
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1084,
-    "note": "3〜6位で統計的に同率。2026-10-20取得",
+    "value": 1082,
+    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    },
    {
@@ -1359,14 +1359,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1053,
-    "note": "5位（Lyria 3 Pro=1051）。2026-10-25取得",
+    "value": 1056,
+    "note": "5位（Lyria 3 Pro=1051）。2026-10-25取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1078,
-    "note": "3〜6位で統計的に同率。2026-10-20取得",
+    "value": 1073,
+    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1402,7 +1402,7 @@
   "rank": 17,
   "hl": {
    "label": "AA Arena",
-   "value": 1053
+   "value": 1056
   },
   "series": "Google Lyria flagship",
   "availability_tier": "general"
@@ -1442,14 +1442,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1019,
-    "note": "7位。2026-10-25取得。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1021,
+    "note": "7位。2026-10-25取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1001,
-    "note": "8〜15位帯。2026-10-20取得",
+    "value": 997,
+    "note": "8〜15位帯。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1480,7 +1480,7 @@
   "rank": 18,
   "hl": {
    "label": "AA Arena",
-   "value": 1019
+   "value": 1021
   },
   "series": "ElevenLabs Music",
   "availability_tier": "general"
@@ -1521,8 +1521,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1014,
-    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得",
+    "value": 1009,
+    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1552,7 +1552,7 @@
   "rank": 19,
   "hl": {
    "label": "AA Arena",
-   "value": 1014
+   "value": 1009
   },
   "series": "Stability Audio Large",
   "availability_tier": "general"

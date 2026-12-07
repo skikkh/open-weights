@@ -1066,9 +1066,9 @@
   "rank": 16
  },
  {
-  "id": "tripo-h3-1",
+  "id": "tripo-h3-5",
   "access": "api",
-  "name": "Tripo H3.1",
+  "name": "Tripo H3.5",
   "org": "VAST（Tripo AI）",
   "country": "CN",
   "release": null,
@@ -1082,8 +1082,8 @@
    "rig"
   ],
   "spec": {
-   "output": "3Dモデル",
-   "other": "H3.1とP2.0は役割が異なる現行系列。公開記事・SDKの日付を初提供日と断定しない。"
+   "output": "3Dモデル（GLB / FBX）。PBRテクスチャ",
+   "other": "公式API（openapi.tripo3d.ai v3）の例・最新モデル一覧はH3.5（model: v3.5-20261108）とP2.0。ComfyUIの公式パートナーノードでもv3.5-20261108を選択でき、3.1より細い部品・くぼみの再現が向上と説明。Tripo Studioでは「H3.5 Preview」表記で11/25提供、出力面数上限はH3.1の2.5倍、Preview期間の消費は1回30クレジット（H3.1の1.5倍）との報道あり（公式の料金表は取得できず未確認）。H3.5とP2.0は役割が異なる現行系列。"
   },
   "features": {
    "PBRテクスチャ": true,
@@ -1097,9 +1097,9 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "API提供のためローカルGPU不要。",
-  "speed_note": "Top 3D AIアリーナの計測でv3.1が約1.5分/生成。P1.0は約2秒でエンジン向け低ポリを出すとされる（第三者ガイド）。",
+  "speed_note": "公式の数値なし。",
   "bench": [],
-  "quality_note": "版別の仕様・提供条件は公式資料を参照。旧行に束ねられていた別版の評価値は引き継がない。",
+  "quality_note": "公式の比較はH3.1比の定性的な説明のみ。第三者アリーナでのH3.5の値は未確認。旧版の評価値は引き継がない。",
   "ja_note": null,
   "license": "API（利用規約）",
   "commercial": "conditional",
@@ -1111,21 +1111,23 @@
    "ComfyUIノード",
    "Blender・Unityプラグイン"
   ],
-  "price_note": "H3.1は高精細、P2.0は編集しやすい低ポリゴン向け。Webのクレジット料金とAPI料金は別。",
-  "summary_ja": "Tripo AIの商用3D生成で、高精細なH3.1とゲーム向けの綺麗なメッシュを出すP2.0の2系統があります。テクスチャ・リグ・パーツ分割までAPIで揃います。",
-  "best_for_ja": "ゲーム・アプリ向けに、トポロジーの整った3D素材をAPIで量産したい場合",
+  "price_note": "Webのクレジット料金とAPI料金は別。公式料金ページは取得できず（403）未確認。参考：fal経由の画像→3Dは1回$0.30（テクスチャなし）〜$0.60（extremeテクスチャ）、詳細ジオメトリ+$0.15（米ドル、fal価格で直販ではない）。",
+  "summary_ja": "Tripo AIの高精細3D生成の最新版。画像・テキスト・複数視点から細部の整ったモデルを作り、テクスチャ・リグ・パーツ分割までAPIで揃います。",
+  "best_for_ja": "細い部品や複雑な形を含む3D素材を、APIやComfyUIから高精細に作りたい場合",
   "supersedes": [
+   "Tripo H3.1",
    "Tripo v3.0",
-   "Tripo P1.0",
    "Tripo v2.5"
   ],
   "sources": [
-   "https://www.tripo3d.ai/product-doc/getting-started/pricing-credits",
-   "https://www.tripo3d.ai/blog/tripo-studio-vs-3d-ai-studio"
+   "https://platform.tripo3d.ai/",
+   "https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-5",
+   "https://fal.ai/models/tripo3d/h3.5/image-to-3d/llms.txt",
+   "https://labmemo.com/?p=66720"
   ],
   "confidence": "medium",
   "rank": 17,
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-07",
   "series": "Tripo high detail",
   "availability_tier": "general"
  },
@@ -1194,12 +1196,12 @@
   "availability_tier": "general"
  },
  {
-  "id": "meshy-7-1",
+  "id": "meshy-7-5",
   "access": "api",
-  "name": "Meshy 7.1（Meshy 7系）",
+  "name": "Meshy 7.5（Meshy 7系）",
   "org": "Meshy",
   "country": "US",
-  "release": "2026-08",
+  "release": "2026-11",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
@@ -1209,8 +1211,8 @@
    "rig"
   ],
   "spec": {
-   "output": "GLB / FBX / OBJ / USDZ 等、PBR、最大8Kテクスチャ",
-   "other": "API上のlatestはmeshy-7.1（Meshy 7は2026-08-12公開、7.1の公開日は未確認）。画像・複数画像→3D、Text to 3D（Previewでメッシュ→Refineでテクスチャ）、Ultraジオメトリ、Remesh、UV展開、自動リギング・アニメーション、3Dプリント向け機能"
+   "output": "GLB / FBX / OBJ / USDZ 等、PBR、最大8Kテクスチャ。add_low_poly指定でUV・法線マップ付きの低ポリ版も同時出力",
+   "other": "API上のlatest（既定）はmeshy-7.5。12/4に画像→3D・複数画像→3D・Text to 3DのAPI（v2・v1）へ追加。Webアプリでは11/27に全登録ユーザーへ提供と報道（公式Xの転載）。公式は7.1比でハイポリの基本品質と複数視点の品質を改善と説明。複数画像→3Dで4Kジオメトリ（約1,000万面まで）に対応。GLBは7.1の2〜3倍の容量になりやすい。Remesh、UV展開、自動リギング・アニメーション、3Dプリント向け機能"
   },
   "features": {
    "PBRテクスチャ": true,
@@ -1218,33 +1220,15 @@
    "複数視点入力": true,
    "綺麗なトポロジー": true,
    "リギング": true,
-   "テキスト入力": true
+   "テキスト入力": true,
+   "低ポリ版の同時出力": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "API提供のためローカルGPU不要。",
-  "speed_note": "公式の数値なし。Top 3D AIアリーナの計測ではMeshy 6が約3分/生成。",
-  "bench": [
-   {
-    "metric": "3D Arena ELO（render投票）",
-    "value": 1312,
-    "note": "Meshy-7、213票。Meshy-6は1355（3位）、2026-10-20取得",
-    "source": "https://huggingface.co/spaces/3d-arena/3d-arena"
-   },
-   {
-    "metric": "3D Arena ELO（topology投票）",
-    "value": 1278,
-    "note": "Meshy-7、172票。Meshy-6は1329、2026-10-20取得",
-    "source": "https://huggingface.co/spaces/3d-arena/3d-arena"
-   },
-   {
-    "metric": "Top 3D AI アリーナ ELO（総合品質）",
-    "value": 1004,
-    "note": "Meshy 6、8位、2026-08-03時点",
-    "source": "https://www.sloyd.ai/blog/ai-3d-model-generator-rankings"
-   }
-  ],
-  "quality_note": "3D Arenaではクローズド勢の上位（Meshy-6がrender 3位）。Meshy-7は票数がまだ少なく評価が固まっていない。生成から自動リグ・アニメ・3Dプリントまで一体のパイプラインが強み。",
+  "speed_note": "公式の生成時間の数値は7.5では未確認（7.1はメッシュのみで約75秒の例）。",
+  "bench": [],
+  "quality_note": "公式は7.1よりハイポリ品質・複数視点品質が向上と説明（自社比較）。凹凸文字の造形、低ポリ化時のUVの歪みの少なさも公式の主張。第三者アリーナの値は旧Meshy-7のもので、7.5の計測は未確認のため引き継がない。生成から低ポリ化・リグ・アニメ・3Dプリントまで一体のパイプラインが強み。",
   "ja_note": null,
   "license": "API（利用規約）",
   "commercial": "yes",
@@ -1254,31 +1238,29 @@
    "REST API",
    "Webアプリ"
   ],
-  "price_note": "Pro 月1,000クレジット（日本円表示で¥3,084/月）、Premium 3,000（¥6,168）、Ultra 8,000（¥15,420）、Studio・Enterpriseあり。API: 画像→3D 20クレジット（メッシュのみ）／30（2K・4Kテクスチャ）／35（8K）、Ultraジオメトリ+5、テクスチャ10〜15、自動リギング5、Remesh・UV展開各5。",
-  "summary_ja": "Meshyの最新3D生成で、画像・テキストからPBR付きモデルを作り、リギングやアニメーションまでつなげられます。",
-  "best_for_ja": "生成からリグ・アニメ・書き出しまでを1つのサービスで済ませたい場合",
+  "price_note": "API: 7.5は7.1と同額（画像→3Dメッシュのみ20クレジット、テクスチャ付きは30〜35）。低ポリ版の同時出力+10クレジット（失敗時は返金）、2K／4Kジオメトリ+5。プラン：Pro 月1,000クレジット（日本円表示で¥3,084/月）、Premium 3,000（¥6,168）、Ultra 8,000（¥15,420）、Studio・Enterpriseあり。",
+  "summary_ja": "Meshyの最新3D生成。画像・テキストからPBR付きの高精細モデルを作り、同じ1回で低ポリ版も出せます。リギングやアニメーションまでつなげられます。",
+  "best_for_ja": "ゲーム用に高精細版と低ポリ版を同時に作り、リグ・アニメ・書き出しまで1つのサービスで済ませたい場合",
   "supersedes": [
+   "Meshy 7.1",
    "Meshy 7",
    "Meshy 6",
    "Meshy 5"
   ],
   "sources": [
+   "https://docs.meshy.ai/api/changelog",
+   "https://docs.meshy.ai/api/v2/models",
    "https://docs.meshy.ai/api/pricing",
    "https://www.meshy.ai/pricing",
-   "https://app.cinevva.com/guides/ai-3d-model-generation-timeline-2026",
-   "https://huggingface.co/spaces/3d-arena/3d-arena",
-   "https://www.sloyd.ai/blog/ai-3d-model-generator-rankings"
+   "https://latenode.com/news/meshy-7-5-adds-one-pass-low-poly-meshes-for-10-credits-extra"
   ],
   "confidence": "medium",
   "rank": 18,
   "pick": "API で最高品質",
-  "pick_reason": "3D Arena 上位",
-  "hl": {
-   "label": "3D Arena",
-   "value": 1312
-  },
+  "pick_reason": "公式APIの既定版。高精細版と低ポリ版の同時出力、リグ・アニメまで一体（第三者評価は7.5では未計測）",
   "series": "Meshy flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-07"
  },
  {
   "id": "rodin-gen-2-5",
@@ -1347,12 +1329,12 @@
   "availability_tier": "general"
  },
  {
-  "id": "hunyuan-3d-3-1-api",
+  "id": "hunyuan-3d-3-6-api",
   "access": "api",
-  "name": "Hunyuan 3D 3.1（Tencent HY 3D、API／商用版）",
+  "name": "Hy3D 3.6（Tencent Hunyuan 3D、API）",
   "org": "Tencent Hunyuan",
   "country": "CN",
-  "release": "2026-01-28",
+  "release": "2026-11-27",
   "params_b": null,
   "arch": "形状とテクスチャを分離した生成（非公開）",
   "tasks": [
@@ -1363,8 +1345,8 @@
    "rig"
   ],
   "spec": {
-   "output": "メッシュ（3.0系で最大150万面）+ 8K PBR（メタリック・ラフネス・法線等）",
-   "other": "1536³ジオメトリ。Professional版（多視点入力・面数指定・PBR）とExpress版。後処理APIにパーツ生成・スマートトポロジー・テクスチャ編集・UV展開・自動リギング・形式変換"
+   "output": "水密メッシュ（API指定で1,000〜200万面）＋PBR（金属度・粗さ・法線）、テクスチャ2K／4K／8K。OBJ・GLB（既定で同時出力）、FBX・STL・USDZ",
+   "other": "入力は文章（最大1,024字）・単画像（JPG/PNG/WebP）・4／8視点画像・既存3Dモデル。PartGen 2.0（50以上の部品分割）、PolyGen 2.0（四角面主体の再トポロジー）、AutoUV、光の除去、シームレス貼図、骨格付与と文章／テンプレートによる動作付け。公式ページでは3.1系から最大面数150万→200万、貼図4K→8Kに向上"
   },
   "features": {
    "PBRテクスチャ": true,
@@ -1378,35 +1360,38 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "API提供のためローカルGPU不要。",
-  "speed_note": "公式の数値なし（Tencent Cloudの2026-09記事に、3.5で約60秒との記載あり）。",
+  "speed_note": "公式の数値なし。",
   "bench": [],
-  "quality_note": "3.0以降はオープン重みを出していない。ComfyUI公式ブログは、Hunyuan 3D・Tripo・RodinなどのクローズドがTRELLIS.2やPixal3Dより良い結果を出すと評価。投票型ベンチでの公開値は見当たらない。Tencent Cloudの記事に3.5の記載があるが正式発表は未確認。",
+  "quality_note": "Tencentは数百人の3Dアーティスト・モデラーによる盲検で同種モデルを上回ったとする（比較対象・数値は非公開の自社評価）。重みの公開はない。",
   "ja_note": null,
   "license": "API（Tencent Cloud利用規約）",
   "commercial": "conditional",
-  "license_note": "Tencent Cloud（国際版）の規約に従う。オープン版のような地域除外条項の有無は要確認。",
-  "hf": "https://3d.hunyuan.tencent.com/",
+  "license_note": "Tencent Cloudの規約に従う。国際版での提供・規約の差は要確認。",
+  "hf": "https://cloud.tencent.com/act/pro/hy3d-3.6",
   "tools": [
-   "Tencent Cloud API",
-   "Hunyuan3D Studio（Web）"
+   "Tencent Cloud TokenHub API",
+   "Hy3D（Web体験）",
+   "Miora・LAP・WorkRally（Tencentの各製品に統合）"
   ],
-  "price_note": "Professional: テクスチャ付き25クレジット、形状のみ15、LowPoly 30、PBR・多視点・面数指定は各+10。後処理はパーツ生成30・スマートトポロジー50・自動リギング10など。前払いパック1クレジット0.0135〜0.015ドル、後払い0.02ドル（2026-05更新）。Webプラットフォームは1日20回無料。",
-  "summary_ja": "Tencentの商用3D生成で、オープン版2.1より高解像度な形状と8K PBRを出します。パーツ分割やリギングもAPIで使えます。",
-  "best_for_ja": "オープン版より上の品質をAPIで安く使いたい場合",
+  "price_note": "公式キャンペーンページは「上线限时8折」（発売記念20%引き、終了日の記載なし）。3.6のクレジット数・単価は公式料金表で未確認（報道・第三者の単価は転記しない）。参考：3.1系の国際版は前払いパック1クレジット0.0135〜0.015ドル、後払い0.02ドル（2026-05更新）。",
+  "summary_ja": "Tencentの商用3D生成の最新版。最大200万面の高精細メッシュと8K PBRを出し、部品分割・再トポロジー・リギングもAPIで使えます。",
+  "best_for_ja": "高精細なゲーム・映像・EC向け3D素材を、部品分割やリグまで含めてAPIで作りたい場合",
   "supersedes": [
+   "Hunyuan 3D 3.1",
    "Hunyuan3D 3.0",
    "Hunyuan3D 2.5"
   ],
   "sources": [
-   "https://intl.cloud.tencent.com/document/product/1284/75281",
-   "https://www.tencentcloud.com/techpedia/148305",
-   "https://app.cinevva.com/guides/ai-3d-model-generation-timeline-2026",
-   "https://blog.comfy.org/p/trellis2-and-pixal3d-are-now-native"
+   "https://cloud.tencent.com/act/pro/hy3d-3.6",
+   "https://www.qbitai.com/2026/11/513155.html",
+   "https://technode.com/2026/11/27/tencent-launches-hy3d-3-6-for-professional-3d-asset-generation/",
+   "https://intl.cloud.tencent.com/document/product/1284/75281"
   ],
   "confidence": "medium",
   "rank": 20,
   "series": "Tencent Hunyuan three dimensional",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-07"
  },
  {
   "id": "seed3d-2-0",

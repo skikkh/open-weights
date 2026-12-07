@@ -1,7 +1,7 @@
 {
  "aa_local": {
   "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
-  "as_of": "2026-10-31 取得（実測値は10-20取得分から変化なし。aa_indexはIntelligence Index v5.0）",
+  "as_of": "2026-12-07 取得（Qwen4 35B A3B・Inkling 2 Miniが追加、Ling 3.0 Flashの結果は掲載終了、既存2モデルの多くは再計測。aa_indexはIntelligence Index v5.0.2）",
   "metric_ja": "同じエージェント作業（記録済みタスク8件・168ターン・172回のツール呼び出し、文脈は最大約56Kトークン）を最後までやり切るのにかかった時間。短いほど速い。ツールの実行時間は含まず、全構成で文脈65,536トークン・推論オン・投機デコードありで計測。",
   "workload": {
    "key": "default",
@@ -74,6 +74,18 @@
   ],
   "models": [
    {
+    "model": "Inkling 2 Mini",
+    "aa_index": 20.1,
+    "total_b": 26,
+    "active_b": 5.4,
+    "quants": [
+     "NVFP4"
+    ],
+    "released": "2026-11-20",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
     "model": "Qwen3.8 27B (Xhigh)",
     "aa_index": 20.1,
     "total_b": 27,
@@ -83,7 +95,26 @@
      "UD-Q4_K_M"
     ],
     "released": "2026-08-14",
-    "context_window_tokens": 262144
+    "context_window_tokens": 262144,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "aa_index": 24.7,
+    "total_b": 35,
+    "active_b": 3,
+    "quants": [
+     "UD-Q4_K_M"
+    ],
+    "released": "2026-12-04",
+    "context_window_tokens": null,
+    "does_not_fit_on": [
+     {
+      "systemKey": "geforce-rtx-5090",
+      "quant": "UD-Q4_K_M",
+      "weightsBytes": 35184587040
+     }
+    ]
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
@@ -95,92 +126,80 @@
      "UD-Q4_K_M"
     ],
     "released": "2026-04-16",
-    "context_window_tokens": 262144
+    "context_window_tokens": 262144,
+    "does_not_fit_on": []
    },
    {
     "model": "Ling 3.0 Flash",
     "aa_index": null,
     "total_b": 124,
     "active_b": 5.1,
-    "quants": [
-     "Q4_K_M"
-    ],
+    "quants": [],
     "released": "2026-08-04",
-    "context_window_tokens": 262144
+    "context_window_tokens": 262144,
+    "does_not_fit_on": []
    }
   ],
   "results": [
    {
-    "model": "Qwen3.8 27B (Xhigh)",
+    "model": "Inkling 2 Mini",
     "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
-    "quant": "Q4_K_M",
-    "completion_min": 37.6,
+    "quant": "NVFP4",
+    "completion_min": 31.2,
     "fits": true,
-    "output_tok_s": 23.1,
-    "prefill_tok_s": 212.2,
-    "ttft_median_ms": 2453,
+    "output_tok_s": 30.6,
+    "prefill_tok_s": 242.0,
+    "ttft_median_ms": 2016,
     "runtime": "llama-cpp/metal",
-    "note": "llama-cpp (metal) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 23.1 tok/s, prefill 212 tok/s, TTFT中央値 2453 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp-m5-pro"
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DSpark外部ドラフト; 生成 30.6 tok/s, prefill 242 tok/s, TTFT中央値 2016 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-m5-pro"
    },
    {
-    "model": "Qwen3.8 27B (Xhigh)",
-    "system_id": "amd-ryzen-ai-halo",
-    "quant": "Q4_K_M",
-    "completion_min": 34.5,
-    "fits": true,
-    "output_tok_s": 23.4,
-    "prefill_tok_s": 261.2,
-    "ttft_median_ms": 1996,
-    "runtime": "llama-cpp/rocm",
-    "note": "llama-cpp (rocm) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 23.4 tok/s, prefill 261 tok/s, TTFT中央値 1996 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp-strix-halo"
-   },
-   {
-    "model": "Qwen3.8 27B (Xhigh)",
+    "model": "Inkling 2 Mini",
     "system_id": "dgx-spark",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 17.3,
+    "quant": "NVFP4",
+    "completion_min": 8.3,
     "fits": true,
-    "output_tok_s": 43.3,
-    "prefill_tok_s": 601.3,
-    "ttft_median_ms": 1045,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.5.0-dev (build 1, commit f1ea206); 投機デコード=DFlash外部ドラフト; 生成 43.3 tok/s, prefill 601 tok/s, TTFT中央値 1045 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536; profile qwen38-27b-ud-q4-k-m-dflash-dgx-spark"
+    "output_tok_s": 79.1,
+    "prefill_tok_s": 1948.7,
+    "ttft_median_ms": 372,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.34.1rc1.dev353+g94e09ea83; 投機デコード=DSparkドラフト; 生成 79.1 tok/s, prefill 1949 tok/s, TTFT中央値 372 ms; 重み thinkingmachines/Inkling-2-Mini (20.2 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-dgx-spark"
    },
    {
-    "model": "Qwen3.8 27B (Xhigh)",
+    "model": "Inkling 2 Mini",
     "system_id": "nvidia-rtx-spark-laptop",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 18.7,
+    "quant": "NVFP4",
+    "completion_min": 13.3,
     "fits": true,
-    "output_tok_s": 40.6,
-    "prefill_tok_s": 537.5,
-    "ttft_median_ms": 1112,
+    "output_tok_s": 61.8,
+    "prefill_tok_s": 697.0,
+    "ttft_median_ms": 965,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.5.0-dev (build 11236, commit f1ea20621); 投機デコード=DFlash外部ドラフト; 生成 40.6 tok/s, prefill 538 tok/s, TTFT中央値 1112 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536; profile qwen38-27b-ud-q4-k-m-dflash-rtx-spark"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DSpark外部ドラフト; 生成 61.8 tok/s, prefill 697 tok/s, TTFT中央値 965 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-rtx-spark"
    },
    {
-    "model": "Qwen3.8 27B (Xhigh)",
+    "model": "Inkling 2 Mini",
     "system_id": "geforce-rtx-5090",
-    "quant": "Q4_K_M",
-    "completion_min": 4.9,
+    "quant": "NVFP4",
+    "completion_min": 3.1,
     "fits": true,
-    "output_tok_s": 151.3,
-    "prefill_tok_s": 2155.6,
-    "ttft_median_ms": 324,
+    "output_tok_s": 268.6,
+    "prefill_tok_s": 2842.1,
+    "ttft_median_ms": 277,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 151.3 tok/s, prefill 2156 tok/s, TTFT中央値 324 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DSpark外部ドラフト; 生成 268.6 tok/s, prefill 2842 tok/s, TTFT中央値 277 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-rtx5090"
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
     "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
     "quant": "UD-Q4_K_M",
-    "completion_min": 11.9,
+    "completion_min": 10.7,
     "fits": true,
-    "output_tok_s": 70.1,
-    "prefill_tok_s": 717.9,
-    "ttft_median_ms": 675,
+    "output_tok_s": 71.4,
+    "prefill_tok_s": 927.1,
+    "ttft_median_ms": 579,
     "runtime": "llama-cpp/metal",
-    "note": "llama-cpp (metal) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 70.1 tok/s, prefill 718 tok/s, TTFT中央値 675 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-m5-pro"
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 71.4 tok/s, prefill 927 tok/s, TTFT中央値 579 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-m5-pro"
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
@@ -198,101 +217,137 @@
     "model": "Qwen3.6 35B A3B (Reasoning)",
     "system_id": "dgx-spark",
     "quant": "NVFP4",
-    "completion_min": 7.3,
+    "completion_min": 7.2,
     "fits": true,
-    "output_tok_s": 118.9,
-    "prefill_tok_s": 1307.7,
-    "ttft_median_ms": 761,
+    "output_tok_s": 108.7,
+    "prefill_tok_s": 1305.7,
+    "ttft_median_ms": 779,
     "runtime": "vllm/cuda",
-    "note": "vllm (cuda) 0.28.0; 投機デコード=MTP自己ドラフト; 生成 118.9 tok/s, prefill 1308 tok/s, TTFT中央値 761 ms; 重み nvidia/Qwen3.6-35B-A3B-NVFP4 (23.5 GB); ctx 65536; profile qwen36-35b-a3b-nvfp4-mtp-dgx-spark"
+    "note": "vllm (cuda) 0.28.0; 投機デコード=MTP自己ドラフト; 生成 108.7 tok/s, prefill 1306 tok/s, TTFT中央値 779 ms; 重み nvidia/Qwen3.6-35B-A3B-NVFP4 (23.5 GB); ctx 65536; profile qwen36-35b-a3b-nvfp4-mtp-dgx-spark"
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
     "system_id": "nvidia-rtx-spark-laptop",
     "quant": "UD-Q4_K_M",
-    "completion_min": 7.6,
+    "completion_min": 6.5,
     "fits": true,
-    "output_tok_s": 92.5,
-    "prefill_tok_s": 1599.1,
-    "ttft_median_ms": 478,
+    "output_tok_s": 106.9,
+    "prefill_tok_s": 1860.0,
+    "ttft_median_ms": 450,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.5.0-dev (build 11236, commit f1ea20621); 投機デコード=MTP自己ドラフト; 生成 92.5 tok/s, prefill 1599 tok/s, TTFT中央値 478 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 106.9 tok/s, prefill 1860 tok/s, TTFT中央値 450 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
     "system_id": "geforce-rtx-5090",
     "quant": "UD-Q4_K_M",
-    "completion_min": 2.0,
+    "completion_min": 1.6,
     "fits": true,
-    "output_tok_s": 381.4,
-    "prefill_tok_s": 5101.0,
-    "ttft_median_ms": 165,
+    "output_tok_s": 431.8,
+    "prefill_tok_s": 7790.0,
+    "ttft_median_ms": 107,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 381.4 tok/s, prefill 5101 tok/s, TTFT中央値 165 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-rtx5090"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 431.8 tok/s, prefill 7790 tok/s, TTFT中央値 107 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-rtx5090"
    },
    {
-    "model": "Ling 3.0 Flash",
-    "system_id": "amd-ryzen-ai-halo",
-    "quant": "Q4_K_M",
-    "completion_min": 25.1,
-    "fits": true,
-    "output_tok_s": 34.9,
-    "prefill_tok_s": 313.3,
-    "ttft_median_ms": 1675,
-    "runtime": "llama-cpp/rocm",
-    "note": "llama-cpp (rocm) version: 0.4.1-dev (build 11114, commit 7dc9a32df); 投機デコード=DSpark外部ドラフト; 生成 34.9 tok/s, prefill 313 tok/s, TTFT中央値 1675 ms; 重み inclusionAI/Ling-3.0-flash-GGUF (77.0 GB); ctx 65536; profile ling3-flash-q4-k-m-dspark-strix-halo"
-   },
-   {
-    "model": "Ling 3.0 Flash",
-    "system_id": "dgx-spark",
-    "quant": "Q4_K_M",
-    "completion_min": 14.9,
-    "fits": true,
-    "output_tok_s": 64.8,
-    "prefill_tok_s": 466.7,
-    "ttft_median_ms": 1626,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.4.1-dev (build 11114, commit 7dc9a32d); 投機デコード=DSpark外部ドラフト; 生成 64.8 tok/s, prefill 467 tok/s, TTFT中央値 1626 ms; 重み inclusionAI/Ling-3.0-flash-GGUF (77.0 GB); ctx 65536; profile ling3-flash-q4-k-m-dspark-dgx-spark"
-   },
-   {
-    "model": "Ling 3.0 Flash",
-    "system_id": "nvidia-rtx-spark-laptop",
-    "quant": "Q4_K_M",
-    "completion_min": 15.3,
-    "fits": true,
-    "output_tok_s": 61.9,
-    "prefill_tok_s": 467.3,
-    "ttft_median_ms": 1481,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 0.6.0-dev (build 11583, commit 988015788); 投機デコード=DSpark外部ドラフト; 生成 61.9 tok/s, prefill 467 tok/s, TTFT中央値 1481 ms; 重み inclusionAI/Ling-3.0-flash-GGUF (77.0 GB); ctx 65536; profile ling3-flash-q4-k-m-dspark-dgx-spark"
-   },
-   {
-    "model": "Ling 3.0 Flash",
-    "system_id": "geforce-rtx-5090",
-    "quant": "Q4_K_M",
-    "completion_min": null,
-    "fits": false,
-    "output_tok_s": null,
-    "prefill_tok_s": null,
-    "ttft_median_ms": null,
-    "runtime": null,
-    "note": "Does not fit（重み 77.0 GB が NVIDIA GeForce RTX 5090 のメモリに収まらない）"
-   },
-   {
-    "model": "Ling 3.0 Flash",
+    "model": "Qwen3.8 27B (Xhigh)",
     "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
     "quant": "Q4_K_M",
-    "completion_min": null,
-    "fits": false,
-    "output_tok_s": null,
-    "prefill_tok_s": null,
-    "ttft_median_ms": null,
-    "runtime": null,
-    "note": "Does not fit（重み 77.0 GB が MacBook Pro (M5 Pro, 64 GB) のメモリに収まらない）"
+    "completion_min": 30.6,
+    "fits": true,
+    "output_tok_s": 28.4,
+    "prefill_tok_s": 260.1,
+    "ttft_median_ms": 2083,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 28.4 tok/s, prefill 260 tok/s, TTFT中央値 2083 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp-m5-pro"
+   },
+   {
+    "model": "Qwen3.8 27B (Xhigh)",
+    "system_id": "amd-ryzen-ai-halo",
+    "quant": "Q4_K_M",
+    "completion_min": 34.5,
+    "fits": true,
+    "output_tok_s": 23.4,
+    "prefill_tok_s": 261.2,
+    "ttft_median_ms": 1996,
+    "runtime": "llama-cpp/rocm",
+    "note": "llama-cpp (rocm) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 23.4 tok/s, prefill 261 tok/s, TTFT中央値 1996 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp-strix-halo"
+   },
+   {
+    "model": "Qwen3.8 27B (Xhigh)",
+    "system_id": "dgx-spark",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 14.7,
+    "fits": true,
+    "output_tok_s": 50.6,
+    "prefill_tok_s": 710.2,
+    "ttft_median_ms": 882,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DFlash外部ドラフト; 生成 50.6 tok/s, prefill 710 tok/s, TTFT中央値 882 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536; profile qwen38-27b-ud-q4-k-m-dflash-dgx-spark"
+   },
+   {
+    "model": "Qwen3.8 27B (Xhigh)",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 14.6,
+    "fits": true,
+    "output_tok_s": 56.1,
+    "prefill_tok_s": 594.6,
+    "ttft_median_ms": 1064,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DFlash外部ドラフト; 生成 56.1 tok/s, prefill 595 tok/s, TTFT中央値 1064 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536; profile qwen38-27b-ud-q4-k-m-dflash-rtx-spark"
+   },
+   {
+    "model": "Qwen3.8 27B (Xhigh)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "Q4_K_M",
+    "completion_min": 4.4,
+    "fits": true,
+    "output_tok_s": 158.3,
+    "prefill_tok_s": 2804.5,
+    "ttft_median_ms": 245,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 158.3 tok/s, prefill 2805 tok/s, TTFT中央値 245 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp"
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "system_id": "dgx-spark",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 9.2,
+    "fits": true,
+    "output_tok_s": 73.0,
+    "prefill_tok_s": 1453.8,
+    "ttft_median_ms": 412,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 73.0 tok/s, prefill 1454 tok/s, TTFT中央値 412 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-dgx-spark"
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 8.4,
+    "fits": true,
+    "output_tok_s": 82.3,
+    "prefill_tok_s": 1477.2,
+    "ttft_median_ms": 541,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 82.3 tok/s, prefill 1477 tok/s, TTFT中央値 541 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 2.4,
+    "fits": true,
+    "output_tok_s": 274.4,
+    "prefill_tok_s": 6181.9,
+    "ttft_median_ms": 124,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 274.4 tok/s, prefill 6182 tok/s, TTFT中央値 124 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-rtx5090; 注意: AAは同じモデルの「載らない」一覧にもRTX 5090（UD-Q4_K_M 35.2GB）を挙げており表記が食い違う（N-gram表をメインメモリに置く構成かは未確認）"
    }
   ],
   "serving_configs_url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
-  "serving_configs_summary_ja": "各結果の起動コマンドを公開。llama.cpp（b11026〜b11583, Metal/ROCm/Vulkan/CUDA）を主に使い、DGX SparkのQwen3.6 35B A3BのみvLLM＋NVFP4（nvidia/Qwen3.6-35B-A3B-NVFP4, kv-cache fp8, flashinfer）。全構成で投機デコードを使用: Qwen3.6はMTP自己ドラフト、Qwen3.8 27BはMTP（M5 Pro/Halo/5090）またはDFlash外部ドラフト（DGX Spark/RTX Spark, Qwen3.8-27B-DFlash2-Q4_K_M）、Ling 3.0 FlashはDSpark外部ドラフト（Ling-3.0-flash-DSpark-bf16）。共通: --ctx-size 65536 --parallel 1 --gpu-layers all --jinja --flash-attn on。",
+  "serving_configs_summary_ja": "各結果の起動コマンドを公開。llama.cpp（主に1.1.0-dev、b12887〜b12973）を使い、DGX SparkのInkling 2 MiniのみvLLM＋公式NVFP4。投機デコード: Qwen4 35B A3BはMTP自己ドラフト＋--lazy-mode on、Qwen3.6はMTP自己ドラフト、Qwen3.8 27BはMTP（M5 Pro/Halo/5090）またはDFlash外部ドラフト（DGX Spark/RTX Spark）、Inkling 2 MiniはDSparkドラフト。共通: --ctx-size 65536 --parallel 1。",
   "sources": [
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
