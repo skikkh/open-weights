@@ -863,6 +863,62 @@
   "rank": 11
  },
  {
+  "id": "magenta-realtime-3",
+  "access": "open-weight",
+  "name": "Magenta RealTime 3",
+  "org": "Google DeepMind（Magenta）",
+  "country": "US",
+  "release": "2026-12-08",
+  "params_b": 2.3,
+  "arch": "SpectroStream（48kHz stereo、25Hz RVQ）＋MusicCoCa（文章・音声のスタイル埋め込み）＋2.3Bのストリーミング型エンコーダ・デコーダTransformer（入力音声を読むエンコーダ10層、時間方向デコーダ10層、深さ方向デコーダ6層）",
+  "tasks": [
+   "instrumental",
+   "a2m"
+  ],
+  "spec": {
+   "max_duration_s": null,
+   "sample_rate": "48kHz stereo",
+   "other": "入力音声（楽器・歌・DAWの出力）を聞きながら、320ms先を予測して伴奏を同時に生成し続ける全二重の音声→音声モデル。曲調（文章・音声例）と担当パート（ベース・ドラム・その他の組み合わせ）を操作できる。過去40秒の入力と20秒の自分の出力を参照。主にインスト（声は非言語的なもののみ）。MIDI制御の前作MRT2とは用途が異なる。"
+  },
+  "features": {
+   "日本語歌詞": false,
+   "ボーカル生成": false,
+   "インスト生成": true,
+   "参照音源から生成": true,
+   "リアルタイム生成": true,
+   "ライブ音声への伴奏": true,
+   "商用利用（条件付き含む）": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "VRAM要件は非公表。公式のmacOSアプリ（Apple Silicon）はM2 Max／M3 Pro以上が必要。",
+  "speed_note": "40msのフレーム単位でリアルタイムに動作（公式）。",
+  "price_note": null,
+  "bench": [],
+  "quality_note": "公式は「公開時点で、ライブ音声に低遅延で伴奏できる最初期のオープンモデル」とする。定量評価は今後の技術報告で公開予定。",
+  "ja_note": "歌詞・歌唱は非対応。曲調の指定は文章（MusicCoCa）か音声例。",
+  "license": "Apache-2.0（コード）/ CC-BY 4.0（重み）",
+  "commercial": "yes",
+  "license_note": "CC-BY 4.0のためクレジット表示すれば商用可。Googleは出力に権利を主張しないが、第三者の権利（著作権等）を侵害する生成は禁止。学習データはMRT2と同じストック音楽約7.1万時間（主にインスト）。",
+  "hf": "https://huggingface.co/google/magenta-realtime-3",
+  "tools": [
+   "macOSアプリ（Apple Silicon）",
+   "Pythonライブラリ（magenta-realtime）",
+   "MLX"
+  ],
+  "summary_ja": "演奏や歌を聞きながら、それに合わせた伴奏を即興で鳴らし続けるGoogleのリアルタイム音楽モデル（重み公開）。ベースやドラムなど担当パートと曲調を指定できる。",
+  "best_for_ja": "ライブ演奏・ジャムセッションの伴奏、DAWの出力に音を重ねる用途（Apple Silicon Mac）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/google/magenta-realtime-3",
+   "https://magenta.withgoogle.com/magenta-realtime-3",
+   "https://magenta.withgoogle.com/mrt3",
+   "https://github.com/magenta/magenta-realtime"
+  ],
+  "confidence": "high",
+  "rank": 11
+ },
+ {
   "id": "moss-soundeffect-v2",
   "access": "open-weight",
   "name": "MOSS-SoundEffect v2.0",
@@ -1271,8 +1327,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1107,
-    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得",
+    "value": 1106,
+    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
@@ -1322,7 +1378,7 @@
   "rank": 16,
   "hl": {
    "label": "AA Arena",
-   "value": 1107
+   "value": 1106
   },
   "series": "Mureka flagship",
   "availability_tier": "general"
@@ -1359,8 +1415,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1056,
-    "note": "5位（Lyria 3 Pro=1051）。2026-10-25取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1055,
+    "note": "5位（Lyria 3 Pro=1051）。2026-10-25取得。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
@@ -1402,7 +1458,7 @@
   "rank": 17,
   "hl": {
    "label": "AA Arena",
-   "value": 1056
+   "value": 1055
   },
   "series": "Google Lyria flagship",
   "availability_tier": "general"
@@ -1448,8 +1504,8 @@
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 997,
-    "note": "8〜15位帯。2026-10-20取得。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 996,
+    "note": "8〜15位帯。2026-10-20取得。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],

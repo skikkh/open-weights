@@ -1,5 +1,366 @@
 [
  {
+  "id": "nanbeige-4-3-3b",
+  "name": "Nanbeige4.3-3B",
+  "short": "Nanbeige4.3 3B",
+  "family": "Nanbeige4.3",
+  "org": "Nanbeige LLM Lab（BOSS直聘 / Kanzhun）",
+  "country": "CN",
+  "release": "2026-12-08",
+  "arch": "Dense（ループ型Transformer：22層を2回繰り返す）",
+  "total_b": 4.17,
+  "active_b": null,
+  "native_precision": "BF16",
+  "weights_gb": 8.3,
+  "q4_gb": 2.79,
+  "context_k": 524,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+  "summary_ja": "Nanbeige4.3-33Bから蒸留した、埋め込みを除いて3Bの小型エージェント向けモデル。開発元の比較では、4B以下の他モデルを41項目すべてで上回り、9〜15B級（Qwen3.5-9B、MiniCPM5-15B-A2.5B）より平均で高い。思考オフの高速モードもある。",
+  "strengths": [
+   "agent",
+   "coding",
+   "tool-use",
+   "efficiency",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": 89.4,
+   "hle": null,
+   "aime": 95.08,
+   "lcb": 80.15,
+   "mmlu_pro": null,
+   "terminal_bench2": 68.57,
+   "tau2": null,
+   "browsecomp": 48.83
+  },
+  "bench_note": "公式モデルカード（自己申告、思考モード・preserve_thinking=true）。terminal_bench2欄はTerminal-Bench 2.1（Terminal-Bench 4.1は12.15）、AIMEはAIME 2026、LCBはLiveCodeBench v6、BrowseCompはClaude Codeハーネス。SWE-bench Pro 67.85、DeepSWE 21.24、GDPval 71.37、AA-LCR 79.12。aa_indexは12/10取得のAA一覧（v5.0.2）の値。",
+  "aa_index": 14.9,
+  "japanese_note": "公式の対応言語は英語と中国語で、日本語の評価は公開されていない。",
+  "deploy_note_ja": "BF16で約8.3GB。公式GGUFはQ4_K_M約2.8GB・Q6_K約3.7GB・Q8_0約4.4GBで、8GB級のGPUや8〜16GBのMacでも動く目安。公式のOllama版（nanbeige/Nanbeige4.3-3B）、INT4・INT8・FP8版、投機デコード用のDFlash2ドラフトも同時公開。Transformersではtrust_remote_codeが必要。",
+  "engines": [
+   "Transformers",
+   "SGLang",
+   "vLLM",
+   "llama.cpp"
+  ],
+  "supersedes": [],
+  "notes": "HFリポジトリ作成は2026-12-08。総パラメータはHFのsafetensors集計（4.17B、埋め込み込み）。土台はNanbeige4.2-3B（未掲載）で、33B版とは役割（サイズ）の違う別行として扱う。",
+  "sources": [
+   "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+   "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-10",
+  "local_runtimes": [
+   "llama.cpp",
+   "Ollama",
+   "LM Studio"
+  ]
+ },
+ {
+  "id": "nex-n3-266b-base",
+  "name": "Nex N3-266B-Base",
+  "short": "Nex N3 266B Base",
+  "family": "Nex-N3",
+  "org": "Nex-AGI（上海創智学院 / Shanghai Innovation Institute）",
+  "country": "CN",
+  "release": "2026-12-06",
+  "arch": "MoE（DeepSeek-V4-Flash系の疎な注意、専門家256中6＋共有1）",
+  "total_b": 265.4,
+  "active_b": 13.8,
+  "native_precision": "BF16",
+  "weights_gb": 531.6,
+  "q4_unverified": true,
+  "context_k": 1049,
+  "modality": [
+   "text"
+  ],
+  "mode": "base",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。事前学習データの一部（500B超トークン）と簡易SFTデータも公開。",
+  "hf": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+  "summary_ja": "上海創智学院のNexチームがゼロから15.8Tトークンで事前学習した、総265.4B（稼働13.8B）のMoEのベースモデル。指示調整前で、追加学習・研究の出発点向け。開発元の比較では、同じ稼働12〜15B級のベースモデルの中で総合1位。",
+  "strengths": [
+   "efficiency",
+   "long-context",
+   "reasoning"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（自己申告、数値の多くは画像）。lm-evaluation-harnessで稼働12〜15B級のベース4モデルを同条件で再評価し平均80.63で1位、同一の簡易SFT（約10B、RLなし）後の比較で平均76.30。指示調整済みモデルの値と直接比べない。AA指数は未掲載。",
+  "aa_index": null,
+  "japanese_note": "カードの言語は英語・中国語。日本語の評価は見当たらない。",
+  "deploy_note_ja": "BF16で約532GB（HF実ファイル合計）。GPUサーバー向け。新しいアーキテクチャ（nex_n3）のため、推論には対応版のSGLang／vLLMかtrust_remote_codeのTransformersが必要。ベースモデルなのでチャット用途には指示調整が必要。量子化版は未確認。",
+  "engines": [
+   "Transformers"
+  ],
+  "supersedes": [],
+  "notes": "HFリポジトリ作成は2026-12-06。学習率減衰前のチェックポイントNex-N3-266B-Phase3（15.4Tトークン、継続事前学習向け）も同時公開したが、同じモデルの途中版なので別行にしない。既存のNex-N2.6（GLM-5.3-Flash起点のエージェント特化）とは役割が違う。",
+  "sources": [
+   "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+   "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+   "https://github.com/sii-nex/Nex-N3-266B-Base"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-10"
+ },
+ {
+  "id": "ling-3-2-flash",
+  "name": "Ling-3.2-flash",
+  "short": "Ling 3.2 Flash",
+  "family": "Ling 3.x",
+  "org": "Ant Group（inclusionAI / 百灵）",
+  "country": "CN",
+  "release": "2026-12-07",
+  "arch": "MoE（Kimi Delta Attention線形注意とGated MLAの7:1ハイブリッド、専門家512中8＋共有1）",
+  "total_b": 560,
+  "active_b": 25,
+  "native_precision": "FP8（BF16・FP32の一部テンソルを含む）",
+  "weights_gb": 574.7,
+  "context_k": 1048.576,
+  "modality": [
+   "text",
+   "image",
+   "video"
+  ],
+  "mode": "hybrid",
+  "license": "MIT",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+  "summary_ja": "Ant GroupのLing 3系の新版で、画像・動画も入力できるネイティブのマルチモーダルMoE（総560B、稼働25B）。開発元の比較では、既存コードでの多段の開発作業（DeepSWE）が前版の59.7%から72.1%に伸び、長い業務文書の扱いや文書のOCRも強化した。",
+  "strengths": [
+   "agent",
+   "coding",
+   "vision",
+   "tool-use",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（自己申告）: DeepSWE 72.1%（Ling-3.1-flash-1019は59.7%）、Terminal-Bench-Science 0.1 19.1%（同4.3%）、GDP.pdf全条件達成率24.8%（同12.6%）、OmniDocBench 1.5 92.1、AA-Briefcase v1.1 Elo 1,534。カードはAA Intelligence Index v5.0.2を30→33と丸め値で記載。aa_indexは12/10取得のAA一覧（v5.0.2）の値32.7（AAは12/7に重み非公開扱いで掲載、12/10は重み公開扱い）。",
+  "aa_index": 32.7,
+  "japanese_note": "モデルカードに対応言語・日本語の評価の記載なし。Nejumiは未掲載。",
+  "deploy_note_ja": "公式配布はFP8で約575GB。公式の推奨はH200級8枚（1M文脈はYaRN拡張、config上のネイティブは262,144トークン）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。コミュニティのGGUF（Xylolabs）は llama.cpp 本体のb13072で動くと記載（テキストのみ）で、IQ1_S 約135GB・IQ2_M 約203GB・IQ3_M 約264GB・Q4_K_M 約346GB。MLX 6bit級（inferencerlabs、約463GB）、NVFP4（約331GB）、EXL3 3.4bpw（約243GB）もある。旧版の量子化ファイル・実測速度は流用していない。",
+  "engines": [
+   "SGLang",
+   "vLLM",
+   "llama.cpp",
+   "MLX"
+  ],
+  "supersedes": [
+   "Ling-3.1-flash-1019",
+   "Ling-3.1-flash",
+   "Ling-3.0-flash",
+   "Ling-2.6-1T",
+   "Ring-2.6-1T",
+   "Ling-2.6-flash"
+  ],
+  "notes": "HFリポジトリ作成・重み公開は2026-12-07（MIT）。API提供は11/6発表・ZenMux経由の掲載は11/5との報道（IT之家）があり、Antの一次資料（発表文・料金表）は未取得のため、releaseは重みの公開日にした。HF集計の総パラメータは約572.6B（MTP層を含む）で、560B/25Bはカード公称値。",
+  "sources": [
+   "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+   "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash",
+   "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://ithome.com/1/023/043.htm"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-10",
+  "local_q": {
+   "summary_ja": "最小の量子化版（IQ1_S、約1.9bit・135GB）なら192GB機に載りますが品質低下が大きめです。2bit台後半（IQ2_M、203GB）は256GB機、4bit級（Q4_K_M、346GB）は512GB機が目安です。",
+   "quants": [
+    {
+     "name": "IQ1_S",
+     "bits": 1.91,
+     "size_gb": 134.88,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "IQ1_M",
+     "bits": 2.09,
+     "size_gb": 147.54,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "IQ2_M",
+     "bits": 2.88,
+     "size_gb": 203.21,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "IQ3_M",
+     "bits": 3.75,
+     "size_gb": 264.06,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "Q4_K_M",
+     "bits": 4.91,
+     "size_gb": 345.84,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "Q6_K",
+     "bits": 6.76,
+     "size_gb": 476.61,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    }
+   ],
+   "reports": [],
+   "note_ja": "bitsは配布元カードの1重みあたりビット数。GGUFはテキスト部分のみ（画像入力用のmmprojは含まない）。ローカル実行の速度報告は未確認。"
+  }
+ },
+ {
+  "id": "plamo-3-8b-fin-omni-exp1",
+  "name": "PLaMo 3 8B Fin Omni exp1（plamo-3-8b-fin-omni-exp1）",
+  "short": "PLaMo 3 Fin Omni 8B",
+  "family": "PLaMo",
+  "org": "Preferred Networks（PFN）",
+  "country": "JP",
+  "release": "2026-12-09",
+  "arch": "Dense（言語モデル＋画像エンコーダー＋音声エンコーダー）",
+  "total_b": 9.34,
+  "active_b": null,
+  "native_precision": "BF16",
+  "weights_gb": 18.7,
+  "q4_unverified": true,
+  "context_k": 262,
+  "modality": [
+   "text",
+   "image",
+   "audio"
+  ],
+  "mode": "hybrid",
+  "from_scratch": true,
+  "base_model": "PLaMo-3-8B-Fin-Instruct（PLaMo 3.0 Fin）",
+  "license": "PLaMo Community License",
+  "commercial": "conditional",
+  "license_note": "PLaMoコミュニティライセンス。直近事業年度の収入または売上が10億円以下の企業・個人は商用・非商用とも無償（商用は事前登録）。それを超える企業の商用利用はPFNの別途ライセンスが必要。再配布時は「Built with PLaMo」の表示と、派生モデル名に「PLaMo」を含める条件がある。 画像エンコーダー（SigLIP系）と音声エンコーダー（Qwen3-ASR-1.7B由来）はそれぞれMIT／Apache-2.0も適用。",
+  "hf": "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1",
+  "summary_ja": "PFNの金融特化モデルPLaMo-3-8B-Fin-Instruct（PLaMo 3.0 Fin）に画像と音声の入力を足した実験版（exp1）。決算資料の表の読み取りや、録音の書き起こし・要約を日本語で行う。",
+  "strengths": [
+   "japanese",
+   "vision",
+   "efficiency"
+  ],
+  "jp_bench": {
+   "nejumi": null,
+   "swallow_avg": null,
+   "jmmlu": null,
+   "ja_mtbench": null,
+   "other": null
+  },
+  "jp_bench_note": "公式の評価値はカードに記載なし。",
+  "bench": {
+   "gpqa": null,
+   "mmlu_pro": null,
+   "aime": null,
+   "lcb": null,
+   "swe_verified": null
+  },
+  "japanese_note": "対応言語は日本語のみ（カード記載）。金融用途向けで汎用アシスタントではないと明記。",
+  "deploy_note_ja": "BF16で約18.7GB。transformers 5.0以上とtrust_remote_codeが必要。量子化版は未確認。",
+  "engines": [
+   "Transformers"
+  ],
+  "supersedes": [],
+  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースは12/10時点で未確認（HFカードのみ）。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
+  "sources": [
+   "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-10"
+ },
+ {
+  "id": "plamo-3-0-8b-fin-omni-exp1",
+  "name": "PLaMo 3 0.8B Fin Omni exp1（plamo-3-0.8b-fin-omni-exp1）",
+  "short": "PLaMo 3 Fin Omni 0.8B",
+  "family": "PLaMo",
+  "org": "Preferred Networks（PFN）",
+  "country": "JP",
+  "release": "2026-12-09",
+  "arch": "Dense（言語モデル＋画像エンコーダー＋音声エンコーダー）",
+  "total_b": 1.18,
+  "active_b": null,
+  "native_precision": "BF16",
+  "weights_gb": 2.4,
+  "q4_unverified": true,
+  "context_k": 262,
+  "modality": [
+   "text",
+   "image",
+   "audio"
+  ],
+  "mode": "hybrid",
+  "from_scratch": true,
+  "base_model": "PLaMo-3-0.8B-Fin-Instruct",
+  "license": "PLaMo Community License",
+  "commercial": "conditional",
+  "license_note": "PLaMoコミュニティライセンス。直近事業年度の収入または売上が10億円以下の企業・個人は商用・非商用とも無償（商用は事前登録）。それを超える企業の商用利用はPFNの別途ライセンスが必要。再配布時は「Built with PLaMo」の表示と、派生モデル名に「PLaMo」を含める条件がある。 画像エンコーダー（SigLIP系）と音声エンコーダー（Qwen3-ASR-1.7B由来）はそれぞれMIT／Apache-2.0も適用。",
+  "hf": "https://huggingface.co/pfnet/plamo-3-0.8b-fin-omni-exp1",
+  "summary_ja": "PFNの金融特化モデルPLaMo-3-0.8B-Fin-Instructに画像と音声の入力を足した実験版（exp1）。決算資料の表の読み取りや、録音の書き起こし・要約を日本語で行う。土台の0.8B金融版の重みは単独では公開されていない。",
+  "strengths": [
+   "japanese",
+   "vision",
+   "efficiency"
+  ],
+  "jp_bench": {
+   "nejumi": null,
+   "swallow_avg": null,
+   "jmmlu": null,
+   "ja_mtbench": null,
+   "other": null
+  },
+  "jp_bench_note": "公式の評価値はカードに記載なし。",
+  "bench": {
+   "gpqa": null,
+   "mmlu_pro": null,
+   "aime": null,
+   "lcb": null,
+   "swe_verified": null
+  },
+  "japanese_note": "対応言語は日本語のみ（カード記載）。金融用途向けで汎用アシスタントではないと明記。",
+  "deploy_note_ja": "BF16で約2.4GB。transformers 5.0以上とtrust_remote_codeが必要。量子化版は未確認。",
+  "engines": [
+   "Transformers"
+  ],
+  "supersedes": [],
+  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースは12/10時点で未確認（HFカードのみ）。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
+  "sources": [
+   "https://huggingface.co/pfnet/plamo-3-0.8b-fin-omni-exp1"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-10"
+ },
+ {
   "id": "qwen4-35b-a3b",
   "name": "Qwen4-35B-A3B",
   "short": "Qwen4 35B-A3B",
@@ -74,10 +435,15 @@
    "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
    "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations"
+   "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
   ],
   "confidence": "high",
-  "verified_at": "2026-12-07"
+  "verified_at": "2026-12-07",
+  "jp_bench": {
+   "nejumi": 0.8029
+  },
+  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-08実行、reasoning-high）。TOTAL_SCORE 0.8029（GLP平均0.767、ALT平均0.883）。"
  },
  {
   "id": "medgemma-2-26b-a4b",
@@ -92,7 +458,6 @@
   "active_b": 3.8,
   "native_precision": "BF16",
   "weights_gb": 51.6,
-  "q4_unverified": true,
   "context_k": 128,
   "modality": [
    "text",
@@ -125,7 +490,7 @@
   "bench_note": "公式カードは医療系評価（MedAgentBench、AgentEHR、MedCalc-Bench-Verified等）中心で標準項目の値はなし。公式ブログはGemma 4比でMedAgentBench +6%、AgentEHR F1 +31%、MedCalc-Bench-Verified +10%と説明。AA指数は未掲載。",
   "aa_index": null,
   "japanese_note": "対応言語の記載なし。日本語の医療評価は見当たらない。",
-  "deploy_note_ja": "BF16で約52GB、公式ブログは16bitでの推論メモリ約58GBと説明。院内サーバー・プライベートクラウド向けの位置づけ。公式の4bit版は未確認。",
+  "deploy_note_ja": "BF16で約52GB、公式ブログは16bitでの推論メモリ約58GBと説明。院内サーバー・プライベートクラウド向けの位置づけ。公式の4bit版はないが、コミュニティGGUFがあり、Q4_K_M（mradermacher）約16.8GB、UD-Q4_K_XL（unsloth）約17.0GB（画像入力用mmprojは別に約1.2GB）。llama.cppで24GB級GPUや32GB以上のMacが目安（実行速度の報告は未確認）。",
   "engines": [
    "Transformers",
    "vLLM"
@@ -136,10 +501,16 @@
    "https://huggingface.co/google/medgemma-2-26B-A4B-it",
    "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
    "https://blog.google/innovation-and-ai/technology/health/medgemma-2",
-   "https://developers.google.com/health-ai-developer-foundations/terms"
+   "https://developers.google.com/health-ai-developer-foundations/terms",
+   "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "https://huggingface.co/mradermacher/medgemma-2-26B-A4B-it-GGUF"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-07"
+  "verified_at": "2026-12-10",
+  "q4_gb": 16.8,
+  "local_runtimes": [
+   "llama.cpp"
+  ]
  },
  {
   "id": "medgemma-2-e4b",
@@ -154,7 +525,6 @@
   "active_b": null,
   "native_precision": "BF16",
   "weights_gb": 16.0,
-  "q4_unverified": true,
   "context_k": 128,
   "modality": [
    "text",
@@ -188,7 +558,7 @@
   "bench_note": "公式カードは医療系評価中心で標準項目の値はなし。公式ブログはGemma 4 E4B比でMedAgentBench +9%、AgentEHR F1 2.5倍超、MedCalc-Bench-Verified +56%と説明。AA指数は未掲載。",
   "aa_index": null,
   "japanese_note": "対応言語の記載なし。日本語の医療評価は見当たらない。",
-  "deploy_note_ja": "BF16で約16GB（公式ブログは16bitで推論メモリ約18GB、4/8bit混合で約4〜5GB）。16GB級のMacや8GB以上のGPUが目安。公式の量子化版の実ファイルは未確認。",
+  "deploy_note_ja": "BF16で約16GB（公式ブログは16bitで推論メモリ約18GB、4/8bit混合で約4〜5GB）。16GB級のMacや8GB以上のGPUが目安。公式の量子化版はないが、コミュニティGGUFがあり、Q4_K_M（mradermacher）約5.3GB、UD-Q4_K_XL（unsloth）約5.1GB（mmprojは別に約0.6〜1GB）。",
   "engines": [
    "Transformers",
    "vLLM"
@@ -198,10 +568,16 @@
   "sources": [
    "https://huggingface.co/google/medgemma-2-E4B-it",
    "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
-   "https://developers.google.com/health-ai-developer-foundations/terms"
+   "https://developers.google.com/health-ai-developer-foundations/terms",
+   "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF",
+   "https://huggingface.co/mradermacher/medgemma-2-E4B-it-GGUF"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-07"
+  "verified_at": "2026-12-10",
+  "q4_gb": 5.33,
+  "local_runtimes": [
+   "llama.cpp"
+  ]
  },
  {
   "id": "infix-v1-base",
@@ -414,8 +790,8 @@
    "tau2": null,
    "browsecomp": 92.1
   },
-  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。",
-  "aa_index": 46.5,
+  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。 12/10取得のAA一覧（v5.0.2）で46.5→46.6に更新。",
+  "aa_index": 46.6,
   "japanese_note": "日本語の評価は未確認。",
   "deploy_note_ja": "公式MXFP4重み96ファイルの合計は約1,561.3GB。8×B300級の大容量GPUサーバーが目安で、一般的なPCやGPU1枚には載らない。旧K3のGGUF・剪定版・実測速度は新版へ流用しない。",
   "engines": [
@@ -1270,8 +1646,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "Z.ai公式ベンチ画像（自己申告）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code）。他にDeepSWE v1.1 63.4、Agents' Last Exam 26.3、AutomationBench 48.8、HLE w/ tools 55.3、GDPval-AA v2 1773。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では41.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 27.8,
+  "bench_note": "Z.ai公式ベンチ画像（自己申告）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code）。他にDeepSWE v1.1 63.4、Agents' Last Exam 26.3、AutomationBench 48.8、HLE w/ tools 55.3、GDPval-AA v2 1773。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では41.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/10取得のAA一覧（v5.0.2）で27.8→27.7に更新。AAの行名は「GLM-5.3-Flash (Max)」。",
+  "aa_index": 27.7,
   "japanese_note": null,
   "deploy_note_ja": "FP8で約328GB。4×H200か8×H100で1ノード、BF16（約642GB）なら8×H200。unslothのGGUFはUD-Q4_K_XL 約200GBで256GB級Mac、UD-Q2_K_XL 約109GBで128GB級機（DGX Spark/Mac）。KTransformers公式チュートリアルとMLX 4bit版もあり、個人でも載せやすい大型の代表格。",
   "engines": [
@@ -1519,62 +1895,6 @@
    "reports": [],
    "note_ja": "n-gram(PLE)埋め込み層はSSD＋mmapへ逃がせる（Unsloth）ため、実メモリ要求はファイルサイズより小さくできる"
   }
- },
- {
-  "id": "ling-3-1-flash-1019",
-  "name": "Ling-3.1-flash-1019",
-  "family": "Ling 3.x",
-  "org": "Ant Group（inclusionAI / 百灵）",
-  "country": "CN",
-  "release": "2026-10-27",
-  "arch": "MoE（Kimi Delta Attention線形注意とGated MLAの7:1ハイブリッド）",
-  "total_b": 560,
-  "active_b": 25,
-  "native_precision": "FP8（BF16・FP32の一部テンソルを含む）",
-  "weights_gb": 573.781,
-  "context_k": 1048.576,
-  "modality": [
-   "text"
-  ],
-  "mode": "hybrid",
-  "license": "MIT",
-  "commercial": "yes",
-  "license_note": null,
-  "hf": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
-  "summary_ja": "Ling-3.1-flashを追加学習した新版。推論・ツール利用・科学系タスクを改善し、10月27日に重みを公開した。",
-  "strengths": [
-   "agent",
-   "coding",
-   "tool-use",
-   "long-context"
-  ],
-  "bench": {},
-  "bench_note": "AA Intelligence Index v4.3.2は公式モデルカード・AA公開ページで44（丸め値）。旧版の41.1と区別。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では44）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 29.6,
-  "japanese_note": "多言語の日本語性能について、この新版固有の独立評価は未確認。",
-  "deploy_note_ja": "公式配布は約574GB。SGLang・vLLM向け手順あり。ネイティブ文脈はconfig上262,144トークン、最大約1Mは拡張設定を使用。旧版の量子化ファイル・実測速度はこの版には流用していない。",
-  "engines": [
-   "SGLang",
-   "vLLM",
-   "llama.cpp"
-  ],
-  "supersedes": [
-   "Ling-3.1-flash",
-   "Ling-3.0-flash",
-   "Ling-2.6-1T",
-   "Ring-2.6-1T",
-   "Ling-2.6-flash"
-  ],
-  "notes": "09-30に2週間の無料試用として発表（試用中は256Kに制限）、HFリポジトリは10-13作成、コミュニティGGUFは10-15に登場したため、公開日は2026-10とした。configのmax_positionは262,144で、1Mはカード公称値。Ling 3.xは思考オン/オフ一体型で、旧推論特化系列Ringの役割も統合した（Ling-3.0-flashのカードがRing-2.6-1Tを「前の1T級フラッグシップ」と表現）。",
-  "sources": [
-   "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
-   "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/commits/main",
-   "https://artificialanalysis.ai/models/ling-3-1-flash-1019"
-  ],
-  "confidence": "medium",
-  "short": "Ling 3.1 Flash 1019",
-  "verified_at": "2026-10-28",
-  "q4_unverified": true
  },
  {
   "id": "mimo-v2-6-flash",
@@ -5063,7 +5383,7 @@
    "swe_verified": null
   },
   "japanese_note": "翻訳専用。チャットや汎用の質問応答向けではない。PLaMo 3 NICTの事前学習モデルに数百億トークンの翻訳データを追加学習した翻訳専用モデル。53言語間の翻訳、文脈・用語集の指定、日本語出力の常体／敬体の切り替えに対応。学習時の入出力合計は最大32,768トークンで、長文は分割を推奨。公式のFP8・W4A16・W4AFP8・NVFP4・GGUF・MLX版あり。",
-  "deploy_note_ja": "BF16で約17.1GB。公式GGUF Q4_K_Mは約5.28GB。vLLM・Transformers・llama.cpp・MLXの手順が公式カードにある。",
+  "deploy_note_ja": "BF16で約17.1GB。公式GGUF Q4_K_Mは約5.28GB。vLLM・Transformers・llama.cpp・MLXの手順が公式カードにある。 12/8からPFNがこの8B版をAPIでも提供（100万トークンあたり入力66円・出力275円、税込。2027-01-31までは1分約8万文字・1日約200万文字まで無償。入出力データは学習に使わないと公式説明）。",
   "engines": [
    "Transformers",
    "vLLM",
@@ -5075,9 +5395,11 @@
   "sources": [
    "https://huggingface.co/pfnet/plamo-3-translate-8b",
    "https://www.preferred.jp/ja/news/pr20261105",
-   "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+   "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
+   "https://www.preferred.jp/ja/news/pr20261208"
   ],
-  "confidence": "high"
+  "confidence": "high",
+  "verified_at": "2026-12-10"
  },
  {
   "id": "plamo-3-translate-2b",
@@ -9019,8 +9341,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。",
-  "aa_index": 30.6,
+  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。 12/10取得のAA一覧（v5.0.2）で30.6→30.7に更新。",
+  "aa_index": 30.7,
   "japanese_note": "モデルカードは「英語＋一般的な多言語能力」とのみ記載。日本語の個別の評価・対応明記はない。",
   "deploy_note_ja": "公式NVFP4版は実ファイル約393.5GBで、合計500GB以上のVRAMを持つGPUクラスタが必要（公式カード）。MXFP8版は約622.8GBで800GB以上。BF16版の配布はない。SGLang・vLLM・TokenSpeed・Unsloth・Transformersに対応。文脈長はカード記載の最大1Mトークン。",
   "engines": [

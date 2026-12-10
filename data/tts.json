@@ -1,12 +1,12 @@
 [
  {
-  "id": "irodori-tts-v4-1-small",
-  "name": "Irodori-TTS-v4.1-Small",
+  "id": "irodori-tts-v5-small",
+  "name": "Irodori-TTS-v5-Small",
   "org": "Aratako（個人開発者）",
   "country": "JP",
-  "release": "2026-08-11",
-  "params_m": 766,
-  "arch": "Flow Matching（Rectified Flow DiT。Echo-TTS系設計、Semantic-DACVAE-Japanese 32次元の連続潜在を生成、48kHz出力、テキスト/キャプションエンコーダはmodernbert-ja-310m）",
+  "release": "2026-12-07",
+  "params_m": 1187,
+  "arch": "Flow Matching（Rectified Flow DiT。Semantic-DACVAE-Japanese 32次元の連続潜在を生成、48kHz出力。テキスト用とキャプション用に別々のModernBERT（modernbert-ja-310m系）、参照音声・続きの音声用のエンコーダ、タグ対応の長さ予測器）。params_mはsafetensorsの集計",
   "ja_support": "native",
   "voice_cloning": "zero-shot",
   "features": {
@@ -18,34 +18,41 @@
   },
   "ja_metrics": [
    {
-    "metric": "Kana-CER（Joyo Kanji Yomi・対象漢字）",
-    "value": 7.29,
-    "note": "%、FP32・40ステップ・参照音声/キャプションなし・5シードの平均（±0.13）。作者の自己評価",
-    "source": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small"
+    "metric": "常用漢字の読み正答率（Joyo Kanji Yomi Parakeet版）",
+    "value": 95.09,
+    "note": "%、FP32・40ステップ・参照音声/キャプション/タグなし・5シード平均（±0.09）。同条件でv4.1-Small 93.42、v4-Large 92.80。作者の自己評価",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
+   },
+   {
+    "metric": "Kana-CER（Joyo Kanji Yomi Parakeet版・対象漢字）",
+    "value": 4.49,
+    "note": "%、同条件（±0.08）。v4.1-Smallは6.88（Parakeet版。旧版カードの原典版の値とは比較不可）",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
    },
    {
     "metric": "Kana-CER（JSUT BASIC5000・文単位）",
-    "value": 3.43,
-    "note": "%、同条件（±0.01）。標準CERは7.22%",
-    "source": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small"
+    "value": 3.18,
+    "note": "%、同条件（±0.02）。標準CERは6.82%。v4.1-Smallは3.43%",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
    },
    {
-    "metric": "常用漢字の読み正答率（Joyo Kanji Yomi Parakeet版）",
-    "value": 93.42,
-    "note": "%、v4-Largeのモデルカード内の比較表より",
-    "source": "https://huggingface.co/Aratako/Irodori-TTS-v4-Large"
+    "metric": "SIM（JVS 100話者・CAM++・参照約30秒）",
+    "value": 0.7709,
+    "note": "参照1クリップでは0.6942、120秒では0.7869。v4-Large（約30秒）は0.7593",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
    }
   ],
-  "quality_note": "日本語専用で、読みの正確さは公開モデル中でも上位の自己評価値。45種の絵文字で泣き・囁き・笑い・吐息などを位置指定でき、キャプションで声質を指定するVoiceDesignも統合。難読漢字・固有名詞・専門用語は誤読し得る、短い参照音声では話者類似度が下がる（30秒以上推奨）、参照音声とキャプションが矛盾すると不安定、絵文字の効きは文脈で揺れる、と作者が明記。人手MOS評価は未実施。",
-  "latency_note": "既定40ステップの非自己回帰生成。公式のRTF値はなし。高速化が必要なら4ステップ蒸留版（v4.1-Small-MF）を使う。1回の生成長は0.5〜30秒。",
-  "hardware_note": "公式VRAM目安なし。CUDA/ROCm/Intel XPU/CPU/macOS MPSに対応。torchaoのINT8/INT4/FP8量子化版あり（int8で約872MiB）。旧v3(500M)は4GB VRAMのRTX 3050 Ti Laptopで推論でき6.4秒の音声を約3.2秒で生成した報告あり（v4.1での実測ではない）。",
+  "quality_note": "日本語専用。v4からの大型更新で、学習データを増やし、文章中のタグ（[calm]、<whisper>…</whisper>など。fishaudio/drama-3と同じ書式）による部分的な話し方・非言語音の指定、声質（Voice）と話し方（Style）の別々のキャプション、既存音声の続きの生成、1回60秒までの生成に対応。v4の絵文字による指定は廃止。タグなしの文は平板になりやすい、難読漢字・固有名詞は誤読し得る、Voice Design・タグ・続き生成は自動評価なし、人手MOS評価は未実施、と作者が明記。",
+  "latency_note": "既定40ステップの非自己回帰生成。公式のRTF値はなし。数ステップで生成する蒸留版（v5-Small-MF、Voice Design非対応）は「数日後に公開予定」とカードに記載（12/10時点で未公開）。",
+  "hardware_note": "公式VRAM目安なし。model.safetensorsは約4.7GB（FP32）。torchaoの量子化版（v5-Small-Quantized）とコミュニティのGGUF版あり。",
   "license": "MIT（コード・重み）＋倫理制限",
   "commercial": "yes",
-  "license_note": "MITのため著作権表示とライセンス文の同梱で商用・改変・再配布が可能。ただし本人同意のない声の複製・なりすまし、ディープフェイクや誤情報の生成は禁止という追加の倫理制限あり。学習データの出典・時間数は非公開（「高品質な日本語音声データセット」とのみ記載）。依存パッケージが揃うとSilentCipher音声透かしが自動で埋め込まれる。",
-  "hf": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small",
-  "summary_ja": "個人開発者Aratako氏による日本語専用のFlow Matching型TTSで、MITライセンスながら読みの正確さと表現力（絵文字による感情指定・声質デザイン）を両立した現行の既定モデル。数秒〜数十秒の参照音声でゼロショットの声のクローンもできる。",
-  "best_for_ja": "商用可の日本語ナレーション・キャラクター音声、感情表現つき読み上げ、声のクローン",
+  "license_note": "MITのため著作権表示とライセンス文の同梱で商用・改変・再配布が可能。ただし本人同意のない声の複製・なりすまし、ディープフェイクや誤情報の生成は禁止という追加の倫理制限あり。学習データの出典・時間数は非公開。SilentCipher音声透かしを生成音声に埋め込む。",
+  "hf": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
+  "summary_ja": "個人開発者Aratako氏による日本語専用のFlow Matching型TTSのv5。1つのモデルで、参照音声による声のクローン、文章で声を作るVoice Design、文章中のタグによる話し方・笑い声などの指定、既存音声の続きの生成ができる。MITライセンスで、作者評価の読み正答率は95%。",
+  "best_for_ja": "商用可の日本語ナレーション・キャラクター音声、タグで細かく演技を付けた読み上げ、声のクローン・声質デザイン",
   "supersedes": [
+   "Irodori-TTS-v4.1-Small",
    "Irodori-TTS-v4-Small",
    "Irodori-TTS-500M-v3",
    "Irodori-TTS-600M-v3-VoiceDesign",
@@ -54,22 +61,20 @@
    "Irodori-TTS-500M（v1）"
   ],
   "sources": [
-   "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small",
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
    "https://github.com/Aratako/Irodori-TTS",
-   "https://huggingface.co/Aratako/Irodori-TTS-v4-Large",
-   "https://www.issoh.co.jp/tech/details/12221/",
-   "https://lilting.ch/en/articles/irodori-tts-rtx3050ti-4gb-voice-clone"
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized"
   ],
   "confidence": "high",
   "rank": 1,
   "pick": "日本語の読みが正確・商用OK",
-  "pick_reason": "MIT。読み正答率93%（作者評価）",
-  "voice_cloning_note": "参照音声から対象話者の追加学習なしで合成。参照音声の文字起こしは公式の基本CLIでは不要。30秒以上のきれいな参照音声を推奨。文章だけのVoice Designは別の生成方法。",
+  "pick_reason": "MIT。読み正答率95%（作者評価）",
+  "voice_cloning_note": "参照音声（1本または複数、合計120秒まで）から対象話者の追加学習なしで合成。約30秒以上のきれいな参照を推奨。参照音声の書き起こしは声のクローンでは不要（続き生成では先行音声の書き起こしを渡す）。同じモデルで文章（日本語・英語）のVoiceキャプションから声を作るVoice Designも可能だが、参照音声とVoiceキャプションは同時に使えない。既定話者は持たない。",
   "voice_cloning_sources": [
-   "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small",
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small",
    "https://github.com/Aratako/Irodori-TTS"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-10"
  },
  {
   "id": "sarashina2-2-tts",
@@ -350,7 +355,7 @@
   "commercial": "yes",
   "license_note": "v4.1-Smallと同じくMIT。同意なき声の複製・なりすまし・ディープフェイク禁止の倫理制限あり。学習データの詳細は非公開。",
   "hf": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF",
-  "summary_ja": "Irodori-TTS-v4.1-Smallを4ステップで生成できるよう蒸留した高速版で、品質をほとんど落とさずに待ち時間を減らせる。",
+  "summary_ja": "Irodori-TTS-v4.1-Smallを4ステップで生成できるよう蒸留した高速版で、品質をほとんど落とさずに待ち時間を減らせる。元のv4.1-Smallはv5-Smallに置き換わったが、v5の蒸留版（v5-Small-MF）は12/10時点で未公開のため、この行を残す。",
   "best_for_ja": "応答速度が大事な日本語音声アシスタント・AITuber、まとめて大量に読み上げる処理",
   "supersedes": [],
   "sources": [
@@ -1901,7 +1906,7 @@
  {
   "id": "voxtream3",
   "name": "VoXtream3",
-  "org": "Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze（KTH王立工科大学 音声・音楽・聴覚学科。所属は前版VoXtream2の論文による）",
+  "org": "Nikita Torgashov、Gustav Eje Henter、Gabriel Skantze（KTH王立工科大学。所属は12/4公開のVoXtream3論文による）",
   "country": "SE",
   "release": "2026-12-06",
   "params_m": 473,
@@ -1921,8 +1926,21 @@
    "dialogue": false,
    "accent_control": false
   },
-  "ja_metrics": [],
-  "quality_note": "公式は80言語対応とし、カードの言語一覧・config.jsonの言語表に日本語（ja）があり、PyPIパッケージ0.3.0に日本語用の音素化（pyopenjtalk）が入っている。公式の評価はSEED test-en（英語、WER 1.14%・話者類似度0.718・UTMOS 3.96）と「FLEURSの72言語中71言語でCER 10%未満」という総括のみで、日本語単独の値はない。英語の値を日本語品質に転用しない。論文は未公開（カードに「coming soon」）。",
+  "ja_metrics": [
+   {
+    "metric": "CER（CV3-Eval 日本語）",
+    "value": 5.09,
+    "note": "%、論文の評価（12/4公開、Table 6）。同表でQwen-Audio-3.0-TTS 4.78（最良）、Fish Audio S2 5.14。基準値は各報告からの転記を含む",
+    "source": "https://arxiv.org/abs/2612.07804"
+   },
+   {
+    "metric": "CER（CV3-Eval クロスリンガル 韓国語の声→日本語）",
+    "value": 2.74,
+    "note": "%、論文Table 7。中国語の声→日本語は6.89、英語の声→日本語は6.85",
+    "source": "https://arxiv.org/abs/2612.07804"
+   }
+  ],
+  "quality_note": "公式は80言語対応とし、カード・config.jsonの言語表に日本語（ja）、日本語の音素化はOpen JTalk（pyopenjtalk）。12/4公開の論文（arXiv 2612.07804）でCV3-Evalの日本語CER 5.09%（比較対象中2位）、韓国語の声で日本語を話すクロスリンガル条件で2.74%。論文が評価したのは追加学習後のモデルで、カードが同論文を出典としているが、公開チェックポイントと同一かの明記はない。英語のSEED test-en（WER 1.14%）は日本語品質に転用しない。",
   "latency_note": "公式カードでは最初の音声パケットまで20ms、RTX 3090で実時間の10倍超。テキストを1語ずつ受けながら話し始められ、話速（音節／秒）を発話中に変更できる。",
   "hardware_note": "model.safetensors（BF16）約0.95GB。GGUF（q8_0）とllama.cppで、CPU 1コアでもリアルタイムのストリーミングが可能と公式に記載。日本語の音声化にはpyopenjtalkが必要。",
   "license": "CC-BY-NC-4.0",
@@ -1936,7 +1954,8 @@
    "https://huggingface.co/herimor/voxtream3",
    "https://huggingface.co/herimor/voxtream3/blob/main/config.json",
    "https://pypi.org/project/voxtream/0.3.0/",
-   "https://arxiv.org/abs/2603.13518"
+   "https://arxiv.org/abs/2603.13518",
+   "https://arxiv.org/abs/2612.07804"
   ],
   "confidence": "medium",
   "rank": 38

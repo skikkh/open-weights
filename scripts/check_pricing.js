@@ -29,10 +29,11 @@ test("Grokの公式表は20万以上", () => {
  assert.equal(estimate(q, usage(199999)).rates.input, 2);
  assert.equal(estimate(q, usage(200000)).rates.input, 4);
 });
-test("Emberは20万超のみ割増", () => {
- const q = quote("muse-ember", "meta");
- assert.equal(estimate(q, usage(200000)).rates.input, .1);
- assert.equal(estimate(q, usage(200001)).rates.input, .3);
+test("Ember 1.1は無料期間後に通常単価・長文割増なし", () => {
+ const q = quote("muse-ember-1-1", "meta");
+ assert.equal(estimate(q, usage(1000), "2026-12-15").rates.input, 0);
+ assert.equal(estimate(q, usage(1000), "2026-12-16").rates.input, .07);
+ assert.equal(estimate(q, usage(500000), "2026-12-16").rates.output, .35);
 });
 test("未確認キャッシュ単価を無料にしない", () => {
  const q = quote("plamo-3-1-prime", "pfn");

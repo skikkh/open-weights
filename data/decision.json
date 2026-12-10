@@ -297,7 +297,7 @@
    "inputs": "テキスト・画像・音声",
    "outputs": "noul＝はいの確率0〜1／Choice＝ラベルごとの確率／Score＝尺度上の位置",
    "languages": "記載なし",
-   "other": "エンドポイント https://api.liquid.ai/decisions/v1/systemone。値の読み取り、箇所の抽出、画像内の位置、数の推定、複数選択の5タスクを追加。OpenRouter・Vercelは公開時点で「近日対応」。"
+   "other": "エンドポイント https://api.liquid.ai/decisions/v1/systemone。値の読み取り、箇所の抽出、画像内の位置、数の推定、複数選択の5タスクを追加。OpenRouter・Vercelは公開時点で「近日対応」。12/10時点でもLiquid公式のモデル一覧の最上位はd1.2-ultra（OpenRouterには11/30からd1.3-ultraがあるが公式未掲載のため置換しない）。"
   },
   "features": {
    "画像入力": true,
@@ -347,7 +347,7 @@
   },
   "series": "liquid-d1-ultra",
   "availability_tier": "general",
-  "verified_at": "2026-11-19"
+  "verified_at": "2026-12-10"
  },
  {
   "id": "celeris-1-1-decision",
@@ -2087,11 +2087,11 @@
   "verified_at": "2026-11-13"
  },
  {
-  "id": "subq-snap-1-2",
-  "name": "SubQ Snap 1.2",
+  "id": "subq-snap-1-3",
+  "name": "SubQ Snap 1.3",
   "org": "Subquadratic",
   "country": "US",
-  "release": "2026-11-11",
+  "release": "2026-12-07",
   "access": "api",
   "params_b": null,
   "arch": "非公開（長文脈の判断専用モデル）",
@@ -2103,11 +2103,11 @@
    "classify"
   ],
   "spec": {
-   "latency_ms": null,
-   "inputs": "テキスト・画像などのマルチモーダル（文脈長384Kトークン）",
+   "latency_ms": 136,
+   "inputs": "テキスト・画像（1回の呼び出しで画像16枚まで。文脈長は1.3の発表に記載なし、1.2は384K）",
    "outputs": "判断（はい/いいえ・選択・採点）。出力生成の課金なし",
    "languages": "公式に対応言語の記載なし",
-   "other": "Snap 1.1から選択肢の並び順への頑健性と長文脈の精度を改善。旧版の利用者は1.2へ無償で自動移行"
+   "other": "1回の呼び出しで扱える質問を16→256件、選択肢を255→2,500、画像を4→16枚に拡大。確率の較正を改善する後学習を追加。旧版の利用者は1.3へ無償で自動移行。遅延136msは公式がAAの計測として示す1タスクあたりの値（1.2は166ms）"
   },
   "features": {
    "画像入力": true,
@@ -2117,33 +2117,34 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（重み非公開）",
-  "price_note": "入力$0.04／100万トークン（米ドル）、出力は無料。新規ユーザーは100Mトークン無料（公式）。",
-  "speed_note": null,
+  "price_note": "テキスト入力$0.04／100万トークン、画像入力$0.08／100万トークン（米ドル）、出力は無料（公式）。",
+  "speed_note": "公式は1タスク136ms（AA計測、1.2は166ms）と説明。",
   "bench": [
    {
     "metric": "Artificial Analysis Decision Index v2.1",
-    "value": 72.6,
-    "note": "2026-11-16取得。Drex Max v1.1と並び首位。旧1.1は67.9",
+    "value": 77.0,
+    "note": "2026-12-10取得（埋め込みデータの76.95を丸め）。LLMの評価設定を含む全体で1位（2位Claude Haiku 5.5 (Max) 76.5、3位d1.3-ultra 76.4）。旧1.2は72.6",
     "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    }
   ],
-  "quality_note": "AAの判断モデル総合指数で首位タイ。日本語の判断精度を示す値ではない。",
+  "quality_note": "AAの判断指数で首位。公式の自社評価ではJevBench 90.48（1.2は88.74）。日本語の判断精度を示す値ではない。",
   "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
   "license": "API（Subquadratic利用規約）",
   "commercial": "conditional",
   "license_note": "API提供のみ。",
-  "hf": "https://subq.ai/subq-snap-1-2",
+  "hf": "https://subq.ai/subq-snap-1-3",
   "tools": [
    "SubQ API（console.subq.ai）"
   ],
-  "summary_ja": "米Subquadraticの判断専用API。384Kトークンの長い資料を読んで判断でき、AAの判断モデル指数で首位タイ。入力100万トークン$0.04・出力無料。",
-  "best_for_ja": "リポジトリ全体や長い記録を丸ごと渡して、安く判断・振り分けしたい場合",
+  "summary_ja": "米Subquadraticの判断専用APIの新版（12/7）。AAの判断指数77で首位。1回で扱える質問・選択肢・画像の数が大きく増えた。テキスト入力100万トークン$0.04・出力無料。",
+  "best_for_ja": "多数の質問や選択肢、画像をまとめて渡して、安く速く判断・振り分けしたい場合",
   "supersedes": [
+   "SubQ Snap 1.2",
    "SubQ Snap 1.1",
    "SubQ Snap"
   ],
   "sources": [
-   "https://subq.ai/subq-snap-1-2",
+   "https://subq.ai/subq-snap-1-3",
    "https://subq.ai/pricing",
    "https://docs.subq.ai",
    "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
@@ -2152,7 +2153,127 @@
   "rank": null,
   "series": "Subquadratic SubQ Snap",
   "availability_tier": "general",
-  "verified_at": "2026-11-16"
+  "verified_at": "2026-12-10",
+  "hl": {
+   "label": "AA判断",
+   "value": 77.0
+  }
+ },
+ {
+  "id": "upstage-solar-decide",
+  "name": "Solar Decide（Beta）",
+  "org": "Upstage",
+  "country": "KR",
+  "release": "2026-09-22",
+  "access": "api",
+  "params_b": null,
+  "arch": "Solar Mini 4を基にした判断専用モデル（System One形式。文章を生成せず1回のフォワードパスで確率を返す。規模は非公開）",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "inputs": "テキスト（文脈長512Kトークン）",
+   "outputs": "選択・採点・はい/いいえと、その確率",
+   "languages": "公式は韓国語の理解の強さを強調。対応言語の一覧は記載なし",
+   "other": "TypeSafe Jevと同じ/v1/systemoneの形式。Beta提供：組織の管理者が2026-12-23（韓国時間）までにベータ規約へ同意しないと、それ以降のAPI呼び出しは403になる。"
+  },
+  "features": {
+   "重み公開": false,
+   "日本語対応（公式明記）": false,
+   "長文脈（512K）": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "APIのみ（重み非公開）",
+  "price_note": "公式：入力$0.1／100万トークン、キャッシュ$0.1／100万トークン、出力は無料（米ドル）。OpenRouterの表示は入力$0.05／100万トークンで、直販の公式価格と異なる。",
+  "speed_note": null,
+  "bench": [],
+  "quality_note": "AAの判断指数には未掲載。公式の評価値は確認できていない。",
+  "ja_note": "日本語の記載なし。公式は韓国語での判断に強いと説明。",
+  "license": "API（Upstage利用規約・ベータ規約）",
+  "commercial": "conditional",
+  "license_note": "Upstage ConsoleとOpenRouterで提供。公式は入力データを学習に使わないと記載。",
+  "hf": "https://console.upstage.ai/docs/models/solar-decide",
+  "tools": [
+   "Upstage Console",
+   "OpenRouter"
+  ],
+  "supersedes": [],
+  "sources": [
+   "https://console.upstage.ai/docs/models/solar-decide",
+   "https://console.upstage.ai/docs/models",
+   "https://openrouter.ai/upstage/solar-decide"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "series": "Upstage Solar Decide",
+  "availability_tier": "preview",
+  "verified_at": "2026-12-10",
+  "summary_ja": "韓国Upstageの判断専用API（ベータ）。Solar Mini 4を基に、512Kトークンの文書を丸ごと渡して分類・採点・可否判定ができ、出力は無料。",
+  "best_for_ja": "韓国語を含む長い文書の振り分けや規程チェックを安く行いたい場合"
+ },
+ {
+  "id": "upstage-solar-decide-flash",
+  "name": "Solar Decide Flash（Beta）",
+  "org": "Upstage",
+  "country": "KR",
+  "release": "2026-10-08",
+  "access": "api",
+  "params_b": null,
+  "arch": "Solar Mini 4を基にした判断専用モデル（System One形式。文章を生成せず1回のフォワードパスで確率を返す。規模は非公開）",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "inputs": "テキスト（文脈長512Kトークン）",
+   "outputs": "選択・採点・はい/いいえと、その確率",
+   "languages": "公式は韓国語の理解の強さを強調。対応言語の一覧は記載なし",
+   "other": "TypeSafe Jevと同じ/v1/systemoneの形式。Beta提供：組織の管理者が2026-12-23（韓国時間）までにベータ規約へ同意しないと、それ以降のAPI呼び出しは403になる。通常版より応答時間を一定に短く保つよう調整した低遅延版。"
+  },
+  "features": {
+   "重み公開": false,
+   "日本語対応（公式明記）": false,
+   "長文脈（512K）": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "APIのみ（重み非公開）",
+  "price_note": "公式：入力$0.1／100万トークン、キャッシュ$0.1／100万トークン、出力は無料（米ドル）。OpenRouterの表示は入力$0.05／100万トークンで、直販の公式価格と異なる。",
+  "speed_note": null,
+  "bench": [],
+  "quality_note": "AAの判断指数には未掲載。公式の評価値は確認できていない。",
+  "ja_note": "日本語の記載なし。公式は韓国語での判断に強いと説明。",
+  "license": "API（Upstage利用規約・ベータ規約）",
+  "commercial": "conditional",
+  "license_note": "Upstage ConsoleとOpenRouterで提供。公式は入力データを学習に使わないと記載。",
+  "hf": "https://console.upstage.ai/docs/models/solar-decide-flash",
+  "tools": [
+   "Upstage Console",
+   "OpenRouter"
+  ],
+  "supersedes": [],
+  "sources": [
+   "https://console.upstage.ai/docs/models/solar-decide-flash",
+   "https://console.upstage.ai/docs/models",
+   "https://openrouter.ai/upstage/solar-decide-flash"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "series": "Upstage Solar Decide Flash",
+  "availability_tier": "preview",
+  "verified_at": "2026-12-10",
+  "summary_ja": "Upstageの判断専用API（ベータ）の低遅延版。通常版と同じ形式・512Kの文脈で、応答の速さを重視している。",
+  "best_for_ja": "チャットボットやエージェントの振り分けなど、速さが重要な判断"
  },
  {
   "id": "liquid-d1-2",

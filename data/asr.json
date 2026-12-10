@@ -634,77 +634,88 @@
   "pick_reason": "Whisper 互換で導入が簡単"
  },
  {
-  "id": "cohere-transcribe-03-2026",
-  "name": "Cohere Transcribe (03-2026)",
-  "org": "Cohere",
+  "id": "cohere-transcribe-2-0",
+  "name": "Cohere Transcribe 2",
+  "org": "Cohere（Cohere Labs）",
   "country": "CA",
-  "release": "2026-03-26",
-  "params_m": 2000,
-  "arch": "Conformer Encoder-Decoder（大型Conformerエンコーダ + 軽量Transformerデコーダ）",
+  "release": "2026-12-07",
+  "params_m": 2147,
+  "arch": "Conformer Encoder-Decoder（FastConformerエンコーダ＋GQAの軽量Transformerデコーダ、単語時刻用の小さなヘッド2つ）。params_mはsafetensors（BF16）の集計",
   "lang": "multilingual",
   "ja_cer": [
    {
     "dataset": "FLEURS ja",
-    "cer": 5.13,
-    "note": "第三者（Handy）、GGUF Q8_0（95%信頼区間4.48〜5.84）",
-    "source": "https://models.handy.computer/models/cohere-transcribe-03-2026"
-   },
-   {
-    "dataset": "FLEURS ja",
-    "cer": 4.9,
-    "note": "第三者コミュニティ評価（efwkjn/cohere-asr-jaカードのベース比較行）。正規化方法は不明",
-    "source": "https://huggingface.co/efwkjn/cohere-asr-ja"
-   },
-   {
-    "dataset": "JSUT basic5000",
-    "cer": 8.4,
-    "note": "第三者コミュニティ評価（efwkjn）",
-    "source": "https://huggingface.co/efwkjn/cohere-asr-ja"
-   },
-   {
-    "dataset": "TEDxJP（長尺）",
-    "cer": 22.0,
-    "note": "第三者コミュニティ評価（efwkjn）。長尺条件とみられる",
-    "source": "https://huggingface.co/efwkjn/cohere-asr-ja"
-   },
-   {
-    "dataset": "FLEURS ja + Common Voice 25 ja（結合）",
-    "cer": 27.08,
-    "note": "第三者（BuzzASR論文）、未正規化Raw CER。同条件のQwen3-ASR-1.7Bは23.17（Raw）、Whisper large-v3は23.34（正規化）",
-    "source": "https://arxiv.org/abs/2609.09554"
-   },
-   {
-    "dataset": "IT用語ドメイン（約30秒×15本）",
-    "cer": 17.01,
-    "note": "第三者（Neosophie）、小規模・独自データ",
-    "source": "https://neosophie.com/en/blog/20260414-it-asr-benchmark"
+    "cer": 2.28,
+    "note": "開発元の自社実行（言語自動判定・verbatimモード・自社の正規化後）。同じ表で旧03-2026は4.05、Qwen3-ASR-1.7Bは5.28、Whisper large-v3は4.61。第三者の再現評価は未確認",
+    "source": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
    }
   ],
   "features": {
    "streaming": false,
-   "timestamps": "none",
+   "timestamps": "word",
    "diarization": false,
    "punctuation": true,
    "long_form": true
   },
-  "speed_note": "Open ASR LeaderboardでRTFx 524.88（英語）。RTX 5090でRTF 0.011（Neosophie）。Ryzen 4750UのCPUで4.3倍速（Handy）",
-  "hardware_note": "BF16の重みは約4GB。GGUF Q8_0は2.25GB。自動言語判定がないため、言語（ja）の指定が必要",
+  "speed_note": "vLLMでH100 1枚・長尺音声のRTFx 4,310（単語時刻付きは3,969）。旧03-2026は同条件2,735（開発元）。",
+  "hardware_note": "BF16の重みは約4.3GB。言語は自動判定か指定（14言語）。35秒を超える音声は無音位置で自動分割。ネイティブのストリーミングと話者分離はなし（vLLMでVAD区切りのWebSocket配信は可能）。transformersはmainブランチの実装が必要（次版に収録予定）。",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026",
-  "summary_ja": "英語のOpen ASR Leaderboardで首位になった14言語対応の高速ASRです。日本語は公式対応ですが、日本語の公式誤り率は公表されておらず、第三者評価ではQwen3-ASRやWhisperと同等かやや劣ります。",
-  "best_for_ja": "日英など多言語が混在する大量音声のサーバー一括処理。日本語単独の用途では他モデルとの比較検証が前提",
+  "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "summary_ja": "Cohereの14言語対応ASRの第2版（約21億パラメータ）。日本語を含み、単語単位の時刻・言語の自動判定・逐語／整形の切り替え・強制アラインメントに対応。開発元の評価ではFLEURS日本語のCER 2.28%で、旧版（4.05%）から大きく改善。",
+  "best_for_ja": "日英など多言語が混在する大量の録音をサーバーで一括処理し、単語の時刻も欲しい場合（話者分離は別モデルが必要）",
+  "supersedes": [
+   "Cohere Transcribe (03-2026)"
+  ],
+  "sources": [
+   "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+   "https://cohere.com/blog/transcribe-2",
+   "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+   "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm"
+  ],
+  "confidence": "high",
+  "rank": 9
+ },
+ {
+  "id": "cohere-transcribe-2-0-nano",
+  "name": "Cohere Transcribe 2 Nano",
+  "org": "Cohere（Cohere Labs）",
+  "country": "CA",
+  "release": "2026-12-07",
+  "params_m": 456,
+  "arch": "Conformer Encoder-Decoder（Transcribe 2と同じ構成の小型版、約4.5億パラメータ）。params_mはsafetensors（BF16）の集計",
+  "lang": "multilingual",
+  "ja_cer": [
+   {
+    "dataset": "FLEURS ja",
+    "cer": 4.17,
+    "note": "開発元の自社実行（Transcribe 2と同条件）。同じ表でWhisper large-v3-turboは4.27、Qwen3-ASR-0.6Bは8.50",
+    "source": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+   }
+  ],
+  "features": {
+   "streaming": false,
+   "timestamps": "word",
+   "diarization": false,
+   "punctuation": true,
+   "long_form": true
+  },
+  "speed_note": "vLLMでH100 1枚・長尺音声のRTFx 8,120（単語時刻付きは6,115、開発元）。",
+  "hardware_note": "BF16の重みは約0.9GB。機能（14言語・単語時刻・言語判定）は2Bと同じ。ストリーミング・話者分離はなし。GGUF・Core ML・ONNX等の第三者変換が公開翌日から多数ある。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "hf": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+  "summary_ja": "Cohere Transcribe 2の小型版（約4.5億パラメータ）。機能は2Bと同じで、開発元の評価では14言語平均で旧Cohere Transcribe（2B）を上回る。FLEURS日本語のCERは4.17%（開発元）。",
+  "best_for_ja": "ノートPCや小さなGPUでの多言語の文字起こし・音声入力アプリ（日本語単独の精度は他モデルとの比較が前提）",
   "supersedes": [],
   "sources": [
-   "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026",
-   "https://cohere.com/blog/transcribe",
-   "https://models.handy.computer/models/cohere-transcribe-03-2026",
-   "https://huggingface.co/efwkjn/cohere-asr-ja",
-   "https://arxiv.org/abs/2609.09554",
-   "https://neosophie.com/en/blog/20260414-it-asr-benchmark"
+   "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+   "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+   "https://cohere.com/blog/transcribe-2",
+   "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07"
   ],
-  "confidence": "medium",
-  "rank": 9
+  "confidence": "high",
+  "rank": 20
  },
  {
   "id": "nemotron-3-5-transcribe-30b-a4b",
