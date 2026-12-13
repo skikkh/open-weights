@@ -277,14 +277,14 @@
   "vram_note": "APIのみ（重みは非配布）"
  },
  {
-  "id": "liquid-d1-2-ultra",
-  "name": "d1.2-ultra",
+  "id": "liquid-d1-3-ultra",
+  "name": "d1.3-ultra",
   "org": "Liquid AI",
   "country": "US",
-  "release": "2026-11-16",
+  "release": null,
   "access": "api",
   "params_b": null,
-  "arch": "d1より大きなオープンウェイトモデルを基にしたマルチモーダル判断モデル。トークンを生成せず1回のフォワードパスで確率を返す（規模は非公開）",
+  "arch": "非公開（Liquid APIの上位の判断モデル）。トークンを生成せず1回のフォワードパスで確率を返す（規模は非公開）",
   "tasks": [
    "predicate",
    "choice",
@@ -294,10 +294,10 @@
   ],
   "spec": {
    "latency_ms": null,
-   "inputs": "テキスト・画像・音声",
-   "outputs": "noul＝はいの確率0〜1／Choice＝ラベルごとの確率／Score＝尺度上の位置",
-   "languages": "記載なし",
-   "other": "エンドポイント https://api.liquid.ai/decisions/v1/systemone。値の読み取り、箇所の抽出、画像内の位置、数の推定、複数選択の5タスクを追加。OpenRouter・Vercelは公開時点で「近日対応」。12/10時点でもLiquid公式のモデル一覧の最上位はd1.2-ultra（OpenRouterには11/30からd1.3-ultraがあるが公式未掲載のため置換しない）。"
+   "inputs": "テキスト・画像・音声（1質問あたり入力65,536トークンまで）",
+   "outputs": "Noul（はい/いいえ）・Choice・Scoreの確率に加え、値の読み取り（text／number／date）・箇所の抽出（spans）・画像内の位置（box／boxes）・数の推定など（生成トークン0）",
+   "languages": "公式に対応言語の記載なし（1質問25万バイトの文字数上限は日本語・中国語・韓国語で先に達しうるとの注記のみ）",
+   "other": "d1.3系の追加機能：順位付きの選択、数字を1桁ずつ読む読み取り、音声のタイムスタンプ、画像・音声中の数値・日付の読み取り（parts）。d1.3／d1.3-ultra専用で直接HTTPリクエストが必要（TypeSafe SDKは非対応）。旧d1-ultraはd1.3-ultraへの移行を案内。d1.2-ultraは非推奨ではないが、新規はd1.3-ultraを推奨（公式）。OpenRouterには11/30からliquid/d1.3-ultra-20261130として掲載。"
   },
   "features": {
    "画像入力": true,
@@ -310,44 +310,51 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（重み非公開）",
-  "price_note": "入力$0.042／100万トークン（米ドル）、出力なし（Liquid公式）。",
+  "price_note": "入力$0.042／100万トークン（米ドル）、出力なし（Liquid公式docs）。d1.2-ultraと同額。最新の単価・利用枠はLiquid Consoleで確認と案内。",
   "speed_note": "公式に遅延の数値なし（1フォワードパスと説明）",
   "bench": [
    {
     "metric": "Artificial Analysis Decision Index v2.1",
-    "value": 74.8,
-    "note": "2026-11-19取得、判断モデルで1位。旧d1-ultraは70.6",
+    "value": 76.4,
+    "note": "2026-12-13取得（埋め込みデータの76.43を丸め）。判断モデルではGLiDE v1.3（79.1、公式未確認）、SubQ Snap 1.3（77.0）に次ぐ。旧d1.2-ultraは74.8",
     "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    }
   ],
-  "quality_note": "AA判断指数v2.1で判断モデル1位。Liquidは較正誤差0.8ポイントと自社計測で説明。新タスクの精度は自社評価のみ。",
-  "ja_note": "言語の記載なし。Liquidは日本語特化の小型LLM（LFM2.5-1.2B-JP）も出しているが、d1-ultraの日本語判定精度は不明",
+  "quality_note": "AA判断指数v2.1で76.4（旧d1.2-ultraの74.8から上昇）。新しい質問形式の精度はLiquidの自社評価のみで、日本語の判断精度を示す値ではない。",
+  "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
   "license": "API（利用規約）",
   "commercial": "yes",
   "license_note": "Liquid AI API（console.liquid.ai）の利用規約に従う",
-  "hf": "https://www.liquid.ai/blog/d1-2",
+  "hf": "https://docs.liquid.ai/lfm/models/d1",
   "tools": [
-   "Liquid AI API",
-   "d1 Playground（d1.liquid.ai）"
+   "Liquid API（decisionsエンドポイント）",
+   "Liquid Console",
+   "OpenRouter"
   ],
-  "summary_ja": "Liquid AIのAPI専用の上位判断モデル新版。音声入力にも対応し、AA判断指数で判断モデル1位。",
-  "best_for_ja": "画像を含む判定で、確信度をしきい値に使って自動処理と人の確認を切り分けたい場合",
+  "summary_ja": "Liquid AIのAPI専用の上位判断モデル新版。文章・画像・音声から確率つきで判定し、順位付きの選択や桁ごとの数値読み取りなどが加わった。AA判断指数は76.4。",
+  "best_for_ja": "画像・音声を含む判定や帳票からの値の読み取りを、確信度つきで大量に自動化したい場合",
   "supersedes": [
+   "d1.2-ultra",
    "d1-ultra"
   ],
   "sources": [
-   "https://www.liquid.ai/blog/d1-2",
+   "https://docs.liquid.ai/lfm/models/d1",
+   "https://docs.liquid.ai/lfm/models/decision-models.md",
+   "https://docs.liquid.ai/api/models.md",
+   "https://docs.liquid.ai/lfm/help/deprecations.md",
+   "https://openrouter.ai/liquid/d1.3-ultra",
    "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
   ],
   "confidence": "medium",
   "rank": 4,
   "hl": {
    "label": "AA判断",
-   "value": 74.8
+   "value": 76.4
   },
   "series": "liquid-d1-ultra",
   "availability_tier": "general",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13",
+  "release_note": "初公開日の公式記載なし。OpenRouterの登録は2026-11-30（liquid/d1.3-ultra-20261130）、Liquid公式docsへの掲載は12/10〜12/13の間に確認（12/10の確認時は未掲載）。"
  },
  {
   "id": "celeris-1-1-decision",
@@ -1203,14 +1210,14 @@
   "rank": 11
  },
  {
-  "id": "cloudflare-clef",
-  "name": "Clef／Clef-flash／Clef-Omni",
+  "id": "cloudflare-clef-2",
+  "name": "Clef-2",
   "org": "Cloudflare",
   "country": "US",
-  "release": "2026-10-01",
+  "release": "2026-12-08",
   "access": "open-weight",
-  "params_b": 27,
-  "arch": "Qwen3.8-27B（視覚エンコーダ込み）を基にした判断モデル。全質問の全選択肢の確率を1回のフォワードパスで返す。小型のClef-flashは約9B（Qwen3.5-9B系とされる）。Clef-OmniはQwen3-Omni-30B-A3B（MoE）を基に、小さな結合スキーマヘッドを載せた音声・動画対応版",
+  "params_b": null,
+  "arch": "Qwen4-35B-A3B（MoE、視覚エンコーダ込み、BF16）に結合スキーマヘッドを載せた判断モデル。全質問の選択肢を1回のフォワードパスで同時に採点し、文章は生成しない（HFの総パラメータ表示は約56.8B）",
   "tasks": [
    "predicate",
    "choice",
@@ -1219,11 +1226,77 @@
    "classify"
   ],
   "spec": {
-   "latency_ms": 209.3,
+   "latency_ms": null,
+   "inputs": "テキスト・JSON・画像・動画（既定で最大16,384トークン、設定で変更可）",
+   "outputs": "noul（真偽）／choice／score の各選択肢の確率",
+   "languages": "記載なし",
+   "other": "初代Clefと同じPythonとJev/SystemOne互換のインターフェース。SGLang対応は「近日」。Workers AIでのホスト提供・料金は12/13時点で未確認"
+  },
+  "features": {
+   "画像入力": true,
+   "動画入力": true,
+   "確率・信頼度を返す": true,
+   "セルフホスト可": true,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式にVRAMの記載なし。読み込み例はCUDA GPUでn-gram部分をCPUへ逃がす設定（offload_ngram_to_cpu）。重みファイルはBF16で約110GB規模（計算値ではなくHFの総パラメータ表示から）",
+  "price_note": null,
+  "speed_note": "公式に遅延の数値なし",
+  "bench": [
+   {
+    "metric": "BANKING77 macro-F1（Decision Index内、自社計測）",
+    "value": 96.0,
+    "note": "初代Clef 94.1、Bison 1 92.4、d1.3-ultra 92.1。GPQA Diamondは71.9（Clef 48.5）、MMLU-Proは91.0（Clef 66.0）。いずれもCloudflareの自社計測で、AA判断指数には12/13時点で未掲載",
+    "source": "https://huggingface.co/Cloudflare/clef-2"
+   }
+  ],
+  "quality_note": "初代Clefで弱かった知識・推論系（GPQA・MMLU-Pro・BBH）が大きく改善したと自社計測。一方でSGD・ACOS・ANLIなどはBison 1やd1.3-ultraを下回る項目もある。第三者評価はまだない",
+  "ja_note": "言語の記載なし。日本語での判断精度は未評価",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0（Cloudflare/clef-2）。ベースのQwen4-35B-A3BもApache-2.0",
+  "hf": "https://huggingface.co/Cloudflare/clef-2",
+  "tools": [
+   "Transformers（同梱コード）",
+   "Jev/SystemOne互換API（同梱）"
+  ],
+  "summary_ja": "Cloudflareの判断モデルの第2世代。Qwen4-35B-A3Bを基にし、文章・画像・動画から選択肢ごとの確率を返す。初代より知識・推論系の判定が大きく向上したと自社計測。",
+  "best_for_ja": "エージェントのツール選択・意図判定に加え、知識が要る判定も自前のGPUで行いたい場合",
+  "supersedes": [
+   "Clef（27B）"
+  ],
+  "sources": [
+   "https://huggingface.co/Cloudflare/clef-2",
+   "https://huggingface.co/Cloudflare/clef"
+  ],
+  "confidence": "medium",
+  "rank": 12,
+  "release_note": "HFリポジトリの作成は2026-12-08（UTC）。公式ブログでの告知は12/13時点で未確認"
+ },
+ {
+  "id": "cloudflare-clef",
+  "name": "Clef-flash／Clef-Omni",
+  "org": "Cloudflare",
+  "country": "US",
+  "release": "2026-10-01",
+  "access": "open-weight",
+  "params_b": 9,
+  "arch": "Clef-flashは約9B（Qwen3.5-9B系とされる）の判断モデル。Clef-OmniはQwen3-Omni-30B-A3B（MoE）を基に、小さな結合スキーマヘッドを載せた音声・動画対応版。全質問の全選択肢の確率を1回のフォワードパスで返す。上位の27B版Clefは12/8公開のClef-2（別行）に置換",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": 38.8,
    "inputs": "テキスト・JSON・画像・動画（テキストのみとマルチモーダルを同じバッチに混在可）。Clef-Omniは音声（wav/mp3）と音声付き動画（mp4/webm、2fps）も可",
    "outputs": "noul（真偽）／choice（名前付き選択肢）／score（順序つき選択肢）の各選択肢の確率",
    "languages": "記載なし",
-   "other": "遅延はClefの中央値（p95 238.6ms、Decision Index社内計測）。Clef-flashは中央値38.8ms（p95 122.4ms）。Clef-Omniはテキスト約130ms・画像約150ms・音声数百ms・21秒の音声付き動画約1.5秒（中央値、Cloudflare発表）。Cloudflare Workers AIでホスト（ホスト版の文脈長はClef 64k、Clef-flash 24k）。報道では1リクエスト最大64質問。リクエストデータを読まない・保存しない・学習に使わない方針。RL微調整サービスも提供（当初は担当エンジニア伴走型）"
+   "other": "遅延はClef-flashの中央値（p95 122.4ms、Decision Index社内計測）。Clef-Omniはテキスト約130ms・画像約150ms・音声数百ms・21秒の音声付き動画約1.5秒（中央値、Cloudflare発表）。Cloudflare Workers AIでホスト（ホスト版の文脈長はClef 64k、Clef-flash 24k）。報道では1リクエスト最大64質問。リクエストデータを読まない・保存しない・学習に使わない方針。RL微調整サービスも提供（当初は担当エンジニア伴走型）"
   },
   "features": {
    "画像入力": true,
@@ -1238,25 +1311,25 @@
   "min_vram_gb": 54,
   "rec_vram_gb": 80,
   "vram_note": "公式にVRAMの記載なし。27BをBF16で載せると重みだけで約54GB（計算値）、公式テストは単一H200。Clef-flash（約9B）ならBF16で約19GB（計算値）。Clef-OmniはBF16で約64GB（公式、H200 1枚でテスト）",
-  "price_note": "Workers AIの入力料金: Clef $0.24/1M、Clef-flash $0.038/1M（$0.09から値下げ）、Clef-Omni $0.15/1M（Cloudflare公式ブログ、2026-10-09）",
+  "price_note": "Workers AIの入力料金: Clef-flash $0.038/1M（$0.09から値下げ）、Clef-Omni $0.15/1M（参考：27B版Clefは$0.24/1M。Cloudflare公式ブログ、2026-10-09）",
   "speed_note": "Clef中央値209ms、Clef-flash中央値38.8ms（Cloudflare計測、同条件のJevは524ms）",
   "bench": [
    {
     "metric": "Artificial Analysis Decision Index v2.1",
-    "value": 60.3,
-    "note": "Clef（Cloudflare提供）、2026-11-19取得。Clef-Omniは57.8",
+    "value": 57.8,
+    "note": "Clef-Omni、2026-12-13取得（埋め込みデータの57.75を丸め）。Clef-flashはAA未掲載。旧27B版Clefは60.3",
     "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    },
    {
     "metric": "BFCL（Decision Index内）",
-    "value": 98.5,
-    "note": "Clef。Clef-flashは98.8（モデルカード）",
+    "value": 98.8,
+    "note": "Clef-flash（27B版Clefは98.5、モデルカード）",
     "source": "https://huggingface.co/Cloudflare/clef"
    },
    {
     "metric": "BANKING77 macro-F1（Decision Index内）",
-    "value": 94.2,
-    "note": "Clef。Clef-flashは90.9",
+    "value": 90.9,
+    "note": "Clef-flash（27B版Clefは94.2）",
     "source": "https://huggingface.co/Cloudflare/clef"
    },
    {
@@ -1264,26 +1337,20 @@
     "value": 94.8,
     "note": "Clef-Omni。CLINC150+OOSは97.7、BFCLは98.2（Cloudflare発表）",
     "source": "https://blog.cloudflare.com/clef-faster-cheaper-multimodal"
-   },
-   {
-    "metric": "Jev Decision Index 0.3.1（総合）",
-    "value": 53.08,
-    "note": "Clef、19位。公開問題61.71に対し新ドメイン41.88と大きく低下",
-    "source": "https://redreamality.com/blog/open-decision-models-2026-survey-benchmarks/"
    }
   ],
-  "quality_note": "ツール呼び出しや意図分類ではJevを上回るほど強い一方、GPQA・MMLU-Pro・BBHなど知識・推論系では大きく劣り、新しい分野への汎化が弱い（公開問題61.71→新ドメイン41.88）。音声・動画まで読めるClef-Omniがあり、自前運用とWorkers AIのホストを選べる",
+  "quality_note": "小さく速いClef-flashと、音声・動画まで読めるClef-Omniの2モデル。上位の27B版はClef-2に置換された。知識・推論系の問題では大型版より大きく劣る点に注意。自前運用とWorkers AIのホストを選べる",
   "ja_note": "言語の記載なし。日本語での判断精度は未評価",
   "license": "Apache-2.0",
   "commercial": "yes",
   "license_note": "重みはApache-2.0（Cloudflare/clef、Cloudflare/clef-flash、Cloudflare/clef-omni）",
-  "hf": "https://huggingface.co/Cloudflare/clef",
+  "hf": "https://huggingface.co/Cloudflare/clef-flash",
   "tools": [
    "Transformers",
    "Cloudflare Workers AI"
   ],
-  "summary_ja": "Cloudflareが公開した判断モデルで、ツールの選択や意図の分類が得意です。音声や動画も読めるClef-Omniがあり、自社サーバーでもCloudflareのクラウドでも動かせます。",
-  "best_for_ja": "エージェントのツール選択・意図判定・人の確認が要るかの判断。小さく速いClef-flashは高頻度の振り分け向け、通話録音や動画の判定はClef-Omni",
+  "summary_ja": "Cloudflareの判断モデルのうち、小さく速いClef-flashと、音声や動画も読めるClef-Omni。自社サーバーでもCloudflareのクラウドでも動かせます。",
+  "best_for_ja": "高頻度の振り分けはClef-flash、通話録音や動画の判定はClef-Omni",
   "supersedes": [],
   "sources": [
    "https://huggingface.co/Cloudflare/clef",
@@ -1292,12 +1359,12 @@
    "https://letsdatascience.com/news/cloudflare-releases-open-weight-clef-decision-models-c52886d6",
    "https://flaviocopes.com/clef/",
    "https://www.developersdigest.tech/blog/cloudflare-clef-decision-models-2026",
-   "https://redreamality.com/blog/open-decision-models-2026-survey-benchmarks/",
-   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+   "https://huggingface.co/Cloudflare/clef-flash"
   ],
   "confidence": "medium",
-  "rank": 12,
-  "notes": "Clef／Clef-flashは2026-10-01公開。Clef-Omniは2026-10-09公開（前回までの掲載で漏れていたため追記）。"
+  "rank": null,
+  "notes": "Clef／Clef-flashは2026-10-01公開。Clef-Omniは2026-10-09公開（前回までの掲載で漏れていたため追記）。 12/13：27B版Clefは後継Clef-2（12/8）の行に移し、この行はClef-flash・Clef-Omniに限定。"
  },
  {
   "id": "h2o-lightning-4b",
@@ -2213,7 +2280,7 @@
   "rank": null,
   "series": "Upstage Solar Decide",
   "availability_tier": "preview",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "summary_ja": "韓国Upstageの判断専用API（ベータ）。Solar Mini 4を基に、512Kトークンの文書を丸ごと渡して分類・採点・可否判定ができ、出力は無料。",
   "best_for_ja": "韓国語を含む長い文書の振り分けや規程チェックを安く行いたい場合"
  },
@@ -2276,11 +2343,11 @@
   "best_for_ja": "チャットボットやエージェントの振り分けなど、速さが重要な判断"
  },
  {
-  "id": "liquid-d1-2",
-  "name": "d1.2",
+  "id": "liquid-d1-3",
+  "name": "d1.3",
   "org": "Liquid AI",
   "country": "US",
-  "release": "2026-11-16",
+  "release": null,
   "access": "api",
   "params_b": null,
   "arch": "非公開（Liquid APIの既定の判断モデル）",
@@ -2293,10 +2360,10 @@
   ],
   "spec": {
    "latency_ms": null,
-   "inputs": "テキスト・画像・音声",
-   "outputs": "Noul（はい/いいえ）・Choice・Scoreの確率（生成トークン0）",
+   "inputs": "テキスト・画像・音声（1質問あたり入力65,536トークンまで）",
+   "outputs": "Noul（はい/いいえ）・Choice・Scoreの確率と、値の読み取り・箇所の抽出・画像内の位置など（生成トークン0）",
    "languages": "公式に対応言語の記載なし",
-   "other": "上位のd1.2-ultraと同じエンドポイント・形式。値の読み取り、箇所の抽出、画像内の位置、数の推定、複数選択の5タスクを追加。"
+   "other": "上位のd1.3-ultraと同じエンドポイント・形式・追加機能（順位付きの選択、桁ごとの読み取り、音声のタイムスタンプ）。公式は「速く安い既定」と説明。旧d1・d1.1はd1.2への移行を案内（d1.2も引き続き提供）。"
   },
   "features": {
    "画像入力": true,
@@ -2308,42 +2375,36 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（公開重みのd1-2Bとは別物）",
-  "price_note": "入力$0.02／100万トークン（米ドル）、出力なし（Liquid公式）。上位のd1.2-ultraは$0.042。",
+  "price_note": "入力$0.02／100万トークン（米ドル）、出力なし（Liquid公式docs）。上位のd1.3-ultraは$0.042。",
   "speed_note": null,
-  "bench": [
-   {
-    "metric": "Artificial Analysis Decision Index v2.1",
-    "value": 68.7,
-    "note": "2026-11-19取得。旧d1.1は66.5",
-    "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
-   }
-  ],
-  "quality_note": "d1-ultraより下位の安価な既定モデル。日本語の判断精度を示す値ではない。",
+  "bench": [],
+  "quality_note": "d1.3-ultraより下位の安価な既定モデル。AA判断指数には12/13時点で未掲載（旧d1.2は68.7）。日本語の判断精度を示す値はない。",
   "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
   "license": "API（Liquid AI利用規約）",
   "commercial": "conditional",
   "license_note": "Liquid API（Console）で提供。旧d1・d1-ultraはOpenRouter等にもある。",
-  "hf": "https://www.liquid.ai/blog/d1-2",
+  "hf": "https://docs.liquid.ai/lfm/models/d1",
   "tools": [
    "Liquid API"
   ],
-  "summary_ja": "Liquid AIのAPIの安価な判断モデル新版。入力100万トークン$0.02・出力無料のまま、音声入力と5種類の新タスクに対応。",
+  "summary_ja": "Liquid AIのAPIの安価な判断モデル新版。入力100万トークン$0.02・出力無料のまま、d1.3-ultraと同じ新しい質問形式に対応。",
   "best_for_ja": "大量の簡単な判断・振り分けを最安クラスで回したい場合",
   "supersedes": [
+   "d1.2",
    "d1.1",
    "d1（クラウド版）"
   ],
   "sources": [
-   "https://www.liquid.ai/blog/d1-2",
-   "https://www.liquid.ai/pricing",
-   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   "https://docs.liquid.ai/lfm/models/d1",
+   "https://docs.liquid.ai/api/models.md",
+   "https://docs.liquid.ai/lfm/help/deprecations.md"
   ],
   "confidence": "medium",
   "rank": null,
   "series": "Liquid d1",
   "availability_tier": "general",
-  "verified_at": "2026-11-19",
-  "release_note": "Liquid公式ブログで11/16の提供開始を確認。"
+  "verified_at": "2026-12-13",
+  "release_note": "初公開日の公式記載なし。Liquid公式docsのモデル一覧への掲載を12/13に確認（12/10の確認時は未掲載）。"
  },
  {
   "id": "qwen-audio-3-1-jev",
@@ -2398,5 +2459,69 @@
   "supersedes": [],
   "rank": null,
   "release_note": "HFのリポジトリ作成日（2026-11-30 UTC）。公式ブログの発表日は未確認。"
+ },
+ {
+  "id": "grafana-gavel-1-flash",
+  "name": "Gavel-1 Flash（Nano 2Bあり）",
+  "org": "Grafana Labs",
+  "country": "US",
+  "release": "2026-12-10",
+  "access": "open-weight",
+  "params_b": 4.67,
+  "arch": "Perplexityのpplx-decider-flash-v1.3（Qwen3.5-4Bベース）をLoRAで追加学習しマージした判断モデル。非因果の全注意で入力全体を読み、選択肢ごとの確率を返す（文章は生成しない）。Nanoはvllm-srのd3-nano（Qwen3.5-2Bベース、2.21B）からの追加学習",
+  "tasks": [
+   "judge",
+   "score",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "inputs": "AIエージェントの1セッションの記録（ユーザーの依頼・エージェントの発言・ツール呼び出しと結果）。文脈32,768トークン",
+   "outputs": "「依頼どおりにできたか」の失敗／一部／成功の3択の確率",
+   "languages": "英語中心（学習データはほぼ英語、ドイツ語・日本語は7セッションのみ）",
+   "other": "Grafana Cloud Agent Observabilityの評価機能と同系統。最上位のGavel-1（27B、pplx-decider v1.3ベース）はGrafana Cloudの限定プレビューのみで重み非公開"
+  },
+  "features": {
+   "確率・信頼度を返す": true,
+   "セルフホスト可": true,
+   "エージェントの評価専用": true,
+   "日本語対応（公式明記）": false,
+   "画像入力": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式に必要VRAMの記載なし。重みはBF16で約9GB（Flash）／約4.4GB（Nano）",
+  "price_note": null,
+  "speed_note": "公式に遅延の数値なし（文章を生成しないため大量の採点に向くと説明）",
+  "bench": [
+   {
+    "metric": "Grafana JudgeBench（非公開の自社ベンチ、テスト538セッション）",
+    "value": 64.2,
+    "note": "Flash。元モデル32.0、Claude Haiku 5.5は66.0（差は統計的に区別できない）。Nanoは37.7で、悪いセッションの45%を合格にするため単独の合否判定には不向きと公式。非公開版Gavel-1（27B）は88。いずれも開発元の自社評価",
+    "source": "https://huggingface.co/grafanalabs/gavel-1-flash"
+   }
+  ],
+  "quality_note": "エージェントの作業完了の判定に特化した追加学習版。自社ベンチではClaude Haiku 5.5と同程度だが、第三者評価・AA判断指数への掲載はない。理由の文章は出さず、確信度が高すぎる誤判定があると公式に注意書き。",
+  "ja_note": "学習データはほぼ英語（日本語は数件のみ）。日本語のセッションでの精度は未確認。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Flash・NanoともApache-2.0（HFでゲートなし）。元モデルのpplx-decider-flash-v1.3・d3-nanoもApache-2.0。",
+  "hf": "https://huggingface.co/grafanalabs/gavel-1-flash",
+  "tools": [
+   "PyTorch（同梱コード）",
+   "Transformers（Nano）",
+   "Grafana Cloud Agent Observability"
+  ],
+  "summary_ja": "Grafana Labsが公開した、AIエージェントが依頼どおりに作業できたかを判定する5B級の判断モデル。失敗・一部・成功の確率を返す。2Bの軽いNanoもある。",
+  "best_for_ja": "英語のエージェントのログを大量に自動採点し、人が確認すべきセッションを絞り込みたい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/grafanalabs/gavel-1-flash",
+   "https://huggingface.co/grafanalabs/gavel-1-nano",
+   "https://grafana.com/blog/introducing-gavel-1/",
+   "https://grafana.com/press/2026/grafana-labs-introduces-specialized-open-weight-and-decision-models/"
+  ],
+  "confidence": "high",
+  "rank": null
  }
 ]

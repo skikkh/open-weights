@@ -94,6 +94,11 @@
    "name": "Gufo",
    "url": "https://github.com/gufo-org/gufo",
    "desc": "Strix Halo（Ryzen AI Max+）専用の ROCm エンジン。Qwen3.8-Flash-Next 4bit を MTP 併用で約40 tok/s"
+  },
+  {
+   "name": "dgpp",
+   "url": "https://github.com/HawkBearPig/dgpp",
+   "desc": "DGX Spark を複数台つないで Ergo などの超大型MoEを EXL3 で動かすエンジン。12/12に3・5・6台構成に対応"
   }
  ],
  "recipes": [
@@ -2231,6 +2236,53 @@
    "engine_url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
    "confidence": "medium",
    "llm_id": "hy4-flash"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "units": 1,
+   "engine": "ds4-dfm-rs（#172でGB10対応、計測は#174）",
+   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
+   "quant": "VQ-GGUF（hVQ：専門家を8次元ベクトル量子化で1.5bit、本体Q4_K、約1.6bit）",
+   "file_gb": 116.14,
+   "tricks": [
+    "専門家ネットワークをベクトル量子化（VQ）で約1.5bitに圧縮",
+    "埋め込み（約1.2GiB）と画像エンコーダーはSSDから必要時だけ読む",
+    "内蔵MTPで2トークン先読み（生成約25 tok/s）"
+   ],
+   "gen_tok_s": 19.06,
+   "prefill_tok_s": 1089.4,
+   "context": "2K〜64Kの掃引の中央値（MTP2個併用で生成24.66 tok/s）。YaRNで1M文脈のテキストにも対応（約100万トークンのprefillは131〜243 tok/s）",
+   "measured": true,
+   "measured_on": "DGX Spark (GB10) 1台、2026-12-12",
+   "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
+   "note_ja": "560BのLing-3.2-flashを1台に収めた版。画像・動画入力も使える。本体を約1.6bitまで縮めているため品質低下が大きい。配布者の自己計測。",
+   "confidence": "medium",
+   "low_quality": true,
+   "llm_id": "ling-3-2-flash"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "cluster",
+   "units": 6,
+   "engine": "dgpp（12/12のmaster以降、6台構成に対応）＋EXL3",
+   "engine_url": "https://github.com/HawkBearPig/dgpp",
+   "quant": "EXL3 3.79bpw（専門家2〜4bit、注意・共有部6bit）",
+   "file_gb": 532.7,
+   "tricks": [
+    "6台にテンソル並列で分割（1台あたり約95〜102GiB）",
+    "公式DSparkドラフトで投機デコード",
+    "FP8のKVキャッシュで1M文脈"
+   ],
+   "gen_tok_s": 32,
+   "prefill_tok_s": null,
+   "context": "1M文脈の設定。1リクエストで文章の種類により32〜58 tok/s。33,000トークンの読み込みが46.6秒",
+   "measured": true,
+   "measured_on": "DGX Spark 6台、2026-12-11〜12",
+   "source": "https://huggingface.co/Jerrith2/Ergo-EXL3-3.79bpw",
+   "note_ja": "1.1TのErgoを約3.8bitで6台に分けて載せた例。DGX Sparkの直結は最大4台のため、6台ではスイッチ等が必要。4台用の3.25bpw版（459GB、HawkBearPig）もあるが速度は未記載。配布者の自己計測。",
+   "confidence": "medium",
+   "llm_id": "amazon-ergo"
   }
  ]
 }

@@ -89,34 +89,35 @@
   "release_note": "日付はMeta開発者ブログの公開日（2026-09-03）。報道では9/2から提供とするものもある。AAへの掲載日は代用しない。"
  },
  {
-  "id": "gpt-6.2-astra",
-  "name": "GPT-6.2 Astra",
+  "id": "gpt-6.3-astra",
+  "name": "GPT-6.3 Astra",
   "category": "llm",
   "org": "OpenAI",
   "country": "US",
-  "release": "2026-11-17",
+  "release": "2026-12-11",
   "access": "api",
-  "summary_ja": "最も難しい推論・コーディング・長い作業向けのOpenAI旗艦。コンピューター操作や文書作業にも対応。",
-  "availability_ja": "11/17にOpenAI API（Responses／Chat Completions）で提供開始。ツール呼び出しはResponses APIが必要。",
-  "price_note": "Standard・100万テキストトークンあたり入力$8／キャッシュ入力$0.40／キャッシュ書込$10（30分）／出力$40（GPT-6 Astraの$10／$50から値下げ）。入力272K超はリクエスト全体の入力・キャッシュ2倍、出力1.5倍。Batchは50%、Fastは2倍、Ultrafastは2027-02-28まで3倍。",
-  "detail_note": "推論effortのnoneは不可。Responses APIの推論保持やinstructionsの扱いが変わるため公式の移行ガイドを参照。AA Intelligence Index v5.0.2は62.2（Max、11/28照合）。知識カットオフ2026-05-18。",
-  "context_note": "1,050,000トークン（入力最大922,000、出力最大128,000）。ChatGPT／Codexの利用上限とは別。",
-  "hf": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+  "summary_ja": "OpenAIの旗艦。難しいコーディング・ビジュアルデザイン・調査向けの推論モデルで、作業の確認と別の方法でのやり直しを自分で行う。Responses APIでは音声をそのまま入力でき、動画の確認ツールも使える。",
+  "availability_ja": "12/11にOpenAI API（Responses／Chat Completions、Batch）で提供開始。音声入力・動画確認ツール（video_read）はResponses APIのみ。最長24時間かけて目標に取り組む「persistent reasoning」はベータ。同日にAmazon Bedrockでも一般提供（AWS告知）、Google CloudでもモデルIDを案内。旧GPT-6.2 AstraもAPIで引き続き選べる。",
+  "price_note": "Standard・100万テキストトークンあたり入力$8／キャッシュ入力$0.40／キャッシュ書込$10（30分、12時間は$20）／出力$40（GPT-6.2 Astraと同額）。入力272K超はリクエスト全体の入力・キャッシュ2倍、出力1.5倍（$16／$0.80／$60）。Batchは50%、Fastは2倍、Ultrafastは非対応。音声入力は$8・キャッシュ$0.40。地域処理（データ所在）は10%増。",
+  "detail_note": "推論effortはlow／medium／high／xhigh／max（persistent reasoning時は指定しない）。AA Intelligence Index v5.0.2は64.0（Max、12/13取得。Persistentは63.0、Xhighは62.2）。旧GPT-6.2 Astra（62.2）の値は引き継がない。知識カットオフ2026-05-18。",
+  "context_note": "1,050,000トークン（入力最大922,000、出力最大128,000）。入力はテキスト・画像・音声。ChatGPT／Codexの利用上限とは別。",
+  "hf": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
   "sources": [
-   "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+   "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
    "https://developers.openai.com/api/docs/changelog",
    "https://developers.openai.com/api/docs/pricing",
+   "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
   "series": "OpenAI GPT Astra",
   "availability_tier": "general",
-  "release_note": "OpenAI API変更履歴で11/17の提供開始を確認。",
+  "release_note": "OpenAI API変更履歴（Dec 11）で提供開始を確認。OpenRouterの掲載（12/11 UTC）・AAの評価追加はデビュー日として使わない。",
   "supersedes": [
-   "GPT-6 Astra"
+   "GPT-6.2 Astra"
   ]
  },
  {
@@ -139,7 +140,7 @@
    "https://developers.openai.com/api/docs/pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -169,7 +170,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -197,7 +198,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6-luna"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -222,7 +223,7 @@
   "sources": [
    "https://www.anthropic.com/claude-opus-5-5"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -246,7 +247,7 @@
   "sources": [
    "https://www.anthropic.com/claude-sonnet-5-5"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -264,7 +265,7 @@
   "summary_ja": "深い推論・コード・複数段階のエージェント作業向け。",
   "availability_ja": "12/1に非推奨（deprecated）。12/15からAI Studioで選べなくなり、APIのリクエストはCarbonの料金でgemini-4-carbonへ自動転送される（公式変更履歴・deprecations）。推奨移行先はCarbon、速さ重視ならNeon。",
   "price_note": "有料枠の100万トークンあたり（米ドル）：入力$4・出力$20（思考トークン込み）・キャッシュ$0.20（暗黙キャッシュのみ）。11/30までの導入価格$2・$10・$0.10から12/1に通常単価へ。Batch・Flexは入力$2／出力$10、Priorityは$7.20／$36。検索等の利用料は別。",
-  "detail_note": "12/15の転送開始後は、旧API名の転送として行を削除する予定。転送前は現行の提供として残す。 12/10も料金表・モデル一覧に非推奨として掲載（転送前）。",
+  "detail_note": "12/15の転送開始後は、旧API名の転送として行を削除する予定。転送前は現行の提供として残す。 12/10も料金表・モデル一覧に非推奨として掲載（転送前）。 12/13も料金表に非推奨として掲載（12/15に転送開始、転送前）。",
   "context_note": "入出力を合わせ1,048,576トークン。長い出力には専用の実行設定が必要。",
   "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
   "sources": [
@@ -276,7 +277,7 @@
    "https://ai.google.dev/gemini-api/docs/changelog",
    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -293,7 +294,7 @@
   "access": "api",
   "summary_ja": "日常のコーディング・エージェント作業を速く安く回すGemini 4の高速版。Gemini 3.8 Flashからの推奨移行先。",
   "availability_ja": "11/12にGemini APIの無料枠・有料枠で一般提供。Geminiアプリ、AI Studio、Antigravity等にも展開。",
-  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$1.50、出力$7.50（思考トークン込み）、キャッシュ$0.075（暗黙キャッシュのみ）。Batch・Flexは入力$0.75／出力$3.75。検索グラウンディングは月5,000件まで無料、以降$14／1,000件。",
+  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$1.50、出力$7.50（思考トークン込み）、キャッシュ$0.075（暗黙キャッシュのみ）。Batch・Flexは入力$0.75／出力$3.75。検索グラウンディングは月5,000件まで無料、以降$14／1,000件。 2027-01-12からは標準・Flex・Priorityのキャッシュ書込が各段階の入力単価の1.25倍に（既定で5分保持、書込は要求ごとに無効化可。Batchは対象外。公式変更履歴12/11）。",
   "detail_note": "公式はCarbonから派生した高速版で、Carbon・Argonと組み合わせる作業役・検証役としても案内。思考レベルはlow／medium／high（既定）／xhigh。AA Intelligence Index v5.0.2は54.1（xhigh、11/25照合）。旧Gemini 3.8 Flashは廃止告知前だが、公式が「3.8 Flashからの推奨アップグレード」と明記したため置換。",
   "context_note": "入出力を合わせ1,048,576トークン。同期出力は最大65,536トークン、long decodeで最大1M。",
   "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
@@ -303,9 +304,10 @@
    "https://ai.google.dev/gemini-api/docs/changelog",
    "https://ai.google.dev/gemini-api/docs/pricing",
    "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
-   "https://artificialanalysis.ai/leaderboards/models"
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://ai.google.dev/gemini-api/docs/caching"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -328,7 +330,7 @@
   "access": "api",
   "summary_ja": "HydrogenとCarbonの間に置かれたGemini 4。複雑な開発・知識作業・科学の作業を速く仕上げる高頻度用途向け。",
   "availability_ja": "11/18にGemini APIの有料枠で一般提供（無料枠なし）。Google AI Pro／Ultraのプランでも利用可。",
-  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$3、出力$15（思考トークン込み）、キャッシュ$0.15（暗黙キャッシュのみ）。Batch・Flexは入力$1.50／出力$7.50。検索グラウンディングは月5,000件まで無料、以降$14／1,000件。",
+  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$3、出力$15（思考トークン込み）、キャッシュ$0.15（暗黙キャッシュのみ）。Batch・Flexは入力$1.50／出力$7.50。検索グラウンディングは月5,000件まで無料、以降$14／1,000件。 2027-01-12からは標準・Flex・Priorityのキャッシュ書込が各段階の入力単価の1.25倍に（既定で5分保持、書込は要求ごとに無効化可。Batchは対象外。公式変更履歴12/11）。",
   "detail_note": "思考レベルはlow／medium／high（既定）／xhigh。公式は最難関はCarbon、日常作業はHydrogenと使い分けを案内しており、Argon・Hydrogenの後継ではない別の役割として追加。AA Intelligence Index v5.0.2は61.5（xhigh、12/1照合）。",
   "context_note": "入出力を合わせ1,048,576トークン。同期出力は既定64K、long decodeで最大1M。",
   "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
@@ -336,9 +338,10 @@
    "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-neon",
    "https://ai.google.dev/gemini-api/docs/changelog",
    "https://ai.google.dev/gemini-api/docs/pricing",
-   "https://artificialanalysis.ai/leaderboards/models"
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://ai.google.dev/gemini-api/docs/caching"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -770,7 +773,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "claude-haiku-5-5",
@@ -792,7 +795,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "grok-4-7",
@@ -818,7 +821,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-api",
@@ -847,7 +850,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-highspeed-api",
@@ -876,7 +879,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_note": "同名系列の公開重みは公開モデル側に掲載。ここでは有料API経路を比較。",
   "availability_ja": "DeepSeek APIで提供中。",
   "id": "deepseek-v4-1-flash-1017-api",
@@ -907,15 +910,16 @@
   "access": "api",
   "summary_ja": "長時間の開発・科学推論・知識作業向けのGemini 4上位モデル。Argonより難しいタスク向け。",
   "availability_ja": "11/10に有料Gemini APIの開発者向け一般提供を開始。AI Ultra等にも展開。",
-  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$4・出力$20（思考トークン込み）・キャッシュ$0.20（暗黙キャッシュのみ）。11/30までの導入価格$2・$10・$0.10から12/1に通常単価へ。Batch・Flexは入力$2／出力$10、Priorityは$7.20／$36。検索等の利用料は別。",
+  "price_note": "有料枠の100万トークンあたり（米ドル）：入力$4・出力$20（思考トークン込み）・キャッシュ$0.20（暗黙キャッシュのみ）。11/30までの導入価格$2・$10・$0.10から12/1に通常単価へ。Batch・Flexは入力$2／出力$10、Priorityは$7.20／$36。検索等の利用料は別。 2027-01-12からは標準・Flex・Priorityのキャッシュ書込が各段階の入力単価の1.25倍に（既定で5分保持、書込は要求ごとに無効化可。Batchは対象外。公式変更履歴12/11）。",
   "hf": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
   "sources": [
    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
    "https://aistudio.google.com/docs/pricing",
-   "https://ai.google.dev/gemini-api/docs/pricing"
+   "https://ai.google.dev/gemini-api/docs/pricing",
+   "https://ai.google.dev/gemini-api/docs/caching"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -941,7 +945,7 @@
    "https://research.meta.ai/blog/muse-wonder",
    "https://dev.meta.ai/docs/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -966,7 +970,7 @@
    "https://research.meta.ai/blog/muse-wonder",
    "https://dev.meta.ai/docs/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -991,7 +995,7 @@
    "https://dev.meta.ai/docs/models",
    "https://dev.meta.ai/products/meta-model-api"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1024,7 +1028,7 @@
    "https://dev.meta.ai/docs/pricing-rate-limits",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの公開は確認できない（公式の重み公開モデル一覧に含まれない）。掲載する提供経路はAPI・サービス。",
@@ -1053,7 +1057,7 @@
    "https://platform.claude.com/docs/en/about-claude/models/overview",
    "https://platform.claude.com/docs/en/about-claude/pricing"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1083,7 +1087,7 @@
    "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1115,7 +1119,7 @@
    "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1145,7 +1149,7 @@
    "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
    "https://docs.inceptionlabs.ai/support/wind-down"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1174,7 +1178,7 @@
    "https://www.upstage.ai/pricing/api",
    "https://console.upstage.ai/docs/models/solar-pro-4"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1196,14 +1200,14 @@
   "access": "api",
   "summary_ja": "Upstageの企業エージェント向け小型・低価格版の最新版。総34B・稼働3B、512K文脈で、英語・韓国語・日本語に対応。",
   "availability_ja": "12/3にUpstage Console・API・OpenRouter・オンプレミスで正式提供。旧solar-mini-4とプレビューIDは4.5へ自動転送。旧版を固定で使うsolar-mini-4-260922は12/30（KST）に廃止。",
-  "price_note": "100万トークンあたり（米ドル、VAT別）: 12/15（UTC）までは90%割引で入力$0.01・キャッシュ$0.001・出力$0.04。12/16 00:00 UTCから入力$0.05・キャッシュ$0.005・出力$0.20（50%割引、終了日なし）。定価は$0.10／$0.01／$0.40。 12/10も公式料金表で90%割引表示（12/15 UTCまで）を確認。",
+  "price_note": "100万トークンあたり（米ドル、VAT別）: 12/15（UTC）までは90%割引で入力$0.01・キャッシュ$0.001・出力$0.04。12/16 00:00 UTCから入力$0.05・キャッシュ$0.005・出力$0.20（50%割引、終了日なし）。定価は$0.10／$0.01／$0.40。 12/13も公式料金表で90%割引表示（12/15 UTCまで）と12/16からの50%割引を確認。",
   "hf": "https://www.upstage.ai/pricing/api",
   "sources": [
    "https://console.upstage.ai/docs/models/solar-mini-4-5",
    "https://www.upstage.ai/pricing/api",
    "https://console.upstage.ai/docs/models/solar-mini-4"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1349,7 +1353,7 @@
    "https://docs.soniox.com/stt/models",
    "https://soniox.com/pricing"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1378,7 +1382,7 @@
    "https://docs.soniox.com/stt/models",
    "https://soniox.com/pricing"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1400,14 +1404,14 @@
   "release": "2026-12-03",
   "access": "api",
   "summary_ja": "Microsoftの録音向け音声認識の新版。2より精度・話者分離・速度が向上し、キーワードは最大1万語。",
-  "availability_ja": "12/3にMicrosoft Foundry・OpenRouter・MAI Labs・Vercelで提供開始（公式ブログ「available now」）。Learnには2.5と2が並記。GA／プレビューの区分は公式で確認できず、従来どおりプレビュー扱い。提供リージョンは9つで日本リージョンなし。12/7時点でLearnのMAI-Transcribeページ（ms.date 12/3）にプレビュー表記はないがGA表記もなく、Azureの11月リリースノートにも区分の記載なし。Azure小売価格APIに2.5のメーターは未掲載（2は$0.54／時間）。プレビュー扱いを維持。12/10もLearnのMAI-Transcribeページ（更新12/3）にGA／プレビューの表記なし。",
+  "availability_ja": "12/3にMicrosoft Foundry・OpenRouter・MAI Labs・Vercelで提供開始（公式ブログ「available now」）。Learnには2.5と2が並記。GA／プレビューの区分は公式で確認できず、従来どおりプレビュー扱い。提供リージョンは9つで日本リージョンなし。12/7時点でLearnのMAI-Transcribeページ（ms.date 12/3）にプレビュー表記はないがGA表記もなく、Azureの11月リリースノートにも区分の記載なし。Azure小売価格APIに2.5のメーターは未掲載（2は$0.54／時間）。プレビュー扱いを維持。12/10もLearnのMAI-Transcribeページ（更新12/3）にGA／プレビューの表記なし。 12/13もLearnのページ（更新12/3）にGA／プレビューの表記なし。",
   "price_note": "$0.10／音声1時間（米ドル、公式ブログ）。",
   "hf": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
   "sources": [
    "https://microsoft.ai/news/mai-transcribe-2-5/",
    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1446,60 +1450,69 @@
   "detail_note": "公式API仕様で呼び出せる名前は2。別の紹介ページの「2.1」表記だけを新API版と扱わない。"
  },
  {
-  "id": "gemini-3-5-transcribe",
-  "name": "Gemini 3.5 Transcribe",
+  "id": "gemini-transcribe-1",
+  "name": "Gemini Transcribe 1",
   "category": "asr",
   "series": "Google Gemini Transcribe batch",
   "org": "Google",
   "country": "US",
-  "release": null,
+  "release": "2026-12-10",
   "access": "api",
-  "summary_ja": "Googleの録音ファイル書き起こしモデル。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
-  "hf": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe",
+  "availability_tier": "general",
+  "summary_ja": "Googleの録音ファイル向け音声認識で、Gemini 3.5 Transcribeの後継。最長8時間の音声、単語ごとの時刻、話者分離（8人まで・15分以内の録音）、カスタム語彙（1,000語まで）、話し言葉を整えて書き起こすSmart transcription（音声での編集を含む）に対応。",
+  "availability_ja": "12/10にGemini API（generateContent・Interactions API）とGoogle AI Studioで安定版（gemini-transcribe-1）として提供開始（公式変更履歴）。企業向けGemini for businessでも一般提供。旧gemini-3.5-transcribeは停止日未定のまま、公式の廃止予定表で後継として1を案内。",
+  "price_note": "Gemini API有料枠：音声入力$1.25／100万トークン、テキスト出力$7.50／100万トークン（米ドル）。公式の目安は約$0.0032／分（約$0.19／時間。音声25トークン／秒・出力175トークン／分で換算）で、3.5 Transcribeより37%安い。無料枠あり（無料枠のデータは製品改善に使われる）。Batch・Flex・Priorityは別料金。",
+  "detail_note": "3.5 Transcribeと同じリクエスト形式で、モデル名を変えるだけで置き換えられる。単語の時刻と話者分離はverbatimモードが必要で、Smart transcriptionとは併用できない。AAのSTT一覧（録音）に12/13時点で掲載（英語中心のWER。日本語の精度の根拠にはしない）。",
+  "ja_note": "公式の対応言語表（93言語）に日本語（ja-JP）。言語の自動判定と言語の切り替え（コードスイッチ）に対応。日本語の評価値は公式記載なし。",
+  "context_note": "1リクエスト最長8時間（話者分離を使う場合は15分まで）。",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
+  "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1",
   "sources": [
-   "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe",
-   "https://ai.google.dev/gemini-api/docs/changelog"
+   "https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-1",
+   "https://ai.google.dev/gemini-api/docs/transcribe",
+   "https://ai.google.dev/gemini-api/docs/changelog",
+   "https://ai.google.dev/gemini-api/docs/deprecations",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
   ],
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
-  "supersedes": [],
-  "ja_note": "多言語対応。日本語の提供条件は版別の公式対応言語を確認。",
-  "context_note": "Liveは逐次処理。通常版は録音の同期処理。",
-  "availability_tier": "general",
-  "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。",
-  "detail_note": "11/17に音声での編集・書き換え・整形（source_text）に対応。"
+  "release_note": "公式変更履歴・公式ブログ（2026-12-10）で提供開始を確認。",
+  "supersedes": [
+   "Gemini 3.5 Transcribe"
+  ]
  },
  {
-  "id": "gemini-3-5-transcribe-live",
-  "name": "Gemini 3.5 Transcribe Live",
+  "id": "gemini-transcribe-live-1",
+  "name": "Gemini Transcribe Live 1",
   "category": "asr",
   "series": "Google Gemini Transcribe live",
   "org": "Google",
   "country": "US",
-  "release": null,
+  "release": "2026-12-10",
   "access": "api",
-  "summary_ja": "Googleのライブ音声書き起こしモデル。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
-  "hf": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe",
+  "availability_tier": "general",
+  "summary_ja": "Googleのリアルタイム（ストリーミング）音声認識で、Gemini 3.5 Transcribe Liveの後継。音声エージェント向けに話者交代の遅れを減らし、電話の8kHz音声や雑音下の精度を改善。途中結果と確定結果を逐次返し、カスタム語彙・Smart transcription（複数ターンの音声での編集）に対応。",
+  "availability_ja": "12/10にGemini Live API（WebSocket）とGoogle AI Studioで安定版（gemini-transcribe-live-1）として提供開始（公式変更履歴）。企業向けGemini for businessでも一般提供。旧gemini-3.5-transcribe-liveは停止日未定のまま、公式の廃止予定表で後継として1を案内。",
+  "price_note": "Gemini API有料枠：音声入力$2.50／100万トークン、テキスト出力$15.00／100万トークン（米ドル）。公式の目安は約$0.0064／分（約$0.38／時間）。無料枠あり（無料枠のデータは製品改善に使われる）。",
+  "detail_note": "8kHz・16kHzのPCM入力に対応。単語の時刻・話者分離は録音向けのTranscribe 1を使う。AAのSTTストリーミング一覧に12/13時点で掲載（英語中心のWER。日本語の精度の根拠にはしない）。",
+  "ja_note": "公式の対応言語表（88言語）に日本語（ja-JP）。日本語の評価値は公式記載なし。",
+  "context_note": "WebSocketでの逐次処理。",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
+  "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-live-1",
   "sources": [
-   "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-transcribe",
-   "https://ai.google.dev/gemini-api/docs/changelog"
+   "https://ai.google.dev/gemini-api/docs/models/gemini-transcribe-live-1",
+   "https://ai.google.dev/gemini-api/docs/changelog",
+   "https://ai.google.dev/gemini-api/docs/deprecations",
+   "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
   ],
-  "verified_at": "2026-11-19",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
-  "supersedes": [],
-  "ja_note": "多言語対応。日本語の提供条件は版別の公式対応言語を確認。",
-  "context_note": "Liveは逐次処理。通常版は録音の同期処理。",
-  "availability_tier": "general",
-  "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。",
-  "detail_note": "11/17に音声での編集・書き換え・整形（source_text）に対応。"
+  "release_note": "公式変更履歴・公式ブログ（2026-12-10）で提供開始を確認。",
+  "supersedes": [
+   "Gemini 3.5 Transcribe Live"
+  ]
  },
  {
   "id": "grok-voice-transcribe-2",
@@ -1545,7 +1558,7 @@
    "https://www.assemblyai.com/llms/models.md",
    "https://www.assemblyai.com/changelog"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1934,14 +1947,14 @@
   "release": "2026-08-11",
   "access": "api",
   "summary_ja": "数字や固有表現を含む、会話向けのストリーミング合成。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
+  "availability_ja": "API（tts-rt-v2）で一般提供（2026-08-11）。米国・EU・日本・インドの各リージョンで提供。旧tts-rt-v1は8/31に削除済みでv2へ自動転送（公式モデル一覧、12/13確認）。",
   "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
   "hf": "https://docs.soniox.com/tts/models",
   "sources": [
    "https://docs.soniox.com/tts/models",
    "https://docs.soniox.com/tts/concepts/voices"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2075,7 +2088,7 @@
   "commercial": "conditional",
   "license": "提供元の利用規約",
   "availability_tier": "general",
-  "verified_at": "2026-12-04",
+  "verified_at": "2026-12-13",
   "id": "fish-audio-s3-pro",
   "name": "Fish Audio S3 Pro",
   "category": "tts",
@@ -2084,7 +2097,7 @@
   "country": "US",
   "release": "2026-12-02",
   "summary_ja": "Fish Audioの汎用の音声合成の新しい推奨モデル。68言語で、日本語は最上位（Native）扱い。参照音声だけで声をまねられる。",
-  "availability_ja": "12/2にAPIで提供開始（公式変更履歴）。利用制限付きの無料枠s3-pro-freeあり。",
+  "availability_ja": "12/2にAPIで提供開始（公式変更履歴）。利用制限付きの無料枠s3-pro-freeあり。 12/8からAPIでモデル指定のない合成リクエストの既定モデル（従来はS2.1 Pro、同じ定価）。",
   "price_note": "$15.00／100万UTF-8バイト（文字数ではなくバイト数。日本語は1文字約3バイト）。無料枠s3-pro-freeは制限付きで$0。",
   "detail_note": "公式の系譜図ではS2.1 Proの後継が汎用のS3 Pro、演技向けがDrama 3、リアルタイム向けがLive 3に分かれる。漢字だけの文は language:\"ja\" を指定しないと中国語扱いになる。重み公開の記載なし（オープンソースはs2-proのみと明記）。",
   "ja_note": "公式の言語表で日本語はTier 1（Native）。読みの正規化も日本語に対応。日本語の評価値はなし。AAのTTS Arena（英語）2位の値は日本語品質の根拠にしない。",
@@ -2254,20 +2267,21 @@
   "release": "2026-10-19",
   "access": "api",
   "summary_ja": "音声認識・LLM・合成を統合設定する会話サービス。複雑なツール操作向け。",
-  "availability_ja": "ElevenAgents・Realtime APIで段階的に展開。ワークスペースの利用可能モデルを確認。",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
+  "availability_ja": "10/19に段階的展開を開始し、11/2に全ワークスペースで利用可能になった（公式変更履歴）。ElevenAgentsの音声モード（Realtime）と、OpenAI Realtime互換のRealtime WebSocketで提供。応答前に推論し、長い指示や多段のツール呼び出し向け（Miniより高い）。インド・シンガポールのデータ所在地では使えない。",
+  "price_note": "ElevenAgentsの通常の分単価に、Realtimeモデルの入力・キャッシュ入力・出力トークン料を加算（MaxはMiniよりトークン単価が高い）。単価は公式料金ページを参照（未転記）。",
   "hf": "https://elevenlabs.io/docs/overview/models",
   "sources": [
    "https://elevenlabs.io/docs/overview/models",
-   "https://elevenlabs.io/docs/changelog"
+   "https://elevenlabs.io/docs/changelog",
+   "https://elevenlabs.io/docs/eleven-agents/customization/realtime-models"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
   "supersedes": [],
   "ja_note": "日本語を含む90以上の言語。",
-  "availability_tier": "rollout",
+  "availability_tier": "general",
   "detail_note": "複数の処理をまとめたモデル構成。単一の音声生成重みが公開されたという意味ではない。"
  },
  {
@@ -2280,20 +2294,21 @@
   "release": "2026-10-19",
   "access": "api",
   "summary_ja": "音声認識・LLM・合成を統合設定する会話サービス。速度・費用重視。",
-  "availability_ja": "ElevenAgents・Realtime APIで段階的に展開。ワークスペースの利用可能モデルを確認。",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
+  "availability_ja": "10/19に段階的展開を開始し、11/2に全ワークスペースで利用可能になった（公式変更履歴）。ElevenAgentsの音声モード（Realtime）と、OpenAI Realtime互換のRealtime WebSocketで提供。既定のRealtimeモデルで最も安い。Zero Retention Mode・HIPAAの環境では使えない。",
+  "price_note": "ElevenAgentsの通常の分単価に、Realtimeモデルの入力・キャッシュ入力・出力トークン料を加算（MaxはMiniよりトークン単価が高い）。単価は公式料金ページを参照（未転記）。",
   "hf": "https://elevenlabs.io/docs/overview/models",
   "sources": [
    "https://elevenlabs.io/docs/overview/models",
-   "https://elevenlabs.io/docs/changelog"
+   "https://elevenlabs.io/docs/changelog",
+   "https://elevenlabs.io/docs/eleven-agents/customization/realtime-models"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
   "supersedes": [],
   "ja_note": "日本語を含む90以上の言語。",
-  "availability_tier": "rollout",
+  "availability_tier": "general",
   "detail_note": "複数の処理をまとめたモデル構成。単一の音声生成重みが公開されたという意味ではない。"
  },
  {
@@ -2400,7 +2415,7 @@
    "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
    "https://artificialanalysis.ai/image/leaderboard/editing"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2409,7 +2424,7 @@
    "MAI-Image-2.5-Flash"
   ],
   "availability_tier": "preview",
-  "detail_note": "AAの画像編集1179、画像生成1160（2026-12-10取得。11/19時点は編集1179・7位、生成1158・11位）。日本語の記載なし。Microsoft Learn（MAI画像モデルの使い方）では12/10時点も「MAI-Image-2.7-Flash (Preview)」、版2026-11-02。",
+  "detail_note": "AAの画像編集1179、画像生成1161（2026-12-13取得。11/19時点は編集1179・7位、生成1158・11位）。日本語の記載なし。Microsoft Learn（MAI画像モデルの使い方）では12/13時点も「MAI-Image-2.7-Flash (Preview)」、版2026-11-02。",
   "release_note": "Microsoft発表（Ignite、11/17）で提供開始を確認。"
  },
  {
@@ -2589,7 +2604,7 @@
    "https://wiki.agnes-ai.com/en/docs/pricing.md",
    "https://github.com/AgnesAI-Labs/skills/blob/main/agnes-ai-models/references/model_catalog.md"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2614,7 +2629,7 @@
    "https://wiki.agnes-ai.com/en/docs/pricing.md",
    "https://github.com/AgnesAI-Labs/skills/blob/main/agnes-ai-models/references/model_catalog.md"
   ],
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2671,7 +2686,7 @@
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
   "supersedes": [],
-  "detail_note": "Maxの10/22は公式ドキュメントの対応追加日。初提供日と断定しない。AAでT2V 1040（23位）、I2V 1051（22位）（2026-12-10取得）。AAへの追加は11/23（2026-12-01取得）",
+  "detail_note": "Maxの10/22は公式ドキュメントの対応追加日。初提供日と断定しない。AAでT2V 1041、I2V 1050（2026-12-13取得。12/10時点はT2V 23位、I2V 22位）。AAへの追加は11/23（2026-12-01取得）",
   "availability_tier": "general",
   "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。"
  },
@@ -3145,7 +3160,7 @@
  },
  {
   "access": "api",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "commercial": "conditional",
   "license": "提供元の利用規約",
   "availability_tier": "general",
@@ -3278,7 +3293,7 @@
   "commercial": "conditional",
   "supersedes": [],
   "availability_tier": "general",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "release_note": "Model Studioの新着モデル表の掲載日（12/7）。独立した発表文は未確認。",
   "id": "happywan",
   "name": "HappyWan",
@@ -3307,7 +3322,7 @@
   "commercial": "conditional",
   "supersedes": [],
   "availability_tier": "general",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "release_note": "Model Studioの新着モデル表の掲載日（12/7）。独立した発表文は未確認。",
   "id": "happywan-prime",
   "name": "HappyWan Prime",
@@ -3397,7 +3412,7 @@
    "https://developers.openai.com/api/docs/changelog",
    "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3423,7 +3438,7 @@
    "https://developers.openai.com/api/docs/changelog",
    "https://developers.openai.com/api/docs/pricing"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3435,7 +3450,7 @@
   "availability_tier": "general",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "supersedes": [],
   "id": "glm-5-4",
   "name": "GLM-5.4",
@@ -3466,7 +3481,7 @@
   "availability_tier": "general",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "supersedes": [],
   "id": "minimax-m4",
   "name": "MiniMax M4",
@@ -3499,7 +3514,7 @@
   "release": "2026-12-01",
   "access": "api",
   "summary_ja": "StepFunの現行旗艦。コーディング・エージェント作業・長文書の分析向けで、テキスト・画像・動画を入力できる。",
-  "availability_ja": "StepFun公式API（step-5、Chat Completions／Messages／Responses）とOpenRouter（StepFun経路）で提供中。",
+  "availability_ja": "StepFun公式API（step-5、Chat Completions／Messages／Responses）とOpenRouter（StepFun経路・Together経路、どちらも入力$1・出力$2.70）で提供中。",
   "price_note": "StepFun公式APIの100万トークンあたり（米ドル）：入力$1（キャッシュ書込込み）・キャッシュ入力$0.10・出力$2.70（推論過程を含む）。Step 5 Previewと同額。",
   "detail_note": "推論強度はlow〜maxの5段階。AA Intelligence Index v5.0.2は40.4（12/1照合、AAでは重み非公開）。公式モデルページにはパラメータ数の記載がない。報道（科技日報）では、Preview版と同じ基盤で総約600B・稼働約27B（StepFunの発表内容として報道）。",
   "context_note": "1Mトークン、最大出力64Kトークン。",
@@ -3512,7 +3527,7 @@
    "https://artificialanalysis.ai/leaderboards/models",
    "https://www.stdaily.com/web/gdxw/2026-12/03/content_623766.html"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3533,7 +3548,7 @@
   "availability_ja": "MiniMax APIで提供。重みが公開されたのは標準版のMiniMax-H3-Imageのみ（公開モデル側に掲載）。",
   "summary_ja": "MiniMax-H3-Imageの高速版。標準版と同じ生成・編集を短時間で返すAPI専用の段。",
   "price_note": "100万トークンあたり（米ドル）：テキスト入力$2.30、画像入力$3.00、画像出力$7.60。公式試算で1K画像の生成は約$0.035/枚。11/17 16:00 UTCまで16.6M画素以上の出力は50%引き。標準版は画像入力$1.50・出力$3.80。",
-  "detail_note": "AAの画像一覧でT2I 1068、編集1134（2026-12-10取得。11/13時点はT2I 1071・22位、編集1134・13位）。重みは非公開（AAも公開重みなし）。",
+  "detail_note": "AAの画像一覧でT2I 1069、編集1134（2026-12-13取得。11/13時点はT2I 1071・22位、編集1134・13位）。重みは非公開（AAも公開重みなし）。",
   "local_note": "重みの一般配布なし。API提供。",
   "hf": "https://platform.minimax.io/docs/guides/pricing-paygo",
   "sources": [
@@ -3562,7 +3577,7 @@
   "availability_ja": "火山方舟（中国）の画像生成APIで提供。海外のBytePlusでの提供・料金は未確認。",
   "summary_ja": "Seedream 5.0 Pro／Flashの能力を基に強化した画像生成・編集モデル。5.0 Pro・Flashは料金表に残るため別段として掲載。",
   "price_note": "火山方舟（人民元、1枚あたり）：入力画像0.05元、出力画像は総画素2.61M以下0.13元・2.61M超〜4.63M以下0.23元。",
-  "detail_note": "AAの画像一覧でT2I 1133、編集1157（2026-12-10取得。11/13時点はT2I 1135・10位、編集1159・6位）。",
+  "detail_note": "AAの画像一覧でT2I 1133、編集1157（2026-12-13取得。11/13時点はT2I 1135・10位、編集1159・6位）。",
   "local_note": "重みの一般配布なし。API提供。",
   "hf": "https://seed.bytedance.com/en/seedream5_5",
   "sources": [
@@ -3676,7 +3691,7 @@
   "availability_tier": "general",
   "summary_ja": "ByteDanceの音声合成の新版。本文に[happy][whispering][sighs]などの英語タグ（82種）を書き込んで感情・話し方・笑い声などを指示できる。100以上の言語・方言に対応し、1つの声で多言語を話せる。",
   "availability_ja": "火山引擎（中国）とBytePlus（国際、アジア太平洋エンドポイント voice.ap-southeast-1.bytepluses.com）のAPIで提供。OpenRouterにもSeed経路あり。BytePlus公式文書にプレビュー・ベータの表記はなく、通常提供として扱う。BytePlusの課金はTTS 3.0は従量課金のみ。",
-  "price_note": "$20.00／100万課金文字（米ドル。OpenRouterのSeed直販経路の表示。報道が引用する公式価格も同額）。課金文字は漢字（日本語の漢字を含む）1字=2文字、かな・英字・記号・空白は1文字（BytePlus公式。例：「日本のアニメ」=8文字）。クローン声は初回合成時に声枠料金が発生（額は未確認）。BytePlus公式の単価表は取得できず。12/10もBytePlusのSeed TTS 3.0文書（最終更新11/19）に単価・声枠料金の記載なし。",
+  "price_note": "$20.00／100万課金文字（米ドル。OpenRouterのSeed直販経路の表示。報道が引用する公式価格も同額）。課金文字は漢字（日本語の漢字を含む）1字=2文字、かな・英字・記号・空白は1文字（BytePlus公式。例：「日本のアニメ」=8文字）。クローン声は初回合成時に声枠料金が発生（額は未確認）。BytePlus公式の単価表は取得できず。12/10・12/13もBytePlusのSeed TTS 3.0文書（最終更新11/19）に単価・声枠料金の記載なし。",
   "detail_note": "AAの同条件の声（controlled-voice、12/7取得）で1位（Elo 1216）だが、英語中心の評価で日本語品質の根拠にしない。タグ名は本文が日本語でも英語で書く。自動言語判定と1リクエスト内の多言語混在に対応。",
   "ja_note": "BytePlus公式のSupported Languages表で日本語（ja）は合成・字幕タイムスタンプ・クローン（録音言語ID 2、書き起こし任意、プロソディ強調対応）のすべてに対応。公式の声一覧に日本語の声が複数ある。日本語の評価値は公式記載なし。",
   "voice_cloning": "zero-shot",
@@ -3697,7 +3712,7 @@
    "https://openrouter.ai/bytedance-seed/seed-tts-3-0",
    "https://www.caiwennews.com/article/1726749.shtml"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "release_note": "12/1は火山引擎の公式アカウントの発表日（報道経由で確認、一部報道は12/2）。BytePlus文書のページ自体には発表日の記載なし。",
@@ -3716,7 +3731,7 @@
   "summary_ja": "AssemblyAIの音声エージェント（主に電話）向け音声合成の新版。旧TTS-1（6言語）に日本語など19言語を加えて25言語に対応し、数字・通貨・日付の読みも改善。全ての生成音声に電子透かしを入れる。",
   "availability_ja": "12/9に提供開始（公式変更履歴）。全25言語の既定モデルで、model_idを省略すると1.1が使われる。旧TTS-1（英・西・独・仏・伊・葡の6言語）もmodel_id指定で継続利用可。WebSocket・HTTP・OpenAI互換API、LiveKit／Pipecat、米国・EUのデータ領域で提供。",
   "price_note": "$15／100万入力文字（米ドル）。公式料金表はText-to-Speech APIの単価として記載し、モデル名はTTS-1のまま（1.1専用の単価表記はない）。クローン声・EU処理も同額。",
-  "detail_note": "電話の音声エージェント向けで、ナレーション・オーディオブック等の長文用途は対象外と公式に明記。1.1は新しい19言語で約6,900の声を持ち、日本語の既定の声はKanon（aai-kanon）。AAの一覧には12/10時点で未掲載。",
+  "detail_note": "電話の音声エージェント向けで、ナレーション・オーディオブック等の長文用途は対象外と公式に明記。1.1は新しい19言語で約6,900の声を持ち、日本語の既定の声はKanon（aai-kanon）。AAの一覧には12/13時点で未掲載（AAの行は旧TTS-1のみ）。公式料金表のモデル名も12/13時点でTTS-1のまま。",
   "ja_note": "公式のモデル表・声の言語表で日本語（japanese／ja）は1.1のみ対応（旧TTS-1は不可）。日本語の評価値は公式記載なし。",
   "voice_cloning": "zero-shot",
   "voice_cloning_note": "ダッシュボードで本人の10〜30秒の録音（2分未満の録音から最大30秒を使用）をアップロードまたは録音して声を作り、APIではvoice_idで指定（対象話者の追加学習は不要）。録音は読み上げ原稿ではなく質問に自分の言葉で答える形で、書き起こしの入力は不要。話者の同意の申告と生体データ規約の承認が必要で、同意は60日ごとに更新。新しい19言語の声は1.1でのみ話せる。既定の声（カタログ）も選べる。約30分の音声で作るProクローンは未提供。",
@@ -3737,12 +3752,55 @@
    "https://www.assemblyai.com/llms/pricing.md",
    "https://www.assemblyai.com/products/text-to-speech"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "release_note": "公式変更履歴（2026-12-09）で提供開始を確認。",
   "supersedes": [
    "AssemblyAI-TTS-1"
+  ]
+ },
+ {
+  "id": "gradium-tts",
+  "name": "Gradium TTS",
+  "series": "Gradium TTS",
+  "category": "tts",
+  "org": "Gradium",
+  "country": "FR",
+  "release": "2026-12-02",
+  "access": "api",
+  "availability_tier": "preview",
+  "summary_ja": "Kyutaiの研究者が設立したフランスのGradiumの音声エージェント向けリアルタイム音声合成。12/2に新しい既定モデルへ更新し、12/8に日本語を含む10言語を追加して15言語に対応。電話番号・日付・金額などの読みを重視し、初回音声まで約50ms（開発元）。",
+  "availability_ja": "API（WebSocket・REST）とStudioで提供。12/8から日本語に対応したが、日本語の既定の声10種はベータで、声ライブラリには未掲載・voice_id指定でのみ使える（公式の日本語ページ、12/13確認）。日本語部分がベータのためpreview扱い。",
+  "price_note": "月額プランのクレジット制（米ドル）。TTSは1文字=1クレジット。月払いはFree $0（2万クレジット、商用不可）、XS $9（18万）、S $39（100万）、M $299（800万）、L $800（2,200万）。年払いは約2か月分安い（例：S $390／年）。商用利用はXS以上。追加クレジットの単価はプランで異なる。",
+  "detail_note": "12/2の新既定モデルで、旧gradium-tts-beta-202611も既定へ転送（公式リリースノート）。AAの各社の声一覧の「Gradium TTS (Oct 2026)」等は旧モデルの行。開発元ブログでは第三者のVoice Arenaの日本語（リアルタイム部門）で2位とするが、日本語の誤り率等の数値は公表なし。",
+  "ja_note": "公式の対応言語表に日本語（ja、標準語アクセント）。音声合成・声のクローン・Voice Designとも日本語に対応（12/8公式リリースノート）。日本語の評価値は公式記載なし。",
+  "voice_cloning": "zero-shot",
+  "voice_cloning_note": "約10秒のきれいな録音を1本アップロードすると即時クローン（Instant Voice Clone）を作成し、voice_idで指定（対象話者の追加学習なし、書き起こし不要）。声の持ち主の明示的な同意が必要で、保存できる数はプランで異なる（Free 3〜L 1,000）。30分以上の音声で追加学習するPro Voice CloneはMプラン以上。文章から声を作るVoice Designもあり、既定の声（日本語10種はベータ）も選べる。",
+  "voice_cloning_sources": [
+   "https://docs.gradium.ai/guides/release-notes/2026-12.md",
+   "https://docs.gradium.ai/guides/languages.md",
+   "https://gradium.ai/voices/languages/japanese",
+   "https://gradium.ai/llm-info"
+  ],
+  "voice_cloning_verified_at": "2026-12-13",
+  "context_note": null,
+  "local_note": "クラウドAPIは重み非公開。別系統の端末内モデルPhonon 40m（日本語版あり、CC BY-NC）は公開側TTSに別行で掲載。専用環境・オンプレミスは個別契約。",
+  "hf": "https://docs.gradium.ai/guides/languages.md",
+  "sources": [
+   "https://docs.gradium.ai/guides/release-notes/2026-12.md",
+   "https://gradium.ai/blog/ten-new-languages-dec-2026",
+   "https://gradium.ai/voices/languages/japanese",
+   "https://docs.gradium.ai/guides/languages.md",
+   "https://gradium.ai/pricing",
+   "https://gradium.ai/llm-info"
+  ],
+  "verified_at": "2026-12-13",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "release_note": "日付は現行の既定モデルへの切り替え日（公式リリースノート2026-12-02）。日本語対応は2026-12-08。",
+  "supersedes": [
+   "Gradium TTS (Oct 2026)"
   ]
  },
  {
@@ -3758,7 +3816,7 @@
   "summary_ja": "Fish Audioのリアルタイム音声認識の新版（Transcribe 2系）。音声エージェント向けに、話し終わりの判定（早めの判定・相づちの検出）、会話文脈の入力、数字の書式指定、主話者の絞り込みに対応。",
   "availability_ja": "12/2にTranscribe 2として提供開始（公式変更履歴）。12/7のSDK更新でリアルタイム文字起こしの既定モデルになった。旧transcribe-stream-1も指定すれば利用可。APIリファレンスのBETA表記は12/10時点でなし。",
   "price_note": "$0.12／セッション1時間（米ドル、2026-12-31まで＝2027-01-01 08:00 UTCまでの発売記念価格）。2027-01-01からは定価$0.26／セッション1時間。録音向けのtranscribe-2-proは別料金。",
-  "detail_note": "WebSocket（wss://api.fish.audio/v1/asr/realtime）でmodelヘッダーにtranscribe-stream-2を指定（綴りが違うと警告なしでstream-1になる）。言語ヒントは1言語のみ。開発元の比較評価は英語中心で、日本語単独の値はない。",
+  "detail_note": "WebSocket（wss://api.fish.audio/v1/asr/realtime）でmodelヘッダーにtranscribe-stream-2を指定（綴りが違うと警告なしでstream-1になる）。言語ヒントは1言語のみ。開発元の比較評価は英語中心で、日本語単独の値はない。 12/11からセッションの上限が60分から3時間に延長（一時トークン経由は既定1時間のまま）、ブラウザからはURLの?model=でモデルを指定可能に。",
   "ja_note": "公式WebSocketリファレンスの言語ヒント対応52コードと自動判定29コードの両方に日本語（ja）。日本語の評価値は公式記載なし。",
   "context_note": null,
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
@@ -3769,13 +3827,78 @@
    "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md",
    "https://docs.fish.audio/developer-guide/getting-started/changelog.md"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "release_note": "公式変更履歴（2026-12-02「Transcribe 2」）で提供開始を確認。",
   "supersedes": [
    "transcribe-stream-1"
   ]
+ },
+ {
+  "id": "fish-transcribe-2-pro",
+  "name": "Fish Audio transcribe-2-pro",
+  "series": "Fish Audio ASR file",
+  "category": "asr",
+  "org": "Fish Audio",
+  "country": "US",
+  "release": "2026-12-02",
+  "access": "api",
+  "availability_tier": "general",
+  "summary_ja": "Fish Audioの録音ファイル向け音声認識の新版（Transcribe 2系）。複数話者の話者ラベルと話者交代、音声イベントのタグ、時刻に対応し、言語ヒント、数字の書式（書き言葉／話し言葉）、言いよどみを残すか、キーワード（128語まで）を指定できる。",
+  "availability_ja": "12/2にTranscribe 2として提供開始（公式変更履歴）。POST /v1/asr でmodelヘッダーにtranscribe-2-proを指定（指定がないとtranscribe-1扱い）。旧transcribe-1は2026-12-31に廃止され、以降はtranscribe-2-proで処理・課金される。transcribe-1-proは継続提供。",
+  "price_note": "$0.06／音声1時間（米ドル、2026-12-31まで＝2027-01-01 08:00 UTCまでの発売記念価格）。2027-01-01からは定価$0.16／音声1時間。",
+  "detail_note": "開発元の比較では、FLEURS 39言語の平均誤り率がtranscribe-1-proの26.3%から12.9%（言語ヒントありで10.1%）に改善。言語別の値は非公開。キーワード機能は中国語・日本語・英語の短い音声で検証済みと公式に記載。",
+  "ja_note": "公式の音声認識ガイドで、transcribe-2-proが言語ヒントとして認識する言語に日本語（Japanese）を明記（12/13確認）。日本語単独の評価値は公式記載なし。",
+  "context_note": null,
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
+  "hf": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2.md",
+  "sources": [
+   "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2.md",
+   "https://docs.fish.audio/features/speech-to-text.md",
+   "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md",
+   "https://docs.fish.audio/developer-guide/models-pricing/models/legacy.md",
+   "https://docs.fish.audio/developer-guide/getting-started/changelog.md"
+  ],
+  "verified_at": "2026-12-13",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "release_note": "公式変更履歴（2026-12-02「Transcribe 2」）で提供開始を確認。",
+  "supersedes": [
+   "transcribe-1-pro"
+  ]
+ },
+ {
+  "id": "gradium-stt",
+  "name": "Gradium STT",
+  "series": "Gradium STT",
+  "category": "asr",
+  "org": "Gradium",
+  "country": "FR",
+  "release": null,
+  "access": "api",
+  "availability_tier": "general",
+  "summary_ja": "フランスのGradiumのストリーミング音声認識。WebSocket1本で音声を送り、80msごとの発話終了予測（意味ベースのターン検出）、キーワードの強調、遅延と精度の調整、単語の時刻に対応。録音ファイルはREST（POST）でも処理できる。",
+  "availability_ja": "API（WebSocket・REST）とStudioで提供。12/8に日本語を含む10言語を追加して15言語に対応（公式リリースノート）。languageの指定が必須（不明なら\"any\"で自動判定）。翻訳付き認識（stt-translate）は英・仏・独・西・葡の5言語のみで日本語は非対応。",
+  "price_note": "TTSと共通の月額クレジット制（米ドル）。音声認識は1秒=2クレジット。月払いはXS $9（18万クレジット）、S $39（100万、公式目安で約139時間）、M $299（800万）、L $800（2,200万）。年払いは約2か月分安い。商用利用はXS以上。",
+  "detail_note": "AAのSTTストリーミング一覧の「Gradium STT Realtime」に対応（英語中心の評価で、日本語の精度の根拠にはしない）。",
+  "ja_note": "公式の対応言語表に日本語（ja）。日本語の評価値は公式記載なし。",
+  "context_note": null,
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
+  "hf": "https://docs.gradium.ai/guides/speech-to-text-overview.md",
+  "sources": [
+   "https://docs.gradium.ai/guides/release-notes/2026-12.md",
+   "https://docs.gradium.ai/guides/languages.md",
+   "https://docs.gradium.ai/guides/speech-to-text-overview.md",
+   "https://docs.gradium.ai/guides/transcription-settings.md",
+   "https://gradium.ai/llm-info",
+   "https://gradium.ai/pricing"
+  ],
+  "verified_at": "2026-12-13",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "release_note": "初提供日は公式資料で確定できないため日付不明。日本語対応は2026-12-08（公式リリースノート）。",
+  "supersedes": []
  },
  {
   "id": "fish-live-3-duplex",
@@ -3801,7 +3924,7 @@
    "https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse.md",
    "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits.md"
   ],
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "release_note": "Live 3のモデル公開は公式変更履歴の2026-11-10、Duplex APIの一般提供は2026-12-07。",

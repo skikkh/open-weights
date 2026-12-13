@@ -1,5 +1,68 @@
 [
  {
+  "id": "zyphra-zaya1-5-8b-diffusion",
+  "name": "ZAYA1.5-8B-Diffusion",
+  "short": "ZAYA1.5 8B",
+  "family": "ZAYA",
+  "org": "Zyphra",
+  "country": "US",
+  "release": "2026-12-10",
+  "arch": "MoE（CCA注意＋トップ1専門家16個、拡散ドラフトヘッドによる自己投機デコード）",
+  "total_b": 8.8,
+  "active_b": 1.3,
+  "native_precision": "BF16",
+  "weights_gb": 19.0,
+  "q4_gb": 5.61,
+  "context_k": 131,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+  "summary_ja": "Zyphraの総8.8B・稼働1.3BのMoEで、1回の計算で7トークンを下書き（拡散）しながら同時に検証する自己投機デコードを持つ。出力の分布は通常の逐次生成と同じまま、開発元の計測では1リクエストで約2.1倍速い。コーディング・エージェント作業向けに学習し、開発元の比較では16評価の平均がNemotron 3.5 Lightning（32B）と同点。",
+  "strengths": [
+   "agent",
+   "coding",
+   "efficiency",
+   "tool-use"
+  ],
+  "bench": {
+   "swe_verified": 61.1,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": 77.3,
+   "mmlu_pro": null,
+   "terminal_bench2": 27.7,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（自己申告、思考オン、temperature 0.6・top_p 0.95）。swe_verifiedはHermesハーネス、terminal_bench2欄はTerminal-Bench 2.1（Terminus-2）、LCBはLiveCodeBench v6の100問サブセット。ほかにSWE-bench Pro v2 58.3、HMMT Feb 2026 77.5、IFBench 68.5、AA-LCR 57.7、16評価の平均49.5。AA一覧（12/13取得）には未掲載。",
+  "aa_index": null,
+  "japanese_note": "公式の対応言語は英語のみ。日本語の評価は公開されていない。",
+  "deploy_note_ja": "BF16で約19GB。公式GGUF（Q4_K_M 5.61GB・Q6_K 7.4GB・Q8_0 9.53GB）があり、8GB級GPUでも動く目安。llama.cpp本体はzaya1アーキテクチャに対応するが、GGUFは通常の逐次生成のみで拡散による高速化は効かない。高速化（自己投機デコード）は公式のvLLMイメージ（vllm/vllm-openai:zaya）が必要で、Blackwell・H200・DGX Spark・AMD MI355Xに対応。Transformers 5.22でも読み込めるが逐次生成のみ。",
+  "engines": [
+   "vLLM",
+   "Transformers",
+   "llama.cpp"
+  ],
+  "supersedes": [],
+  "notes": "HFリポジトリ作成は2026-12-09、公式ブログの発表は2026-12-10（releaseは発表日）。土台はZAYA1-8B（5月公開、未掲載）の事前学習チェックポイントで、継続事前学習・エージェント向け中間学習・強化学習を追加。チェックポイント全体は9.5B（ドラフトヘッド0.67Bを含む）。技術報告は今後公開予定。",
+  "sources": [
+   "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+   "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+   "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-13",
+  "local_runtimes": [
+   "llama.cpp"
+  ]
+ },
+ {
   "id": "nanbeige-4-3-3b",
   "name": "Nanbeige4.3-3B",
   "short": "Nanbeige4.3 3B",
@@ -169,7 +232,7 @@
   "bench_note": "公式モデルカード（自己申告）: DeepSWE 72.1%（Ling-3.1-flash-1019は59.7%）、Terminal-Bench-Science 0.1 19.1%（同4.3%）、GDP.pdf全条件達成率24.8%（同12.6%）、OmniDocBench 1.5 92.1、AA-Briefcase v1.1 Elo 1,534。カードはAA Intelligence Index v5.0.2を30→33と丸め値で記載。aa_indexは12/10取得のAA一覧（v5.0.2）の値32.7（AAは12/7に重み非公開扱いで掲載、12/10は重み公開扱い）。",
   "aa_index": 32.7,
   "japanese_note": "モデルカードに対応言語・日本語の評価の記載なし。Nejumiは未掲載。",
-  "deploy_note_ja": "公式配布はFP8で約575GB。公式の推奨はH200級8枚（1M文脈はYaRN拡張、config上のネイティブは262,144トークン）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。コミュニティのGGUF（Xylolabs）は llama.cpp 本体のb13072で動くと記載（テキストのみ）で、IQ1_S 約135GB・IQ2_M 約203GB・IQ3_M 約264GB・Q4_K_M 約346GB。MLX 6bit級（inferencerlabs、約463GB）、NVFP4（約331GB）、EXL3 3.4bpw（約243GB）もある。旧版の量子化ファイル・実測速度は流用していない。",
+  "deploy_note_ja": "公式配布はFP8で約575GB。公式の推奨はH200級8枚（1M文脈はYaRN拡張、config上のネイティブは262,144トークン）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。コミュニティのGGUF（Xylolabs）は llama.cpp 本体のb13072で動くと記載（テキストのみ）で、IQ1_S 約135GB・IQ2_M 約203GB・IQ3_M 約264GB・Q4_K_M 約346GB。MLX 6bit級（inferencerlabs、約463GB）、NVFP4（約331GB）、EXL3 3.4bpw（約243GB）もある。専用エンジン向けの量子化（ds4-dfm-rsのVQ-GGUF、TensorFoldのEXL3、oMLX、Strata-X）と配布者の速度報告が12/9〜12/12に出た（local_q参照）。旧版の量子化ファイル・実測速度は流用していない。",
   "engines": [
    "SGLang",
    "vLLM",
@@ -190,13 +253,22 @@
    "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash",
    "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://ithome.com/1/023/043.htm"
+   "https://ithome.com/1/023/043.htm",
+   "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
+   "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-13",
   "local_q": {
-   "summary_ja": "最小の量子化版（IQ1_S、約1.9bit・135GB）なら192GB機に載りますが品質低下が大きめです。2bit台後半（IQ2_M、203GB）は256GB機、4bit級（Q4_K_M、346GB）は512GB機が目安です。",
+   "summary_ja": "専用エンジンの約1.6bit版（116GB）ならDGX Spark 1台で約19 tok/s（MTP併用で約25）の報告がありますが、品質低下が大きめです。2bit台後半の版（194GB）はM5 Ultra 256GBで約47 tok/s、4bit級は512GB機が目安です。",
    "quants": [
+    {
+     "name": "VQ-GGUF（Baekpica hVQ、専門家1.5bit＋本体Q4_K）",
+     "bits": 1.62,
+     "size_gb": 116.14,
+     "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
+     "note": "ds4-dfm-rs専用。埋め込み・画像部はSSDから読む"
+    },
     {
      "name": "IQ1_S",
      "bits": 1.91,
@@ -210,10 +282,23 @@
      "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
     },
     {
+     "name": "oQ2e（junmo-k、oMLX用）",
+     "bits": 2.67,
+     "size_gb": 194.0,
+     "source": "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp",
+     "note": "oMLXの未リリース版が必要"
+    },
+    {
      "name": "IQ2_M",
      "bits": 2.88,
      "size_gb": 203.21,
      "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "IQ2_M（Lowkey-Loki、Strata-X用）",
+     "bits": 2.98,
+     "size_gb": 213.07,
+     "source": "https://huggingface.co/Lowkey-Loki/Ling-3.2-flash-IQ2_M-GGUF"
     },
     {
      "name": "IQ3_M",
@@ -222,10 +307,22 @@
      "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
     },
     {
+     "name": "EXL3 4.0bpw（BobClawblaw、TensorFold用）",
+     "bits": 4.0,
+     "size_gb": 312.9,
+     "source": "https://huggingface.co/BobClawblaw/Ling-3.2-flash-EXL3-4bpw"
+    },
+    {
      "name": "Q4_K_M",
      "bits": 4.91,
      "size_gb": 345.84,
      "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
+    },
+    {
+     "name": "MLX Q6i（inferencerlabs）",
+     "bits": 6.5,
+     "size_gb": 467.8,
+     "source": "https://huggingface.co/inferencerlabs/Ling-3.2-flash-MLX-Q6i"
     },
     {
      "name": "Q6_K",
@@ -234,8 +331,39 @@
      "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
     }
    ],
-   "reports": [],
-   "note_ja": "bitsは配布元カードの1重みあたりビット数。GGUFはテキスト部分のみ（画像入力用のmmprojは含まない）。ローカル実行の速度報告は未確認。"
+   "reports": [
+    {
+     "hardware": "DGX Spark（GB10、128GB）1台",
+     "quant": "VQ-GGUF（Baekpica、約1.6bit、ds4-dfm-rs）",
+     "gen_tok_s": 19.1,
+     "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF"
+    },
+    {
+     "hardware": "Mac Studio（M5 Ultra 256GB）",
+     "quant": "oQ2e（oMLX、MTP併用、ピーク約201GiB）",
+     "gen_tok_s": 46.5,
+     "source": "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp"
+    },
+    {
+     "hardware": "Mac Studio（M5 Ultra 512GB）",
+     "quant": "EXL3 4.0bpw（TensorFold、投機なし）",
+     "gen_tok_s": 34.3,
+     "source": "https://huggingface.co/BobClawblaw/Ling-3.2-flash-EXL3-4bpw"
+    },
+    {
+     "hardware": "Mac Studio（M3 Ultra 512GB）",
+     "quant": "MLX Q6i（Inferencer、使用メモリ約432GiB）",
+     "gen_tok_s": 18.5,
+     "source": "https://huggingface.co/inferencerlabs/Ling-3.2-flash-MLX-Q6i"
+    },
+    {
+     "hardware": "RTX 3080 20GB×2＋メインメモリ125GiB＋NVMe",
+     "quant": "IQ2_M（Strata-X、SSD併用・MTP投機）",
+     "gen_tok_s": 19.3,
+     "source": "https://huggingface.co/Lowkey-Loki/Ling-3.2-flash-IQ2_M-GGUF"
+    }
+   ],
+   "note_ja": "bitsは配布元カードの1重みあたりビット数（VQ-GGUF・Strata-X用IQ2_M・MLX Q6iはファイル容量÷総パラメータ572.6Bからの概算、EXL3は291.4GiBをGBに換算）。標準のGGUF（Xylolabs）はテキストのみ。速度はいずれも配布者の自己計測で、M5 Ultra・M3 Ultra・RTX 3080構成はAAの5機種に含まれない。投機デコード併用ではDGX Spark 24.7、M5 Ultra 512GB（DFlash2）76.4 tok/s。"
   }
  },
  {
@@ -276,9 +404,9 @@
    "swallow_avg": null,
    "jmmlu": null,
    "ja_mtbench": null,
-   "other": null
+   "other": "PFN技術ブログの測定（推論なし／あり）: 金融書類ページの数値の質問応答 79.3／89.3%、有価証券報告書の表セル読み取り 91.0／89.6、金融書類の書き起こし文字F1 99.1／99.3、JMMMU 40.6／39.7、FLEURS ja CER 7.08／7.24、ReazonSpeech CER 14.23／16.06、japanese-lm-fin-harness平均 49.9／58.3（ベースの8B Fin-Instructは推論あり62.6）、pfmt-bench-fin-ja 8.04／7.98、BFCL日本語 56.0（推論あり）"
   },
-  "jp_bench_note": "公式の評価値はカードに記載なし。",
+  "jp_bench_note": "PFNの技術ブログ（12/9）の自社測定。金融の画像タスクでは同規模のQwen3.5を上回る一方、一般の画像ベンチマーク（DocVQA・OCRBench等）は下回り、テキストの金融ベンチマークはベースより下がったと開発元自身が報告。",
   "bench": {
    "gpqa": null,
    "mmlu_pro": null,
@@ -292,12 +420,13 @@
    "Transformers"
   ],
   "supersedes": [],
-  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースは12/10時点で未確認（HFカードのみ）。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
+  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースはないが、技術ブログ（12/9）で試作の経緯と評価を公開。開発元は課題（一般画像の性能、音声での知識問題・ツール呼び出し、金融知識の保持、ハルシネーション、推論のループ）を挙げている。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
   "sources": [
-   "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1"
+   "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1",
+   "https://www.preferred.jp/ja/blog/tech/plamo-3-fin-omni-exp1/"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "plamo-3-0-8b-fin-omni-exp1",
@@ -337,9 +466,9 @@
    "swallow_avg": null,
    "jmmlu": null,
    "ja_mtbench": null,
-   "other": null
+   "other": "PFN技術ブログの測定（推論なし／あり）: 金融書類ページの数値の質問応答 72.6／77.2%、有価証券報告書の表セル読み取り 88.2／81.6、金融書類の書き起こし文字F1 99.0／99.0、JMMMU 29.8／29.2、JA-VG-VQA-500 60.1／59.8、FLEURS ja CER 9.34／9.46、ReazonSpeech CER 16.08／17.08"
   },
-  "jp_bench_note": "公式の評価値はカードに記載なし。",
+  "jp_bench_note": "PFNの技術ブログ（12/9）の自社測定。金融の画像タスクでは同規模のQwen3.5を上回る一方、一般の画像ベンチマーク（DocVQA・OCRBench等）は下回り、テキストの金融ベンチマークはベースより下がったと開発元自身が報告。",
   "bench": {
    "gpqa": null,
    "mmlu_pro": null,
@@ -353,12 +482,13 @@
    "Transformers"
   ],
   "supersedes": [],
-  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースは12/10時点で未確認（HFカードのみ）。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
+  "notes": "HFリポジトリ作成は2026-12-09。PFNのニュースリリースはないが、技術ブログ（12/9）で試作の経緯と評価を公開。開発元は課題（一般画像の性能、音声での知識問題・ツール呼び出し、金融知識の保持、ハルシネーション、推論のループ）を挙げている。思考の有無はチャットテンプレートのenable_thinkingで切り替え。文脈長はベースの最大262,144トークン（マルチモーダル学習は最長24,576トークン）。",
   "sources": [
-   "https://huggingface.co/pfnet/plamo-3-0.8b-fin-omni-exp1"
+   "https://huggingface.co/pfnet/plamo-3-0.8b-fin-omni-exp1",
+   "https://www.preferred.jp/ja/blog/tech/plamo-3-fin-omni-exp1/"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "qwen4-35b-a3b",
@@ -691,19 +821,13 @@
   "supersedes": [],
   "notes": "HFカード・Bedrock提供開始・公式ブログがいずれも12/1（HFリポジトリ作成は11/23、非公開期間を含む）。知識カットオフはHFカードが2026年6月、Bedrockが2026年5月と食い違う。Bedrock料金（Global）は入力$1.00・出力$3.00／100万トークン。",
   "local_q": {
-   "summary_ja": "公式MXFP4でも約626GBと大きい。3bit級のMLX版（約436GB）なら、512GBのMac Studio（M3 Ultra）で約13 tok/sという開発者の報告がある。2bit級のGGUF（約361〜368GB）もある。",
+   "summary_ja": "公式MXFP4でも約626GBと大きい。3bit級（約434〜474GB）なら512GBのMac Studioに載り、M3 Ultraで約13 tok/s、M5 Ultraで約28 tok/sの報告がある。DGX Spark 6台（3.79bit・533GB）で32〜58 tok/sの報告もある。",
    "quants": [
     {
-     "name": "MXFP4（ggml-org GGUF）",
-     "bits": 4,
-     "size_gb": 622.0,
-     "source": "https://huggingface.co/ggml-org/Ergo-GGUF"
-    },
-    {
-     "name": "Q3i（inferencerlabs MLX）",
-     "bits": 3,
-     "size_gb": 435.8,
-     "source": "https://huggingface.co/inferencerlabs/Ergo-MLX-Q3i"
+     "name": "IQ2_S（Firworks GGUF）",
+     "bits": 2,
+     "size_gb": 361.2,
+     "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
     },
     {
      "name": "IQ2_XXS-Q2_K（antirez GGUF）",
@@ -712,10 +836,34 @@
      "source": "https://huggingface.co/antirez/ergo-gguf"
     },
     {
-     "name": "IQ2_S（Firworks GGUF）",
-     "bits": 2,
-     "size_gb": 361.2,
-     "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
+     "name": "EXL3 3.0bpw（BobClawblaw、注意・共有部6bit、TensorFold用）",
+     "bits": 3.0,
+     "size_gb": 434.4,
+     "source": "https://huggingface.co/BobClawblaw/Ergo-EXL3-3.0bpw-dense6bpw-mul1"
+    },
+    {
+     "name": "Q3i（inferencerlabs MLX）",
+     "bits": 3,
+     "size_gb": 435.8,
+     "source": "https://huggingface.co/inferencerlabs/Ergo-MLX-Q3i"
+    },
+    {
+     "name": "SiOQ 3.4bpw（unigilby、TensorFold用）",
+     "bits": 3.43,
+     "size_gb": 474.3,
+     "source": "https://huggingface.co/unigilby/Ergo-SiOQ-3.4bpw-nax"
+    },
+    {
+     "name": "EXL3 3.79bpw（Jerrith2、DGX Spark 6台用）",
+     "bits": 3.79,
+     "size_gb": 532.7,
+     "source": "https://huggingface.co/Jerrith2/Ergo-EXL3-3.79bpw"
+    },
+    {
+     "name": "MXFP4（ggml-org GGUF）",
+     "bits": 4,
+     "size_gb": 622.0,
+     "source": "https://huggingface.co/ggml-org/Ergo-GGUF"
     }
    ],
    "reports": [
@@ -730,6 +878,24 @@
      "quant": "IQ2_S（Firworks GGUF）",
      "gen_tok_s": 2.07,
      "source": "https://huggingface.co/Firworks/Ergo-IQ2_S-GGUF"
+    },
+    {
+     "hardware": "Mac Studio（M5 Ultra 512GB）",
+     "quant": "SiOQ 3.4bpw（TensorFold、投機なし、温度1.0の会話）",
+     "gen_tok_s": 28.3,
+     "source": "https://huggingface.co/unigilby/Ergo-SiOQ-3.4bpw-nax"
+    },
+    {
+     "hardware": "Mac Studio（M5 Ultra 512GB）",
+     "quant": "EXL3 3.0bpw（TensorFold、1M文脈、思考オン）",
+     "gen_tok_s": 28.4,
+     "source": "https://huggingface.co/BobClawblaw/Ergo-EXL3-3.0bpw-dense6bpw-mul1"
+    },
+    {
+     "hardware": "DGX Spark ×6",
+     "quant": "EXL3 3.79bpw（dgpp、DSparkドラフト併用、文章の種類で32〜58）",
+     "gen_tok_s": 32,
+     "source": "https://huggingface.co/Jerrith2/Ergo-EXL3-3.79bpw"
     }
    ]
   },
@@ -746,7 +912,7 @@
    "nejumi": 0.8295
   },
   "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-02実行、reasoning-enabled）",
-  "verified_at": "2026-12-04"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "kimi-k3-1-pro",
@@ -9472,11 +9638,12 @@
    "Transformers"
   ],
   "supersedes": [],
-  "notes": "Tinker経由のAPI・プレイグラウンドでも利用可。旧Inkling-Smallの後継とは公式に書かれていない（AAでは旧Inkling-Smallが廃止扱い）。",
+  "notes": "Tinker経由のAPI・プレイグラウンドでも利用可。旧Inkling-Smallの後継とは公式に書かれていない（AAでは旧Inkling-Smallが廃止扱い）。 事後学習前のInkling 2 Mini Base（12/11公開、Apache-2.0、約20GB）は研究・微調整用で、チャット用途には通常版を推奨と公式に記載されているため別行にしない。",
   "sources": [
    "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4",
+   "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
   ],
   "confidence": "high",
   "verified_at": "2026-11-28",

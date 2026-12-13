@@ -31,8 +31,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1066,
-    "note": "全体23位（11/13閲覧）。API専用のH3-Image Highspeedは1071。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1065,
+    "note": "全体23位（11/13閲覧）。API専用のH3-Image Highspeedは1071。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
@@ -284,8 +284,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1024,
-    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1026,
+    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -321,7 +321,7 @@
   "rank": 5,
   "hl": {
    "label": "AA Arena",
-   "value": 1024
+   "value": 1026
   }
  },
  {
@@ -609,7 +609,7 @@
   "org": "Ideogram",
   "country": "CA",
   "access": "open-weight",
-  "release": "2026-12-01",
+  "release": "2026-12-09",
   "params_b": 9.3,
   "arch": "フローマッチングの完全Single-stream DiT（34層）＋Qwen3-VL-8B-Instruct（中間13層の隠れ状態を連結）。参照画像も同じVAEで潜在トークンにして同じ系列に入れる。CFGなし12ステップ",
   "tasks": [
@@ -647,7 +647,7 @@
    "公式推論コード（ideogram-oss/ideogram4.6）",
    "vLLM（magic prompt用）"
   ],
-  "summary_ja": "Ideogramが12/1に重みを公開した9.3Bの画像生成・編集モデル。指示した箇所だけを変える精密な編集と、続けて何度も直す多段階編集が売り。最大4Kで、年商100万ドル未満なら商用も可。",
+  "summary_ja": "Ideogramが12/9に重みを公開した9.3Bの画像生成・編集モデル。指示した箇所だけを変える精密な編集と、続けて何度も直す多段階編集が売り。最大4Kで、年商100万ドル未満なら商用も可。",
   "best_for_ja": "商品写真の色・素材替えやポスターの文字修正など、元の画像を保ったまま何度も編集したい場合（24GBのGPU）",
   "supersedes": [
    "Ideogram 4"
@@ -657,10 +657,12 @@
    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-fp8",
    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4",
-   "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
+   "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+   "https://www.kombitz.com/2026/12/12/ai-image-video-model-news-roundup-december-12-2026/"
   ],
   "confidence": "medium",
-  "rank": 9
+  "rank": 9,
+  "release_note": "HFリポジトリの作成は12/1だが、一般公開（ゲート付き）は12/9（報道・READMEの12/9付けの評価図・派生物の公開開始日と一致）。12/10掲載時の「12/1公開」を訂正"
  },
  {
   "id": "krea-2-turbo",
@@ -764,13 +766,13 @@
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
     "value": 1062,
-    "note": "全体22〜29位・オープンウェイト2位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体22〜29位・オープンウェイト2位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
     "value": 983,
-    "note": "全体54位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体54位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -852,7 +854,7 @@
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
     "value": 950,
-    "note": "全体51〜56位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体51〜56位。値は2026-12-04取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -1100,7 +1102,7 @@
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
     "value": 913,
-    "note": "全体77位（SFT版ERNIE Imageは906で80位）。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体77位（SFT版ERNIE Imageは906で80位）。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -1181,7 +1183,7 @@
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
     "value": 992,
-    "note": "Qwen Image Edit Plus 2511として全体41〜50位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "Qwen Image Edit Plus 2511として全体41〜50位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -1257,13 +1259,13 @@
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
     "value": 884,
-    "note": "全体85位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体85位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
     "value": 821,
-    "note": "全体67〜68位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "note": "全体67〜68位。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）。12/13取得のAA一覧（表・埋め込みデータとも）から外れたため値は前回取得のまま",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -1628,7 +1630,7 @@
   "rank": 19,
   "series": "Microsoft MAI Image generation",
   "availability_tier": "preview",
-  "verified_at": "2026-11-19"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "nano-banana-3",
@@ -1709,7 +1711,7 @@
   },
   "series": "Google Nano Banana standard",
   "availability_tier": "general",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "krea-3-ultra",
@@ -2081,7 +2083,7 @@
   },
   "series": "BFL FLUX Image flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "qwen-image-3-0-pro",
@@ -2109,8 +2111,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1090,
-    "note": "全体17位（2026-10-20確認）。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1091,
+    "note": "全体17位（2026-10-20確認）。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -2244,34 +2246,35 @@
   "release_note": "公式モデルページ（ideogram.ai/models/4.6）で「2026年11月19日リリース」と明記（11/28確認）。"
  },
  {
-  "id": "midjourney-v8-2",
-  "name": "Midjourney V8.2",
+  "id": "midjourney-v9",
+  "name": "Midjourney V9",
   "org": "Midjourney",
   "country": "US",
   "access": "api",
-  "release": "2026-07-24",
+  "release": "2026-12-09",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
    "t2i"
   ],
   "spec": {
-   "max_resolution": "ネイティブ2K HD（2048×2048）",
-   "other": "Web・Discordのサービスとして提供（公式APIなし）。Style Reference・Image Prompt・Raw・Remix・Personalizationに対応し、Omni ReferenceとDraft Modeは非対応との報告がある。エディタは旧版のV6.1ベースとの報告もある。アニメ向けのNiji 7（2026-01）が別系統で存在。"
+   "max_resolution": "高解像度化（アップスケーラー）で最大4K相当とされる（正確な画素数の公式値は未確認）",
+   "other": "Web・Discordのサービスとして提供（公式APIなし）。新しい基盤モデルで、入力中のライブプレビュー、専用アップスケーラー、作り直した編集・ブレンド、文字描写の改善、縦横別のタイル、複雑な指示向けの任意の「thinking mode」、長い指示（約1,024トークン）、複数のスタイル参照の重み付けに対応と報道。アニメ向けのNiji 7（2026-01）は別系統"
   },
   "features": {
    "美的品質・画風": true,
    "パーソナライズ": true,
    "スタイル参照": true,
-   "公式API": false
+   "公式API": false,
+   "文字描写": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": null,
-  "speed_note": "V8.1の公表値は標準約4秒、HD約12秒（第三者のまとめ）。",
-  "price_note": "月額サブスクリプション: Basic $10、Standard $30、Pro $60、Mega $120（年払いは20%引き）。追加のFast GPU時間は$4/時。",
+  "speed_note": "公式の数値なし。標準生成はV8.2より1枚あたり約2割多くGPU時間を使い、thinking modeは約2倍とする事前の報道があるが未確認。",
+  "price_note": "月額サブスクリプション: Basic $10、Standard $30、Pro $60、Mega $120（年払いは20%引き、V8.2時点の公式プラン）。追加のFast GPU時間は$4/時。V9の消費GPU時間の公式値は未確認。",
   "bench": [],
-  "quality_note": "公式は美観・画質の安定・パーソナライズを強化した版と説明している。AA・LMArenaのアリーナには参加していないため、客観的な順位はない。",
+  "quality_note": "新しい基盤モデルで文字描写や長い指示への追従が改善したと報道。公式の数値評価はなく、AA・LMArenaのアリーナにも参加していないため客観的な順位はない。",
   "ja_note": null,
   "license": "サービス（Midjourney利用規約）",
   "commercial": "conditional",
@@ -2281,23 +2284,26 @@
    "midjourney.com",
    "Discord"
   ],
-  "summary_ja": "画風と美しさで根強い人気があるMidjourneyの最新版。月10ドルから使えるが、公式APIはない。",
+  "summary_ja": "Midjourneyの新しい基盤モデル（12/9公開）。入力中のプレビュー、4K向けアップスケーラー、考えてから描く任意のモードを追加。月10ドルから使えるが、公式APIはない。",
   "best_for_ja": "コンセプトアート・ムードボードなど美観重視の一枚絵",
   "supersedes": [
+   "Midjourney V8.2",
    "Midjourney V8.1",
    "Midjourney V7"
   ],
   "sources": [
-   "https://docs.midjourney.com/docs/plans",
-   "https://x.com/midjourney/status/2080781271043911807",
-   "https://www.cometapi.com/midjourney-v8",
-   "https://tech-insider.org/how-to-use-midjourney-v8-2-2026",
-   "https://runtheprompts.com/resources/midjourney-info/midjourney-v8-2-whats-new-and-is-it-better-than-v8-1"
+   "https://x.com/midjourney/status/2130759354194518145",
+   "https://alphasignal.ai/news/midjourney-v9-ships-4k-upscaling-live-previews-and-thinking-mode",
+   "https://fourweekmba.com/ai-midjourney-ships-v9-halving-its-model-cycle-to-183-days/",
+   "https://hol.org/blog/midjourney-v9",
+   "https://docs.midjourney.com/docs/plans"
   ],
   "confidence": "medium",
   "rank": 28,
   "series": "Midjourney flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-13",
+  "release_note": "公開日12/9は公式X投稿（報道が引用）による。updates.midjourney.com・docsは本文を取得できず、全ユーザーの既定かどうかは報道で食い違う"
  },
  {
   "id": "reve-2-1",
@@ -2473,8 +2479,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO（AA-Image-T2I v2.1）",
-    "value": 1178,
-    "note": "全体7位。2K画像を1024pxに縮小して計測。AAの表示名は12/1時点で「Kling Image 4.0」（以前は(preview)付き）。2026-12-01取得。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1177,
+    "note": "全体7位。2K画像を1024pxに縮小して計測。AAの表示名は12/1時点で「Kling Image 4.0」（以前は(preview)付き）。2026-12-01取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
@@ -2509,7 +2515,7 @@
   "verified_at": "2026-12-01",
   "hl": {
    "label": "AA Arena",
-   "value": 1178
+   "value": 1177
   }
  },
  {

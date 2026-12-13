@@ -1066,9 +1066,9 @@
   "rank": 16
  },
  {
-  "id": "tripo-h3-5",
+  "id": "tripo-h3-1",
   "access": "api",
-  "name": "Tripo H3.5",
+  "name": "Tripo H3.1",
   "org": "VAST（Tripo AI）",
   "country": "CN",
   "release": null,
@@ -1082,8 +1082,8 @@
    "rig"
   ],
   "spec": {
-   "output": "3Dモデル（GLB / FBX）。PBRテクスチャ",
-   "other": "公式API（openapi.tripo3d.ai v3）の例・最新モデル一覧はH3.5（model: v3.5-20261108）とP2.0。ComfyUIの公式パートナーノードでもv3.5-20261108を選択でき、3.1より細い部品・くぼみの再現が向上と説明。Tripo Studioでは「H3.5 Preview」表記で11/25提供、出力面数上限はH3.1の2.5倍、Preview期間の消費は1回30クレジット（H3.1の1.5倍）との報道あり（公式の料金表は取得できず未確認）。H3.5とP2.0は役割が異なる現行系列。"
+   "output": "3Dモデル（GLB／FBX等）。PBRテクスチャ",
+   "other": "公式API（openapi.tripo3d.com v3）のモデルID v3.1-20260211。公式のModels & Versionsで「最新の高精細モデル」・推奨版。三角形の面数上限は標準150万・詳細200万。四角面出力・Smart Low-poly・パーツ生成に対応。後継のH3.5（v3.5-20261108）は12/9からAPIのパブリックプレビュー（台帳で追跡）。P2.0は役割が異なる現行系列"
   },
   "features": {
    "PBRテクスチャ": true,
@@ -1099,35 +1099,35 @@
   "vram_note": "API提供のためローカルGPU不要。",
   "speed_note": "公式の数値なし。",
   "bench": [],
-  "quality_note": "公式の比較はH3.1比の定性的な説明のみ。第三者アリーナでのH3.5の値は未確認。旧版の評価値は引き継がない。",
+  "quality_note": "公式の数値評価はない。旧行に束ねられていた別版の評価値は引き継がない。",
   "ja_note": null,
   "license": "API（利用規約）",
   "commercial": "conditional",
-  "license_note": "有料プランで商用利用とされる。公式の料金・規約ページは取得できなかった（403）ため要確認。",
-  "hf": "https://platform.tripo3d.ai/",
+  "license_note": "Tripo APIの利用規約に従う。",
+  "hf": "https://developers.tripo3d.com/en/docs/models-and-versions",
   "tools": [
-   "REST API（apiv3）",
+   "REST API（v3）",
    "公式SDK（Python / JS / Go / Rust / Java）",
+   "Tripo CLI",
    "ComfyUIノード",
-   "Blender・Unityプラグイン"
+   "Blender・Unity・Unreal等のプラグイン"
   ],
-  "price_note": "Webのクレジット料金とAPI料金は別。公式料金ページは取得できず（403）未確認。参考：fal経由の画像→3Dは1回$0.30（テクスチャなし）〜$0.60（extremeテクスチャ）、詳細ジオメトリ+$0.15（米ドル、fal価格で直販ではない）。",
-  "summary_ja": "Tripo AIの高精細3D生成の最新版。画像・テキスト・複数視点から細部の整ったモデルを作り、テクスチャ・リグ・パーツ分割までAPIで揃います。",
-  "best_for_ja": "細い部品や複雑な形を含む3D素材を、APIやComfyUIから高精細に作りたい場合",
+  "price_note": "公式API料金（人民元、12/1から人民元表示、1クレジット=0.07元）：文章→3Dはテクスチャなし0.70元・標準テクスチャ1.40元、画像→3D・複数視点→3Dは1.40元・2.10元。追加：HDテクスチャ+0.70元、8Kテクスチャ+1.40元、詳細ジオメトリ+1.40元、四角面+0.35元、Smart Low-poly+0.70元、パーツ生成+1.40元。Webのクレジット料金とAPI料金は別。",
+  "summary_ja": "Tripo AIの高精細3D生成で、API上の推奨版。画像・テキスト・複数視点からモデルを作り、テクスチャ・リグ・パーツ分割までAPIで揃います。",
+  "best_for_ja": "細部の整った3D素材を、安定した一般提供版のAPIで量産したい場合",
   "supersedes": [
-   "Tripo H3.1",
    "Tripo v3.0",
    "Tripo v2.5"
   ],
   "sources": [
-   "https://platform.tripo3d.ai/",
-   "https://docs.comfy.org/tutorials/partner-nodes/tripo/tripo-3-5",
-   "https://fal.ai/models/tripo3d/h3.5/image-to-3d/llms.txt",
-   "https://labmemo.com/?p=66720"
+   "https://developers.tripo3d.com/en/docs/models-and-versions.md",
+   "https://developers.tripo3d.com/en/pricing.md",
+   "https://developers.tripo3d.com/en/docs/billing.md",
+   "https://developers.tripo3d.com/en/docs/generation-image-to-model/standard.md"
   ],
-  "confidence": "medium",
+  "confidence": "high",
   "rank": 17,
-  "verified_at": "2026-12-07",
+  "verified_at": "2026-12-13",
   "series": "Tripo high detail",
   "availability_tier": "general"
  },
@@ -1149,7 +1149,7 @@
   ],
   "spec": {
    "output": "3Dモデル",
-   "other": "H3.1とP2.0は役割が異なる現行系列。公開記事・SDKの日付を初提供日と断定しない。"
+   "other": "公式API（v3）のモデルID P2-20260801。ゲーム用キャラクター・小物・ハードサーフェス向けのネイティブ四角面トポロジー。H3.1とP2.0は役割が異なる現行系列。公開記事・SDKの日付を初提供日と断定しない。"
   },
   "features": {
    "PBRテクスチャ": true,
@@ -1169,15 +1169,15 @@
   "ja_note": null,
   "license": "API（利用規約）",
   "commercial": "conditional",
-  "license_note": "有料プランで商用利用とされる。公式の料金・規約ページは取得できなかった（403）ため要確認。",
-  "hf": "https://platform.tripo3d.ai/",
+  "license_note": "Tripo APIの利用規約に従う。",
+  "hf": "https://developers.tripo3d.com/en/docs/models-and-versions",
   "tools": [
    "REST API（apiv3）",
    "公式SDK（Python / JS / Go / Rust / Java）",
    "ComfyUIノード",
    "Blender・Unityプラグイン"
   ],
-  "price_note": "H3.1は高精細、P2.0は編集しやすい低ポリゴン向け。Webのクレジット料金とAPI料金は別。",
+  "price_note": "公式API料金（人民元、1クレジット=0.07元）：P2は文章・画像・複数視点→3Dとも基本7.00元、標準テクスチャ付き7.70元（参考：P1は文章→3D 2.10元、画像→3D 2.80元）。P2は面数48〜50,000（三角形）／48〜25,000（四角面）、四角面出力に対応。Webのクレジット料金とAPI料金は別。",
   "summary_ja": "Tripo AIの商用3D生成で、高精細なH3.1とゲーム向けの綺麗なメッシュを出すP2.0の2系統があります。テクスチャ・リグ・パーツ分割までAPIで揃います。",
   "best_for_ja": "ゲーム・アプリ向けに、トポロジーの整った3D素材をAPIで量産したい場合",
   "supersedes": [
@@ -1186,12 +1186,13 @@
    "Tripo v2.5"
   ],
   "sources": [
-   "https://www.tripo3d.ai/product-doc/getting-started/pricing-credits",
-   "https://www.tripo3d.ai/blog/tripo-studio-vs-3d-ai-studio"
+   "https://developers.tripo3d.com/en/docs/models-and-versions.md",
+   "https://developers.tripo3d.com/en/pricing.md",
+   "https://developers.tripo3d.com/en/docs/generation-text-to-model/p.md"
   ],
   "confidence": "medium",
   "rank": 17,
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-13",
   "series": "Tripo smart mesh",
   "availability_tier": "general"
  },
@@ -1260,7 +1261,66 @@
   "pick_reason": "公式APIの既定版。高精細版と低ポリ版の同時出力、リグ・アニメまで一体（第三者評価は7.5では未計測）",
   "series": "Meshy flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-07"
+  "verified_at": "2026-12-13"
+ },
+ {
+  "id": "meshy-t2-5",
+  "access": "api",
+  "name": "Meshy T2.5（Smart Topology）",
+  "org": "Meshy",
+  "country": "US",
+  "release": "2026-10-15",
+  "params_b": null,
+  "arch": "非公開",
+  "tasks": [
+   "i23d",
+   "t23d",
+   "texture"
+  ],
+  "spec": {
+   "output": "三角形のみの整ったローポリメッシュ（面数100〜30,000、既定15,000をtarget_polycountで指定）。テクスチャはMeshy N1（継ぎ目の少ない基本色）またはMeshy 7",
+   "other": "公式APIのSmart Topology系の最新一般提供版（ai_model: meshy-t2.5／meshy-smart-topology-latest）。12/1に画像から面数を自動で決めるauto_polycountを追加。画像1枚またはテキストから生成（複数画像→3Dは非対応）。高速版のMeshy T2（既定4,000面、部品を分けて出力）も提供。四角面主体のMeshy T3 Preview（12/7、meshy-t3-preview）はプレビューのため台帳で追跡"
+  },
+  "features": {
+   "綺麗なトポロジー": true,
+   "面数の指定": true,
+   "テクスチャ生成": true,
+   "テキスト入力": true,
+   "PBRテクスチャ": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "API提供のためローカルGPU不要。",
+  "speed_note": "公式の数値なし。",
+  "bench": [],
+  "quality_note": "公式はT2より細部が鋭く入力画像に近い形と説明（自社比較）。第三者評価はない。高精細版Meshy 7.5を後から減面するより、ゲーム用の面数予算に合わせた形を直接作れる点が強み。",
+  "ja_note": null,
+  "license": "API（利用規約）",
+  "commercial": "yes",
+  "license_note": "Freeプランの生成物はCC BY 4.0（帰属表示で商用可）、有料プランは非公開・顧客所有。APIはProプラン以上。",
+  "hf": "https://docs.meshy.ai/api/v2/models",
+  "tools": [
+   "REST API",
+   "Webアプリ"
+  ],
+  "price_note": "API：メッシュ5クレジット（T2と同額）、テクスチャはMeshy N1・Meshy 7とも10クレジット（Meshy 7の8Kは15）。T3 Previewはメッシュ10クレジット。プラン：Pro 月1,000クレジットほか（Meshy 7.5の行を参照）。",
+  "summary_ja": "Meshyのゲーム向けローポリ生成の最新版。指定した面数で整った三角形メッシュを作り、リグやアニメーションにつなげやすい。",
+  "best_for_ja": "リグを付けるゲームキャラクターや面数の決まったゲーム素材を、APIで量産したい場合",
+  "supersedes": [
+   "Meshy T1／lowpoly（Smart Topologyの旧版）"
+  ],
+  "sources": [
+   "https://docs.meshy.ai/api/v2/models.md",
+   "https://docs.meshy.ai/en/api/changelog",
+   "https://docs.meshy.ai/llms.txt",
+   "https://docs.meshy.ai/api/pricing"
+  ],
+  "confidence": "high",
+  "rank": null,
+  "verified_at": "2026-12-13",
+  "series": "Meshy smart topology",
+  "availability_tier": "general",
+  "release_note": "2026-10-15は公式API変更履歴でImage to 3D・Text to 3Dへ追加された日（Webアプリでの提供日は未確認）"
  },
  {
   "id": "rodin-gen-2-5",
@@ -1373,7 +1433,7 @@
    "Hy3D（Web体験）",
    "Miora・LAP・WorkRally（Tencentの各製品に統合）"
   ],
-  "price_note": "公式キャンペーンページは12/10時点で「限时5折」（後払いが50%引き、新規ユーザーに無料ポイント付与。12/7時点の表記は8折）。終了日の記載なし。3.6のクレジット数・単価は公式料金表で未確認（報道・第三者の単価は転記しない）。参考：3.1系の国際版は前払いパック1クレジット0.0135〜0.015ドル、後払い0.02ドル（2026-05更新）。",
+  "price_note": "公式キャンペーンページは12/13時点も「限时5折」（後払いが50%引き、新規ユーザーに無料ポイント付与。12/7時点の表記は8折）。終了日の記載なし。3.6のクレジット数・単価は公式料金表で未確認（報道・第三者の単価は転記しない）。参考：3.1系の国際版は前払いパック1クレジット0.0135〜0.015ドル、後払い0.02ドル（2026-05更新）。",
   "summary_ja": "Tencentの商用3D生成の最新版。最大200万面の高精細メッシュと8K PBRを出し、部品分割・再トポロジー・リギングもAPIで使えます。",
   "best_for_ja": "高精細なゲーム・映像・EC向け3D素材を、部品分割やリグまで含めてAPIで作りたい場合",
   "supersedes": [
@@ -1391,7 +1451,7 @@
   "rank": 20,
   "series": "Tencent Hunyuan three dimensional",
   "availability_tier": "general",
-  "verified_at": "2026-12-10"
+  "verified_at": "2026-12-13"
  },
  {
   "id": "seed3d-2-0",

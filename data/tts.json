@@ -43,7 +43,7 @@
    }
   ],
   "quality_note": "日本語専用。v4からの大型更新で、学習データを増やし、文章中のタグ（[calm]、<whisper>…</whisper>など。fishaudio/drama-3と同じ書式）による部分的な話し方・非言語音の指定、声質（Voice）と話し方（Style）の別々のキャプション、既存音声の続きの生成、1回60秒までの生成に対応。v4の絵文字による指定は廃止。タグなしの文は平板になりやすい、難読漢字・固有名詞は誤読し得る、Voice Design・タグ・続き生成は自動評価なし、人手MOS評価は未実施、と作者が明記。",
-  "latency_note": "既定40ステップの非自己回帰生成。公式のRTF値はなし。数ステップで生成する蒸留版（v5-Small-MF、Voice Design非対応）は「数日後に公開予定」とカードに記載（12/10時点で未公開）。",
+  "latency_note": "既定40ステップの非自己回帰生成。公式のRTF値はなし。4ステップで生成する蒸留版（v5-Small-MF、Voice Design非対応）は12/10に公開され、別行に掲載。",
   "hardware_note": "公式VRAM目安なし。model.safetensorsは約4.7GB（FP32）。torchaoの量子化版（v5-Small-Quantized）とコミュニティのGGUF版あり。",
   "license": "MIT（コード・重み）＋倫理制限",
   "commercial": "yes",
@@ -318,13 +318,13 @@
   "voice_cloning_verified_at": "2026-11-01"
  },
  {
-  "id": "irodori-tts-v4-1-small-mf",
-  "name": "Irodori-TTS-v4.1-Small-MF",
+  "id": "irodori-tts-v5-small-mf",
+  "name": "Irodori-TTS-v5-Small-MF",
   "org": "Aratako（個人開発者）",
   "country": "JP",
-  "release": "2026-09-12",
-  "params_m": 800,
-  "arch": "Flow Matching（v4.1-SmallをMeanFlowで蒸留した少ステップ版。既定4ステップ、CFGの追加パスなし）",
+  "release": "2026-12-10",
+  "params_m": 1194,
+  "arch": "Flow Matching（v5-Small（Rectified Flow DiT）をMeanFlowで蒸留した少ステップ版。生徒DiTに区間長の埋め込みを追加し、条件エンコーダと長さ予測器はv5-Smallと同一で固定。既定4ステップ、CFGは蒸留時に組み込み）。params_mはsafetensorsの集計",
   "ja_support": "native",
   "voice_cloning": "zero-shot",
   "features": {
@@ -336,40 +336,48 @@
   },
   "ja_metrics": [
    {
-    "metric": "Kana-CER（JSUT BASIC5000・文単位）",
-    "value": 3.78,
-    "note": "%、4ステップ。蒸留前の通常版を4ステップで回すと6.50%、40ステップで3.43%",
-    "source": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF"
+    "metric": "常用漢字の読み正答率（Joyo Kanji Yomi Parakeet版）",
+    "value": 94.72,
+    "note": "%、FP32・4ステップ・参照音声/キャプション/タグなし・5シード平均（±0.07）。同条件で蒸留前のv5-Smallは40ステップ95.09、4ステップ92.16。作者の自己評価",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF"
    },
    {
-    "metric": "SIM（JVS・CAM++・参照約30秒）",
-    "value": 0.7429,
-    "note": "4ステップ。通常版の4ステップは0.3835、40ステップ（v4-Small公表値）は0.7521",
-    "source": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF"
+    "metric": "Kana-CER（JSUT BASIC5000・文単位）",
+    "value": 3.37,
+    "note": "%、4ステップ（±0.01）。標準CERは7.05%。v5-Smallは40ステップ3.18、4ステップ4.97",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF"
+   },
+   {
+    "metric": "SIM（JVS 100話者・CAM++・参照約30秒）",
+    "value": 0.7557,
+    "note": "4ステップ。v5-Smallは40ステップ0.7709、4ステップ0.2398。参照1クリップでは0.6858",
+    "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF"
    }
   ],
-  "quality_note": "40ステップの通常版に近い読みの正確さと話者類似度を4ステップで出せる高速版。品質はわずかに通常版を下回る。制限事項は通常版と同じ（日本語のみ、難読語の誤読など）。",
-  "latency_note": "既定4ステップ（通常版は40ステップ）で、1ステップあたりDiT評価は1回のみ。公式の実時間計測値はなし。",
-  "hardware_note": "公式VRAM目安なし。通常版Smallと同等のモデル規模（HF表示0.8B）。",
+  "quality_note": "40ステップの通常版v5-Smallに近い読みの正確さと話者類似度を4ステップで出せる高速版。数値・音質とも通常版をわずかに下回ると作者が明記。v5-Smallと違い、Voiceキャプションによる声づくり（Voice Design）には対応せず、ガイダンスの強さも調整できない。タグ・Styleキャプション・参照音声・続きの生成・長さ指定は通常版と同じ。日本語専用（英語は少量学習のみで未評価）。",
+  "latency_note": "既定4ステップ（通常版は40ステップ）で、1ステップあたりDiT評価は1回（CFGの追加評価なし）。公式の実時間計測値はなし。",
+  "hardware_note": "公式VRAM目安なし。モデル規模は通常版v5-Smallとほぼ同じ（約1.19B）。推論コードはv5-Smallと共通で、MeanFlow版は自動判別される。",
   "license": "MIT（コード・重み）＋倫理制限",
   "commercial": "yes",
-  "license_note": "v4.1-Smallと同じくMIT。同意なき声の複製・なりすまし・ディープフェイク禁止の倫理制限あり。学習データの詳細は非公開。",
-  "hf": "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF",
-  "summary_ja": "Irodori-TTS-v4.1-Smallを4ステップで生成できるよう蒸留した高速版で、品質をほとんど落とさずに待ち時間を減らせる。元のv4.1-Smallはv5-Smallに置き換わったが、v5の蒸留版（v5-Small-MF）は12/10時点で未公開のため、この行を残す。",
+  "license_note": "v5-Smallと同じくMIT。本人同意のない声の複製・なりすまし、ディープフェイク・誤情報の生成は禁止という追加の倫理制限あり。学習データの詳細は非公開。SilentCipher音声透かしを生成音声に埋め込む。",
+  "hf": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF",
+  "summary_ja": "Irodori-TTS-v5-Smallを4ステップで生成できるよう蒸留した高速版。読みの正確さ・声のクローンの似ている度合いを通常版に近いまま保ち、待ち時間を減らせる。文章から声を作るVoice Designは使えない。",
   "best_for_ja": "応答速度が大事な日本語音声アシスタント・AITuber、まとめて大量に読み上げる処理",
-  "supersedes": [],
+  "supersedes": [
+   "Irodori-TTS-v4.1-Small-MF"
+  ],
   "sources": [
-   "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF",
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF",
    "https://github.com/Aratako/Irodori-TTS",
-   "https://www.issoh.co.jp/tech/details/12221/"
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small"
   ],
   "confidence": "high",
   "rank": 6,
-  "voice_cloning_note": "通常版と同じ参照音声によるゼロショットクローン・Voice Designに対応。4ステップの高速化版であり、声づくりに追加学習が必須となったものではない。",
+  "voice_cloning_note": "参照音声から対象話者の追加学習なしで合成（約30秒以上のきれいな参照を推奨、合計120秒までの評価あり）。参照音声の書き起こしは不要。v5-Smallと違いVoiceキャプションを受け付けないため、文章から声を作るVoice Designは不可（作者はv5-Smallで作った音声を参照に使う方法を案内）。既定話者は持たない。",
   "voice_cloning_sources": [
-   "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF"
+   "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-MF"
   ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "voice_cloning_verified_at": "2026-12-13"
  },
  {
   "id": "fish-audio-s2-pro",
@@ -1959,5 +1967,49 @@
   ],
   "confidence": "medium",
   "rank": 38
+ },
+ {
+  "id": "phonon-40m-ja",
+  "name": "Phonon 40m（日本語）",
+  "org": "Gradium",
+  "country": "FR",
+  "release": "2026-12-10",
+  "params_m": 40,
+  "arch": "フローマッチングのTransformerが80msごとに音声の潜在表現を予測し、Mimiコーデックのデコーダで音声に戻す（KyutaiのPocket TTS・Mimiが土台）。言語ごとに別モデルで、日本語版は文字単位で読む。params_mは公式の40M（音声トークナイザ除く。HF表示は50.5M）",
+  "ja_support": "native",
+  "voice_cloning": "external-service",
+  "features": {
+   "streaming": true,
+   "emotion_control": false,
+   "instruction_control": false,
+   "dialogue": false,
+   "accent_control": false
+  },
+  "ja_metrics": [],
+  "quality_note": "端末内で動く超小型の日本語TTS。開発元の聞き比べ（母語話者の盲検）では日本語を含む新10言語で比較相手の端末向けモデル（日本語はSupertonic 3）より好まれたとするが、日本語の誤り率等の数値は公表なし。",
+  "latency_note": "生成しながら音声を出すストリーミング対応。日本語版の速度値は公式記載なし（英語版31mはCPUのストリーミングで初回音声P95 28ms、開発元）。",
+  "hardware_note": "8bit量子化のGGUFで約74.6MB。x86-64・ARM64のCPU（Apple Silicon・Android・Raspberry Pi 5）、Apple Neural Engine（Core ML）、一部SnapdragonのNPUで動作し、ブラウザでも動く。GPU不要。実行はptts（xn-ptts、MIT/Apache-2.0）で --lang ja。",
+  "license": "CC BY-NC 4.0（重み）／実行環境はMIT OR Apache-2.0",
+  "commercial": "no",
+  "license_note": "非商用のみ。商用利用は開発元に有償ライセンスを申し込む。HFでは規約への同意（自動承認）が必要なゲート付き。英語専用の31mはApache-2.0で別モデル。",
+  "hf": "https://huggingface.co/gradium/phonon-40m-ja",
+  "summary_ja": "フランスのGradiumが12/10に公開した日本語専用の端末内TTS（約4,000万パラメータ、約75MB）。ネットワークなしでスマホ・PCのCPUやブラウザで動く。非商用ライセンス。",
+  "best_for_ja": "オフライン・端末内での日本語読み上げの試作（非商用）、組込み機器・ブラウザでの軽量な読み上げ",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/gradium/phonon-40m-ja",
+   "https://docs.gradium.ai/guides/on-device-overview.md",
+   "https://docs.gradium.ai/guides/release-notes/2026-12.md",
+   "https://gradium.ai/blog/phonon-15-languages-dec-2026",
+   "https://gradium.ai/llm-info"
+  ],
+  "confidence": "medium",
+  "rank": 39,
+  "voice_cloning_note": "同梱の既定の声（default-voice）と公開の声カタログ（gradium/phonon-voices）から選ぶ。参照音声からの声のクローンや文章からの声づくりは、外部サービスのGradium Studioで作った声を「Download for Phonon」で取り込む方式で（プランの声枠を消費）、公開重みだけで完結するゼロショットクローンとしては掲載しない。",
+  "voice_cloning_sources": [
+   "https://huggingface.co/gradium/phonon-40m-ja",
+   "https://docs.gradium.ai/guides/release-notes/2026-12.md"
+  ],
+  "voice_cloning_verified_at": "2026-12-13"
  }
 ]

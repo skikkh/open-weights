@@ -320,6 +320,81 @@
   "pick_reason": "159Mで日本語専用。読み上げ音声に強い"
  },
  {
+  "id": "kanaria-v1-0",
+  "name": "Kanaria v1.0",
+  "org": "Parakeet株式会社（東京大学発ベンチャー）",
+  "country": "JP",
+  "release": "2026-12-10",
+  "params_m": 262,
+  "arch": "RNN-T（ReazonSpeech-k2-v2とModernBERT-Ja-70Mの重みで一部を初期化して追加学習）。ONNX（FP32／動的INT8エンコーダ）で配布",
+  "lang": "ja-only",
+  "ja_cer": [
+   {
+    "dataset": "asr-ja-bench（5データセットの時間加重平均）",
+    "cer": 6.19,
+    "note": "開発元の評価、jacerのCER strict・貪欲デコード（flex 3.89、かな2.65）。ビーム幅4では6.14。同表でHaas-ja-v1.0 6.12、Parakeet TDT-CTC 0.6B ja 7.23、ReazonSpeech-k2-v2（int8）7.99（Haas・ParakeetはThird Intelligenceの公表値を引用）",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   },
+   {
+    "dataset": "JSUT basic5000",
+    "cer": 5.99,
+    "note": "開発元の評価、CER strict・貪欲デコード",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   },
+   {
+    "dataset": "TEDxJP-10K",
+    "cer": 7.48,
+    "note": "開発元の評価、CER strict・貪欲デコード",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   },
+   {
+    "dataset": "FLEURS ja",
+    "cer": 5.19,
+    "note": "開発元の評価、CER strict・貪欲デコード",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   },
+   {
+    "dataset": "JVNV（感情音声）",
+    "cer": 5.21,
+    "note": "開発元の評価、CER strict・貪欲デコード",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   },
+   {
+    "dataset": "SpeechBSD（ビジネス会話）",
+    "cer": 4.83,
+    "note": "開発元の評価、CER strict・貪欲デコード",
+    "source": "https://huggingface.co/Parakeet-Inc/kanaria"
+   }
+  ],
+  "features": {
+   "streaming": false,
+   "timestamps": null,
+   "diarization": false,
+   "punctuation": null,
+   "long_form": false
+  },
+  "speed_note": "開発元計測でCPU RTF 0.016（Core i9-12900KのPコア4つ、sherpa-onnx、INT8・貪欲デコード。1分の音声を約1秒）。同条件でReazonSpeech-k2-v2は0.014、Haas-ja-v1.0は0.027。",
+  "hardware_note": "ONNX形式でCPUだけで動く（GPU不要）。公式のPython例は1発話約0.09〜60秒を処理し、長い音声は分割が必要。開発元のアプリParapper（Rust）でも使える。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "ONNX版を含む重みはApache-2.0（初期化に使ったReazonSpeech-k2-v2はApache-2.0、ModernBERT-Ja-70MはMIT）。学習データはReazonSpeech v2.0・YODAS v2/v3（日本語）・Common Voice 26.0の約4.43万時間。",
+  "hf": "https://huggingface.co/Parakeet-Inc/kanaria",
+  "summary_ja": "東大発ベンチャーのParakeetが12/10に公開した2.6億パラメータの日本語専用ASR。ReazonSpeech-k2-v2を土台に学習し直し、CPUでほぼ同じ速さのまま、開発元の評価では誤りを2割余り減らした（時間加重CER 7.99→6.19%）。",
+  "best_for_ja": "GPUのないPC・サーバーでの日本語の発話単位の書き起こし、リアルタイム字幕・翻訳アプリの音声認識部分",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/Parakeet-Inc/kanaria",
+   "https://zenn.dev/parakeet_tech/articles/7f823ba46b11a0",
+   "https://github.com/Parakeet-Inc/Parapper-ASR",
+   "https://huggingface.co/datasets/third-intelligence/asr-ja-bench"
+  ],
+  "confidence": "medium",
+  "rank": 21,
+  "capability_note": "1発話ずつ処理するオフライン型。句読点・時刻の出力は公式資料で確認できず未確認として扱う。評価値はすべて開発元の自己評価。",
+  "release_note": "日付は開発元の技術記事（Zenn、2026-12-10）の公開日。HFのリポジトリ作成は12/9（UTC）。",
+  "verified_at": "2026-12-13"
+ },
+ {
   "id": "parakeet-tdt-ctc-0-6b-ja",
   "name": "Parakeet TDT-CTC 0.6B ja",
   "org": "NVIDIA",
