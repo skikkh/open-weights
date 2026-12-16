@@ -830,7 +830,7 @@
    "host_ram_gb": null,
    "engine": "ds4（--ssd-streaming）",
    "engine_url": "https://github.com/antirez/ds4",
-   "quant": "DeepSeek-V4.1-Flash-1017-IQ2_XXS-Q2_K-imatrix",
+   "quant": "DeepSeek-V4.1-Flash-1214-IQ2_XXS-Q2_K-imatrix（1017版と同サイズ）",
    "file_gb": 365.7,
    "tricks": [
     "--ssd-streaming（ルーテッドエキスパートのキャッシュを持ち、足りない分をSSDから読む）",

@@ -710,62 +710,82 @@
   ]
  },
  {
-  "id": "infix-v1-base",
-  "name": "InfiX-V1-base",
-  "short": "InfiX-V1 base",
+  "id": "infix-v1-preview",
+  "name": "InfiX-V1-preview",
+  "short": "InfiX-V1 preview",
   "family": "InfiX",
   "org": "InfiX（InfiX AI。創業者は香港理工大学のHongxia Yang教授）",
   "country": "HK",
-  "release": "2026-12-01",
+  "release": "2026-12-10",
   "arch": "MoE（専門家288中13＋共有1、スライディング窓注意と全注意のハイブリッド）",
   "total_b": 209.6,
   "active_b": 14.4,
-  "native_precision": "BF16",
-  "weights_gb": 421.3,
-  "q4_unverified": true,
+  "native_precision": "MXFP4（ルーテッドエキスパート、QAT）＋BF16（その他）",
+  "weights_gb": 124.5,
   "context_k": 256,
   "modality": [
    "text"
   ],
-  "mode": "base",
+  "mode": "hybrid",
   "license": "MIT",
   "commercial": "yes",
   "license_note": "MIT。",
-  "hf": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
-  "summary_ja": "香港のInfiXが段階的にモデルを大きくしながら事前学習した総209.6B（稼働14.4B）のMoEのベースモデル。指示調整前で、追加学習・研究の出発点向け。13.36Tトークン（中国語・英語中心）で学習。",
+  "hf": "https://huggingface.co/InfiX-ai/InfiX-V1-preview",
+  "summary_ja": "香港のInfiXが段階的にモデルを大きくしながら事前学習したInfiX-V1-base（総209.6B・稼働14.4B）を、分野別SFT・専門RL・複数教師の蒸留で仕上げた事後学習版のプレビュー。思考／非思考を切り替えられ、ツール呼び出しに対応。重みはエキスパートをMXFP4で量子化学習した形で配布され、約124GBと軽い。",
   "strengths": [
+   "coding",
+   "agent",
+   "reasoning",
+   "math",
+   "tool-use",
    "efficiency",
    "long-context"
   ],
   "bench": {
-   "swe_verified": null,
-   "gpqa": 60.61,
+   "swe_verified": 91.4,
+   "gpqa": 90.91,
    "hle": null,
    "aime": null,
-   "lcb": 41.98,
-   "mmlu_pro": 69.37,
-   "terminal_bench2": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": 84.27,
    "tau2": null,
-   "browsecomp": null
+   "browsecomp": 84.0
   },
-  "bench_note": "公式モデルカードのベースモデル評価（自社枠組み、貪欲デコード）。MMLU-Redux 91.13、GSM8K 96.29、MATH 64.10、HumanEval+ 84.76、C-Eval 93.31。指示調整済みモデルの値と直接比べない。AA指数は未掲載。",
+  "bench_note": "公式モデルカードの自己申告（自社枠組み、思考モード）。terminal_bench2欄はTerminal-Bench 2.1。ほかにSWE-Bench Pro 65.53、HMMT 2026 93.18、IFBench 75.17、HLE（ツールあり）50.00、BrowseComp-ZH 77.51、τ³-Bench 83.12、DeepSWE v1.1 72.57。公開版は追加の安全調整があり技術報告の値と少し異なると注記。AA指数は未掲載。",
   "aa_index": null,
-  "japanese_note": "学習データは中国語・英語中心と記載。日本語の評価は見当たらない。",
-  "deploy_note_ja": "BF16で約421GB（HF実ファイル合計）。GPUサーバー向け。ベースモデルなのでチャット用途には指示調整が必要。量子化版の実ファイルは未確認。",
+  "japanese_note": "言語タグは英語・中国語。日本語の評価は見当たらない。",
+  "deploy_note_ja": "公式重みはMXFP4（エキスパート）＋BF16で約124.5GB（DFlash2ドラフト3.2GBを含むHF実ファイル合計）。公式のSGLang Dockerイメージ（8×H800、4×B300の設定例）で動かす。llama.cppは未対応（arch一覧になし、12/16確認）で、GGUF・MLX版は未確認。",
   "engines": [
-   "SGLang",
-   "Transformers"
+   "SGLang"
   ],
-  "supersedes": [],
-  "notes": "カードの公開日は2026-12-01（HFリポジトリ作成は11/20、非公開期間を含む）。1Mまで拡張可能と記載。国は公式サイトの創業者紹介（香港理工大学の教授）とFII Instituteの投資家向け資料（本社：香港）から判断。公式サイトでは事後学習版をInfiX-V1-previewとしてAPI提供（重みは未確認）。",
+  "supersedes": [
+   "InfiX-V1-base（事後学習前のベース。重みは引き続き公開）"
+  ],
+  "notes": "カード記載の公開日は2026-12-10（HF作成12/10、12/11に履歴を統合。12/13の確認時には見えておらず、非公開期間があった可能性）。256K文脈（1Mまで拡張可能と記載）。DFlash2による投機デコード（5層ドラフタ、7トークン）。国は公式サイトの創業者紹介（香港理工大学の教授）とFII Instituteの投資家向け資料（本社：香港）から判断。公式サイトでAPIも提供（料金は未確認）。",
   "sources": [
+   "https://huggingface.co/InfiX-ai/InfiX-V1-preview",
    "https://huggingface.co/InfiX-ai/InfiX-V1-base",
-   "https://huggingface.co/InfiX-ai/InfiX-V1-base/blob/main/LICENSE",
+   "https://infix.io/",
    "https://infix.io/about",
    "https://fii-institute.org/wp-content/uploads/2025/10/InfiX.ai_-Investor-Briefing_FII9-FundraisingRoadshow.pdf"
   ],
   "confidence": "medium",
-  "verified_at": "2026-12-07"
+  "verified_at": "2026-12-16",
+  "local_q": {
+   "summary_ja": "公式重み自体が約4.6bit（MXFP4）で約124.5GB。128GB機ではほぼ余裕がなく、公式はSGLangのGPUサーバー構成のみ。ローカル実行の報告は未確認。",
+   "quants": [
+    {
+     "name": "公式重み（MXFP4＋BF16）",
+     "bits": 4.63,
+     "size_gb": 124.5,
+     "source": "https://huggingface.co/InfiX-ai/InfiX-V1-preview",
+     "note": "DFlash2ドラフト3.2GBを含む"
+    }
+   ],
+   "reports": [],
+   "note_ja": null
+  }
  },
  {
   "id": "amazon-ergo",
@@ -1160,11 +1180,11 @@
  },
  {
   "id": "deepseek-v4-1-flash",
-  "name": "DeepSeek-V4.1-Flash-1017",
+  "name": "DeepSeek-V4.1-Flash-1214",
   "family": "DeepSeek-V4.1",
   "org": "DeepSeek",
   "country": "CN",
-  "release": "2026-10-17",
+  "release": "2026-12-14",
   "arch": "MoE（Causal Encoder-Decoder構成、Engram条件付きメモリ、CSA2疎注意）",
   "total_b": 552,
   "active_b": 16,
@@ -1179,8 +1199,8 @@
   "license": "MIT",
   "commercial": "yes",
   "license_note": null,
-  "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-  "summary_ja": "DeepSeekの最新世代V4.1のFlash版（09-10初版の10-17改良版）で、画像入力対応のマルチモーダルMoE。アクティブはプリフィル8B／デコード16Bと軽く、KVキャッシュが1トークン約890バイトなので1M文脈を安く回せる。",
+  "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "summary_ja": "DeepSeekの最新世代V4.1のFlash版（09-10初版→10-17版に続く12-14改良版）で、画像入力対応のマルチモーダルMoE。1214版は並列ツール呼び出しでエージェント作業の往復を減らし、コンピューター操作（Computer Use）やコーディングを強化。アクティブはプリフィル8B／デコード16Bと軽く、1M文脈を安く回せる。",
   "strengths": [
    "coding",
    "agent",
@@ -1193,7 +1213,7 @@
   "bench": {
    "swe_verified": null,
    "gpqa": null,
-   "hle": 42.6,
+   "hle": null,
    "aime": null,
    "lcb": null,
    "mmlu_pro": null,
@@ -1201,47 +1221,48 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "1017版モデルカード自己申告（max effort）。HLEはツールなし（テキストのみの部分集合では44.0）。他にTerminal-Bench 4.0 42.3、DeepSWE v1.1 77.0、NL2Repo 68.2。1017版はTB2.1/GPQAを載せていないため欄は空欄。参考として初版V4.1-Flash（0910）のカードはGPQA Diamond 90.9、Terminal-Bench 2.1 90.6、HLE w/ tools 63.9、Codeforces 3471。AA指数v4.3.2（2026-10-20取得、1017 Max）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では45.1）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し32.6→32.4に更新。",
-  "aa_index": 32.4,
-  "japanese_note": "V4系の日本語評価は未確認。旧世代DeepSeek-V3.2はNejumi Leaderboard 4（2026/3/6版）で総合0.7888（全体18位）という参考値がある。",
-  "deploy_note_ja": "公式重みは約510GB（FP8とFP4の混在）。8×H200や4×GB300/B300で1ノード。SGLang公式cookbookにGB300/H200/B200/B300/MI350X向けレシピがある（当面はプレビュー版Dockerイメージが必要）。unslothのGGUFはUD-Q2_K_XL 約335GB、UD-IQ1_S 約233GBで512GB級Macが現実的な下限。MLX版（mlx-community oQ系）もある。",
+  "bench_note": "1214版モデルカード自己申告（Claude Codeハーネスで評価）：Terminal-Bench 4.1 61.1（1017版39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（ネット接続なしの82問の公式部分集合）、THU-ResearchMath 65.7。GPQA・HLE・SWE-bench Verified等は1214版のカードに記載がないため欄は空欄（1017版の値は引き継がない）。aa_indexはAA Intelligence Index v5.0.2の2026-12-16取得値（1214 Max）。AAの一覧では1017版の3行が外れ、1214版（Max）1行に置き換わった（1017 Maxは32.4）。",
+  "aa_index": 40.6,
+  "japanese_note": "1214版の日本語評価は未確認。旧1017版はNejumi Leaderboard 4で総合0.7541（参考、1214版には引き継がない）。",
+  "deploy_note_ja": "公式重みは約510GB（FP8とFP4の混在、HF実ファイル合計510.3GB）。構造・サイズは1017版と同じで、8×H200や4×GB300/B300で1ノード。UnslothのGGUF（1214）はUD-Q2_K_XL 約335GB、UD-IQ1_S 約233GB（うちEngram表110.6GBはSSD上に置ける）。Q8_0はllama.cpp本体で読み込めるとUnslothが記載。ds4（DwarfStar）のQ2・MXFP4も1214版に切り替わった。MLX版（mlx-community oQ系）もある。",
   "engines": [
    "SGLang",
    "llama.cpp",
    "MLX"
   ],
   "supersedes": [
+   "DeepSeek-V4.1-Flash-1017",
    "DeepSeek-V4.1-Flash（0910初版）",
    "DeepSeek-V4-Flash-0731",
    "DeepSeek-V4-Flash-Vision-Exp",
    "DeepSeek-V3.2"
   ],
-  "notes": "総パラメータは公式の「552B backbone」。別に196BのEngram条件付きメモリがあり、HF上の総数は約763B。DeepSeekは2026-09-14からAPIのV4-Pro宛リクエストをV4.1-Flashへ転送しており、「V4.1-Proが出るまで」としている（V4.1-Proの時期は未発表）。Pro 系列の最新の重みは DeepSeek-V4-Pro-0813（別エントリ）。Jinja形式のチャットテンプレートはなく、encodingフォルダとdeepseek-recipeを使う。",
+  "notes": "総パラメータは公式の「552B backbone」。別に196BのEngram条件付きメモリがあり、HF上の総数は約763B。DeepSeekは2026-09-14からAPIのV4-Pro宛リクエストをV4.1-Flashへ転送しており、「V4.1-Proが出るまで」としている（V4.1-Proの時期は未発表）。Pro 系列の最新の重みは DeepSeek-V4-Pro-0813（別エントリ）。1214版はWeb・アプリ・APIでも同日から提供（API呼び出しは変更なし）。HFリポジトリ作成は12/12（非公開期間を含む）、公式ニュースは12/14。参考用のJinjaチャットテンプレートが付いたが、正はencodingフォルダの実装とdeepseek-recipe。",
   "sources": [
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "https://api-docs.deepseek.com/news/news261214/",
    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-   "https://thenextweb.com/news/deepseek-v4-1-flash-launch-v4-pro-retired-price-cut",
+   "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+   "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf",
    "https://docs.sglang.io/cookbook/autoregressive/DeepSeek/DeepSeek-V4_1",
-   "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://blog.qualiteg.com/llm-ranking-2026-03/",
    "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
   ],
   "confidence": "high",
   "jp_bench": {
-   "nejumi": 0.7541
+   "nejumi": null
   },
-  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-10-19実行のdeepseek-ai/DeepSeek-V4.1-Flash-1017 reasoning-effort-100）。以前の0.8158は旧版V4.1-Flash（09-10実行）の値で、1017版には引き継がない。",
+  "jp_bench_note": "Nejumi Leaderboard 4に1214版の実行はまだない（12/16確認、最新実行は12/8）。以前の0.7541は1017版（10/19実行）の値で引き継がない。",
   "short": "DeepSeek V4.1 Flash",
   "local_q": {
-   "summary_ja": "2bitなら 256GB 機に常駐して約37 tok/s。Engram 表を SSD に置けば 128GB 機（DGX Spark）でも約9 tok/s で動きます。",
+   "summary_ja": "2bitなら 256GB 機に常駐して約37 tok/s（1017版の実測）。1214版はM5 Ultra 256GBのMLX混合量子化で約67 tok/s。Engram 表を SSD に置けば 128GB 機（DGX Spark）でも動きます。",
    "quants": [
     {
      "name": "UD-IQ1_S",
      "bits": 2.49,
      "size_gb": 233.0,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "うちEngram表(IQ4_NL)110.6GBはSSD上に置ける。RAM/VRAM必要量は残り122.4GB（Unsloth）",
      "resident_gb": 122.4
     },
@@ -1249,7 +1270,7 @@
      "name": "UD-IQ1_M",
      "bits": 2.68,
      "size_gb": 250.4,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 139.8GB",
      "resident_gb": 139.8
     },
@@ -1257,7 +1278,7 @@
      "name": "UD-IQ2_XXS",
      "bits": 3.21,
      "size_gb": 300.5,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 165.3GB",
      "resident_gb": 165.3
     },
@@ -1265,7 +1286,7 @@
      "name": "UD-Q2_K_XL",
      "bits": 3.58,
      "size_gb": 334.8,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 199.6GB",
      "resident_gb": 199.6
     },
@@ -1274,13 +1295,13 @@
      "bits": 3.91,
      "size_gb": 365.7,
      "source": "https://huggingface.co/antirez/deepseek-v4.1-flash-gguf",
-     "note": "主重み151.77GiB＋FP8 Engram 188.83GiB(SSDから読む)。128GB Macで--ssd-streaming"
+     "note": "主重み151.77GiB＋FP8 Engram 188.83GiB(SSDから読む)。128GB Macで--ssd-streaming。12/15から1214版のファイル（同サイズ）"
     },
     {
      "name": "UD-IQ3_XXS",
      "bits": 4.22,
      "size_gb": 394.7,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 233.5GB。Unslothは256GB機（Mac Studio）向けと記載",
      "resident_gb": 233.5
     },
@@ -1288,7 +1309,7 @@
      "name": "UD-Q3_K_XL",
      "bits": 5.19,
      "size_gb": 485.1,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 282.3GB",
      "resident_gb": 282.3
     },
@@ -1296,9 +1317,23 @@
      "name": "UD-Q4_K_XL",
      "bits": 5.36,
      "size_gb": 500.7,
-     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+     "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 297.9GB",
      "resident_gb": 297.9
+    },
+    {
+     "name": "MLX oQ2e-mtp",
+     "bits": 3.35,
+     "size_gb": 313.3,
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp"
+    },
+    {
+     "name": "MLX 混合2/3/4bit（botdevhq、256GB機向け）",
+     "bits": 4.49,
+     "size_gb": 419.4,
+     "source": "https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-256GB",
+     "note": "Engram表（int8）はSSDから読む。GPU常駐は約204.5GiB",
+     "resident_gb": 219.6
     },
     {
      "name": "MLX 2bit",
@@ -1311,28 +1346,47 @@
      "name": "MLX oQ2.5e-mtp",
      "bits": 3.67,
      "size_gb": 342.7,
-     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ2.5e-mtp"
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2.5e-mtp"
     },
     {
      "name": "NVFP4 (NVIDIA)",
      "bits": 4.59,
      "size_gb": 429.0,
-     "source": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4"
+     "source": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4",
+     "note": "1214以前の版（NVIDIA公式の1214版は12/16時点で未確認）"
     },
     {
-     "name": "MLX oQ4e-mtp",
-     "bits": 4.62,
-     "size_gb": 432.0,
-     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp"
+     "name": "MLX oQ4e-ngram-mtp",
+     "bits": 5.47,
+     "size_gb": 511.9,
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp"
     },
     {
      "name": "公式重み（FP4/FP8混在）",
      "bits": 5.46,
      "size_gb": 510.3,
-     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     }
    ],
    "reports": [
+    {
+     "hardware": "Mac Studio M5 Ultra 256GB",
+     "quant": "1214 MLX混合2/3/4bit（botdevhq）",
+     "gen_tok_s": 67.4,
+     "source": "https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-256GB"
+    },
+    {
+     "hardware": "RTX PRO 6000 ×2",
+     "quant": "1214 EXL3 3bpw",
+     "gen_tok_s": 247.3,
+     "source": "https://huggingface.co/diffbot/DeepSeek-V4.1-Flash-1214-EXL3-3bpw-2x-RTX-PRO-6000"
+    },
+    {
+     "hardware": "Mac Studio M3 Ultra 512GB",
+     "quant": "1214 MLXs（Inferencer、DSpark併用）",
+     "gen_tok_s": 44.0,
+     "source": "https://huggingface.co/inferencerlabs/DeepSeek-V4.1-Flash-1214-MLXs"
+    },
     {
      "hardware": "Mac Studio M3 Ultra 512GB",
      "quant": "1017 Q2",
@@ -1358,9 +1412,9 @@
      "source": "https://github.com/antirez/ds4/blob/main/docs/DGX_SPARK.md"
     }
    ],
-   "note_ja": null
+   "note_ja": "1214版は1017版と構造・ファイルサイズが同じ。1214版の実測はまだ少なく、128GB機などの報告・レシピの多くは1017版での値。"
   },
-  "verified_at": "2026-11-28"
+  "verified_at": "2026-12-16"
  },
  {
   "id": "mimo-v2-6-pro",

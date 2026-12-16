@@ -1127,7 +1127,7 @@
   ],
   "confidence": "high",
   "rank": 17,
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-16",
   "series": "Tripo high detail",
   "availability_tier": "general"
  },
@@ -1261,7 +1261,7 @@
   "pick_reason": "公式APIの既定版。高精細版と低ポリ版の同時出力、リグ・アニメまで一体（第三者評価は7.5では未計測）",
   "series": "Meshy flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-13"
+  "verified_at": "2026-12-16"
  },
  {
   "id": "meshy-t2-5",
@@ -1317,7 +1317,7 @@
   ],
   "confidence": "high",
   "rank": null,
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-16",
   "series": "Meshy smart topology",
   "availability_tier": "general",
   "release_note": "2026-10-15は公式API変更履歴でImage to 3D・Text to 3Dへ追加された日（Webアプリでの提供日は未確認）"

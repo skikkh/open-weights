@@ -626,8 +626,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 987,
-    "note": "±21。MiniMax Music 3.0=1000、Stable Audio 3 Large=1014、Stable Audio 2.5=984、MusicGen=868。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 989,
+    "note": "±21。MiniMax Music 3.0=1000、Stable Audio 3 Large=1014、Stable Audio 2.5=984、MusicGen=868。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -665,7 +665,7 @@
   "pick_reason": "年商100万ドル未満は無料",
   "hl": {
    "label": "AA Arena",
-   "value": 987
+   "value": 989
   }
  },
  {
@@ -704,8 +704,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 940,
-    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 941,
+    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -740,7 +740,7 @@
   "rank": 9,
   "hl": {
    "label": "AA Arena",
-   "value": 940
+   "value": 941
   }
  },
  {
@@ -1327,14 +1327,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1104,
-    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1101,
+    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1081,
-    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1082,
+    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    },
    {
@@ -1378,90 +1378,72 @@
   "rank": 16,
   "hl": {
    "label": "AA Arena",
-   "value": 1104
+   "value": 1101
   },
   "series": "Mureka flagship",
   "availability_tier": "general"
  },
  {
-  "id": "lyria-3-5",
+  "id": "lyria-4",
   "access": "api",
-  "name": "Lyria 3.5",
+  "name": "Lyria 4",
   "org": "Google DeepMind",
   "country": "US",
-  "release": "2026-07-29",
+  "release": "2026-12-15",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
    "song",
-   "instrumental"
+   "instrumental",
+   "edit"
   ],
   "spec": {
-   "max_duration_s": 180,
-   "sample_rate": "44.1kHz stereo（MP3 / WAV）",
-   "other": "アプリでは最長約3分、APIはプロンプトやタイムスタンプで長さを制御。生成した歌詞・曲構成もテキストで返す。全出力にSynthID透かし。特定アーティストの声や既存歌詞の要求はブロック。Flow Musicで先行公開、2026-09にGemini APIでプレビュー提供"
+   "max_duration_s": 300,
+   "sample_rate": "48kHz stereo（既定MP3 192kbps、WAV 16bitも可）",
+   "other": "約45秒〜5分の歌・インストを生成。歌詞・セクションタグ・タイムスタンプで構成を指定でき、インスト音源1本（3秒〜約5分、歌入りは拒否）を参照できる。複数ターンの編集（時刻・セクション・歌詞での部分差し替え、延長・挿入、カバー・ジャンル変更、1回1ステムの分離・削除・追加・差し替え）に対応。画像入力は非対応（画像から作るならLyria 3.5）。SynthIDとC2PAの来歴情報を自動付与。Gemini APIは有料枠のみ（v1beta）、Batch・Flex非対応"
   },
   "features": {
    "日本語歌詞": true,
    "ボーカル生成": true,
    "インスト生成": true,
+   "ステム編集": true,
    "商用利用（条件付き含む）": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
-  "speed_note": "非公表",
-  "price_note": "Gemini API: lyria-3.5 $0.08/曲（無料枠なし）、Lyria 3 Clip（30秒）$0.04。Flow Music: Free / Starter $8/月（年払い$6）/ Plus $24/月（$18）/ Member $64/月（$48）。Geminiアプリ・YouTube Shorts（Dream Track）・Google Vidsでも利用可",
-  "bench": [
-   {
-    "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1056,
-    "note": "5位（Lyria 3 Pro=1051）。2026-10-25取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
-   },
-   {
-    "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1071,
-    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
-   }
-  ],
-  "quality_note": "AAボーカルで4〜6位タイ（Mureka V9と同等）、インストは上位グループ。API単価$0.08/曲は主要サービスで最安級で、アプリ組み込みに向く",
-  "ja_note": "公式ドキュメントは『プロンプトの言語で歌詞を生成』、DeepMindのページは『複数言語でボーカル生成』と記載。ただし日本語を明示した対応言語一覧はなく、日本語品質の定量評価も未確認",
+  "speed_note": "非公表（ストリーミングは生成完了までまとめて返す）",
+  "price_note": "Gemini API: lyria-4 $0.10／リクエスト（米ドル、編集の各ターンも1リクエスト、ブロックされた要求は課金なし、無料枠なし）。旧lyria-3.5（$0.08／曲、画像入力対応）とlyria-3-clip-preview（30秒、$0.04）は提供継続",
+  "bench": [],
+  "quality_note": "公式はLyria 3.5より長い曲・音源参照・反復編集向けで、新規の音楽開発の推奨モデルと説明。AAの音楽一覧には12/16時点で未掲載（旧3.5の評価値は引き継がない）",
+  "ja_note": "公式ドキュメントは『プロンプトの言語で歌詞を生成し、発音や歌い方を合わせる』と記載。日本語を明示した対応言語一覧・日本語品質の評価はなし",
   "license": "Gemini API / Google 利用規約",
   "commercial": "conditional",
   "license_note": "Googleは生成物の所有権を主張しないとされる（著作権性や第三者権利の非侵害は保証しない）。Flow Musicの商用利用権はGoogle AI Plus/Pro/Ultra経由の有料プランで付与と案内され、無料プランの商用可否は明記なし。Flow Musicはアップロード・出力を製品改善に使い得る（人による確認あり）。学習データのライセンス詳細は非開示",
-  "hf": "https://ai.google.dev/gemini-api/docs/music-generation",
+  "hf": "https://aistudio.google.com/docs/music-generation",
   "tools": [
-   "Gemini API / Google AI Studio",
-   "Google Flow Music",
-   "Geminiアプリ",
-   "YouTube Shorts（Dream Track）",
-   "Google Vids"
+   "Gemini API / Google AI Studio"
   ],
-  "summary_ja": "GoogleのLyria最新版で、歌詞付きの歌やインストを最長約3分生成する。API価格が1曲8セントと安い。",
-  "best_for_ja": "アプリや動画制作フローに安価なAPIで歌もの生成を組み込みたい開発者。",
+  "summary_ja": "GoogleのLyria最新版（12/15一般提供）。48kHzで最長5分の歌やインストを作り、部分差し替えやステム単位の編集を何度でも重ねられる。",
+  "best_for_ja": "長めの曲を作ってから、サビの差し替えや楽器パートの入れ替えなどをAPIで繰り返し直したい開発者。",
   "supersedes": [
+   "Lyria 3.5",
    "Lyria 3 Pro",
    "Lyria 3 Clip",
    "Lyria 2"
   ],
   "sources": [
-   "https://ai.google.dev/gemini-api/docs/music-generation",
-   "https://ai.google.dev/gemini-api/docs/pricing",
-   "https://deepmind.google/models/lyria/",
-   "https://www.therundown.ai/tools/lyria-3-5",
-   "https://artificialanalysis.ai/music/leaderboard/vocals",
-   "https://artificialanalysis.ai/music/leaderboard/instrumental"
+   "https://aistudio.google.com/docs/changelog",
+   "https://aistudio.google.com/docs/music-generation",
+   "https://aistudio.google.com/docs/pricing",
+   "https://aistudio.google.com/docs/models",
+   "https://deepmind.google/models/lyria/"
   ],
-  "confidence": "medium",
+  "confidence": "high",
   "rank": 17,
-  "hl": {
-   "label": "AA Arena",
-   "value": 1056
-  },
   "series": "Google Lyria flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-16"
  },
  {
   "id": "eleven-music-v2-5",
@@ -1498,14 +1480,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1023,
-    "note": "7位。2026-10-25取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1022,
+    "note": "7位。2026-10-25取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 997,
-    "note": "8〜15位帯。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 998,
+    "note": "8〜15位帯。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1536,7 +1518,7 @@
   "rank": 18,
   "hl": {
    "label": "AA Arena",
-   "value": 1023
+   "value": 1022
   },
   "series": "ElevenLabs Music",
   "availability_tier": "general"
@@ -1577,8 +1559,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1006,
-    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1005,
+    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1608,7 +1590,7 @@
   "rank": 19,
   "hl": {
    "label": "AA Arena",
-   "value": 1006
+   "value": 1005
   },
   "series": "Stability Audio Large",
   "availability_tier": "general"

@@ -721,6 +721,86 @@
   "rank": 6
  },
  {
+  "id": "nvidia-nemotron-3-5-decision-8b",
+  "name": "Nemotron 3.5 Decision 8B（BF16／NVFP4）",
+  "org": "NVIDIA",
+  "country": "US",
+  "release": "2026-12-15",
+  "access": "open-weight",
+  "params_b": 8.49,
+  "arch": "Ministral 3系の8B密モデル（Nemotron-Labs-Diffusion-8Bから学習）を双方向注意にした判断モデル。1回の順伝播で選択肢ごとの確率・はい/いいえ・ルーブリック点を返す（文章は生成しない）",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify",
+   "guard"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "inputs": "状態（テキスト・JSON）と型付きの質問。1回の読み取りで最大131,072トークン、1問最大256択",
+   "outputs": "JSONの判断・確率・点数",
+   "languages": "英語＋多言語（カードのタグ。学習データに各言語の例と翻訳を含むと記載、言語の一覧・日本語の評価はなし）",
+   "other": "既定は質問ごとに読む精度モード。同じ状態への複数質問を1回で読むスループットモードもあり（精度が下がる場合あり）。NeMo AutoModelの追加学習レシピ、SGLang・vLLM対応。NVIDIA API Catalog（build.nvidia.com）でも12/15から提供。画像・音声入力はなし"
+  },
+  "features": {
+   "画像入力": false,
+   "確率・信頼度を返す": true,
+   "追加学習レシピを公開": true,
+   "NVFP4版あり": true,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": 24,
+  "rec_vram_gb": null,
+  "vram_note": "BF16重み約17GB＋推論の余裕（公式）。Ampere以降のNVIDIA GPUが前提。NVFP4版（Blackwell向け）もあり。最小VRAMの24GBは重み17GBからの目安で、公式の最小値ではない",
+  "price_note": null,
+  "speed_note": "公式の遅延値は未記載。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Decision Index",
+    "value": 66.4,
+    "note": "v2.1、2026-12-16取得。AAの計測はDeepInfra上のNVFP4版・スループットモード（公式カードの説明）。BF16・精度モードの値ではない",
+    "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   },
+   {
+    "metric": "Decision Index 0.4.1（総合、NVFP4）",
+    "value": 56.53,
+    "note": "コミュニティ版ボードの保守者がRTX PRO 6000で計測（公式カードに転記）。公開指数は70.61",
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+   }
+  ],
+  "quality_note": "8BでAA判断指数66台と、同規模のオープン判断モデルでは上位（elephant 9Bの66.4と同等）。評価は量子化版・スループットモードの値",
+  "ja_note": "多言語の学習データを含むが、日本語の対応明記・評価はない。日本語で使うなら自社データで検証が必要",
+  "license": "OpenMDW-1.1",
+  "commercial": "yes",
+  "license_note": "OpenMDW License 1.1（商用・非商用とも可とカードに記載）。元になったNemotron-Labs-Diffusion-8BはNVIDIA Nemotron Open Model License、Ministral-3-8BはApache-2.0",
+  "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "tools": [
+   "Transformers（decisionパイプライン）",
+   "SGLang",
+   "vLLM",
+   "NVIDIA API Catalog",
+   "NeMo AutoModel"
+  ],
+  "summary_ja": "NVIDIAが12/15に公開した8Bの判断モデル。エージェントの道具選び・振り分け・大きいモデルへ回すかの判断を1回の計算で確率付きで返し、自社データでの追加学習手順も公開されています。",
+  "best_for_ja": "道具選び・問い合わせ振り分け・エスカレーション判定を、24GB級のGPUで自前運用し、自社データで追加学習もしたい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+   "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b",
+   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+  ],
+  "confidence": "high",
+  "rank": null,
+  "hl": {
+   "label": "AA判断",
+   "value": 66.4
+  },
+  "verified_at": "2026-12-16"
+ },
+ {
   "id": "baseten-joey-1",
   "name": "joey-1（2B）",
   "org": "Baseten（Base Labs）",
@@ -1749,14 +1829,14 @@
   "rank": 18
  },
  {
-  "id": "intern-decision-4b",
-  "name": "Intern-Decision-4B（2B／0.8Bあり）",
+  "id": "sage-decision-1-5",
+  "name": "Sage-Decision-1.5（0.8B／2B／4B／9B／27B）",
   "org": "Shanghai AI Laboratory（InternLM）",
   "country": "CN",
-  "release": "2026-09-26",
+  "release": "2026-12-15",
   "access": "open-weight",
-  "params_b": 4.5,
-  "arch": "Qwen3.5-4Bを全体微調整したマルチモーダル判断モデル。回答JSONの骨組みに質問ごとのプレースホルダを置き、その直前の位置で候補記号のロジットを読んで、全質問の確率を1回の順伝播で出す（自己回帰マスク言語モデリング）。文章は生成しない",
+  "params_b": 27,
+  "arch": "Qwen3.8（0.8B〜27B）を微調整したマルチモーダル判断モデル。全注意層を双方向にし（Gated DeltaNet層は因果のまま）、回答JSONの骨組みに置いた質問ごとの位置で候補記号のロジットを読み、1回の順伝播で全質問の確率を出す。文章は生成しない",
   "tasks": [
    "predicate",
    "choice",
@@ -1765,11 +1845,11 @@
    "classify"
   ],
   "spec": {
-   "latency_ms": 44,
-   "inputs": "状態（テキスト）＋名前付き質問（1〜16問、各最大62択）＋画像（最大8枚）。最大8,192トークン（超過は切り詰めずに拒否）",
+   "latency_ms": null,
+   "inputs": "状態（テキスト）＋名前付き質問（複数可、1問最大1,203択）＋画像（任意）。既定32,768トークン（超過は切り詰めずに拒否、設定で変更可）",
    "outputs": "choice／score／noul（はい・いいえ）の各選択肢の較正済み確率",
    "languages": "記載なし",
-   "other": "Jev互換の応答形式。推論は同梱のDecisionEngine（Transformersバックエンドのみ）。0.8B・2B版も同時公開（いずれも約33ms）。技術報告では、確信度の低い問いだけ大型モデルへ回すとJevbench-Hardの正答率が73.9%から87.4%に上がる例を示している"
+   "other": "Jev互換の応答形式。推論は同梱のDecisionEngine（Transformers）。較正の温度はPublic Decision Index 0.3の20%で合わせ、残り80%で評価（カード）。5サイズとも12/15公開"
   },
   "features": {
    "画像入力": true,
@@ -1780,50 +1860,51 @@
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
-  "vram_note": "公式の要件はない。BF16の重みは約9.1GB（2B版約4.4GB、0.8B版約1.7GB）。公式の速度計測はRTX 4090（24GB）",
+  "vram_note": "公式の要件はない。BF16の重みは27B約54.7GB、9B約18.8GB、4B約9.1GB、2B約4.4GB、0.8B約1.7GB（HFの実ファイル）",
   "price_note": null,
-  "speed_note": "RTX 4090で1リクエスト（289トークン・3問）平均44ms（公式）。同じ表でJevは約110ms",
+  "speed_note": "公式の速度値は未記載。",
   "bench": [
    {
-    "metric": "Jev Decision Index 0.4.1（総合）",
-    "value": 38.69,
-    "note": "コミュニティ版ボード、229件中127位（2026-10-26時点、一部の問題は採点待ち）。公開問題の指数は38.0",
-    "source": "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+    "metric": "Public Decision Index 0.3（27B、開発元）",
+    "value": 73.76,
+    "note": "37の公開ベンチ。9B 70.60、4B 68.63、2B 59.18、0.8B 50.82。同じ表で旧Intern-Decision-4Bは25.48、Jev 1.14は60.70。較正に同じ公開ベンチの一部を使っているため自己申告として扱う",
+    "source": "https://huggingface.co/internlm/Sage-Decision-1.5-27B"
    },
    {
-    "metric": "7評価セット平均正答率（開発元）",
-    "value": 90.02,
-    "note": "%、Jevbench（Easy／Original／Hard）・Typed Decision・ToolACE・AG News・WildJailBreak。同じ表でJev 1.13は88.74、2B版84.68、0.8B版79.38",
-    "source": "https://arxiv.org/abs/2610.22131"
+    "metric": "Public Vision Decision Index 0.3（27B、開発元）",
+    "value": 79.35,
+    "note": "画像11ベンチ。4Bは75.61",
+    "source": "https://huggingface.co/internlm/Sage-Decision-1.5-27B"
    }
   ],
-  "quality_note": "開発元の7セット平均ではJevをわずかに上回るが、知識や推論を広く問うコミュニティ版Decision Indexでは38.7と、同じ4B級のPerplexity Decider Flash（54.3）などより大きく低い。ツール選択・意図分類のような定型の判断向き。同ボードでの較正誤差（ECE 0.028）は小さい",
+  "quality_note": "開発元の公開ベンチでは旧Intern-Decisionを全サイズで大きく上回り、4B版でもJev 1.14を上回る。AA判断指数・コミュニティ版Decision Indexの非公開部分には未掲載（12/16時点）",
   "ja_note": "言語の記載・評価なし。日本語で使うなら自社データでの検証が必要",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "license_note": "Apache-2.0（ベースのQwen3.5もApache-2.0）",
-  "hf": "https://huggingface.co/internlm/Intern-Decision-4B",
+  "license_note": "Apache-2.0（Qwen由来でQwenのライセンス文も同梱）",
+  "hf": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
   "tools": [
-   "Transformers（同梱のDecisionEngine）",
-   "Hugging Face Spaces（デモ）"
+   "Transformers（同梱のDecisionEngine）"
   ],
-  "summary_ja": "中国の上海AI研究所（InternLM）が公開した、画像も読める小さな判断モデルです。普通のGPU1枚で1回約0.04秒と速く、さらに小さい0.8B・2B版もあります。",
-  "best_for_ja": "ツール選択や問い合わせ分類などの定型の判断を、画像も含めて手元のGPUで速く回したい場合",
-  "supersedes": [],
+  "summary_ja": "中国の上海AI研究所（InternLM）が12/15に公開した、画像も読める判断モデルの新シリーズ。0.8Bから27Bまで5サイズあり、旧Intern-Decisionより大幅に高い自己申告値を示しています。",
+  "best_for_ja": "ツール選択や問い合わせ分類などの判断を、画像も含めて手元のGPUで、サイズを選んで回したい場合",
+  "supersedes": [
+   "Intern-Decision-4B（2B／0.8Bあり）"
+  ],
   "sources": [
-   "https://huggingface.co/internlm/Intern-Decision-4B",
-   "https://huggingface.co/internlm/Intern-Decision-2B",
-   "https://huggingface.co/internlm/Intern-Decision-0.8B",
-   "https://github.com/internlm/Intern-Decision",
-   "https://arxiv.org/abs/2610.22131",
-   "https://huggingface.co/spaces/multimodalart/jev-decision-index"
+   "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+   "https://huggingface.co/internlm/Sage-Decision-1.5-9B",
+   "https://huggingface.co/internlm/Sage-Decision-1.5-4B",
+   "https://huggingface.co/internlm/Sage-Decision-1.5-2B",
+   "https://huggingface.co/internlm/Sage-Decision-1.5-0.8B"
   ],
   "confidence": "medium",
   "rank": 14,
   "hl": {
-   "label": "Jev 0.4.1",
-   "value": 38.7
-  }
+   "label": "公開DI 0.3",
+   "value": 73.8
+  },
+  "verified_at": "2026-12-16"
  },
  {
   "id": "convai-laya",
@@ -2085,11 +2166,11 @@
   "rank": 15
  },
  {
-  "id": "gemini-decision-1",
-  "name": "Gemini Decision 1",
+  "id": "gemini-decision-2",
+  "name": "Gemini Decision 2",
   "org": "Google DeepMind",
   "country": "US",
-  "release": "2026-11-11",
+  "release": "2026-12-15",
   "access": "api",
   "params_b": null,
   "arch": "非公開",
@@ -2106,7 +2187,7 @@
    "inputs": "テキスト・画像・動画・音声・PDF（入力上限262,144トークン）",
    "outputs": "はい/いいえ・選択・ルーブリック採点の確率（出力トークン0）",
    "languages": "公式に対応言語の記載なし",
-   "other": "Decisions API専用。1リクエストで最大1,000の独立した質問を一括評価。Batch API非対応"
+   "other": "Decisions API専用（v1beta）。1リクエストで1〜1,000の独立した質問を一括評価（文脈262,144トークンの範囲内）。Batch API・キャッシュ非対応。Decision 1と違い、はい/いいえの確率が0〜1の全域で出て、scoreの信頼度は確率の散らばりを反映する（公式は置き換え時にしきい値の再調整を推奨）。Decision 1も提供継続"
   },
   "features": {
    "画像入力": true,
@@ -2119,39 +2200,46 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（重み非公開）",
-  "price_note": "有料枠：入力$0.10／100万トークン（テキスト・画像・動画・音声・PDF共通、米ドル）。出力トークンは0。無料枠あり。",
+  "price_note": "有料枠：入力$0.10／100万トークン（テキスト・画像・動画・音声・PDF共通、米ドル）。出力トークンは0。無料枠あり（Decision 1と同額）。",
   "speed_note": null,
   "bench": [
    {
     "metric": "Artificial Analysis Decision Index",
-    "value": 66.0,
-    "note": "11/13取得",
+    "value": 78.6,
+    "note": "v2.1、2026-12-16取得。判断モデルでGLiDE v1.3（79.1、公式未確認）に次ぐ2位。同日の旧Decision 1は66.0",
     "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    }
   ],
-  "quality_note": "AAの総合指数では上位グループ。公式の自社評価値は未確認。",
+  "quality_note": "AA判断指数で上位（12/16時点、公式確認済みの判断モデルでは最上位）。公式の自社評価値は未公表。",
   "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
   "license": "API（Google Gemini API利用規約）",
   "commercial": "conditional",
   "license_note": "無料枠は入力が製品改善に使われる。有料枠は使われない（公式料金ページ）。",
-  "hf": "https://ai.google.dev/gemini-api/docs/models/gemini-decision-1",
+  "hf": "https://aistudio.google.com/docs/models",
   "tools": [
    "Decisions API"
   ],
-  "summary_ja": "Googleの判断専用API。文章・画像・動画・音声・PDFを読んで、多数の質問の答えを確率で一度に返す。出力課金がなく入力も安い。",
+  "summary_ja": "Googleの判断専用API（Decisions API）の最新版。文章・画像・動画・音声・PDFを読んで、多数の質問の答えを確率で一度に返す。出力課金がなく入力も安い。",
   "best_for_ja": "動画・音声も含めた振り分けや規則チェックを、安く大量に回したい場合",
-  "supersedes": [],
+  "supersedes": [
+   "Gemini Decision 1"
+  ],
   "sources": [
-   "https://ai.google.dev/gemini-api/docs/models/gemini-decision-1",
-   "https://ai.google.dev/gemini-api/docs/changelog",
-   "https://ai.google.dev/gemini-api/docs/pricing",
+   "https://aistudio.google.com/docs/changelog",
+   "https://aistudio.google.com/docs/models",
+   "https://aistudio.google.com/docs/decisions",
+   "https://aistudio.google.com/docs/pricing",
    "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
   ],
   "confidence": "high",
   "rank": null,
   "series": "Google Gemini Decision",
   "availability_tier": "general",
-  "verified_at": "2026-11-13"
+  "verified_at": "2026-12-16",
+  "hl": {
+   "label": "AA判断",
+   "value": 78.6
+  }
  },
  {
   "id": "subq-snap-1-3",

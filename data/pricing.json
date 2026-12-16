@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-16",
  "unit_tokens": 1000000,
  "scope_ja": "テキストLLMの有料API。100万トークン単価。音声・画像・動画の秒・文字・枚数課金は各カテゴリに掲載。",
  "classes": [
@@ -88,12 +88,6 @@
    "class": "frontier"
   },
   {
-   "id": "gemini-4-argon",
-   "developer": "Google",
-   "family": "Gemini 効率重視",
-   "class": "mainstream"
-  },
-  {
    "id": "gemini-4-neon",
    "developer": "Google",
    "family": "Gemini Neon",
@@ -124,7 +118,7 @@
    "class": "frontier"
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api",
    "developer": "DeepSeek",
    "family": "DeepSeek Flash",
    "class": "mainstream"
@@ -363,7 +357,7 @@
     "cache_write_short": 10,
     "cache_write_long": 20
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
     "https://developers.openai.com/api/docs/pricing",
@@ -401,7 +395,7 @@
     "cache_write_short": 5.0,
     "cache_write_long": 10.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
     "https://developers.openai.com/api/docs/pricing",
@@ -439,7 +433,7 @@
     "cache_write_short": 2.5,
     "cache_write_long": 5.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
     "https://developers.openai.com/api/docs/pricing",
@@ -476,7 +470,7 @@
     "cache_write_short": 1.25,
     "cache_write_long": 2.5
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
     "https://developers.openai.com/api/docs/pricing",
@@ -513,7 +507,7 @@
     "cache_write_short": 1.25,
     "cache_write_long": 2.5
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -548,7 +542,7 @@
     "cache_write_short": 0.625,
     "cache_write_long": 1.25
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -583,7 +577,7 @@
     "cache_write_short": 0.125,
     "cache_write_long": 0.25
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -618,7 +612,7 @@
     "cache_write_short": 0.0625,
     "cache_write_long": 0.125
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -653,7 +647,7 @@
     "cache_write_short": 25.0,
     "cache_write_long": 50.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -687,7 +681,7 @@
     "cache_write_short": 12.5,
     "cache_write_long": 25
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
@@ -721,7 +715,7 @@
     "cache_write_short": 10.0,
     "cache_write_long": 16
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -742,7 +736,7 @@
     "cache_write_short": 5.0,
     "cache_write_long": 8.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -763,7 +757,7 @@
     "cache_write_short": 5.0,
     "cache_write_long": 8
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -784,7 +778,7 @@
     "cache_write_short": 2.5,
     "cache_write_long": 4.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -805,7 +799,7 @@
     "cache_write_short": 2.5,
     "cache_write_long": 4
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -826,7 +820,7 @@
     "cache_write_short": 1.25,
     "cache_write_long": 2.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -847,7 +841,7 @@
     "cache_write_short": 0.125,
     "cache_write_long": 0.2
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -881,7 +875,7 @@
     "cache_write_short": 0.0625,
     "cache_write_long": 0.1
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.claude.com/docs/en/about-claude/pricing"
    ],
@@ -915,7 +909,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://aistudio.google.com/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/pricing",
@@ -951,56 +945,12 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://aistudio.google.com/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/pricing"
    ],
    "note_ja": "2026-12-01から通常単価（11/30までの導入価格の2倍）。思考トークンも出力課金。暗黙キャッシュのみ。Batch・Flexは通常の半額。",
-   "context": 1048576
-  },
-  {
-   "id": "gemini-4-argon--google--20",
-   "model_id": "gemini-4-argon",
-   "provider_id": "google",
-   "plan": "standard",
-   "currency": "USD",
-   "status": "available",
-   "rates": {
-    "input": 4,
-    "output": 20,
-    "cache_read": 0.2,
-    "cache_write_short": null,
-    "cache_write_long": null
-   },
-   "verified_at": "2026-12-13",
-   "sources": [
-    "https://aistudio.google.com/docs/pricing",
-    "https://ai.google.dev/gemini-api/docs/pricing"
-   ],
-   "note_ja": "2026-12-01から通常単価（11/30までの導入価格の2倍）。思考トークンも出力課金。暗黙キャッシュのみ。Priorityは$7.20／$36。 12/1に非推奨、12/15からgemini-4-carbonへ同じ料金で自動転送。",
-   "context": 1048576
-  },
-  {
-   "id": "gemini-4-argon--google--21",
-   "model_id": "gemini-4-argon",
-   "provider_id": "google",
-   "plan": "batch",
-   "currency": "USD",
-   "status": "available",
-   "rates": {
-    "input": 2.0,
-    "output": 10.0,
-    "cache_read": 0.1,
-    "cache_write_short": null,
-    "cache_write_long": null
-   },
-   "verified_at": "2026-12-13",
-   "sources": [
-    "https://aistudio.google.com/docs/pricing",
-    "https://ai.google.dev/gemini-api/docs/pricing"
-   ],
-   "note_ja": "2026-12-01から通常単価（11/30までの導入価格の2倍）。思考トークンも出力課金。暗黙キャッシュのみ。Batch・Flexは通常の半額。 12/1に非推奨、12/15からgemini-4-carbonへ同じ料金で自動転送。",
    "context": 1048576
   },
   {
@@ -1017,7 +967,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://ai.google.dev/gemini-api/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/changelog",
@@ -1053,7 +1003,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://ai.google.dev/gemini-api/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/changelog"
@@ -1076,7 +1026,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://ai.google.dev/gemini-api/docs/pricing",
     "https://ai.google.dev/gemini-api/docs/caching"
@@ -1111,7 +1061,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://ai.google.dev/gemini-api/docs/pricing"
    ],
@@ -1133,7 +1083,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://docs.x.ai/developers/pricing"
    ],
@@ -1168,7 +1118,7 @@
     "cache_write_short": 2,
     "cache_write_long": 4.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.kimi.ai/docs/pricing/chat"
    ],
@@ -1189,7 +1139,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.kimi.ai/docs/pricing/chat"
    ],
@@ -1210,7 +1160,7 @@
     "cache_write_short": 4,
     "cache_write_long": 8.0
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.kimi.ai/docs/pricing/chat"
    ],
@@ -1218,8 +1168,8 @@
    "context": 1048576
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--deepseek--28",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--deepseek--28",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "deepseek",
    "plan": "standard",
    "currency": "USD",
@@ -1231,17 +1181,17 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://api-docs.deepseek.com/quick_start/pricing/"
    ],
-   "note_ja": "ピーク／オフピークの適用時間は公式を確認。通常比較は割引のないピーク料金。思考・非思考は同じ課金系列。",
+   "note_ja": "ピーク／オフピークの適用時間は公式を確認。通常比較は割引のないピーク料金。思考・非思考は同じ課金系列。 12/14からdeepseek-flashはDeepSeek-V4.1-Flash-1214で提供（単価は1017版と同じ）。",
    "context": 1048576,
    "max_output": 393216
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--deepseek--29",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--deepseek--29",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "deepseek",
    "plan": "off_peak",
    "currency": "USD",
@@ -1253,11 +1203,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://api-docs.deepseek.com/quick_start/pricing/"
    ],
-   "note_ja": "ピーク／オフピークの適用時間は公式を確認。通常比較は割引のないピーク料金。思考・非思考は同じ課金系列。",
+   "note_ja": "ピーク／オフピークの適用時間は公式を確認。通常比較は割引のないピーク料金。思考・非思考は同じ課金系列。 12/14からdeepseek-flashはDeepSeek-V4.1-Flash-1214で提供（単価は1017版と同じ）。",
    "context": 1048576,
    "max_output": 393216
   },
@@ -1275,7 +1225,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://api-docs.deepseek.com/quick_start/pricing/"
    ],
@@ -1297,7 +1247,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://api-docs.deepseek.com/quick_start/pricing/"
    ],
@@ -1319,7 +1269,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://dev.meta.ai/docs/pricing-rate-limits"
    ],
@@ -1340,11 +1290,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://dev.meta.ai/docs/pricing-rate-limits"
    ],
-   "note_ja": "Standardモード。学習利用許可と引換のContributor割引は別条件なので混ぜない。",
+   "note_ja": "Standardモード。Model API・Muse Codeの従量課金のContributorモード（muse-spark-1.3-contributor）は2026-12-16 8:00（米太平洋時間）に廃止（公式料金表）。",
    "context": 1000000
   },
   {
@@ -1355,32 +1305,19 @@
    "currency": "USD",
    "status": "available",
    "rates": {
-    "input": 0,
-    "output": 0,
-    "cache_read": 0,
+    "input": 0.07,
+    "output": 0.35,
+    "cache_read": 0.002,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://dev.meta.ai/docs/pricing-rate-limits",
     "https://dev.meta.ai/docs/muse-ember"
    ],
-   "note_ja": "Standardモード。12/8から12/15 23:59（米太平洋時間、日本時間12/16 16:59）までModel APIで無料（150 RPM・300万TPMの制限つき）。その後は入力$0.07・キャッシュ入力$0.002・出力$0.35で、文脈長による割増なし（旧muse-ember-1.0は20万トークン超で全量3倍）。Contributor割引はEmberにはない。",
+   "note_ja": "Standardモード。12/8〜12/15 23:59（米太平洋時間、日本時間12/16 16:59）の無料期間（150 RPM・300万TPMの制限つき）の後の通常単価。公式料金表で延長の記載なし（12/16確認）。文脈長による割増なし（旧muse-ember-1.0は20万トークン超で全量3倍）。Contributor割引はEmberにはない。",
    "context": 1048576,
-   "future_rates": [
-    {
-     "from": "2026-12-16",
-     "label": "無料期間終了後（12/16 16:59 JST以降）",
-     "rates": {
-      "input": 0.07,
-      "output": 0.35,
-      "cache_read": 0.002,
-      "cache_write_short": null,
-      "cache_write_long": null
-     }
-    }
-   ],
    "max_output": 524288
   },
   {
@@ -1397,7 +1334,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://dev.meta.ai/docs/pricing-rate-limits"
    ],
@@ -1418,7 +1355,7 @@
     "cache_write_short": 1.875,
     "cache_write_long": 3
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
     "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
@@ -1441,7 +1378,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
    ],
@@ -1463,7 +1400,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.inceptionlabs.ai/models",
     "https://docs.inceptionlabs.ai/support/wind-down"
@@ -1485,7 +1422,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.upstage.ai/pricing/api"
    ],
@@ -1499,26 +1436,26 @@
    "currency": "USD",
    "status": "available",
    "rates": {
-    "input": 0.01,
-    "output": 0.04,
-    "cache_read": 0.001,
+    "input": 0.03,
+    "output": 0.12,
+    "cache_read": 0.003,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.upstage.ai/pricing/api",
     "https://console.upstage.ai/docs/models/solar-mini-4-5"
    ],
-   "note_ja": "公式料金表の90%割引（2026-11-23 05:00 UTC〜12-16 00:00 UTC）の価格。12/16 00:00 UTCから50%割引（入力$0.05・キャッシュ$0.005・出力$0.20、終了日なし）。定価は入力$0.10・キャッシュ$0.01・出力$0.40。VAT別。旧Solar Mini 4（solar-mini-4-260922）は12/30（KST）に廃止。",
+   "note_ja": "公式料金表の70%割引（2026-12-16 00:00 UTC〜2027-01-07 00:00 UTC、告知は「1/6（UTC）まで」）の価格。2027-01-07からは20%割引（入力$0.08・キャッシュ$0.008・出力$0.32、終了日の記載なし）。12/15までは90%割引（$0.01／$0.001／$0.04）。12/13時点の予定（12/16から50%割引）から変更された。定価は入力$0.10・キャッシュ$0.01・出力$0.40。VAT別。旧Solar Mini 4（solar-mini-4-260922）は12/30（KST）に廃止。",
    "future_rates": [
     {
-     "from": "2026-12-16",
-     "label": "90%割引終了後（50%割引）",
+     "from": "2027-01-07",
+     "label": "70%割引終了後（20%割引、2027-01-07 00:00 UTC以降）",
      "rates": {
-      "input": 0.05,
-      "output": 0.2,
-      "cache_read": 0.005,
+      "input": 0.08,
+      "output": 0.32,
+      "cache_read": 0.008,
       "cache_write_short": null,
       "cache_write_long": null
      }
@@ -1541,7 +1478,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
@@ -1577,7 +1514,7 @@
     "cache_write_short": 13,
     "cache_write_long": 26
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
@@ -1598,7 +1535,7 @@
     "cache_write_short": 26,
     "cache_write_long": 52
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
@@ -1619,11 +1556,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
-   "note_ja": "中国元の従量課金。Kimiのキャッシュ書込は5分／1時間。上流の開発元APIとは契約・データ経路が異なる。",
+   "note_ja": "中国元の従量課金（広州リージョンの表）。上流の開発元APIとは契約・データ経路が異なる。",
    "context": 1048576
   },
   {
@@ -1640,16 +1577,37 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
-   "note_ja": "中国元の従量課金。Kimiのキャッシュ書込は5分／1時間。上流の開発元APIとは契約・データ経路が異なる。",
+   "note_ja": "中国元の従量課金（広州リージョンの表）。上流の開発元APIとは契約・データ経路が異なる。",
    "context": 1048576
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--tencent--46",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "glm-5-4--tencent--89",
+   "model_id": "glm-5-4",
+   "provider_id": "tencent",
+   "plan": "standard",
+   "currency": "CNY",
+   "status": "available",
+   "rates": {
+    "input": 8,
+    "output": 28,
+    "cache_read": 2,
+    "cache_write_short": null,
+    "cache_write_long": null
+   },
+   "verified_at": "2026-12-16",
+   "sources": [
+    "https://cloud.tencent.com/document/product/1823/130055/"
+   ],
+   "note_ja": "中国元の従量課金（広州リージョンの表）。シンガポールの表は入力10.07524・出力31.66504・キャッシュ1.871116中国元で別。上流の開発元APIとは契約・データ経路が異なる。12/16の料金文書（12/15 23:02更新）で確認。",
+   "context": null
+  },
+  {
+   "id": "deepseek-v4-1-flash-1214-api--tencent--46",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "tencent",
    "plan": "standard",
    "currency": "CNY",
@@ -1661,16 +1619,16 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
-   "note_ja": "中国標準時の平日9–12時・14–18時がピーク。それ以外と土日は半額。課金時刻はサーバー受信時。",
+   "note_ja": "中国標準時の平日9–12時・14–18時がピーク。それ以外と土日は半額。課金時刻はサーバー受信時。12/16の料金文書（12/15 23:02更新）でdeepseek/deepseek-flash（原厂直供）がDeepSeek-V4.1-Flash-1214と表示（単価は1017版と同じ）。",
    "context": 1048576
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--tencent--47",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--tencent--47",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "tencent",
    "plan": "off_peak",
    "currency": "CNY",
@@ -1682,11 +1640,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
-   "note_ja": "中国標準時の平日9–12時・14–18時がピーク。それ以外と土日は半額。課金時刻はサーバー受信時。",
+   "note_ja": "中国標準時の平日9–12時・14–18時がピーク。それ以外と土日は半額。課金時刻はサーバー受信時。12/16の料金文書（12/15 23:02更新）でdeepseek/deepseek-flash（原厂直供）がDeepSeek-V4.1-Flash-1214と表示（単価は1017版と同じ）。",
    "context": 1048576
   },
   {
@@ -1703,7 +1661,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.preferred.jp/ja/news/pr20261027"
    ],
@@ -1723,7 +1681,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://www.preferred.jp/ja/news/pr20261208"
    ],
@@ -1743,7 +1701,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://docs.z.ai/guides/overview/pricing"
    ],
@@ -1764,7 +1722,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://docs.z.ai/guides/overview/pricing"
    ],
@@ -1779,17 +1737,17 @@
    "currency": "USD",
    "status": "available",
    "rates": {
-    "input": 0.2403,
-    "output": 8.1523,
+    "input": 1.5,
+    "output": 8.0,
     "cache_read": 0.2,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16の経路一覧で入力$0.2403→$1.50、出力$8.1523→$8.00に変更（キャッシュ読込$0.20は同じ）。",
    "route": "relace/fp4",
    "quantization": "fp4",
    "context": 1048576,
@@ -1804,17 +1762,17 @@
    "currency": "USD",
    "status": "available",
    "rates": {
-    "input": 0.253,
+    "input": 0.21,
     "output": 8.1,
     "cache_read": 0.18,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16の経路一覧で入力$0.253→$0.21に変更（出力$8.10・キャッシュ$0.18は同じ）。",
    "route": "wafer/us",
    "quantization": "mxfp4",
    "context": 770000,
@@ -1835,7 +1793,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
@@ -1860,7 +1818,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
@@ -1885,7 +1843,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
@@ -1910,7 +1868,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints"
    ],
@@ -1922,8 +1880,8 @@
    "max_output": 943718
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-relace--57",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--or-relace--57",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "or-relace",
    "plan": "standard",
    "currency": "USD",
@@ -1935,11 +1893,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/13の経路一覧で出力$0.33→$0.10、キャッシュ読込$0.002→$0.006に変更（入力$0.08は同じ）。同じRelaceの優先枠relace/prime（入力$0.02・出力$0.50）は別経路で含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。同じRelaceの優先枠relace/primeは別経路で含めない。",
    "route": "relace/fp4",
    "quantization": "fp4",
    "context": 1048576,
@@ -1947,8 +1905,8 @@
    "max_output": 943718
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-wafer--58",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--or-wafer--58",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "or-wafer",
    "plan": "standard",
    "currency": "USD",
@@ -1960,11 +1918,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。",
    "route": "wafer/us",
    "quantization": "mxfp4",
    "context": 1048576,
@@ -1972,8 +1930,8 @@
    "max_output": 943718
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-wafer--59",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--or-wafer--59",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "or-wafer",
    "plan": "standard",
    "currency": "USD",
@@ -1985,11 +1943,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。",
    "route": "wafer/mxfp4",
    "quantization": "mxfp4",
    "context": 1048576,
@@ -1997,33 +1955,8 @@
    "max_output": 943718
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-deepinfra--60",
-   "model_id": "deepseek-v4-1-flash-1017-api",
-   "provider_id": "or-deepinfra",
-   "plan": "flex",
-   "currency": "USD",
-   "status": "available",
-   "rates": {
-    "input": 0.0784,
-    "output": 0.2352,
-    "cache_read": 0.002352,
-    "cache_write_short": null,
-    "cache_write_long": null
-   },
-   "verified_at": "2026-12-13",
-   "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
-   ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
-   "route": "deepinfra/fp8/flex",
-   "quantization": "fp8",
-   "context": 1048576,
-   "max_input": null,
-   "max_output": 393216
-  },
-  {
-   "id": "deepseek-v4-1-flash-1017-api--or-deepinfra--61",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--or-deepinfra--61",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "or-deepinfra",
    "plan": "standard",
    "currency": "USD",
@@ -2035,11 +1968,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。",
    "route": "deepinfra/fp8",
    "quantization": "fp8",
    "context": 1048576,
@@ -2047,9 +1980,9 @@
    "max_output": 393216
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-siliconflow--64",
-   "model_id": "deepseek-v4-1-flash-1017-api",
-   "provider_id": "or-siliconflow",
+   "id": "deepseek-v4-1-flash-1214-api--or-fireworks--66",
+   "model_id": "deepseek-v4-1-flash-1214-api",
+   "provider_id": "or-fireworks",
    "plan": "standard",
    "currency": "USD",
    "status": "available",
@@ -2060,61 +1993,11 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
-   "route": "siliconflow/fp8",
-   "quantization": "fp8",
-   "context": 1048576,
-   "max_input": null,
-   "max_output": 393216
-  },
-  {
-   "id": "deepseek-v4-1-flash-1017-api--or-together--65",
-   "model_id": "deepseek-v4-1-flash-1017-api",
-   "provider_id": "or-together",
-   "plan": "standard",
-   "currency": "USD",
-   "status": "available",
-   "rates": {
-    "input": 0.3,
-    "output": 1.2,
-    "cache_read": 0.006,
-    "cache_write_short": null,
-    "cache_write_long": null
-   },
-   "verified_at": "2026-12-13",
-   "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
-   ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
-   "route": "together",
-   "quantization": "unknown",
-   "context": 1048576,
-   "max_input": null,
-   "max_output": 943718
-  },
-  {
-   "id": "deepseek-v4-1-flash-1017-api--or-fireworks--66",
-   "model_id": "deepseek-v4-1-flash-1017-api",
-   "provider_id": "or-fireworks",
-   "plan": "standard",
-   "currency": "USD",
-   "status": "available",
-   "rates": {
-    "input": 0.3,
-    "output": 1.2,
-    "cache_read": 0.006,
-    "cache_write_short": null,
-    "cache_write_long": null
-   },
-   "verified_at": "2026-12-13",
-   "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
-   ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。 1017版の同経路（入力$0.3・出力$1.2）から1214版の経路価格に変更。",
    "route": "fireworks",
    "quantization": "unknown",
    "context": 1048576,
@@ -2122,24 +2005,24 @@
    "max_output": 943718
   },
   {
-   "id": "deepseek-v4-1-flash-1017-api--or-fireworks--67",
-   "model_id": "deepseek-v4-1-flash-1017-api",
+   "id": "deepseek-v4-1-flash-1214-api--or-fireworks--67",
+   "model_id": "deepseek-v4-1-flash-1214-api",
    "provider_id": "or-fireworks",
    "plan": "standard",
    "currency": "USD",
    "status": "available",
    "rates": {
-    "input": 0.45,
-    "output": 1.8,
-    "cache_read": 0.009,
+    "input": 0.1875,
+    "output": 0.75,
+    "cache_read": 0.00375,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
-    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints"
+    "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints"
    ],
-   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。",
+   "note_ja": "OpenRouter経由の経路指定価格。提供元へ直接契約した価格ではない。量子化・速度・データポリシーは経路別。入金時の手数料等は試算に含めない。 12/16に参照先を1214版の経路一覧へ変更。 1017版の同経路（入力$0.45・出力$1.8）から1214版の経路価格に変更。",
    "route": "fireworks/us",
    "quantization": "unknown",
    "context": 1048576,
@@ -2160,7 +2043,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2185,7 +2068,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2210,7 +2093,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2235,7 +2118,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2260,7 +2143,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2285,7 +2168,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2310,7 +2193,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2335,7 +2218,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2360,7 +2243,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2385,7 +2268,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2410,7 +2293,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints"
    ],
@@ -2435,7 +2318,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://platform.stepfun.ai/docs/en/guides/pricing/details",
     "https://platform.stepfun.ai/docs/en/guides/models/step-5.md"
@@ -2458,7 +2341,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
    ],
@@ -2478,7 +2361,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "sources": [
     "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya"
    ],
@@ -2496,7 +2379,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "model_id": "glm-5-4",
    "provider_id": "zai",
    "sources": [
@@ -2518,7 +2401,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "model_id": "minimax-m4",
    "provider_id": "minimax",
    "sources": [
@@ -2539,7 +2422,7 @@
     "cache_write_short": 1.25,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-13",
+   "verified_at": "2026-12-16",
    "model_id": "amazon-ergo",
    "provider_id": "bedrock",
    "sources": [
@@ -2552,7 +2435,7 @@
  "sources": [
   {
    "url": "https://developers.openai.com/api/docs/pricing.md",
-   "snapshot_sha256": "2301e924118d49f37bc8260114bde9bef306e20ba1676746f84f9ac4d80bebde"
+   "snapshot_sha256": "90cf651d892771946e30bc821237c81e91666e1103491abe80000e2b36e5051d"
   },
   {
    "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
@@ -2560,31 +2443,31 @@
   },
   {
    "url": "https://aistudio.google.com/docs/pricing",
-   "snapshot_sha256": "b01ed61fffe5e5a82d9358db4b5a00db97430286c57cc52f3d69c7ba5ab68da6"
+   "snapshot_sha256": "90eba37c29f196a1a7a15608a2b43b8c171858bd731a7c36290b2e7e47165862"
   },
   {
    "url": "https://dev.meta.ai/docs/pricing-rate-limits",
-   "snapshot_sha256": "c24c7cf8e5278812c0764c92a4967a446d1ba2f0fd9f32c05fda746ba6cfd50f"
+   "snapshot_sha256": "e169293c9ab25879e63012b1115493ae28973c51dfb92397b8dc7e07995afaaa"
   },
   {
    "url": "https://platform.kimi.ai/docs/pricing/chat",
-   "snapshot_sha256": "3d792a1db316e2c642d497f55466c97b570546763df309cc2257ca51fe3a1f23"
+   "snapshot_sha256": "abef6a20989bcfce4cb11fe5a74d08f75dbb50828fb139dbe8d8336ab2910db6"
   },
   {
    "url": "https://platform.kimi.ai/docs/pricing/chat.md",
-   "snapshot_sha256": "473ff7deb7d06fcfb04deb185a3ca5fff39fd91ad316f49b612db8548f6fabcc"
+   "snapshot_sha256": "8a6661421bd6779d289711157e35f20235eef6c130a6290505c5c13ae3e050b8"
   },
   {
    "url": "https://docs.x.ai/developers/pricing",
-   "snapshot_sha256": "584dfff4707a7b09eacc5d21c52fb16717c3fe9559536b151f6cc15ae73ba638"
+   "snapshot_sha256": "f9ce44f2b9e7a09973300add96cc80c87600e0fd9cd6ede0e0a850ffef084688"
   },
   {
    "url": "https://api-docs.deepseek.com/quick_start/pricing/",
-   "snapshot_sha256": "92048d20fbc5dd6be1f045cb3d09c706a8a60262f638cfe5f2688be0053ed157"
+   "snapshot_sha256": "08489e909c61b5e491a1345644d25ae098ad692e1065df3d407efc2dea6f0856"
   },
   {
    "url": "https://www.upstage.ai/pricing/api",
-   "snapshot_sha256": "8f83914f37854166b3fc86368d9de99e54a3214cfc4d9340f4520bfeae2eb529"
+   "snapshot_sha256": "36bb5b0cdd196a065f2e69bc758dd920e1be1f9be54727c1bd73e6610dc1f016"
   },
   {
    "url": "https://www.inceptionlabs.ai/blog/introducing-mercury-2-5",
@@ -2592,43 +2475,47 @@
   },
   {
    "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-   "snapshot_sha256": "db24d5b9fe315faa53dfeab8cb2b7b9b55591bdf28f29314d381b6f1532a070a"
+   "snapshot_sha256": "26cb209d7b9af2d225a8f3f1954e30d9b112fe50d3095940f058d9911fb21271"
   },
   {
    "url": "https://docs.z.ai/guides/overview/pricing",
-   "snapshot_sha256": "d235f7def1c4fc6dcca9bafbb0208b8b830e561ce08f348c15e0b2401963e4e3"
+   "snapshot_sha256": "5361f408dab485bcb9abd6a8c3e56e61f8584b88c00070ecafd5f6aeeb6147d0"
   },
   {
    "url": "https://openrouter.ai/api/v1/models",
-   "snapshot_sha256": "caeb9cf16b6653975e5c086be6ba8811c83ef1a7a8415022be04aacf9b707b6d"
+   "snapshot_sha256": "c572f687985d0c2855753edada82de945079f6714d05b44ec4cfc12396716abf"
   },
   {
    "url": "https://cloud.tencent.com/product/tokenhub",
-   "snapshot_sha256": "2e36b57ac2e0e5924c1fffd5716b2de74618e3c87351cac632594175dc1be74d"
+   "snapshot_sha256": "f3969a5625ef549329f505f4f1783e66b82a5adb321c1dd77a4a9630350c2e02"
   },
   {
    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
-   "snapshot_sha256": "454597ab9680278024610ddee3f1b1d02cfaaf4c70f090535102b62c3c2ba04f"
+   "snapshot_sha256": "3409f2e53243f2f9b11d5c498e0f35137d01efac85fddbcfcae1705e7b37f879"
   },
   {
-   "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
-   "snapshot_sha256": "9d4a7b66d8403a6b51b20fef8a9790ee22c1d6aad3ec1fe0ed98c36900e71997"
+   "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+   "snapshot_sha256": "fadfec7f00ef6d00b9d88fff51137bee3edc026d96e6bb4582baaf63926f0471"
   },
   {
    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints",
-   "snapshot_sha256": "f489d1fdaf5f32c6887be89208e22674b0ae9686d00103f67dd16e2ee8cd866b"
+   "snapshot_sha256": "163c7caf1f786f1a1a3f534d87fb86de6920c8d3b8f37aeb9c3badc5762ea624"
   },
   {
    "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-   "snapshot_sha256": "d9ec064a48c0c386f36c6fce10fbef30eee146c4630df99e8b42d8cb1aa014cb"
+   "snapshot_sha256": "33236d0db4fc72fb389f089b235ddbb1e0be3c2c48761283c5c7de36ea89db0e"
   },
   {
    "url": "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
-   "snapshot_sha256": "5dbe0960de877cb8c561c87434b2c8f309cdd05c57d2b1f8f6bdee445c94457a"
+   "snapshot_sha256": "6e6fe448a50629a0244c39732ed26ddde34d88e3f187419f363d39b3b8ce0a95"
   },
   {
    "url": "https://www.preferred.jp/ja/news/pr20261208",
-   "snapshot_sha256": "821d0fc590293fa2af13580e790882ffaf977fc21c3e62226b26093d89ac65ab"
+   "snapshot_sha256": "d5dd2960a64efb840c9249caa17744b87235bc0b61de40b782088a16a5fbf797"
+  },
+  {
+   "url": "https://cloud.tencent.com/document/product/1823/130055/",
+   "snapshot_sha256": "33f0ab928b55bafe47d3943cfaa42118bc60a0be11b189d829af888bc059af81"
   }
  ]
 }

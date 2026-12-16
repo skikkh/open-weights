@@ -29,11 +29,15 @@ test("Grokの公式表は20万以上", () => {
  assert.equal(estimate(q, usage(199999)).rates.input, 2);
  assert.equal(estimate(q, usage(200000)).rates.input, 4);
 });
-test("Ember 1.1は無料期間後に通常単価・長文割増なし", () => {
+test("Ember 1.1は無料期間後の通常単価・長文割増なし", () => {
  const q = quote("muse-ember-1-1", "meta");
- assert.equal(estimate(q, usage(1000), "2026-12-15").rates.input, 0);
  assert.equal(estimate(q, usage(1000), "2026-12-16").rates.input, .07);
  assert.equal(estimate(q, usage(500000), "2026-12-16").rates.output, .35);
+});
+test("Solar Mini 4.5は1/7に70%割引から20%割引へ", () => {
+ const q = quote("solar-mini-4-5", "upstage");
+ assert.equal(estimate(q, usage(1000), "2027-01-06").rates.input, .03);
+ assert.equal(estimate(q, usage(1000), "2027-01-07").rates.input, .08);
 });
 test("未確認キャッシュ単価を無料にしない", () => {
  const q = quote("plamo-3-1-prime", "pfn");
@@ -73,7 +77,7 @@ test("換算レートなし・ゼロで異通貨を比較しない", () => {
 });
 test("OpenRouterの1トークン単価を100万に変換", () => {
  const q = data.quotes.find(q => q.model_id === "kimi-k3-1-pro-api" && q.provider_id === "or-relace");
- near(q.rates.input, .2403); near(q.rates.output, 8.1523);
+ near(q.rates.input, 1.5); near(q.rates.output, 8);
 });
 test("同じモデルを複数の提供元で比較", () => {
  const q = data.quotes.filter(q => q.model_id === "kimi-k3-1-pro-api");
