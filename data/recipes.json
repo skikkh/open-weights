@@ -1,6 +1,6 @@
 {
  "source_url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
- "intro_ja": "Artificial Analysis の Laptops & Workstations に載っている5機種に、大型LLMを最新の手法で載せたときの見込みです。「全部メモリに載る」は量子化版がまるごと入る、「SSD併用」は一部を SSD から読みながら動かす、「メインメモリ併用」は GPU とメインメモリに分けて置く、「◯台連結」は同じ機械をつないで載せる、という意味です。速度は生成の tok/s で、（参考）は同じチップの別機種や近い構成の値です。",
+ "intro_ja": "Artificial Analysis の Laptops & Workstations に載っている機種（12/19にMacBook Pro M5 Pro 48GBが追加され6機種。この表は48GB機を除く5機種）に、大型LLMを最新の手法で載せたときの見込みです。「全部メモリに載る」は量子化版がまるごと入る、「SSD併用」は一部を SSD から読みながら動かす、「メインメモリ併用」は GPU とメインメモリに分けて置く、「◯台連結」は同じ機械をつないで載せる、という意味です。速度は生成の tok/s で、（参考）は同じチップの別機種や近い構成の値です。",
  "notes_ja": "1〜2bit の量子化は性能の劣化が大きく、SSD 併用は速度が SSD の読み出し速度に左右されます。実測のない組み合わせは、ファイルサイズとメモリ量から「載るかどうか」だけを判断しています。2026年10月は単一モデル専用の高速エンジン（Strata、Project Maya、Splash など）が次々に出ていて、数日で数値が変わることがあります。",
  "devices": [
   {
@@ -2283,6 +2283,138 @@
    "note_ja": "1.1TのErgoを約3.8bitで6台に分けて載せた例。DGX Sparkの直結は最大4台のため、6台ではスイッチ等が必要。4台用の3.25bpw版（459GB、HawkBearPig）もあるが速度は未記載。配布者の自己計測。",
    "confidence": "medium",
    "llm_id": "amazon-ergo"
+  },
+  {
+   "device": "rtx5090-32",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "llama.cpp（CUDA、1.1.0-dev）",
+   "engine_url": "https://github.com/ggml-org/llama.cpp",
+   "quant": "NVIDIA公式 24GB版GGUF（専門家IQ2-XXS級、22.0GB）",
+   "file_gb": 22.0,
+   "tricks": [
+    "DFlash外部ドラフト（公式LiLiCorr、7トークン）",
+    "文脈65K（AAの共通条件）"
+   ],
+   "gen_tok_s": 363.3,
+   "prefill_tok_s": 3350,
+   "context": "AAのAgentPerf-Local（エージェント作業168ターン、文脈65,536トークン）。完了2.4分",
+   "measured": true,
+   "measured_on": "GeForce RTX 5090（AA）",
+   "source": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+   "note_ja": "AAの実測（12/19取得）。74B級を32GBのGPUにまるごと載せ、AAの全結果の中でも最速級。公式の24GB版は専門家を約2bitにした版。",
+   "confidence": "high",
+   "llm_id": "nvidia-nemotron-3-5-bolt"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "vLLM 0.32.0rc1系",
+   "engine_url": "https://github.com/vllm-project/vllm",
+   "quant": "NVIDIA公式 24GB版（24.1GB）",
+   "file_gb": 24.1,
+   "tricks": [
+    "DFlash外部ドラフト（公式LiLiCorr、7トークン）",
+    "KVキャッシュFP8"
+   ],
+   "gen_tok_s": 101.1,
+   "prefill_tok_s": 672,
+   "context": "AAのAgentPerf-Local（文脈65,536トークン）。完了10.2分",
+   "measured": true,
+   "measured_on": "NVIDIA DGX Spark（AA）",
+   "source": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+   "note_ja": "AAの実測（12/19取得）。起動コマンドはAAの構成一覧で公開。",
+   "confidence": "high",
+   "llm_id": "nvidia-nemotron-3-5-bolt"
+  },
+  {
+   "device": "rtx-spark-128",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "llama.cpp（Windows・CUDA、b12948）",
+   "engine_url": "https://github.com/ggml-org/llama.cpp",
+   "quant": "NVIDIA公式 24GB版GGUF（22.0GB）",
+   "file_gb": 22.0,
+   "tricks": [
+    "DFlash外部ドラフト（公式LiLiCorr）"
+   ],
+   "gen_tok_s": 89.9,
+   "prefill_tok_s": 977,
+   "context": "AAのAgentPerf-Local（文脈65,536トークン）。完了9.2分",
+   "measured": true,
+   "measured_on": "NVIDIA RTX Spark Laptop（AA）",
+   "source": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+   "note_ja": "AAの実測（12/19取得）。",
+   "confidence": "high",
+   "llm_id": "nvidia-nemotron-3-5-bolt"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "vLLM 0.34.0",
+   "engine_url": "https://github.com/vllm-project/vllm",
+   "quant": "NVFP4（NVIDIA公式、75.0GB）",
+   "file_gb": 75.0,
+   "tricks": [
+    "DFlash外部ドラフト（公式LiLiCorr、7トークン）",
+    "KVキャッシュFP8"
+   ],
+   "gen_tok_s": 58.2,
+   "prefill_tok_s": 753,
+   "context": "AAのAgentPerf-Local（文脈65,536トークン）。完了13.3分",
+   "measured": true,
+   "measured_on": "NVIDIA DGX Spark（AA）",
+   "source": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
+   "note_ja": "AAの実測（12/19取得）。同じ公式NVFP4でvLLMの新しい版・LiLiCorrドラフトを使い、以前の公式レシピの報告（38 tok/s）より速い。RTX 5090・MacBook Pro（48／64GB）はAAの判定で載らない。",
+   "confidence": "high",
+   "llm_id": "nvidia-nemotron-3-5-super-vl"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "vLLM（Mistralフォーク＋GB10向けパッチ、E32構成）",
+   "engine_url": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+   "quant": "公式重み（専門家MXFP4）＋主要部を読み込み時にINT4化（メモリ上約55.6GiB）",
+   "file_gb": 63.3,
+   "tricks": [
+    "MTP 3トークン（チェックポイント同梱）",
+    "主要部のINT4化（g32、MSEクリップ）",
+    "MTPドラフトを1つのCUDA Graphに融合",
+    "文脈1,048,576トークン"
+   ],
+   "gen_tok_s": 71.5,
+   "prefill_tok_s": 3208,
+   "context": "単一ユーザー・temp 0、prefillは8.2Kトークン。4並列で合計90.8 tok/s",
+   "measured": true,
+   "measured_on": "NVIDIA DGX Spark",
+   "source": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+   "note_ja": "個人のレシピ（12/17更新）。無改造の公式重み＋MTPでは29.3 tok/s、MTPなし17.5 tok/s。GSM8K-300で294/300と無改造（291）並み。",
+   "confidence": "medium",
+   "llm_id": "mistral-5-nano"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "vLLM（Mistralフォーク＋GB10向けパッチ、stock構成）",
+   "engine_url": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+   "quant": "公式重み（専門家MXFP4＋MXFP8、63.3GB）",
+   "file_gb": 63.3,
+   "tricks": [
+    "MTP 3トークン"
+   ],
+   "gen_tok_s": 29.3,
+   "prefill_tok_s": 2520,
+   "context": "単一ユーザー・temp 0、prefillは8.2Kトークン",
+   "measured": true,
+   "measured_on": "NVIDIA DGX Spark",
+   "source": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+   "note_ja": "公式重みを量子化し直さずに使う場合の目安。",
+   "confidence": "medium",
+   "llm_id": "mistral-5-nano"
   }
  ]
 }

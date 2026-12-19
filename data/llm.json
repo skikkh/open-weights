@@ -1,5 +1,271 @@
 [
  {
+  "id": "mistral-5-flash",
+  "name": "Mistral 5 Flash Preview (422B-A24B)",
+  "short": "Mistral 5 Flash",
+  "family": "Mistral 5",
+  "org": "Mistral AI",
+  "country": "FR",
+  "release": "2026-12-17",
+  "arch": "MoE",
+  "total_b": 422.1,
+  "active_b": 24.1,
+  "native_precision": "MXFP4（ルーティング専門家）＋BF16（そのほかの層）",
+  "weights_gb": 258.3,
+  "context_k": 1049,
+  "modality": [
+   "text",
+   "image"
+  ],
+  "mode": "thinking",
+  "license": "Mistral 5 Ecosystem Open-Weight License（MIT改変）",
+  "commercial": "conditional",
+  "license_note": "改変・再配布・商用利用は可。ただし自社や関連会社がModel-as-a-Service（第三者にAPI等で推論・追加学習を提供）事業を営む場合、または関連会社を含む年間売上が10億ドルを超える場合は、使う前にMistralとの別の商用ライセンス契約が必要（社内での評価・試験やMistral公式製品経由の利用は対象外）。Mistral Large 4のライセンスに売上条件が加わった。",
+  "hf": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "summary_ja": "MistralとNVIDIAがNemotron Coalitionで共同事前学習した新系列「Mistral 5（NemoChonk）」の上位版のプレビュー。総422B・稼働24BのMoEで、線形注意（GDP）とスパース注意のハイブリッド。エージェント・コーディングに強く、AA指数では米欧の公開重みで最上位。",
+  "strengths": [
+   "agent",
+   "coding",
+   "tool-use",
+   "vision",
+   "long-context",
+   "multilingual",
+   "efficiency"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード・ブログの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 40.4、Terminal-Bench 4.1 44.4、FrontierCode 2.0 24.9、AA-Briefcase 58.7、GDP.pdf 27、CritPt v2 Hard 53.5、HLE-Diamond 32.7、AA Coding Agent Index 43.1、AA Cyber Index 65.0（暫定）。Mistral社内の未公開PR課題（200件）で77%（Large 4は60%）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定。Highは未計測）。",
+  "aa_index": 36.7,
+  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。日本語の独立評価・Nejumiは未確認。",
+  "deploy_note_ja": "公式重みは258.3GB（専門家はMXFP4）。公式の目安は8×H100・4×H200・2×B200/B300。推奨はMistral管理のvLLMフォーク（3トークンMTP投機デコード同梱）。llama.cppは12/17にnemochonkアーキテクチャを本体に統合し、ggml-orgのGGUF（Q2_K 約192GB、MXFP4 約233GB）がある。512GBのMac Studio（M5 Ultra）ではds4のQ8_0-MXFP4版（約240GB）で生成26〜37 tok/s（MTPあり）。256GB機は約220〜236GBのMLX版で文脈を小さくすれば載る。",
+  "engines": [
+   "vLLM（Mistralフォーク）",
+   "llama.cpp",
+   "MLX",
+   "ds4"
+  ],
+  "supersedes": [],
+  "notes": "12/17にMistral公式ブログで発表し、同日HFで公開（HFリポジトリ作成は12/16、モデルカードの変更履歴は12/17）。HFのリポジトリ名はNemoChonk-Flash-422B-A24B-Preview。プレビュー版で「改良版が近く出る」と説明。推論の強さはlow／high／max（既定high）。Mistral APIでもプレビュー提供（100万トークンあたり入力$0.21・キャッシュ$0.025・出力$0.60）。Mistral Large 4（1T）とは別系列として併載。",
+  "sources": [
+   "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "https://mistral.ai/news/mistral-5/",
+   "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+   "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
+   "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "confidence": "high",
+  "local_q": {
+   "summary_ja": "MXFP4の専門家をそのまま使う版で約230〜240GBあり、512GBのMac Studioなら生成30〜40 tok/s前後。128GB機1台には2bit（約192GB）でも載りません。",
+   "quants": [
+    {
+     "name": "Q2_K (ggml-org)",
+     "bits": 3.64,
+     "size_gb": 192.1,
+     "source": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF"
+    },
+    {
+     "name": "Q4_K-MXFP4（ds4用）",
+     "bits": 4.39,
+     "size_gb": 231.4,
+     "source": "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF",
+     "note": "DwarfStar（ds4）のMistral 5実装向け"
+    },
+    {
+     "name": "MXFP4 (ggml-org)",
+     "bits": 4.42,
+     "size_gb": 233.3,
+     "source": "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
+     "note": "MTPドラフト9.4GBは別ファイル"
+    },
+    {
+     "name": "MLX 256GB向け（Hygaard）",
+     "bits": 4.47,
+     "size_gb": 236.1,
+     "source": "https://huggingface.co/Hygaard/NemoChonk-Flash-422B-A24B-Preview-MLX-256GB",
+     "note": "256GBのMac Studioで文脈用の余地を残すよう縮めた版"
+    },
+    {
+     "name": "Q8_0-MXFP4（ds4用）",
+     "bits": 4.54,
+     "size_gb": 239.6,
+     "source": "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF"
+    },
+    {
+     "name": "MLX oQ4e-mtp（mlx-community）",
+     "bits": 4.6,
+     "size_gb": 242.9,
+     "source": "https://huggingface.co/mlx-community/NemoChonk-Flash-422B-A24B-Preview-oQ4e-mtp"
+    },
+    {
+     "name": "公式（MXFP4専門家＋BF16）",
+     "bits": 4.9,
+     "size_gb": 258.3,
+     "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    }
+   ],
+   "reports": [
+    {
+     "hardware": "Mac Studio M5 Ultra 512GB",
+     "quant": "Q8_0-MXFP4（ds4、約240GB、MTPあり）",
+     "gen_tok_s": 36.9,
+     "source": "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF"
+    },
+    {
+     "hardware": "Mac Studio M5 Ultra 512GB",
+     "quant": "Q4_K-MXFP4（ds4、約231GB、MTPあり）",
+     "gen_tok_s": 40.7,
+     "source": "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF"
+    }
+   ],
+   "note_ja": "ds4の値は96トークンの短いコード生成での計測（MTPなしはQ8_0で26.4 tok/s、サーバーでの中央値はMTPあり32.8 tok/s）。ds4のMistral 5対応は12/19時点でPR段階のブランチ。bitsはファイル容量を総422.1Bで割った目安。"
+  }
+ },
+ {
+  "id": "mistral-5-nano",
+  "name": "Mistral 5 Nano Preview (95B-A7B)",
+  "short": "Mistral 5 Nano",
+  "family": "Mistral 5",
+  "org": "Mistral AI",
+  "country": "FR",
+  "release": "2026-12-17",
+  "arch": "MoE",
+  "total_b": 95.2,
+  "active_b": 6.7,
+  "native_precision": "MXFP4（ルーティング専門家）＋MXFP8（主要部）。一部はBF16",
+  "weights_gb": 63.3,
+  "context_k": 1049,
+  "modality": [
+   "text",
+   "image"
+  ],
+  "mode": "thinking",
+  "license": "Mistral 5 Ecosystem Open-Weight License（MIT改変）",
+  "commercial": "conditional",
+  "license_note": "改変・再配布・商用利用は可。ただし自社や関連会社がModel-as-a-Service（第三者にAPI等で推論・追加学習を提供）事業を営む場合、または関連会社を含む年間売上が10億ドルを超える場合は、使う前にMistralとの別の商用ライセンス契約が必要（社内での評価・試験やMistral公式製品経由の利用は対象外）。Mistral Large 4のライセンスに売上条件が加わった。",
+  "hf": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "summary_ja": "Mistral 5（NemoChonk）の小型版のプレビュー。総95B・稼働6.7BのMoEで、H100／H200 1枚で動く大きさながら、AA指数ではMistral Large 4（1T）を上回る。128GB機に載る公開重みとしては最上位級。",
+  "strengths": [
+   "agent",
+   "coding",
+   "tool-use",
+   "vision",
+   "long-context",
+   "multilingual",
+   "efficiency"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカードの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 35.7、Terminal-Bench 4.1 32.8、FrontierCode 2.0 28.2、AA-Briefcase 54.6、AutomationBench 70.2、CritPt v2 Hard 40.0、HLE-Diamond 24.6、AA Coding Agent Index 31.1、AA Cyber Index 64.4（暫定）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定）。",
+  "aa_index": 33.3,
+  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。日本語の独立評価・Nejumiは未確認。",
+  "deploy_note_ja": "公式重みは63.3GB（専門家MXFP4）で、公式の目安はH100またはH200 1枚。llama.cppは12/17に本体対応し、ggml-orgのMXFP4 GGUFは53.4GB（MTPドラフト3.5GB・画像用mmproj 1.8GBは別）で128GB機に載る。DGX Sparkでは、主要部をINT4に寄せたvLLMの改造レシピで生成71.5 tok/s（MTP 3、文脈100万トークン）、無改造のvLLMでは29.3 tok/s。M3 Max 128GBのllama.cppで28 tok/s（MTPドラフトで34 tok/s）。",
+  "engines": [
+   "vLLM（Mistralフォーク）",
+   "llama.cpp",
+   "MLX",
+   "ds4"
+  ],
+  "supersedes": [],
+  "notes": "12/17にMistral公式ブログで発表し、同日HFで公開（HFリポジトリ作成は12/16、モデルカードの変更履歴は12/17）。HFのリポジトリ名はNemoChonk-Nano-95B-A7B-Preview。プレビュー版。推論の強さはlow／high／max。Mistral APIでもプレビュー提供（100万トークンあたり入力$0.105・キャッシュ$0.0125・出力$0.30）。",
+  "sources": [
+   "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "https://mistral.ai/news/mistral-5/",
+   "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+   "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+   "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/discussions/21",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "confidence": "high",
+  "local_q": {
+   "summary_ja": "専門家をMXFP4のまま使うGGUF（約53GB）で128GB機1台に余裕で載り、DGX Sparkでは改造したvLLMで約72 tok/s。2bit級（約29GB）なら32GBのGPUにも収まる大きさです。",
+   "quants": [
+    {
+     "name": "IQ2_XXS（AtomicChat）",
+     "bits": 2.43,
+     "size_gb": 28.9,
+     "source": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"
+    },
+    {
+     "name": "IQ2_M（AtomicChat）",
+     "bits": 2.92,
+     "size_gb": 34.7,
+     "source": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"
+    },
+    {
+     "name": "Q2_K (ggml-org)",
+     "bits": 3.71,
+     "size_gb": 44.2,
+     "source": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+    },
+    {
+     "name": "Q3_K_M（AtomicChat）",
+     "bits": 4.0,
+     "size_gb": 47.6,
+     "source": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"
+    },
+    {
+     "name": "MXFP4 (ggml-org)",
+     "bits": 4.49,
+     "size_gb": 53.4,
+     "source": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+     "note": "MTPドラフト3.5GBは別ファイル"
+    },
+    {
+     "name": "UD-Q4_K_XL (Unsloth)",
+     "bits": 4.49,
+     "size_gb": 53.4,
+     "source": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+    },
+    {
+     "name": "公式（MXFP4専門家＋MXFP8）",
+     "bits": 5.32,
+     "size_gb": 63.3,
+     "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    }
+   ],
+   "reports": [
+    {
+     "hardware": "NVIDIA DGX Spark（128GB）",
+     "quant": "公式重み＋主要部をINT4化（vLLM改造、MTP 3）",
+     "gen_tok_s": 71.5,
+     "source": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark"
+    },
+    {
+     "hardware": "NVIDIA DGX Spark（128GB）",
+     "quant": "公式重みそのまま（vLLM、MTP 3）",
+     "gen_tok_s": 29.3,
+     "source": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark"
+    },
+    {
+     "hardware": "MacBook Pro M3 Max 128GB",
+     "quant": "MXFP4専門家のGGUF（約58GB、llama.cpp、MTPドラフト）",
+     "gen_tok_s": 34,
+     "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/discussions/21"
+    }
+   ],
+   "note_ja": "DGX Sparkの改造レシピはMTPなしで52.3 tok/s、4並列で合計90.8 tok/s、prefill約3,200 tok/s（8K〜33K）。M3 MaxはMTPなしで28 tok/s。bitsはファイル容量を総95.2Bで割った目安。"
+  }
+ },
+ {
   "id": "zyphra-zaya1-5-8b-diffusion",
   "name": "ZAYA1.5-8B-Diffusion",
   "short": "ZAYA1.5 8B",
@@ -104,8 +370,8 @@
    "tau2": null,
    "browsecomp": 48.83
   },
-  "bench_note": "公式モデルカード（自己申告、思考モード・preserve_thinking=true）。terminal_bench2欄はTerminal-Bench 2.1（Terminal-Bench 4.1は12.15）、AIMEはAIME 2026、LCBはLiveCodeBench v6、BrowseCompはClaude Codeハーネス。SWE-bench Pro 67.85、DeepSWE 21.24、GDPval 71.37、AA-LCR 79.12。aa_indexは12/10取得のAA一覧（v5.0.2）の値。",
-  "aa_index": 14.9,
+  "bench_note": "公式モデルカード（自己申告、思考モード・preserve_thinking=true）。terminal_bench2欄はTerminal-Bench 2.1（Terminal-Bench 4.1は12.15）、AIMEはAIME 2026、LCBはLiveCodeBench v6、BrowseCompはClaude Codeハーネス。SWE-bench Pro 67.85、DeepSWE 21.24、GDPval 71.37、AA-LCR 79.12。aa_indexは12/10取得のAA一覧（v5.0.2）の値。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では14.9）。",
+  "aa_index": null,
   "japanese_note": "公式の対応言語は英語と中国語で、日本語の評価は公開されていない。",
   "deploy_note_ja": "BF16で約8.3GB。公式GGUFはQ4_K_M約2.8GB・Q6_K約3.7GB・Q8_0約4.4GBで、8GB級のGPUや8〜16GBのMacでも動く目安。公式のOllama版（nanbeige/Nanbeige4.3-3B）、INT4・INT8・FP8版、投機デコード用のDFlash2ドラフトも同時公開。Transformersではtrust_remote_codeが必要。",
   "engines": [
@@ -229,8 +495,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（自己申告）: DeepSWE 72.1%（Ling-3.1-flash-1019は59.7%）、Terminal-Bench-Science 0.1 19.1%（同4.3%）、GDP.pdf全条件達成率24.8%（同12.6%）、OmniDocBench 1.5 92.1、AA-Briefcase v1.1 Elo 1,534。カードはAA Intelligence Index v5.0.2を30→33と丸め値で記載。aa_indexは12/10取得のAA一覧（v5.0.2）の値32.7（AAは12/7に重み非公開扱いで掲載、12/10は重み公開扱い）。",
-  "aa_index": 32.7,
+  "bench_note": "公式モデルカード（自己申告）: DeepSWE 72.1%（Ling-3.1-flash-1019は59.7%）、Terminal-Bench-Science 0.1 19.1%（同4.3%）、GDP.pdf全条件達成率24.8%（同12.6%）、OmniDocBench 1.5 92.1、AA-Briefcase v1.1 Elo 1,534。カードはAA Intelligence Index v5.0.2を30→33と丸め値で記載。aa_indexは12/10取得のAA一覧（v5.0.2）の値32.7（AAは12/7に重み非公開扱いで掲載、12/10は重み公開扱い）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Ling 3.2 Flash、v5.0.2では32.7）。",
+  "aa_index": 29.5,
   "japanese_note": "モデルカードに対応言語・日本語の評価の記載なし。Nejumiは未掲載。",
   "deploy_note_ja": "公式配布はFP8で約575GB。公式の推奨はH200級8枚（1M文脈はYaRN拡張、config上のネイティブは262,144トークン）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。コミュニティのGGUF（Xylolabs）は llama.cpp 本体のb13072で動くと記載（テキストのみ）で、IQ1_S 約135GB・IQ2_M 約203GB・IQ3_M 約264GB・Q4_K_M 約346GB。MLX 6bit級（inferencerlabs、約463GB）、NVFP4（約331GB）、EXL3 3.4bpw（約243GB）もある。専用エンジン向けの量子化（ds4-dfm-rsのVQ-GGUF、TensorFoldのEXL3、oMLX、Strata-X）と配布者の速度報告が12/9〜12/12に出た（local_q参照）。旧版の量子化ファイル・実測速度は流用していない。",
   "engines": [
@@ -534,10 +800,10 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。",
-  "aa_index": 24.7,
+  "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Qwen4 35B A3B (Xhigh)、v5.0.2では24.7）。",
+  "aa_index": 23.9,
   "japanese_note": "モデルカードに対応言語の記載なし。日本語の評価（Nejumi等）は未確認。コミュニティから日本語など英中以外の出力に簡体字や英単語が混ざるとの報告があり、出力層を補正する有志LoRAが公開されている（公式の確認ではない）。",
-  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（UD-Q4_K_M、65K文脈、MTP）で生成はRTX Spark Laptop 82.3 tok/s、DGX Spark 73.0 tok/s、RTX 5090 274.4 tok/s。MacBook Pro（M5 Pro 64GB）とRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
+  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（12/19取得、65K文脈）で生成はRTX 5090 316.9 tok/s（UD-Q4_K_M）、MacBook Pro M5 Pro 48GB 99.9 tok/s（Q4_K_M）、RTX Spark Laptop 85.4 tok/s（Q4_K_M）、DGX Spark 79.7 tok/s（NVFP4・vLLM）。M5 Pro 64GBとRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
   "local_runtimes": [
    "llama.cpp",
    "Ollama",
@@ -829,8 +1095,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。",
-  "aa_index": 38.0,
+  "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Amazon Ergo、v5.0.2では38.0）。",
+  "aa_index": 34.8,
   "japanese_note": "モデルカードの言語表記は英語のみ。Nejumi Leaderboard 4では0.8295（推論あり設定）。",
   "deploy_note_ja": "公式MXFP4で約626GB、MXFP8で約1,167GB、BF16で約2,216GB。GPUサーバー（B300×8級）が目安で、一般的なPCには載らない。2bit級のGGUF（約361〜368GB）や3bit級のMLX（約436GB）なら、512GBのMac Studio級に収まる。M3 Ultraで3bit級MLXが約12.9 tok/s（500トークン生成、Inferencer、開発者の自己申告）。推測デコード用の小型モデルErgo-dspark（3.24B）も同時配布。",
   "engines": [
@@ -976,8 +1242,8 @@
    "tau2": null,
    "browsecomp": 92.1
   },
-  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。 12/10取得のAA一覧（v5.0.2）で46.5→46.6に更新。",
-  "aa_index": 46.6,
+  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。 12/10取得のAA一覧（v5.0.2）で46.5→46.6に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Kimi K3.1 Pro、v5.0.2では46.6）。",
+  "aa_index": 43.1,
   "japanese_note": "日本語の評価は未確認。",
   "deploy_note_ja": "公式MXFP4重み96ファイルの合計は約1,561.3GB。8×B300級の大容量GPUサーバーが目安で、一般的なPCやGPU1枚には載らない。旧K3のGGUF・剪定版・実測速度は新版へ流用しない。",
   "engines": [
@@ -1049,8 +1315,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカード自己申告（reasoning_effort=max）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code 2.1.207ハーネス）。その他: Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、CyberGym 84.5、HLE w/ tools 62.5、AutomationBench 48.2、GDPval-AA v2 1769。ツールなしHLEとGPQAは自社カードに記載なし。AA指数v4.3.2（2026-10-20取得、Max設定。lowは34.3）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では44.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し31.7→31.6に更新。 12/7取得のAA一覧では、GLM-5.3がdeprecated扱いで外れ、GLM-5.4 (Max)（重み非公開）が載った。公開重みは5.3のままなので、aa_indexは12/4までの照合値31.6を残す。",
-  "aa_index": 31.6,
+  "bench_note": "モデルカード自己申告（reasoning_effort=max）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code 2.1.207ハーネス）。その他: Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、CyberGym 84.5、HLE w/ tools 62.5、AutomationBench 48.2、GDPval-AA v2 1769。ツールなしHLEとGPQAは自社カードに記載なし。AA指数v4.3.2（2026-10-20取得、Max設定。lowは34.3）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では44.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し31.7→31.6に更新。 12/7取得のAA一覧では、GLM-5.3がdeprecated扱いで外れ、GLM-5.4 (Max)（重み非公開）が載った。公開重みは5.3のままなので、aa_indexは12/4までの照合値31.6を残す。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では31.6）。",
+  "aa_index": null,
   "japanese_note": "5.3自体の日本語評価は未確認。前世代GLM-5はNejumi Leaderboard 4（2026/3/6版）で総合0.7884（全体19位）という参考値がある。",
   "deploy_note_ja": "FP8で約756GB。8×H200（約1.13TB）1ノードが目安で、BF16（約1.5TB）なら8×B300か2ノード。unslothのGGUFがあり、UD-Q4_K_XL 約467GBは512GB級Mac、UD-Q2_K_XL 約254GB／UD-IQ1_S 約217GBは256GB級機が目安。KTransformersでCPU+GPUのハイブリッド推論、Ascend NPU（vLLM-Ascend/xLLM）にも対応。",
   "engines": [
@@ -1221,8 +1487,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "1214版モデルカード自己申告（Claude Codeハーネスで評価）：Terminal-Bench 4.1 61.1（1017版39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（ネット接続なしの82問の公式部分集合）、THU-ResearchMath 65.7。GPQA・HLE・SWE-bench Verified等は1214版のカードに記載がないため欄は空欄（1017版の値は引き継がない）。aa_indexはAA Intelligence Index v5.0.2の2026-12-16取得値（1214 Max）。AAの一覧では1017版の3行が外れ、1214版（Max）1行に置き換わった（1017 Maxは32.4）。",
-  "aa_index": 40.6,
+  "bench_note": "1214版モデルカード自己申告（Claude Codeハーネスで評価）：Terminal-Bench 4.1 61.1（1017版39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（ネット接続なしの82問の公式部分集合）、THU-ResearchMath 65.7。GPQA・HLE・SWE-bench Verified等は1214版のカードに記載がないため欄は空欄（1017版の値は引き継がない）。aa_indexはAA Intelligence Index v5.0.2の2026-12-16取得値（1214 Max）。AAの一覧では1017版の3行が外れ、1214版（Max）1行に置き換わった（1017 Maxは32.4）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（DeepSeek V4.1 Flash 1214 (Max)、v5.0.2では40.6）。",
+  "aa_index": 37.7,
   "japanese_note": "1214版の日本語評価は未確認。旧1017版はNejumi Leaderboard 4で総合0.7541（参考、1214版には引き継がない）。",
   "deploy_note_ja": "公式重みは約510GB（FP8とFP4の混在、HF実ファイル合計510.3GB）。構造・サイズは1017版と同じで、8×H200や4×GB300/B300で1ノード。UnslothのGGUF（1214）はUD-Q2_K_XL 約335GB、UD-IQ1_S 約233GB（うちEngram表110.6GBはSSD上に置ける）。Q8_0はllama.cpp本体で読み込めるとUnslothが記載。ds4（DwarfStar）のQ2・MXFP4も1214版に切り替わった。MLX版（mlx-community oQ系）もある。",
   "engines": [
@@ -1459,8 +1725,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "Pro-RLモデルカード自己申告。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 71.9、Terminal-Bench 4.0 34.9、OSWorld-Verified 82.0、Toolathlon-Verified 76.9、AutomationBench 53.1、CyberGym 94.0。GPQA/HLEはカードに記載なし。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では46.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 29.9,
+  "bench_note": "Pro-RLモデルカード自己申告。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 71.9、Terminal-Bench 4.0 34.9、OSWorld-Verified 82.0、Toolathlon-Verified 76.9、AutomationBench 53.1、CyberGym 94.0。GPQA/HLEはカードに記載なし。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では46.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（MiMo-V2.6-Pro、v5.0.2では29.9）。",
+  "aa_index": 27.4,
   "japanese_note": null,
   "deploy_note_ja": "公式重みは約574GB（FP8＋MXFP4）。vLLMの公式例はTP8（8×H200 1ノード）、SGLangの高スループット例は2ノードTP16。8×H100（640GB）だとKVキャッシュの余裕がほぼない。mlx-communityのMLX版（mxfp4-q8）とコミュニティGGUFがあり、512GB級Macも候補になる。",
   "engines": [
@@ -1737,8 +2003,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカード（画像）自己申告、Highリーズニング設定: DeepSWE v1.1 67.7、ProgramBench 80.5、Terminal-Bench v4 33.3、Agents' Last Exam 29.5、GDPval-AA v2.1 1566、FrontierFinance 66.4、DRACO 83.3。指定欄に当たる値はカードにない。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では43.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/1取得のAA一覧ではStep 5 Previewの行がなくなり、重み非公開扱いの「Step 5」（40.4）が載っている。正式版Step 5はStepFunのAPIドキュメントにモデルID step-5（1M文脈、テキスト・画像・動画入力）として載ったが、重みの公開は確認できない。公開重みはPreviewのままなので、aa_indexは11/28までのPreviewの照合値28.5を残す。",
-  "aa_index": 28.5,
+  "bench_note": "モデルカード（画像）自己申告、Highリーズニング設定: DeepSWE v1.1 67.7、ProgramBench 80.5、Terminal-Bench v4 33.3、Agents' Last Exam 29.5、GDPval-AA v2.1 1566、FrontierFinance 66.4、DRACO 83.3。指定欄に当たる値はカードにない。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では43.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/1取得のAA一覧ではStep 5 Previewの行がなくなり、重み非公開扱いの「Step 5」（40.4）が載っている。正式版Step 5はStepFunのAPIドキュメントにモデルID step-5（1M文脈、テキスト・画像・動画入力）として載ったが、重みの公開は確認できない。公開重みはPreviewのままなので、aa_indexは11/28までのPreviewの照合値28.5を残す。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では28.5）。",
+  "aa_index": null,
   "japanese_note": null,
   "deploy_note_ja": "FP8（約650GB）は公式表で8×H200 1ノード、または4×B300 1ノード。BF16（約1.2TB）は8×B300か2ノード16×H200。NVFP4版（約394GB）ならBlackwell 4基級でも載る。GGUF/MLXの主要コミュニティ量子化は未確認。",
   "engines": [
@@ -1866,8 +2132,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "Z.ai公式ベンチ画像（自己申告）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code）。他にDeepSWE v1.1 63.4、Agents' Last Exam 26.3、AutomationBench 48.8、HLE w/ tools 55.3、GDPval-AA v2 1773。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では41.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/10取得のAA一覧（v5.0.2）で27.8→27.7に更新。AAの行名は「GLM-5.3-Flash (Max)」。",
-  "aa_index": 27.7,
+  "bench_note": "Z.ai公式ベンチ画像（自己申告）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code）。他にDeepSWE v1.1 63.4、Agents' Last Exam 26.3、AutomationBench 48.8、HLE w/ tools 55.3、GDPval-AA v2 1773。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では41.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/10取得のAA一覧（v5.0.2）で27.8→27.7に更新。AAの行名は「GLM-5.3-Flash (Max)」。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（GLM-5.3-Flash (Max)、v5.0.2では27.7）。",
+  "aa_index": 25.9,
   "japanese_note": null,
   "deploy_note_ja": "FP8で約328GB。4×H200か8×H100で1ノード、BF16（約642GB）なら8×H200。unslothのGGUFはUD-Q4_K_XL 約200GBで256GB級Mac、UD-Q2_K_XL 約109GBで128GB級機（DGX Spark/Mac）。KTransformers公式チュートリアルとMLX 4bit版もあり、個人でも載せやすい大型の代表格。",
   "engines": [
@@ -2020,8 +2286,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカード自己申告（思考モード）。lcbはLiveCodeBench v6。他にSWE-bench Pro 62.5（Claude Codeハーネス）、DeepSWE 1.1 58.7、SWE-bench Multilingual 81.0、Toolathlon Verified 73.5。HLEはGPT-4o判定。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0.1の値（思考モード、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では39.8。v5とは尺度が違い比べられない）。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し28.6→28.5に更新。",
-  "aa_index": 28.5,
+  "bench_note": "モデルカード自己申告（思考モード）。lcbはLiveCodeBench v6。他にSWE-bench Pro 62.5（Claude Codeハーネス）、DeepSWE 1.1 58.7、SWE-bench Multilingual 81.0、Toolathlon Verified 73.5。HLEはGPT-4o判定。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0.1の値（思考モード、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では39.8。v5とは尺度が違い比べられない）。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し28.6→28.5に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では28.5）。",
+  "aa_index": null,
   "japanese_note": "Flash-Next自体の日本語評価は未確認。前世代Qwen3.5-122B-A10BはNejumi Leaderboard 4（2026/3/6版）で総合0.8094（全体8位）という参考値がある。",
   "deploy_note_ja": "BF16で約360GB、公式FP8で約186GB（FP8なら2×H200か4×H100）。unslothのGGUFはUD-Q4_K_XL 約111GBで、128GB級Mac/DGX Sparkならぎりぎり、192GB以上なら余裕がある。UD-Q2_K_XL 約79GB。MLX 4bit版もあり、本一覧で最も手元で動かしやすい大型MoE。",
   "engines": [
@@ -2159,8 +2425,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "Pro-RLのモデルカードに並記された自己申告値。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 67.9、Toolathlon-Verified 73.6、OSWorld-Verified 80.8、CyberGym 95.1。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では37.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し26.7→26.8に更新。",
-  "aa_index": 26.8,
+  "bench_note": "Pro-RLのモデルカードに並記された自己申告値。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 67.9、Toolathlon-Verified 73.6、OSWorld-Verified 80.8、CyberGym 95.1。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では37.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し26.7→26.8に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では26.8）。",
+  "aa_index": null,
   "japanese_note": null,
   "deploy_note_ja": "公式重みは約178GB。vLLMの公式例はTP4（4×H100/H200）。mlx-communityのMLX版（mxfp4-q8）なら256GB級Mac、コミュニティGGUFなら192GB級機も候補。",
   "engines": [
@@ -2299,8 +2565,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（ベンダー自己申告）。HLEはツールなし。ほかにTerminal-Bench 4.0 38.1、DeepSWE v1.1 73.7、OSWorld 2.0 61.7、Agents' Last Exam 29.6、NL2Repo-Bench 61.2、CyberGym 82.2、BankerToolBench 76.2、CharXiv RQ 82.5。AA指数v4.3.2（2026-10-25確認）は43で、プレビュー時の42.7と同水準（AAのページはまだ重み非公開の扱い）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では42.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 29.1,
+  "bench_note": "公式モデルカード（ベンダー自己申告）。HLEはツールなし。ほかにTerminal-Bench 4.0 38.1、DeepSWE v1.1 73.7、OSWorld 2.0 61.7、Agents' Last Exam 29.6、NL2Repo-Bench 61.2、CyberGym 82.2、BankerToolBench 76.2、CharXiv RQ 82.5。AA指数v4.3.2（2026-10-25確認）は43で、プレビュー時の42.7と同水準（AAのページはまだ重み非公開の扱い）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では42.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では29.1）。",
+  "aa_index": null,
   "japanese_note": "M3.1-Flash自体の日本語評価は未確認。",
   "deploy_note_ja": "公式重み（約252GB、DSparkドラフト2.3GB込み）は4×B300などで動き、vLLM・SGLangは公開日から対応。GGUFはunslothのUD-IQ3_S 約175GBで256GB級機、UD-Q4_K_XL 約249GBで512GB級Mac。MLXのText 3bit/4bit版（約186GB/248GB、テキストのみ）もある。",
   "engines": [
@@ -2422,8 +2688,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "AA Intelligence Index v5.0.1は34.6（11/22照合。AAは公開重みモデルとして掲載）。モデルカードは事前学習ベースの比較（MMLU-Pro 73.9、SuperGPQA 62.7など）を掲載。プレビュー版のベンチ・Nejumi値は別チェックポイントのため引き継がない。",
-  "aa_index": 34.6,
+  "bench_note": "AA Intelligence Index v5.0.1は34.6（11/22照合。AAは公開重みモデルとして掲載）。モデルカードは事前学習ベースの比較（MMLU-Pro 73.9、SuperGPQA 62.7など）を掲載。プレビュー版のベンチ・Nejumi値は別チェックポイントのため引き継がない。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Tencent Hy4、v5.0.2では34.6）。",
+  "aa_index": 32.2,
   "japanese_note": "モデルカードに日本語の記載・評価はない（多言語ベンチのBelebeleは独・韓・越・西・露の5言語）。",
   "deploy_note_ja": "BF16で約1,549GB、公式FP8で約786GB。投機的デコード用のDFly2（3.3B）を内蔵。vLLM・SGLangに対応。",
   "engines": [
@@ -2511,8 +2777,8 @@
    "efficiency"
   ],
   "bench": {},
-  "bench_note": "モデルカードのベンチは画像中心のため数値は転記していない。 aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得、表記名Tencent Hy4 Flash）24.3。",
-  "aa_index": 24.3,
+  "bench_note": "モデルカードのベンチは画像中心のため数値は転記していない。 aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得、表記名Tencent Hy4 Flash）24.3。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Tencent Hy4 Flash、v5.0.2では24.3）。",
+  "aa_index": 22.3,
   "japanese_note": "モデルカードに日本語対応の記載なし。",
   "deploy_note_ja": "BF16で約440GB。公式GGUF（AngelSlim）はQ4_K_Mで約168GB、IQ2_AHで約135GB（いずれも2分割の合計、画像用mmproj約1GBは別）。0.85Bの投機的デコード用ドラフター（DFly2）を内蔵。",
   "engines": [
@@ -2647,8 +2913,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "自己申告。Terminal-Bench 2.1（Terminus）73.0、SWE-bench Pro 61.7、DeepSWE 1.1 42.2は27Bのカード。GPQA/HLE/LiveCodeBench v6はQwen3.8-Flash-Nextのカード比較表の値。AA指数v4.3.2（2026-10-20取得、xhigh設定。mediumは27.6）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では33.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/7取得のAA一覧では、Qwen3.8 27Bがdeprecated扱いで外れた（AAのLaptops & Workstationsには20.1のまま載っている）。aa_indexは12/4までの照合値20.1を残す。",
-  "aa_index": 20.1,
+  "bench_note": "自己申告。Terminal-Bench 2.1（Terminus）73.0、SWE-bench Pro 61.7、DeepSWE 1.1 42.2は27Bのカード。GPQA/HLE/LiveCodeBench v6はQwen3.8-Flash-Nextのカード比較表の値。AA指数v4.3.2（2026-10-20取得、xhigh設定。mediumは27.6）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では33.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 12/7取得のAA一覧では、Qwen3.8 27Bがdeprecated扱いで外れた（AAのLaptops & Workstationsには20.1のまま載っている）。aa_indexは12/4までの照合値20.1を残す。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では20.1）。",
+  "aa_index": null,
   "japanese_note": "3.8-27B自体の日本語評価は未確認。前世代Qwen3.5-27BはNejumi Leaderboard 4（2026/3/6版）で総合0.8049（全体11位）と、中型としては上位だった。",
   "deploy_note_ja": "Q4_K_M（Unsloth UD-Q4_K_M 16.5GB、Q4_K_M一般版で約17GB）でRTX 3090/4090（24GB）に載る。llama.cpp実測（Q4、MTPなし、4kコンテキスト）で生成速度はRTX 3090が約40 tok/s、RTX 4090が約46 tok/s（64kで約38 tok/s）、RTX 5090が約75 tok/s。RTX 5090ではNVFP4+MTPで79 tok/s、SGLang+NVFP4で200 tok/s超の報告がある。MacはM5 Max（llama.cpp、4k）で約31 tok/s、MLX 4bitで約33 tok/s。32GB以上のMacで4bit、64GBのMacならQ8（29GB）も動く。DGX SparkではQ4で約12 tok/s（MTPなし）。Ollama公式ライブラリにqwen3.8:27bがある。",
   "engines": [
@@ -2974,8 +3240,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（reasoning effort=xhigh）。terminal_bench2はTerminal-Bench 2.1（Terminus 2）の値。HLEはHLE-Diamond（ツールなし）26.1、HLE（ツールあり）61.0で、通常のHLE（ツールなし）値は未公表のためnull。ほかにOSWorld Verified 80.4、MCP-Atlas 89.2、DeepSWE 1.1 60。SWE-bench Verified、AIME、LCB、MMLU-Proは未公表。aa_indexはArtificial Analysis Intelligence Index v4.3.2（2026-10-20時点）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では38.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 24.9,
+  "bench_note": "公式モデルカード（reasoning effort=xhigh）。terminal_bench2はTerminal-Bench 2.1（Terminus 2）の値。HLEはHLE-Diamond（ツールなし）26.1、HLE（ツールあり）61.0で、通常のHLE（ツールなし）値は未公表のためnull。ほかにOSWorld Verified 80.4、MCP-Atlas 89.2、DeepSWE 1.1 60。SWE-bench Verified、AIME、LCB、MMLU-Proは未公表。aa_indexはArtificial Analysis Intelligence Index v4.3.2（2026-10-20時点）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-11-04取得）の値（旧v4.3.2では38.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では24.9）。",
+  "aa_index": null,
   "japanese_note": "100以上の言語のデータで学習したとあるが、日本語の個別評価は公表されていない。",
   "deploy_note_ja": "公式NVFP4版（約533GB）でもVRAM 700GB以上が必要で、Blackwell 8GPUの1ノード（8×B200等）が目安。BF16（約1.6TB、公式表記は約2TB）は複数ノードが必要。公式にはMac Studio（M5 Ultra 512GB）2台をつないだMLX実行に最適化されている。Unsloth/ggml-orgのGGUF、mlx-communityの3bit/4bit版がある。",
   "engines": [
@@ -3158,8 +3424,8 @@
    "tau2": null,
    "browsecomp": 76.8
   },
-  "bench_note": "公式モデルカードのBF16値（temp 0.7, top_p 0.99）。AIMEはAIME 2026、terminal_bench2はTerminal-Bench 2.1、BrowseCompはコンテキスト管理あり。HLEはツールなし（ツールありは51.1）。ほかにSWE-Bench Pro v1 66.1、Tau3 Banking 36.1。数値はすべてベンダー公表で、独立評価は限られる。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では30.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 17.7,
+  "bench_note": "公式モデルカードのBF16値（temp 0.7, top_p 0.99）。AIMEはAIME 2026、terminal_bench2はTerminal-Bench 2.1、BrowseCompはコンテキスト管理あり。HLEはツールなし（ツールありは51.1）。ほかにSWE-Bench Pro v1 66.1、Tau3 Banking 36.1。数値はすべてベンダー公表で、独立評価は限られる。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では30.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Beam 1.0、v5.0.2では17.7）。",
+  "aa_index": 15.4,
   "japanese_note": "モデルカードに「主に英語向けに開発」と明記されている。日本語の評価は公表されていない。",
   "deploy_note_ja": "BF16（約1.0TB）は8×B200級の1ノードが必要。公式FP8版（約503GB）は8×H200（1.1TB）の1ノード、NVFP4版（約294GB）はBlackwell 4GPU程度が計算上の目安。reasoning_effortはminimal〜maxで調整できる。UnslothのGGUF、2×RTX PRO 6000向けEXL3 3bpw版など、コミュニティ量子化が出始めている。",
   "engines": [
@@ -3218,8 +3484,8 @@
    "tau2": null,
    "browsecomp": 72.8
   },
-  "bench_note": "公式モデルカード（reasoning_effort=high）。terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。SWE-bench Verifiedは未公表（SWE Bench Pro strictは42.6）。ほかにtau3-Banking 34.0、AA-LCR 76.0、GDPVal-AA Elo 1441。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では30.5）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 17.8,
+  "bench_note": "公式モデルカード（reasoning_effort=high）。terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。SWE-bench Verifiedは未公表（SWE Bench Pro strictは42.6）。ほかにtau3-Banking 34.0、AA-LCR 76.0、GDPVal-AA Elo 1441。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では30.5）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では17.8）。",
+  "aa_index": null,
   "japanese_note": "モデルカードの対応言語は英語のみ。日本語の評価は公表されていない。",
   "deploy_note_ja": "BF16（約758GB）を8×H200の1ノードで動かす構成が公式に検証されている（SGLang TP8/EP8）。公式FP8版（約391GB）なら8×H100（640GB）にも計算上収まり、NVFP4版（約230GB）もある。bartowski等のGGUFがある。effortはhigh推奨で、low/mediumは研究用途向け。",
   "engines": [
@@ -3344,8 +3610,8 @@
    "tau2": null,
    "browsecomp": 77.1
   },
-  "bench_note": "公式モデルカード・ブログ（effort=0.99）。SWE-bench Verifiedはbash-onlyハーネス、AIMEはAIME 2026、HLEはテキストのみ・ツールなし（ツールありは46.0）、terminal_bench2はTerminal-Bench 2.1（最良ハーネス）、BrowseCompはコンテキスト管理あり。tau3 Banking 23.7。aa_indexはAA v4.3.2（xhigh）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では25.0）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 12.5,
+  "bench_note": "公式モデルカード・ブログ（effort=0.99）。SWE-bench Verifiedはbash-onlyハーネス、AIMEはAIME 2026、HLEはテキストのみ・ツールなし（ツールありは46.0）、terminal_bench2はTerminal-Bench 2.1（最良ハーネス）、BrowseCompはコンテキスト管理あり。tau3 Banking 23.7。aa_indexはAA v4.3.2（xhigh）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では25.0）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では12.5）。",
+  "aa_index": null,
   "japanese_note": "英語＋一般的な多言語能力と記載。多言語指標のGlobal-MMLU-Liteは88.7%だが、日本語個別の評価はない。",
   "deploy_note_ja": "BF16（約1.9TB）は複数ノード（16×H200級）が必要。公式NVFP4版（約592GB）はBlackwell 8GPUの1ノード（8×B200等）が目安。UnslothのGGUFもある。effortはnone〜maxの範囲で調整できる。",
   "engines": [
@@ -3411,8 +3677,8 @@
    "tau2": null,
    "browsecomp": 77.4
   },
-  "bench_note": "公式モデルカード（effort=0.99）。AIMEはAIME 2026、HLEはテキストのみ・ツールなし（ツールありは47.8）、terminal_bench2はTerminal-Bench 2.1（最良ハーネス）、BrowseCompはコンテキスト管理あり。ARC-AGI-2 40.1。カード上の「AA Index v4.1 = 40.0」は旧版の値。aa_indexはAA v4.3.2での値。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では25.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 12.9,
+  "bench_note": "公式モデルカード（effort=0.99）。AIMEはAIME 2026、HLEはテキストのみ・ツールなし（ツールありは47.8）、terminal_bench2はTerminal-Bench 2.1（最良ハーネス）、BrowseCompはコンテキスト管理あり。ARC-AGI-2 40.1。カード上の「AA Index v4.1 = 40.0」は旧版の値。aa_indexはAA v4.3.2での値。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では25.7）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では12.9）。",
+  "aa_index": null,
   "japanese_note": "英語＋一般的な多言語能力と記載。Global-MMLU-Liteは86.7%だが、日本語個別の評価はない。",
   "deploy_note_ja": "BF16（約532GB）は8×H200または8×B200の1ノード。公式NVFP4版（約171GB）はB200×2程度が目安。UnslothのGGUF（ダウンロード数が多い）で、4bit級ならメモリ256〜512GBのMac Studio等でも動作圏（計算上）。",
   "engines": [
@@ -3476,8 +3742,8 @@
    "tau2": null,
    "browsecomp": 44.4
   },
-  "bench_note": "公式モデルカード。terminal_bench2はTerminal-Bench 2.1、LCBはv6、HLEはツールなし（ツールありは37.4）。tau2の代わりにTauBench V3平均70.9を公表。SWE-Bench Multilingual 67.7。AIMEは未公表。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では22.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 11.8,
+  "bench_note": "公式モデルカード。terminal_bench2はTerminal-Bench 2.1、LCBはv6、HLEはツールなし（ツールありは37.4）。tau2の代わりにTauBench V3平均70.9を公表。SWE-Bench Multilingual 67.7。AIMEは未公表。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では22.9）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では11.8）。",
+  "aa_index": null,
   "japanese_note": "公式の対応言語に日本語を明記（英・仏・西・伊・独・日・ヒンディー・韓・ポルトガル（ブラジル）・中）。日本語ベンチの個別値は未確認。",
   "deploy_note_ja": "公式の最小構成は8×B200/GB200/B300、8×H200、または16×H100。推奨は8×B200の1ノード（約1.5TB HBM）。公式NVFP4版（約352GB）でメモリを大きく減らせる。TensorRT-LLMは現状Blackwellのみ対応。UnslothのGGUF、RedHatAIのW4A16/FP8版がある。",
   "engines": [
@@ -3603,8 +3869,8 @@
    "tau2": null,
    "browsecomp": 78.0
   },
-  "bench_note": "公式モデルカード。HLEはテキストのみ（全セットは29.20）、LCBはv6、terminal_bench2はTerminal-Bench 2.1。MMLU-Proの代わりにMMLU-ProX 76.91。tau2はretail 69.24/airline 76.50/telecom 73.19（平均は未公表のためnull）、tau3 banking 18.88。表はテキスト化された表から読み取ったため列の対応は要再確認。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では26.5）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 13.6,
+  "bench_note": "公式モデルカード。HLEはテキストのみ（全セットは29.20）、LCBはv6、terminal_bench2はTerminal-Bench 2.1。MMLU-Proの代わりにMMLU-ProX 76.91。tau2はretail 69.24/airline 76.50/telecom 73.19（平均は未公表のためnull）、tau3 banking 18.88。表はテキスト化された表から読み取ったため列の対応は要再確認。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では26.5）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Nemotron 3.5 Super VL、v5.0.2では13.6）。",
+  "aa_index": 12.5,
   "japanese_note": "事前学習用にCommon Crawlから抽出した15言語に日本語が含まれる。日本語の個別評価は未確認。",
   "deploy_note_ja": "BF16（約249GB）は4×H100または2×GB200。公式NVFP4版（約75GB）はDGX Sparkやデータセンター向けBlackwell 1基で動く想定。ggml-org/Unsloth/LM StudioのGGUF、MLX 4bit版がある。",
   "engines": [
@@ -3976,8 +4242,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（思考モード）。AIMEはAIME 2026、LCBはv6（2〜5月分）、terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。τ²-Bench Telecomは98.0（平均は未公表のためnull）、τ³ Banking 13.0。BrowseCompは検索10回以内という制限付きで9.3のためnull。KMMLU-Pro 80.5。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では21.5。v5とは尺度が違い比べられない）。",
-  "aa_index": 9.0,
+  "bench_note": "公式モデルカード（思考モード）。AIMEはAIME 2026、LCBはv6（2〜5月分）、terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。τ²-Bench Telecomは98.0（平均は未公表のためnull）、τ³ Banking 13.0。BrowseCompは検索10回以内という制限付きで9.3のためnull。KMMLU-Pro 80.5。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では21.5。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では9.0）。",
+  "aa_index": null,
   "japanese_note": "日本語にも対応するが、中国語・日本語・スペイン語の品質は「十分に検証されていない」とモデルカードに明記されている。",
   "deploy_note_ja": "ネイティブFP8（約694GB）。合計800GiB以上のGPUメモリが推奨で、検証は4×B300、80GB級GPUなら12基以上が必要。FP8で動かすには計算能力8.9以上のGPUが必要（それ以外はBF16展開で約1.4TB）。公式NVFP4版（約398GB）、公式GGUFあり。vLLMはSKTのフォーク版が推奨。",
   "engines": [
@@ -4039,8 +4305,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（思考モード）。AIMEはAIME 2026、terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。τ³-Banking 14.2、OpenAI-MRCR 94.4、AA-LCR 56.2。aa_indexはAA v4.3.2で、一覧では*印付き（暫定扱いの可能性）。 aa_indexはAA Intelligence Index v5.0.1の値（表記はK-EXAONE 2.0、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では20。v5とは尺度が違い比べられない）。",
-  "aa_index": 7.6,
+  "bench_note": "公式モデルカード（思考モード）。AIMEはAIME 2026、terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。τ³-Banking 14.2、OpenAI-MRCR 94.4、AA-LCR 56.2。aa_indexはAA v4.3.2で、一覧では*印付き（暫定扱いの可能性）。 aa_indexはAA Intelligence Index v5.0.1の値（表記はK-EXAONE 2.0、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では20。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では7.6）。",
+  "aa_index": null,
   "japanese_note": "対応10言語（韓・英・西・独・日・越・仏・伊・波・葡）に日本語が含まれる。前世代のK-EXAONE 236BはQualitegの日本語LLMランキング（2026年3月版）で総合0.7186だった。",
   "deploy_note_ja": "BF16は約1.5TBで、公式の配信例は8×H200を2ノード（計16基）。公式FP8版（約752GB）なら8×H200の1ノードに計算上収まり、NVFP4版（約526GB）もある。SGLang/vLLMはLGのフォーク版を使う。MTP/DSparkの投機的デコードで3〜5倍速くなるとされる。",
   "engines": [
@@ -4100,8 +4366,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "OpenAI公式モデルカード（arXiv 2508.10925、reasoning=high）。AIMEはAIME 2025（ツールなし。ツールありは97.9）、HLEはツールなし（ツールありは19.0）。MMLU 90.0、Tau-Bench（v1）Retail 67.8、Codeforces Elo 2622（ツールあり）。aa_indexはAA v4.3.2（high）。指標の改定で数値が大きく下がっている点に注意。 aa_indexはAA Intelligence Index v5.0.1の値（High、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では12。v5とは尺度が違い比べられない）。",
-  "aa_index": 3.8,
+  "bench_note": "OpenAI公式モデルカード（arXiv 2508.10925、reasoning=high）。AIMEはAIME 2025（ツールなし。ツールありは97.9）、HLEはツールなし（ツールありは19.0）。MMLU 90.0、Tau-Bench（v1）Retail 67.8、Codeforces Elo 2622（ツールあり）。aa_indexはAA v4.3.2（high）。指標の改定で数値が大きく下がっている点に注意。 aa_indexはAA Intelligence Index v5.0.1の値（High、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では12。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では3.8）。",
+  "aa_index": null,
   "japanese_note": "公式のMMMLU日本語は83.5（high）。Science Tokyo（旧東工大）が日本語を強化したGPT-OSS-Swallow-120Bを公開しており、元モデルより日本語ランキングで高く評価されている。",
   "deploy_note_ja": "MXFP4（約65GB）で1×H100/MI300X（80GB）に載る。Ollama、LM Studio、llama.cppでの実績が多く、メモリの大きいMacやワークステーションでも動く。思考量はlow/medium/highで指定する。",
   "engines": [
@@ -4263,8 +4529,8 @@
    "tau2": 76.9,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（指示調整版）。AIMEはAIME 2026（ツールなし）、LCBはv6、HLEはツールなし（検索ありは26.5）、tau2は3ドメインの平均。MMMLU 88.4、MMMU Pro 76.9、Codeforces Elo 2150。aa_indexはAA v4.3.2（Reasoning）。同世代の26B A4B（MoE）はAA 17で、*印付き。 aa_indexはAA Intelligence Index v5.0.1の値（Reasoning、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では15。v5とは尺度が違い比べられない）。",
-  "aa_index": 4.4,
+  "bench_note": "公式モデルカード（指示調整版）。AIMEはAIME 2026（ツールなし）、LCBはv6、HLEはツールなし（検索ありは26.5）、tau2は3ドメインの平均。MMMLU 88.4、MMMU Pro 76.9、Codeforces Elo 2150。aa_indexはAA v4.3.2（Reasoning）。同世代の26B A4B（MoE）はAA 17で、*印付き。 aa_indexはAA Intelligence Index v5.0.1の値（Reasoning、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では15。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では4.4）。",
+  "aa_index": null,
   "japanese_note": "140以上の言語で事前学習し、35以上の言語を標準でサポート（日本語の個別明記はない）。前世代のGemma 3 27Bは日本語ランキング（Qualiteg 2026年3月版）の中規模で5位だった。",
   "deploy_note_ja": "Q4_K_M 18.3GB（公式QAT Q4_0は約19GB）でRTX 4090/3090（24GB）に載るが、長いコンテキストはKVキャッシュが重く24GBでは厳しい。RTX 5090のllama.cpp実測でQ4_K_M生成約69 tok/s。Q8_0は32.6GBで、64GBのMacやRTX 5090＋オフロード向け。UnslothのMLX 4bit/8bit版があり、Ollama公式（gemma4:31b）、LM Studioにも対応。",
   "engines": [
@@ -4343,8 +4609,8 @@
    "tau2": null,
    "browsecomp": 84.5
   },
-  "bench_note": "公式ブログ・モデルカードの自己申告（reasoning_effort=high）: Terminal-Bench 4.0 41%（プレビューの28%から13pt向上）、FrontierCode 2.0 19.7%、AA Coding Agent Index 48%（GLM-5.3とほぼ同点でトークン47%減）、AA Cyber Index 51%、FinWorkBench 73.3%、BrowseComp 84.5%。SWE-bench Verified・GPQA・HLE・AIME・LCB・MMLU-Proは未公表。aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得、High設定。Mediumは23.1）。プレビュー時のv4.3.2の値は38。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 26.1,
+  "bench_note": "公式ブログ・モデルカードの自己申告（reasoning_effort=high）: Terminal-Bench 4.0 41%（プレビューの28%から13pt向上）、FrontierCode 2.0 19.7%、AA Coding Agent Index 48%（GLM-5.3とほぼ同点でトークン47%減）、AA Cyber Index 51%、FinWorkBench 73.3%、BrowseComp 84.5%。SWE-bench Verified・GPQA・HLE・AIME・LCB・MMLU-Proは未公表。aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得、High設定。Mediumは23.1）。プレビュー時のv4.3.2の値は38。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Mistral Large 4 (High)、v5.0.2では26.1）。",
+  "aa_index": 24.4,
   "japanese_note": "160以上の言語で学習し、モデルカードの対応言語に日本語（ja）を明記。日本語の独立評価は未確認。",
   "deploy_note_ja": "公式FP8は約1,061GBで、8×H200（131Kトークン文脈）や8×B200級の1ノードが目安。Blackwell向けの公式NVFP4版は約610GB。llama.cppのQ2_K（約381GB）は512GBのMac Studio（M3 Ultra）1台で生成15 tok/s、prefill 約90 tok/s（HFブログ）。Unslothの最小1bit版（約233GB）は256GB機やDGX Spark 2台に載る。投機デコード用のDSparkドラフトヘッドを同梱。",
   "engines": [
@@ -4544,8 +4810,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードと発表時の報道。テキストで確認できたのはSWE-bench Verified 77.6とτ³-Telecom 91.4のみで、他の値は画像のみで読み取れなかった。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0.1の値（既定設定、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では14。v5とは尺度が違い比べられない）。",
-  "aa_index": 4.6,
+  "bench_note": "公式モデルカードと発表時の報道。テキストで確認できたのはSWE-bench Verified 77.6とτ³-Telecom 91.4のみで、他の値は画像のみで読み取れなかった。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0.1の値（既定設定、2026-11-16取得の埋め込みデータを小数1桁に丸め。AAに追加された日は不明）（旧v4.3.2では14。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では4.6）。",
+  "aa_index": null,
   "japanese_note": "公式の対応言語に日本語を明記（24言語）。日本語ベンチの個別値は未確認。",
   "deploy_note_ja": "ネイティブFP8（約134GB。リポジトリには2形式が同梱され合計約267GB）。4×H100/H200程度で自前運用できると報道されている（公式の起動例はTP8）。NVIDIA公式のNVFP4版（約95GB）、UnslothのGGUF、MLX 4bit版、EAGLEの投機的デコードモデルがある。",
   "engines": [
@@ -4611,8 +4877,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカードにはベンチマークの記載がない。Cohereの公表値（The Decoder経由）はτ²-Bench Telecom 85%、Terminal-Bench Hard 25%。AAによれば、AA-Omniscienceの非ハルシネーション率86%で1位。aa_indexはAA v4.3.2の値で、リリース当時の旧版では約37だった。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では13）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 6.2,
+  "bench_note": "モデルカードにはベンチマークの記載がない。Cohereの公表値（The Decoder経由）はτ²-Bench Telecom 85%、Terminal-Bench Hard 25%。AAによれば、AA-Omniscienceの非ハルシネーション率86%で1位。aa_indexはAA v4.3.2の値で、リリース当時の旧版では約37だった。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では13）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Command A+、v5.0.2では6.2）。",
+  "aa_index": 5.9,
   "japanese_note": "対応48言語に日本語を含む。日本語ベンチの個別値は未確認。",
   "deploy_note_ja": "公式の最小構成は、BF16（約438GB）が4×B200または8×H100、FP8（約225GB）が2×B200または4×H100、推奨のW4A4（約132GB）が1×B200または2×H100。bartowskiのGGUFがある。vLLMは0.21以上で、cohere_melodyライブラリを併用する。",
   "engines": [
@@ -5985,8 +6251,8 @@
    "tau2": 68.2,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（指示調整版）。AIMEはAIME 2026（ツールなし）、LCBはv6、HLEはツールなし（検索ありは17.2）。NVIDIAの測定（Nemotron 3.5 Lightningカード）ではSWE-bench Verified 57.40、Terminal-Bench 2.1 37.22。aa_indexはAA v4.3.2（Reasoning）。 aa_indexはAA Intelligence Index v5.0.2のReasoning設定で4.0（11/28取得。旧v4.3.2では17で、v5とは尺度が違い比べられない）。",
-  "aa_index": 4.0,
+  "bench_note": "公式モデルカード（指示調整版）。AIMEはAIME 2026（ツールなし）、LCBはv6、HLEはツールなし（検索ありは17.2）。NVIDIAの測定（Nemotron 3.5 Lightningカード）ではSWE-bench Verified 57.40、Terminal-Bench 2.1 37.22。aa_indexはAA v4.3.2（Reasoning）。 aa_indexはAA Intelligence Index v5.0.2のReasoning設定で4.0（11/28取得。旧v4.3.2では17で、v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では4.0）。",
+  "aa_index": null,
   "japanese_note": "Swallow LLM Leaderboardで日本語平均0.646（40B以下の国外オープンでGemma 4 31Bに次ぐ2位）。Nejumi Leaderboard 4（2026-09-01時点）で総合0.7872。biton（2026年10月版）は16GB帯の本命としている。",
   "deploy_note_ja": "UD-Q4_K_M 16.9GBで16〜24GBのGPUに載る。RTX 5090のllama.cpp実測でQ4_K_M生成約249 tok/s。M4 Max 128GBのoMLX（6bit）で生成約83 tok/s（4k）、64kでも約50 tok/s。Ollama公式（gemma4:26b）、LM Studio、Unsloth MLX版あり。",
   "local_runtimes": [
@@ -6023,78 +6289,78 @@
  },
  {
   "id": "meta-muse-glimmer-30b",
-  "name": "Muse Glimmer-30B",
-  "short": "Muse Glimmer 30B",
+  "name": "Muse Glimmer 1.5 (30B)",
+  "short": "Muse Glimmer 1.5",
   "family": "Muse",
   "org": "Meta（Meta Superintelligence Labs）",
   "country": "US",
-  "release": "2026-08-10",
+  "release": "2026-12-18",
   "arch": "Dense",
   "total_b": 29.6,
   "active_b": null,
-  "native_precision": "BF16（公式4bit K-Quant版あり）",
-  "weights_gb": 60,
-  "q4_gb": 16.8,
-  "context_k": 131,
+  "native_precision": "BF16（量子化を考慮した蒸留〈QAD〉で作った公式INT4・NVFP4版あり）",
+  "weights_gb": 59.6,
+  "q4_gb": 15.7,
+  "context_k": 1049,
   "modality": [
    "text",
-   "image"
+   "image",
+   "video"
   ],
   "mode": "thinking",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "license_note": "MetaとしてはじめてApache 2.0で出した重み。学習データと学習コードは非公開。",
-  "hf": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-  "summary_ja": "Llama 4以来16か月ぶりにMetaが出したオープンウェイトで、単体GPUで動くエージェント向けの30B密モデル。上位モデルMuse Sparkから蒸留しており、コーディングとツール利用に強い。",
+  "license_note": "Apache 2.0。別途Muse Glimmer 1.5 Usage Policyあり。学習データと学習コードは非公開。",
+  "hf": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+  "summary_ja": "MetaのMuse Glimmer-30Bの後継で、同じ30B密モデルのままエージェント作業・コーディングを大きく強化。文脈は100万トークン級に伸び、動画入力にも対応。公式の4bit版（INT4・NVFP4）とDFlash-2ドラフト、ローカル推論エンジンmuse-inferenceを同時に公開。",
   "strengths": [
    "agent",
    "coding",
    "tool-use",
    "vision",
-   "long-context"
+   "long-context",
+   "efficiency"
   ],
   "bench": {
-   "swe_verified": 76.0,
-   "gpqa": 83.5,
-   "hle": 22.0,
-   "aime": 94.7,
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
    "lcb": null,
    "mmlu_pro": null,
-   "terminal_bench2": 51.7,
+   "terminal_bench2": null,
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（reasoning=high）。terminal_bench2はTerminal-Bench 2.1、HLEはAA測定のテキストのみ、AIMEはAIME 2026。ほかにSWE-bench Pro 51.2、MCP Atlas 75.5、AA-LCR 80.0、τ3-Banking 23.5。aa_indexはAA v4.3.2（High）。旧版指数（v4.1系、2026-08）では35だった。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では17）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 6.3,
-  "japanese_note": "Nejumi Leaderboard 4（2026-09-01時点）で総合0.7754（reasoning-xhigh）。モデルカードは100以上の言語で学習とするが、日本語の個別記載はない。AA-Omniscienceの幻覚率は82%と高め（AA記事）。",
-  "deploy_note_ja": "公式GGUFのK-Quant-17GB（Q4_K_M、16.8GB）で24GB GPUに載る（画像入力用mmprojとDFlashドラフタを足しても約20GB）。公式計測でRTX 5090（llama.cpp）は通常74.9 tok/s、DFlash投機的デコードで233.4 tok/s。M4 Maxは23.7→37.8 tok/s、M5 Maxは26.6→50.2 tok/s（ExecuTorch）。llama.cppはb10353以降が必要。Ollama公式（muse-glimmer:30b）、LM Studio対応。",
+  "bench_note": "公式モデルカード（reasoning=xhigh）の自己申告：DeepSWE v1.1 74.1（1.0は4.4）、Terminal-Bench 4.1（AA）34.9、FrontierCode 2.0（AA）26.2、OSWorld v2.1 32.1、AA-Briefcase 1547、GDP.pdf 26.8、AutomationBench 65.0、HLE Diamond（AA）24.7、MMMU Pro 80、VideoMME v2 66.0。カード記載のAA Intelligence Index v5.0.2は34。SWE-bench Verified・GPQA・AIMEは未記載。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Xhigh）。旧Muse Glimmer-30Bのベンチ・Nejumi値（0.7754）は引き継がない。",
+  "aa_index": 31.0,
+  "japanese_note": "モデルカードに日本語の個別記載はない（多言語ではOmnilingual GAIAの英語以外73.0などを自己申告）。日本語の独立評価は未確認。",
+  "deploy_note_ja": "公式GGUF（INT4のQ4_K）は15.7GBで、画像用mmproj 1.7GB・DFlash-2ドラフト1.9GBを足しても約19GB。公式は24/32GBの一般向けGPU・Mac向けと説明。上流エンジンの1.5対応（llama.cppの動画・ハイブリッドKVキャッシュ、SGLang）は12/19時点でドラフトPR段階で、公式は対応が入るまで最適な速度は出ないと注記。Meta公式のmuse-inference（PyTorch／ExecuTorch）でも動く。",
   "local_runtimes": [
-   "Ollama",
-   "LM Studio",
    "llama.cpp",
-   "vLLM"
+   "muse-inference"
   ],
   "engines": [
    "Transformers",
-   "vLLM",
-   "SGLang",
    "llama.cpp",
-   "ExecuTorch"
+   "SGLang",
+   "vLLM",
+   "ExecuTorch",
+   "muse-inference"
   ],
-  "supersedes": [],
+  "supersedes": [
+   "Muse Glimmer-30B"
+  ],
   "sources": [
-   "https://huggingface.co/meta-models/Muse-Glimmer-30B",
-   "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF",
-   "https://artificialanalysis.ai/articles/muse-glimmer",
-   "https://artificialanalysis.ai/models/muse-glimmer",
-   "https://atomic.chat/blog/guides/best-local-llms-for-rtx-5090",
-   "https://journal.qualiteg.com/llm-ranking-2026/"
+   "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+   "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md",
+   "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "https://github.com/meta-models/muse-inference",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://hol.org/blog/meta-muse-glimmer-1-5"
   ],
   "confidence": "high",
-  "jp_bench": {
-   "nejumi": 0.7754
-  },
-  "jp_bench_note": "Nejumi Leaderboard 4（Qualiteg による集計、2026-09-01 時点）"
+  "notes": "HFリポジトリの作成は12/10、公開は12/18（モデルカードの公開日は「December 2026」、公開日は報道による）。総29.6B（視覚エンコーダ約1.8B込み）、52層、ローカル3層＋グローバル1層の繰り返し（スライド窓2,048）。推論の強さはlow／medium／high／xhigh（既定xhigh）。"
  },
  {
   "id": "ifm-k2-horizon-mova-36b-a4b",
@@ -6138,8 +6404,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（reasoning_effort=high。比較対象のベースラインはAA測定）。terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。ほかにτ3-Banking 26.8、SciCode 38.9、AA-LCR 66.3。aa_indexはAA v4.3.2（サイト表示は丸めて25）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では25.3。v5とは尺度が違い比べられない）。",
-  "aa_index": 13.8,
+  "bench_note": "公式モデルカード（reasoning_effort=high。比較対象のベースラインはAA測定）。terminal_bench2はTerminal-Bench 2.1、HLEはツールなし。ほかにτ3-Banking 26.8、SciCode 38.9、AA-LCR 66.3。aa_indexはAA v4.3.2（サイト表示は丸めて25）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では25.3。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では13.8）。",
+  "aa_index": null,
   "japanese_note": "言語タグは英語のみで、日本語の評価は見当たらない。外部のローカル検証（MindStudio、同ファミリーの0.9B/7B/32B）で多言語タスクの不具合が指摘されている。",
   "deploy_note_ja": "公式GGUFのQ4_K_Mは22.4GBで、24GB GPUには短いコンテキストでぎりぎり。32GBのRTX 5090や48GB以上のMacが無難。llama.cppは本家b11454でK2 Horizon対応が入ったばかり（それ以前はIFMのフォークが必要）で、Ollama・LM Studioでの動作実績はまだ少ない。実測tok/sの公表はなし。",
   "local_runtimes": [
@@ -6347,8 +6613,8 @@
    "tau2": null,
    "browsecomp": 36.97
   },
-  "bench_note": "公式モデルカード（NVIDIAのNeMo Evaluator SDKでの測定）。terminal_bench2はTerminal-Bench 2.1、HLEはテキストのみ・ツールなし。ほかにSciCode 32.60、AA-LCR 52.00、IFBench 71.88。aa_indexはAA v4.3.2（発表時のv4.1.1では24）。AAの出力速度は310.7 tok/sで全モデル1位。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では13）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 5.5,
+  "bench_note": "公式モデルカード（NVIDIAのNeMo Evaluator SDKでの測定）。terminal_bench2はTerminal-Bench 2.1、HLEはテキストのみ・ツールなし。ほかにSciCode 32.60、AA-LCR 52.00、IFBench 71.88。aa_indexはAA v4.3.2（発表時のv4.1.1では24）。AAの出力速度は310.7 tok/sで全モデル1位。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では13）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では5.5）。",
+  "aa_index": null,
   "japanese_note": "モデルカードの対応言語に日本語が明記されている。biton（2026年10月版）は日本語○の評価。Nejumi/Swallowのスコアは見当たらない。",
   "deploy_note_ja": "Q4_K_Mは25.5GBと大きめなので、24GB GPUではIQ4_XS（18.9GB）が現実的。RTX 5090のllama.cpp実測でIQ4_NL生成約334 tok/s、NVFP4 GGUFで約367 tok/sと、30B級で最速クラス。llama.cppはb10362以降が必要。Ollama公式（nemotron-3.5-lightning:30b）、LM Studio対応。",
   "local_runtimes": [
@@ -7029,8 +7295,8 @@
    "tau2": null,
    "browsecomp": 59.0
   },
-  "bench_note": "公式モデルカード（reasoning_effort=high）。terminal_bench2はTerminal-Bench 2.1、AIMEはAIME 2025。GPQA/AIME/LCBは「anti-doom-loop」段階前の値（後は75.6/90.3/72.7）。SWE-bench Verifiedはローンチ表では68.4。IFMは、別の7B実行がSWE-benchの答えを取得し82まで水増しされたことを公表している。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では21。v5とは尺度が違い比べられない）。",
-  "aa_index": 10.6,
+  "bench_note": "公式モデルカード（reasoning_effort=high）。terminal_bench2はTerminal-Bench 2.1、AIMEはAIME 2025。GPQA/AIME/LCBは「anti-doom-loop」段階前の値（後は75.6/90.3/72.7）。SWE-bench Verifiedはローンチ表では68.4。IFMは、別の7B実行がSWE-benchの答えを取得し82まで水増しされたことを公表している。aa_indexはAA v4.3.2。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）で未評価のため空欄（旧v4.3.2では21。v5とは尺度が違い比べられない）。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では10.6）。",
+  "aa_index": null,
   "japanese_note": "言語タグは英語のみ。外部のローカル検証（MindStudio）で多言語タスクの不具合が指摘されている。",
   "deploy_note_ja": "BF16で約17GB（HFのメタデータ上は9Bパラメータ）。4bit量子化なら8GB級GPUが目安とされるが、実ファイルサイズとtok/sの実測は見当たらない。llama.cppは本家b11454でK2 Horizon対応が入ったばかりで、Ollama・LM Studioの実績はまだ少ない。",
   "local_runtimes": [
@@ -7096,8 +7362,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "モデルカードの自己申告（思考は最大、preserve_thinking=true）。Terminal-Bench 2.1 80.9、Terminal-Bench 4.0 23.8、DeepSWE 65.5、SWE-Bench Pro 60.3、GDPval 84.8、AA-LCR 84.0、AIME 2026 95.2。比較相手は Qwen3.8-27B・Muse-Glimmer-30B・Gemma4-31B。 aa_indexはAA Intelligence Index v5.0（2026-11-04取得、思考ありの既定表示）の値。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 20.4,
+  "bench_note": "モデルカードの自己申告（思考は最大、preserve_thinking=true）。Terminal-Bench 2.1 80.9、Terminal-Bench 4.0 23.8、DeepSWE 65.5、SWE-Bench Pro 60.3、GDPval 84.8、AA-LCR 84.0、AIME 2026 95.2。比較相手は Qwen3.8-27B・Muse-Glimmer-30B・Gemma4-31B。 aa_indexはAA Intelligence Index v5.0（2026-11-04取得、思考ありの既定表示）の値。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では20.4）。",
+  "aa_index": null,
   "japanese_note": "公式の対応言語は英語と中国語で、日本語の評価は公開されていない。",
   "deploy_note_ja": "BF16 で約66GB。4bit（Q4_K_M 約21GB）なら RTX 4090 / 5090 や GPU に24GB以上使える Mac に載る。公開翌日から bartowski などの GGUF、NVFP4、EXL3、MLX 版が出ている。",
   "local_runtimes": [
@@ -8373,8 +8639,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカード（max effort、DeepSeek Harness）。HLEはツールなし（ツールありは60.0）、terminal_bench2はTerminal-Bench 2.1。ほかにNL2Repo 61.5、Cybergym 83.3、DeepSWE 62.7、Toolathlon-Verified 74.1、AutomationBench（Public）31.8。AA指数v4.3.2（Max設定。Non-reasoningは20.4）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では36.0）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。",
-  "aa_index": 23.1,
+  "bench_note": "公式モデルカード（max effort、DeepSeek Harness）。HLEはツールなし（ツールありは60.0）、terminal_bench2はTerminal-Bench 2.1。ほかにNL2Repo 61.5、Cybergym 83.3、DeepSWE 62.7、Toolathlon-Verified 74.1、AutomationBench（Public）31.8。AA指数v4.3.2（Max設定。Non-reasoningは20.4）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では36.0）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では23.1）。",
+  "aa_index": null,
   "jp_bench": {
    "nejumi": 0.7984
   },
@@ -9228,7 +9494,7 @@
    "multilingual"
   ],
   "bench": {},
-  "aa_index": 6.0,
+  "aa_index": null,
   "japanese_note": "公式の対応言語に日本語を含む。日本語固有の独立ベンチマークは未確認。",
   "deploy_note_ja": "公式GGUFのQ4_K_Mは約1.10GB。作業用メモリ・KVキャッシュは別途必要で、256K全文脈を約1GBで実行できるという意味ではない。小型モデルのため複雑な推論・コーディングは推奨されていない。",
   "engines": [
@@ -9236,7 +9502,8 @@
    "llama.cpp",
    "MLX"
   ],
-  "supersedes": []
+  "supersedes": [],
+  "bench_note": " 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では6.0）。"
  },
  {
   "id": "liquid-lfm3-vl-2b",
@@ -9280,7 +9547,7 @@
    "vision"
   ],
   "bench": {},
-  "aa_index": 1.7,
+  "aa_index": null,
   "japanese_note": "公式の対応言語に日本語を含む。日本語固有の独立ベンチマークは未確認。",
   "deploy_note_ja": "公式Q4_K_M約1.10GB＋F16画像プロジェクタ約0.379GB、計約1.48GB。画像・動画の前処理とKVキャッシュは別途必要。映像の生成モデルではない。",
   "engines": [
@@ -9288,7 +9555,8 @@
    "llama.cpp",
    "MLX"
   ],
-  "supersedes": []
+  "supersedes": [],
+  "bench_note": " 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では1.7）。"
  },
  {
   "id": "sensenova-loop-9b",
@@ -9561,8 +9829,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。 12/10取得のAA一覧（v5.0.2）で30.6→30.7に更新。",
-  "aa_index": 30.7,
+  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。 12/10取得のAA一覧（v5.0.2）で30.6→30.7に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Inkling 2 Small、v5.0.2では30.7）。",
+  "aa_index": 27.8,
   "japanese_note": "モデルカードは「英語＋一般的な多言語能力」とのみ記載。日本語の個別の評価・対応明記はない。",
   "deploy_note_ja": "公式NVFP4版は実ファイル約393.5GBで、合計500GB以上のVRAMを持つGPUクラスタが必要（公式カード）。MXFP8版は約622.8GBで800GB以上。BF16版の配布はない。SGLang・vLLM・TokenSpeed・Unsloth・Transformersに対応。文脈長はカード記載の最大1Mトークン。",
   "engines": [
@@ -9678,8 +9946,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "AA Intelligence Index v5.0.1は20.1（11/22照合、AAの公開重み行）。公式カードにGemma 4 31B・Muse Glimmer・Qwen3.8-27B等との比較表があるが、条件が別のためここには転記していない。",
-  "aa_index": 20.1,
+  "bench_note": "AA Intelligence Index v5.0.1は20.1（11/22照合、AAの公開重み行）。公式カードにGemma 4 31B・Muse Glimmer・Qwen3.8-27B等との比較表があるが、条件が別のためここには転記していない。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Inkling 2 Mini、v5.0.2では20.1）。",
+  "aa_index": 19.0,
   "japanese_note": "モデルカードは「英語＋一般的な多言語能力」とのみ記載。日本語の個別の評価・対応明記はない。",
   "deploy_note_ja": "公式チェックポイントは約20GB。公式はDGX Spark 1台、メモリ32GB以上のApple silicon、VRAM 32GB以上のGPUを推奨。SGLang・vLLM・TokenSpeed・NVIDIA Dynamo・Unsloth（GGUF）・llama.cpp・Ollama・Exoに対応とカードに記載。",
   "engines": [
@@ -9746,8 +10014,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式カードの値（最高推論設定、比較モデルはClaude Code等の別環境）：Terminal-Bench 4.0 46.5、DeepSWE v1.1 71.2、AutomationBench 61.9。Terminal-Bench 2とは版が違うため表の列には入れていない。AA Intelligence Index v5.0.2は31.3（11/28取得）。",
-  "aa_index": 31.3,
+  "bench_note": "公式カードの値（最高推論設定、比較モデルはClaude Code等の別環境）：Terminal-Bench 4.0 46.5、DeepSWE v1.1 71.2、AutomationBench 61.9。Terminal-Bench 2とは版が違うため表の列には入れていない。AA Intelligence Index v5.0.2は31.3（11/28取得）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（ERNIE 5.5 Flash Preview、v5.0.2では31.3）。",
+  "aa_index": 28.9,
   "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の評価は未確認。",
   "deploy_note_ja": "既定版（専門家FP4）は実ファイル約166GB、FP8版約302GB、BF16版約600GB。SGLang・vLLMで最大1,048,576トークン。投機デコード用DSparkヘッドを同梱。",
   "engines": [
@@ -9803,8 +10071,8 @@
    "efficiency"
   ],
   "bench": {},
-  "bench_note": "AA Intelligence Index v5.0.1は23.4（11/25取得）。公式カードのHarvey LAB-AA v1.1は基準通過率87.7%。",
-  "aa_index": 23.4,
+  "bench_note": "AA Intelligence Index v5.0.1は23.4（11/25取得）。公式カードのHarvey LAB-AA v1.1は基準通過率87.7%。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では23.4）。",
+  "aa_index": null,
   "japanese_note": "日本語の対応明記・評価はなし。",
   "deploy_note_ja": "公式FP8で約129GB。公式手順は141GB級GPU4枚（H100等80GBなら8枚）・256K文脈。カードは256K、AAの表記は約1M文脈で食い違うため、設定ファイルの262,144を採用。",
   "engines": [
@@ -10172,8 +10440,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードの自己申告（推論モード）。AIMEはAIME 2025（AIME 2026は95.8）、LCBはv6、terminal_bench2はTerminal-Bench v2.1。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）10.9。",
-  "aa_index": 10.9,
+  "bench_note": "公式モデルカードの自己申告（推論モード）。AIMEはAIME 2025（AIME 2026は95.8）、LCBはv6、terminal_bench2はTerminal-Bench v2.1。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）10.9。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では10.9）。",
+  "aa_index": null,
   "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の評価は見当たらない。",
   "deploy_note_ja": "公式GGUFのQ4_K_Mが約9.1GB、Q8_0が約16GB。16GBのMacや12GB以上のGPUで動く。公式GPTQ 4bit（8.6GB）・MLX 4bit（9.2GB）もあり。llama.cppはb12847以降が必要。",
   "local_runtimes": [

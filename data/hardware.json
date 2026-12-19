@@ -1,8 +1,8 @@
 {
  "aa_local": {
   "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
-  "as_of": "2026-12-07 取得（Qwen4 35B A3B・Inkling 2 Miniが追加、Ling 3.0 Flashの結果は掲載終了、既存2モデルの多くは再計測。aa_indexはIntelligence Index v5.0.2）",
-  "metric_ja": "同じエージェント作業（記録済みタスク8件・168ターン・172回のツール呼び出し、文脈は最大約56Kトークン）を最後までやり切るのにかかった時間。短いほど速い。ツールの実行時間は含まず、全構成で文脈65,536トークン・推論オン・投機デコードありで計測。",
+  "as_of": "2026-12-19 取得（機材にMacBook Pro M5 Pro 48GBが追加され6機種に。モデルは5→14（Gemma 4 26B A4B／31B、Nemotron 3.5 Lightning／Bolt E4B／Bolt 74B／Super VL、Nemotron 3 Super、Qwen3.6 27B、LFM3-1.7Bなどが追加）、結果は17→43件。既存結果の一部は再計測で値が変化。aa_indexはIntelligence Index v5.1で、v5.1の値が出ていないモデルは空欄）",
+  "metric_ja": "同じエージェント作業（記録済みタスク8件・168ターン・172回のツール呼び出し、文脈は最大約56Kトークン）を最後までやり切るのにかかった時間。短いほど速い。ツールの実行時間は含まず、全構成で文脈65,536トークン・推論オンで計測。投機デコードの有無は構成ごとに異なる（各結果の注記を参照）。",
   "workload": {
    "key": "default",
    "name": "AgentPerf-Local default",
@@ -12,16 +12,28 @@
   },
   "systems": [
    {
-    "id": "macbook-pro-14-m5-pro-20gpu-64gb",
-    "name": "MacBook Pro (M5 Pro, 64 GB)",
+    "id": "macbook-pro-m5-pro-20gpu-48gb",
+    "name": "MacBook Pro (M5 Pro, 20-core GPU, 48 GB)",
+    "memory_gb": 48,
+    "memory_type": "unified",
+    "bandwidth_gbs": 307,
+    "price_usd": null,
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
+    "price_oct2026_usd": null,
+    "released": "2026-03",
+    "note": "M5 Pro (20-core GPU, 48 GB) / LPDDR5X-9600。12/19取得時点のAAは発売時MSRPを「Not yet set」と表示（12/7取得時は$3,000表記）。"
+   },
+   {
+    "id": "macbook-pro-m5-pro-20gpu-64gb",
+    "name": "MacBook Pro (M5 Pro, 20-core GPU, 64 GB)",
     "memory_gb": 64,
     "memory_type": "unified",
     "bandwidth_gbs": 307,
-    "price_usd": 3000,
-    "price_basis": "発売時MSRP（RTX 5090はカードMSRP$2,000＋$2,500）",
+    "price_usd": null,
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
     "price_oct2026_usd": 3700,
     "released": "2026-03",
-    "note": "M5 Pro (20-core GPU, 64 GB) / LPDDR5X-9600。発売時MSRP $3,000。AAの2026年10月概算価格: $3,700。メモリ容量は構成変更可（AAは表記の容量で計測）"
+    "note": "M5 Pro (20-core GPU, 64 GB) / LPDDR5X-9600。12/19取得時点のAAは発売時MSRPを「Not yet set」と表示（12/7取得時は$3,000表記）。"
    },
    {
     "id": "amd-ryzen-ai-halo",
@@ -30,10 +42,10 @@
     "memory_type": "unified",
     "bandwidth_gbs": 256,
     "price_usd": 4000,
-    "price_basis": "発売時MSRP（RTX 5090はカードMSRP$2,000＋$2,500）",
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
     "price_oct2026_usd": 4000,
     "released": "2026-07",
-    "note": "Ryzen AI Max+ 395 / LPDDR5X-8000。発売時MSRP $4,000。AAの2026年10月概算価格: $4,000"
+    "note": "Ryzen AI Max+ 395 / LPDDR5X-8000。発売時MSRP $4,000（AA表記）。"
    },
    {
     "id": "dgx-spark",
@@ -42,10 +54,10 @@
     "memory_type": "unified",
     "bandwidth_gbs": 273,
     "price_usd": 4000,
-    "price_basis": "発売時MSRP（RTX 5090はカードMSRP$2,000＋$2,500）",
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
     "price_oct2026_usd": 6000,
     "released": "2025-10",
-    "note": "GB10 / LPDDR5X-8533。発売時MSRP $4,000。AAの2026年10月概算価格: $6,000"
+    "note": "GB10 / LPDDR5X-8533。発売時MSRP $4,000（AA表記）。"
    },
    {
     "id": "nvidia-rtx-spark-laptop",
@@ -54,10 +66,10 @@
     "memory_type": "unified",
     "bandwidth_gbs": 300,
     "price_usd": 5900,
-    "price_basis": "発売時MSRP（RTX 5090はカードMSRP$2,000＋$2,500）",
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
     "price_oct2026_usd": 5900,
     "released": "2026-10",
-    "note": "N1X / LPDDR5X-9400。発売時MSRP $5,900。AAの2026年10月概算価格: $5,900。メモリ容量は構成変更可（AAは表記の容量で計測）"
+    "note": "N1X / LPDDR5X-9400。発売時MSRP $5,900（AA表記）。メモリ容量は構成変更可（AAは表記の容量で計測）。"
    },
    {
     "id": "geforce-rtx-5090",
@@ -66,20 +78,60 @@
     "memory_type": "vram",
     "bandwidth_gbs": 1792,
     "price_usd": 4500,
-    "price_basis": "発売時MSRP（RTX 5090はカードMSRP$2,000＋$2,500）",
+    "price_basis": "AAの発売時MSRP表記（RTX 5090のみカードMSRP$2,000＋$2,500）。price_oct2026_usdは12/7までにAAが出していた2026年10月の概算価格（12/19取得ページには表示なし）",
     "price_oct2026_usd": 9500,
     "released": "2025-01",
-    "note": "RTX 5090 / gddr7。発売時MSRP $2,000（カード単体。AAはシステム価格を「カード＋残りのシステム$2,500」で計算）。AAの2026年10月概算価格: $9,500（カード$7,000＋$2,500）"
+    "note": "RTX 5090 / GDDR7。カード単体の発売時MSRP $2,000（AAの表記）。price_usdは以前のAA方式（カード＋残りのシステム$2,500）での値。"
    }
   ],
   "models": [
    {
+    "model": "LFM3-1.7B",
+    "aa_index": null,
+    "total_b": 1.73,
+    "active_b": 1.73,
+    "quants": [
+     "Q4_K_M"
+    ],
+    "released": "2026-10-27",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Nemotron 3.5 Bolt E4B 4GB (Reasoning)",
+    "aa_index": null,
+    "total_b": 8,
+    "active_b": 4,
+    "quants": [
+     "Q4_K_M",
+     "UD-Q8_K_XL"
+    ],
+    "released": "2026-10-23",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Gemma 4 26B A4B (Reasoning)",
+    "aa_index": null,
+    "total_b": 25.2,
+    "active_b": 3.8,
+    "quants": [
+     "NVFP4",
+     "Q8_0",
+     "UD-Q4_K_M"
+    ],
+    "released": "2026-04-02",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
     "model": "Inkling 2 Mini",
-    "aa_index": 20.1,
+    "aa_index": 19.0,
     "total_b": 26,
     "active_b": 5.4,
     "quants": [
-     "NVFP4"
+     "NVFP4",
+     "NVFP4/MXFP8 Mixed"
     ],
     "released": "2026-11-20",
     "context_window_tokens": null,
@@ -87,7 +139,7 @@
    },
    {
     "model": "Qwen3.8 27B (Xhigh)",
-    "aa_index": 20.1,
+    "aa_index": null,
     "total_b": 27,
     "active_b": 27,
     "quants": [
@@ -99,22 +151,58 @@
     "does_not_fit_on": []
    },
    {
+    "model": "Qwen3.6 27B (Reasoning)",
+    "aa_index": null,
+    "total_b": 27.8,
+    "active_b": 27.8,
+    "quants": [
+     "NVFP4"
+    ],
+    "released": "2026-04-22",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Gemma 4 31B (Reasoning)",
+    "aa_index": null,
+    "total_b": 30.7,
+    "active_b": 30.7,
+    "quants": [
+     "NVFP4",
+     "Q4_0"
+    ],
+    "released": "2026-04-02",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Nemotron 3.5 Lightning",
+    "aa_index": null,
+    "total_b": 31.6,
+    "active_b": 3.6,
+    "quants": [
+     "NVFP4",
+     "Q8_0",
+     "UD-Q4_K_M",
+     "UD-Q4_K_XL"
+    ],
+    "released": "2026-08-11",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
     "model": "Qwen4 35B A3B (Xhigh)",
-    "aa_index": 24.7,
+    "aa_index": 23.9,
     "total_b": 35,
     "active_b": 3,
     "quants": [
+     "NVFP4",
+     "Q4_K_M",
      "UD-Q4_K_M"
     ],
     "released": "2026-12-04",
     "context_window_tokens": null,
-    "does_not_fit_on": [
-     {
-      "systemKey": "geforce-rtx-5090",
-      "quant": "UD-Q4_K_M",
-      "weightsBytes": 35184587040
-     }
-    ]
+    "does_not_fit_on": []
    },
    {
     "model": "Qwen3.6 35B A3B (Reasoning)",
@@ -130,6 +218,74 @@
     "does_not_fit_on": []
    },
    {
+    "model": "Nemotron 3.5 Bolt 74B-A9B",
+    "aa_index": null,
+    "total_b": 74,
+    "active_b": 9,
+    "quants": [
+     "24GB"
+    ],
+    "released": "2026-10-15",
+    "context_window_tokens": null,
+    "does_not_fit_on": []
+   },
+   {
+    "model": "Nemotron 3.5 Super VL",
+    "aa_index": 12.5,
+    "total_b": 120,
+    "active_b": 12,
+    "quants": [
+     "NVFP4"
+    ],
+    "released": "2026-10-15",
+    "context_window_tokens": null,
+    "does_not_fit_on": [
+     {
+      "systemKey": "geforce-rtx-5090",
+      "quant": "NVFP4",
+      "weightsBytes": 75010188240
+     },
+     {
+      "systemKey": "macbook-pro-m5-pro-20gpu-48gb",
+      "quant": "NVFP4",
+      "weightsBytes": 75010188240
+     },
+     {
+      "systemKey": "macbook-pro-m5-pro-20gpu-64gb",
+      "quant": "NVFP4",
+      "weightsBytes": 75010188240
+     }
+    ]
+   },
+   {
+    "model": "Nemotron 3 Super 120B A12B (Reasoning)",
+    "aa_index": null,
+    "total_b": 120.6,
+    "active_b": 12.7,
+    "quants": [
+     "NVFP4"
+    ],
+    "released": "2026-03-11",
+    "context_window_tokens": null,
+    "does_not_fit_on": [
+     {
+      "systemKey": "geforce-rtx-5090",
+      "quant": "NVFP4",
+      "weightsBytes": 80317948856
+     },
+     {
+      "systemKey": "macbook-pro-m5-pro-20gpu-48gb",
+      "quant": "NVFP4",
+      "weightsBytes": 80317948856
+     },
+     {
+      "systemKey": "macbook-pro-m5-pro-20gpu-64gb",
+      "quant": "NVFP4",
+      "weightsBytes": 80317948856
+     }
+    ]
+   },
+   {
     "model": "Ling 3.0 Flash",
     "aa_index": null,
     "total_b": 124,
@@ -142,8 +298,140 @@
   ],
   "results": [
    {
+    "model": "LFM3-1.7B",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q4_K_M",
+    "completion_min": 4.8,
+    "fits": true,
+    "output_tok_s": 131.5,
+    "prefill_tok_s": 3461.0,
+    "ttft_median_ms": 138,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=なし（起動コマンドに投機デコードの指定なし）; 生成 131.5 tok/s, prefill 3461 tok/s, TTFT中央値 138 ms; 重み LiquidAI/LFM3-1.7B-GGUF (1.1 GB); ctx 65536"
+   },
+   {
+    "model": "LFM3-1.7B",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "Q4_K_M",
+    "completion_min": 3.6,
+    "fits": true,
+    "output_tok_s": 162.0,
+    "prefill_tok_s": 6771.3,
+    "ttft_median_ms": 95,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=なし（起動コマンドに投機デコードの指定なし）; 生成 162.0 tok/s, prefill 6771 tok/s, TTFT中央値 95 ms; 重み LiquidAI/LFM3-1.7B-GGUF (1.1 GB); ctx 65536"
+   },
+   {
+    "model": "LFM3-1.7B",
+    "system_id": "geforce-rtx-5090",
+    "quant": "Q4_K_M",
+    "completion_min": 0.9,
+    "fits": true,
+    "output_tok_s": 616.3,
+    "prefill_tok_s": 27578.1,
+    "ttft_median_ms": 25,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=なし（起動コマンドに投機デコードの指定なし）; 生成 616.3 tok/s, prefill 27578 tok/s, TTFT中央値 25 ms; 重み LiquidAI/LFM3-1.7B-GGUF (1.1 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt E4B 4GB (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q4_K_M",
+    "completion_min": 9.9,
+    "fits": true,
+    "output_tok_s": 68.7,
+    "prefill_tok_s": 1332.0,
+    "ttft_median_ms": 426,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 68.7 tok/s, prefill 1332 tok/s, TTFT中央値 426 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (6.2 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt E4B 4GB (Reasoning)",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q8_K_XL",
+    "completion_min": 6.4,
+    "fits": true,
+    "output_tok_s": 100.7,
+    "prefill_tok_s": 2378.3,
+    "ttft_median_ms": 301,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 100.7 tok/s, prefill 2378 tok/s, TTFT中央値 301 ms; 重み unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF (8.2 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt E4B 4GB (Reasoning)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "UD-Q8_K_XL",
+    "completion_min": 1.6,
+    "fits": true,
+    "output_tok_s": 421.8,
+    "prefill_tok_s": 9087.5,
+    "ttft_median_ms": 80,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 421.8 tok/s, prefill 9087 tok/s, TTFT中央値 80 ms; 重み unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF (8.2 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 26B A4B (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q8_0",
+    "completion_min": 12.7,
+    "fits": true,
+    "output_tok_s": 54.9,
+    "prefill_tok_s": 947.4,
+    "ttft_median_ms": 731,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 54.9 tok/s, prefill 947 tok/s, TTFT中央値 731 ms; 重み ggml-org/gemma-4-26B-A4B-it-GGUF (26.9 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 26B A4B (Reasoning)",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 9.6,
+    "fits": true,
+    "output_tok_s": 64.7,
+    "prefill_tok_s": 1921.7,
+    "ttft_median_ms": 274,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.32.0rc1.dev301+g1ac942555.d20261016; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 64.7 tok/s, prefill 1922 tok/s, TTFT中央値 274 ms; 重み nvidia/Gemma-4-26B-A4B-NVFP4 (18.8 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 26B A4B (Reasoning)",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 7.4,
+    "fits": true,
+    "output_tok_s": 93.4,
+    "prefill_tok_s": 1725.0,
+    "ttft_median_ms": 411,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 93.4 tok/s, prefill 1725 tok/s, TTFT中央値 411 ms; 重み unsloth/gemma-4-26B-A4B-it-GGUF (16.9 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 26B A4B (Reasoning)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 2.0,
+    "fits": true,
+    "output_tok_s": 363.1,
+    "prefill_tok_s": 5953.1,
+    "ttft_median_ms": 148,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 363.1 tok/s, prefill 5953 tok/s, TTFT中央値 148 ms; 重み unsloth/gemma-4-26B-A4B-it-GGUF (16.9 GB); ctx 65536"
+   },
+   {
     "model": "Inkling 2 Mini",
-    "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "NVFP4",
+    "completion_min": 30.0,
+    "fits": true,
+    "output_tok_s": 31.9,
+    "prefill_tok_s": 250.2,
+    "ttft_median_ms": 2151,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 31.9 tok/s, prefill 250 tok/s, TTFT中央値 2151 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536"
+   },
+   {
+    "model": "Inkling 2 Mini",
+    "system_id": "macbook-pro-m5-pro-20gpu-64gb",
     "quant": "NVFP4",
     "completion_min": 31.2,
     "fits": true,
@@ -156,14 +444,14 @@
    {
     "model": "Inkling 2 Mini",
     "system_id": "dgx-spark",
-    "quant": "NVFP4",
-    "completion_min": 8.3,
+    "quant": "NVFP4/MXFP8 Mixed",
+    "completion_min": 8.2,
     "fits": true,
-    "output_tok_s": 79.1,
-    "prefill_tok_s": 1948.7,
-    "ttft_median_ms": 372,
-    "runtime": "vllm/cuda",
-    "note": "vllm (cuda) 0.34.1rc1.dev353+g94e09ea83; 投機デコード=DSparkドラフト; 生成 79.1 tok/s, prefill 1949 tok/s, TTFT中央値 372 ms; 重み thinkingmachines/Inkling-2-Mini (20.2 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-dgx-spark"
+    "output_tok_s": 78.0,
+    "prefill_tok_s": 2096.0,
+    "ttft_median_ms": 405,
+    "runtime": "sglang/cuda",
+    "note": "sglang (cuda) 0.0.0.dev1+inkling2; 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 78.0 tok/s, prefill 2096 tok/s, TTFT中央値 405 ms; 重み thinkingmachines/Inkling-2-Mini (20.2 GB); ctx 65536"
    },
    {
     "model": "Inkling 2 Mini",
@@ -190,68 +478,20 @@
     "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DSpark外部ドラフト; 生成 268.6 tok/s, prefill 2842 tok/s, TTFT中央値 277 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536; profile inkling2-mini-nvfp4-dspark-rtx5090"
    },
    {
-    "model": "Qwen3.6 35B A3B (Reasoning)",
-    "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 10.7,
+    "model": "Qwen3.8 27B (Xhigh)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q4_K_M",
+    "completion_min": 31.6,
     "fits": true,
-    "output_tok_s": 71.4,
-    "prefill_tok_s": 927.1,
-    "ttft_median_ms": 579,
+    "output_tok_s": 26.9,
+    "prefill_tok_s": 260.0,
+    "ttft_median_ms": 2152,
     "runtime": "llama-cpp/metal",
-    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 71.4 tok/s, prefill 927 tok/s, TTFT中央値 579 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-m5-pro"
-   },
-   {
-    "model": "Qwen3.6 35B A3B (Reasoning)",
-    "system_id": "amd-ryzen-ai-halo",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 11.7,
-    "fits": true,
-    "output_tok_s": 73.9,
-    "prefill_tok_s": 687.4,
-    "ttft_median_ms": 799,
-    "runtime": "llama-cpp/vulkan",
-    "note": "llama-cpp (vulkan) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 73.9 tok/s, prefill 687 tok/s, TTFT中央値 799 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-strix-halo"
-   },
-   {
-    "model": "Qwen3.6 35B A3B (Reasoning)",
-    "system_id": "dgx-spark",
-    "quant": "NVFP4",
-    "completion_min": 7.2,
-    "fits": true,
-    "output_tok_s": 108.7,
-    "prefill_tok_s": 1305.7,
-    "ttft_median_ms": 779,
-    "runtime": "vllm/cuda",
-    "note": "vllm (cuda) 0.28.0; 投機デコード=MTP自己ドラフト; 生成 108.7 tok/s, prefill 1306 tok/s, TTFT中央値 779 ms; 重み nvidia/Qwen3.6-35B-A3B-NVFP4 (23.5 GB); ctx 65536; profile qwen36-35b-a3b-nvfp4-mtp-dgx-spark"
-   },
-   {
-    "model": "Qwen3.6 35B A3B (Reasoning)",
-    "system_id": "nvidia-rtx-spark-laptop",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 6.5,
-    "fits": true,
-    "output_tok_s": 106.9,
-    "prefill_tok_s": 1860.0,
-    "ttft_median_ms": 450,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 106.9 tok/s, prefill 1860 tok/s, TTFT中央値 450 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
-   },
-   {
-    "model": "Qwen3.6 35B A3B (Reasoning)",
-    "system_id": "geforce-rtx-5090",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 1.6,
-    "fits": true,
-    "output_tok_s": 431.8,
-    "prefill_tok_s": 7790.0,
-    "ttft_median_ms": 107,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 431.8 tok/s, prefill 7790 tok/s, TTFT中央値 107 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-rtx5090"
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 26.9 tok/s, prefill 260 tok/s, TTFT中央値 2152 ms; 重み ggml-org/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536"
    },
    {
     "model": "Qwen3.8 27B (Xhigh)",
-    "system_id": "macbook-pro-14-m5-pro-20gpu-64gb",
+    "system_id": "macbook-pro-m5-pro-20gpu-64gb",
     "quant": "Q4_K_M",
     "completion_min": 30.6,
     "fits": true,
@@ -289,65 +529,365 @@
     "model": "Qwen3.8 27B (Xhigh)",
     "system_id": "nvidia-rtx-spark-laptop",
     "quant": "UD-Q4_K_M",
-    "completion_min": 14.6,
+    "completion_min": 14.2,
     "fits": true,
-    "output_tok_s": 56.1,
-    "prefill_tok_s": 594.6,
-    "ttft_median_ms": 1064,
+    "output_tok_s": 57.8,
+    "prefill_tok_s": 611.9,
+    "ttft_median_ms": 1017,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=DFlash外部ドラフト; 生成 56.1 tok/s, prefill 595 tok/s, TTFT中央値 1064 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536; profile qwen38-27b-ud-q4-k-m-dflash-rtx-spark"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 57.8 tok/s, prefill 612 tok/s, TTFT中央値 1017 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536"
    },
    {
     "model": "Qwen3.8 27B (Xhigh)",
     "system_id": "geforce-rtx-5090",
-    "quant": "Q4_K_M",
-    "completion_min": 4.4,
+    "quant": "UD-Q4_K_M",
+    "completion_min": 3.1,
     "fits": true,
-    "output_tok_s": 158.3,
-    "prefill_tok_s": 2804.5,
-    "ttft_median_ms": 245,
+    "output_tok_s": 275.8,
+    "prefill_tok_s": 2632.6,
+    "ttft_median_ms": 262,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 158.3 tok/s, prefill 2805 tok/s, TTFT中央値 245 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.1 GB); ctx 65536; profile qwen38-27b-q4-k-m-mtp"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 275.8 tok/s, prefill 2633 tok/s, TTFT中央値 262 ms; 重み unsloth/Qwen3.8-27B-GGUF (17.6 GB); ctx 65536"
+   },
+   {
+    "model": "Qwen3.6 27B (Reasoning)",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 24.4,
+    "fits": true,
+    "output_tok_s": 33.9,
+    "prefill_tok_s": 348.6,
+    "ttft_median_ms": 2897,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.31.0; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 33.9 tok/s, prefill 349 tok/s, TTFT中央値 2897 ms; 重み nvidia/Qwen3.6-27B-NVFP4 (21.9 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 31B (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q4_0",
+    "completion_min": 40.9,
+    "fits": true,
+    "output_tok_s": 21.0,
+    "prefill_tok_s": 195.5,
+    "ttft_median_ms": 3876,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 21.0 tok/s, prefill 196 tok/s, TTFT中央値 3876 ms; 重み ggml-org/gemma-4-31B-it-GGUF (18.0 GB); ctx 65536"
+   },
+   {
+    "model": "Gemma 4 31B (Reasoning)",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 30.2,
+    "fits": true,
+    "output_tok_s": 21.3,
+    "prefill_tok_s": 525.7,
+    "ttft_median_ms": 899,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.32.0rc1.dev301+g1ac942555.d20261016; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 21.3 tok/s, prefill 526 tok/s, TTFT中央値 899 ms; 重み nvidia/Gemma-4-31B-IT-NVFP4 (32.6 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Lightning",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q8_0",
+    "completion_min": 10.9,
+    "fits": true,
+    "output_tok_s": 70.1,
+    "prefill_tok_s": 950.2,
+    "ttft_median_ms": 591,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 70.1 tok/s, prefill 950 tok/s, TTFT中央値 591 ms; 重み ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF (33.6 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Lightning",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 5.2,
+    "fits": true,
+    "output_tok_s": 126.9,
+    "prefill_tok_s": 2984.0,
+    "ttft_median_ms": 323,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.32.0rc1.dev301+g1ac942555.d20261016; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 126.9 tok/s, prefill 2984 tok/s, TTFT中央値 323 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 (21.6 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Lightning",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q4_K_XL",
+    "completion_min": 6.9,
+    "fits": true,
+    "output_tok_s": 99.3,
+    "prefill_tok_s": 1950.7,
+    "ttft_median_ms": 411,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 99.3 tok/s, prefill 1951 tok/s, TTFT中央値 411 ms; 重み unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF (25.5 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Lightning",
+    "system_id": "geforce-rtx-5090",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 1.5,
+    "fits": true,
+    "output_tok_s": 465.6,
+    "prefill_tok_s": 8553.0,
+    "ttft_median_ms": 100,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 465.6 tok/s, prefill 8553 tok/s, TTFT中央値 100 ms; 重み unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF (25.3 GB); ctx 65536"
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "Q4_K_M",
+    "completion_min": 9.0,
+    "fits": true,
+    "output_tok_s": 99.9,
+    "prefill_tok_s": 844.9,
+    "ttft_median_ms": 661,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 99.9 tok/s, prefill 845 tok/s, TTFT中央値 661 ms; 重み ggml-org/Qwen4-35B-A3B-GGUF (32.9 GB); ctx 65536"
    },
    {
     "model": "Qwen4 35B A3B (Xhigh)",
     "system_id": "dgx-spark",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 9.2,
+    "quant": "NVFP4",
+    "completion_min": 7.6,
     "fits": true,
-    "output_tok_s": 73.0,
-    "prefill_tok_s": 1453.8,
-    "ttft_median_ms": 412,
-    "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 73.0 tok/s, prefill 1454 tok/s, TTFT中央値 412 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-dgx-spark"
+    "output_tok_s": 79.7,
+    "prefill_tok_s": 2728.1,
+    "ttft_median_ms": 380,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.1.dev26393+gf247de72b; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 79.7 tok/s, prefill 2728 tok/s, TTFT中央値 380 ms; 重み RadixArk/Qwen4-35B-A3B-NVFP4 (46.9 GB); ctx 65536"
    },
    {
     "model": "Qwen4 35B A3B (Xhigh)",
     "system_id": "nvidia-rtx-spark-laptop",
-    "quant": "UD-Q4_K_M",
-    "completion_min": 8.4,
+    "quant": "Q4_K_M",
+    "completion_min": 8.1,
     "fits": true,
-    "output_tok_s": 82.3,
-    "prefill_tok_s": 1477.2,
-    "ttft_median_ms": 541,
+    "output_tok_s": 85.4,
+    "prefill_tok_s": 1548.5,
+    "ttft_median_ms": 497,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 82.3 tok/s, prefill 1477 tok/s, TTFT中央値 541 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
+    "note": "llama-cpp (cuda) version: 1.1.1-dev (build 12986, commit 78ab1ed22); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 85.4 tok/s, prefill 1548 tok/s, TTFT中央値 497 ms; 重み ggml-org/Qwen4-35B-A3B-GGUF (32.9 GB); ctx 65536"
    },
    {
     "model": "Qwen4 35B A3B (Xhigh)",
     "system_id": "geforce-rtx-5090",
     "quant": "UD-Q4_K_M",
+    "completion_min": 2.1,
+    "fits": true,
+    "output_tok_s": 316.9,
+    "prefill_tok_s": 6461.1,
+    "ttft_median_ms": 119,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.1-dev (build 1, commit 1579b02); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 316.9 tok/s, prefill 6461 tok/s, TTFT中央値 119 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536"
+   },
+   {
+    "model": "Qwen3.6 35B A3B (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-64gb",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 10.7,
+    "fits": true,
+    "output_tok_s": 71.4,
+    "prefill_tok_s": 927.1,
+    "ttft_median_ms": 579,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 71.4 tok/s, prefill 927 tok/s, TTFT中央値 579 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-m5-pro"
+   },
+   {
+    "model": "Qwen3.6 35B A3B (Reasoning)",
+    "system_id": "amd-ryzen-ai-halo",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 11.7,
+    "fits": true,
+    "output_tok_s": 73.9,
+    "prefill_tok_s": 687.4,
+    "ttft_median_ms": 799,
+    "runtime": "llama-cpp/vulkan",
+    "note": "llama-cpp (vulkan) version: 0.4.1-dev (build 11026, commit b49650adb); 投機デコード=MTP自己ドラフト; 生成 73.9 tok/s, prefill 687 tok/s, TTFT中央値 799 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-strix-halo"
+   },
+   {
+    "model": "Qwen3.6 35B A3B (Reasoning)",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 5.5,
+    "fits": true,
+    "output_tok_s": 121.6,
+    "prefill_tok_s": 2440.9,
+    "ttft_median_ms": 358,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.31.0+88641915.dev; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 121.6 tok/s, prefill 2441 tok/s, TTFT中央値 358 ms; 重み nvidia/Qwen3.6-35B-A3B-NVFP4 (23.5 GB); ctx 65536"
+   },
+   {
+    "model": "Qwen3.6 35B A3B (Reasoning)",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 6.5,
+    "fits": true,
+    "output_tok_s": 106.9,
+    "prefill_tok_s": 1860.0,
+    "ttft_median_ms": 450,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 106.9 tok/s, prefill 1860 tok/s, TTFT中央値 450 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-ud-q4-k-m-mtp-rtx-spark"
+   },
+   {
+    "model": "Qwen3.6 35B A3B (Reasoning)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "UD-Q4_K_M",
+    "completion_min": 1.6,
+    "fits": true,
+    "output_tok_s": 431.8,
+    "prefill_tok_s": 7790.0,
+    "ttft_median_ms": 107,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12887, commit e89795bf7); 投機デコード=MTP自己ドラフト; 生成 431.8 tok/s, prefill 7790 tok/s, TTFT中央値 107 ms; 重み unsloth/Qwen3.6-35B-A3B-MTP-GGUF (22.7 GB); ctx 65536; profile qwen36-35b-a3b-q4-k-m-mtp-rtx5090"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt 74B-A9B",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "24GB",
+    "completion_min": 18.2,
+    "fits": true,
+    "output_tok_s": 47.2,
+    "prefill_tok_s": 465.6,
+    "ttft_median_ms": 1193,
+    "runtime": "llama-cpp/metal",
+    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 47.2 tok/s, prefill 466 tok/s, TTFT中央値 1193 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF (22.0 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt 74B-A9B",
+    "system_id": "dgx-spark",
+    "quant": "24GB",
+    "completion_min": 10.2,
+    "fits": true,
+    "output_tok_s": 101.1,
+    "prefill_tok_s": 672.3,
+    "ttft_median_ms": 1613,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.32.0rc1.dev227+g1336955f3.d20261015; 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 101.1 tok/s, prefill 672 tok/s, TTFT中央値 1613 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB (24.1 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt 74B-A9B",
+    "system_id": "nvidia-rtx-spark-laptop",
+    "quant": "24GB",
+    "completion_min": 9.2,
+    "fits": true,
+    "output_tok_s": 89.9,
+    "prefill_tok_s": 977.1,
+    "ttft_median_ms": 711,
+    "runtime": "llama-cpp/cuda",
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12948, commit 18264f8ee); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 89.9 tok/s, prefill 977 tok/s, TTFT中央値 711 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF (22.0 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Bolt 74B-A9B",
+    "system_id": "geforce-rtx-5090",
+    "quant": "24GB",
     "completion_min": 2.4,
     "fits": true,
-    "output_tok_s": 274.4,
-    "prefill_tok_s": 6181.9,
-    "ttft_median_ms": 124,
+    "output_tok_s": 363.3,
+    "prefill_tok_s": 3349.7,
+    "ttft_median_ms": 229,
     "runtime": "llama-cpp/cuda",
-    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 12973, commit 59b716523); 投機デコード=MTP自己ドラフト; 生成 274.4 tok/s, prefill 6182 tok/s, TTFT中央値 124 ms; 重み unsloth/Qwen4-35B-A3B-GGUF (35.2 GB); ctx 65536; profile qwen4-35b-a3b-ud-q4-k-m-mtp-rtx5090; 注意: AAは同じモデルの「載らない」一覧にもRTX 5090（UD-Q4_K_M 35.2GB）を挙げており表記が食い違う（N-gram表をメインメモリに置く構成かは未確認）"
+    "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 363.3 tok/s, prefill 3350 tok/s, TTFT中央値 229 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF (22.0 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Super VL",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 13.3,
+    "fits": true,
+    "output_tok_s": 58.2,
+    "prefill_tok_s": 753.5,
+    "ttft_median_ms": 1522,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.34.0; 投機デコード=DFlash外部ドラフト（起動コマンドから。AAのspeculation欄は空）; 生成 58.2 tok/s, prefill 753 tok/s, TTFT中央値 1522 ms; 重み nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 (75.0 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3 Super 120B A12B (Reasoning)",
+    "system_id": "dgx-spark",
+    "quant": "NVFP4",
+    "completion_min": 29.3,
+    "fits": true,
+    "output_tok_s": 28.6,
+    "prefill_tok_s": 301.5,
+    "ttft_median_ms": 3786,
+    "runtime": "vllm/cuda",
+    "note": "vllm (cuda) 0.31.0; 投機デコード=投機デコードあり（起動コマンドから。AAのspeculation欄は空）; 生成 28.6 tok/s, prefill 302 tok/s, TTFT中央値 3786 ms; 重み nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4 (80.3 GB); ctx 65536"
+   },
+   {
+    "model": "Nemotron 3.5 Super VL",
+    "system_id": "geforce-rtx-5090",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 75.0 GB）"
+   },
+   {
+    "model": "Nemotron 3.5 Super VL",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 75.0 GB）"
+   },
+   {
+    "model": "Nemotron 3.5 Super VL",
+    "system_id": "macbook-pro-m5-pro-20gpu-64gb",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 75.0 GB）"
+   },
+   {
+    "model": "Nemotron 3 Super 120B A12B (Reasoning)",
+    "system_id": "geforce-rtx-5090",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 80.3 GB）"
+   },
+   {
+    "model": "Nemotron 3 Super 120B A12B (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 80.3 GB）"
+   },
+   {
+    "model": "Nemotron 3 Super 120B A12B (Reasoning)",
+    "system_id": "macbook-pro-m5-pro-20gpu-64gb",
+    "quant": "NVFP4",
+    "completion_min": null,
+    "fits": false,
+    "output_tok_s": null,
+    "prefill_tok_s": null,
+    "ttft_median_ms": null,
+    "runtime": null,
+    "note": "AAの判定で載らない（重み 80.3 GB）"
    }
   ],
   "serving_configs_url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
-  "serving_configs_summary_ja": "各結果の起動コマンドを公開。llama.cpp（主に1.1.0-dev、b12887〜b12973）を使い、DGX SparkのInkling 2 MiniのみvLLM＋公式NVFP4。投機デコード: Qwen4 35B A3BはMTP自己ドラフト＋--lazy-mode on、Qwen3.6はMTP自己ドラフト、Qwen3.8 27BはMTP（M5 Pro/Halo/5090）またはDFlash外部ドラフト（DGX Spark/RTX Spark）、Inkling 2 MiniはDSparkドラフト。共通: --ctx-size 65536 --parallel 1。",
+  "serving_configs_summary_ja": "各結果の起動コマンドを公開。12/19取得では43件中33件がllama.cpp（主に1.1.0-dev、b12887〜b12986）、DGX Sparkの10件はvLLM（0.31〜0.34系）またはSGLang（Inkling 2 Mini）で公式NVFP4などの重み。投機デコードはQwen3.6 35B A3B・Qwen3.8 27BのMTP自己ドラフト、Inkling 2 MiniのDSparkドラフト、Nemotron 3.5系のDFlash（LiLiCorr）ドラフトなど構成ごとに異なり、AAのspeculation欄が空の結果は起動コマンドから判定（各結果の注記）。共通: 文脈65,536トークン（一部は起動時に大きい文脈を確保）・並列1。",
   "sources": [
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
@@ -430,5 +970,5 @@
    "source": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
   }
  ],
- "summary_ja": "128GB機で巨大モデルを実用速度（毎秒20トークン以上）で動かすのはまだ難しく、DeepSeek V4.1 Flash や GLM-5.3 は SSD を併用して毎秒5〜10トークン程度です。256GB機なら DeepSeek V4.1 Flash の2bitが常駐して約37 tok/s。512GB の Mac Studio なら Muse Spark Open（2〜3bit、18〜21 tok/s）や GLM-5.3（4bit、約16 tok/s）、10月29日に重みが出た Mistral Large 4（2bit、約15 tok/s）が実用圏です。Kimi K3.1 Proの公式重みだけで約1.56TBあり、一般的なローカル機には載りません。Qwen3.8 2.4Tも1台では厳しく、512GBのMacを複数台つなぐ構成が必要です。Mac は入力の読み込み（prefill）が毎秒200トークン前後と遅いのが弱点です。なお2026年はメモリ不足で機材価格が大きく上がっており、DGX Spark は発売時の約1.7倍、RTX PRO 6000 は約1.9倍になっています。"
+ "summary_ja": "128GB機で巨大モデルを実用速度（毎秒20トークン以上）で動かすのはまだ難しく、DeepSeek V4.1 Flash や GLM-5.3 は SSD を併用して毎秒5〜10トークン程度です。256GB機なら DeepSeek V4.1 Flash の2bitが常駐して約37 tok/s。512GB の Mac Studio なら Muse Spark Open（2〜3bit、18〜21 tok/s）や GLM-5.3（4bit、約16 tok/s）、10月29日に重みが出た Mistral Large 4（2bit、約15 tok/s）が実用圏です。Kimi K3.1 Proの公式重みだけで約1.56TBあり、一般的なローカル機には載りません。Qwen3.8 2.4Tも1台では厳しく、512GBのMacを複数台つなぐ構成が必要です。12月17日に重みが出たMistral 5 Nano（95B、稼働6.7B）は専門家MXFP4のまま約53GBで128GB機に載り、DGX Sparkで約29 tok/s（無改造のvLLM）〜72 tok/s（改造レシピ）と、この容量帯では賢さと速さの釣り合いが良い選択肢です。Mac は入力の読み込み（prefill）が毎秒200トークン前後と遅いのが弱点です。なお2026年はメモリ不足で機材価格が大きく上がっており、DGX Spark は発売時の約1.7倍、RTX PRO 6000 は約1.9倍になっています。"
 }

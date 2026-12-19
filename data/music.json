@@ -1103,12 +1103,12 @@
   "rank": 14
  },
  {
-  "id": "suno-v6",
+  "id": "suno-v6-1",
   "access": "api",
-  "name": "Suno v6",
+  "name": "Suno v6.1",
   "org": "Suno",
   "country": "US",
-  "release": "2026-09-09",
+  "release": "2026-12-14",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
@@ -1118,8 +1118,8 @@
    "a2m"
   ],
   "spec": {
-   "max_duration_s": 480,
-   "other": "各版とも最大8分。v6・wildはPro／Premier向け、miniは全プラン。公式の一般APIは未提供。"
+   "max_duration_s": null,
+   "other": "v6.1・v6.1-wildはPro／Premier／Platinum向け（公式v6.1ページ）。miniは全プラン（v6.1の更新対象かは公式に記載なし）。v6の最長8分に対し、v6.1の上限は公式ページに記載なし（Max Modeで長い曲は追加クレジット）。公式の一般APIは未提供。"
   },
   "features": {
    "日本語歌詞": true,
@@ -1134,10 +1134,10 @@
   "rec_vram_gb": null,
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表",
-  "price_note": "v6・wildはPro／Premier、miniは全プラン。プラン料金・商用権は公式を確認。",
+  "price_note": "v6.1・v6.1-wildはPro／Premier／Platinum（加入者に12/14から順次提供）。Max Modeは追加クレジット。プラン料金・商用権は公式を確認。",
   "bench": [],
-  "quality_note": "版別の仕様・提供条件は公式資料を参照。旧行に束ねられていた別版の評価値は引き継がない。",
-  "ja_note": "公式の対応言語一覧は今回確認できず。HeartMuLa論文の日本語ベンチでSuno v5（PER 0.35）・v4.5（0.29）が評価対象になっており、前世代で日本語歌唱が可能なことは確認できる。v6の日本語の定量評価は未確認",
+  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。AAの音楽アリーナは12/19時点でv6.1未掲載（旧v6の値は引き継がない）。",
+  "ja_note": "公式は「多言語の発音を改善」とするが日本語の明記・定量評価はなし。前世代の日本語歌唱はHeartMuLa論文の日本語ベンチ（Suno v5 PER 0.35、v4.5 0.29）で確認できる程度",
   "license": "サービス利用規約（Suno）",
   "commercial": "conditional",
   "license_note": "無料プランの曲は個人・非商用のみ（収益化不可）。Pro/Premier加入中に作った曲は商用利用・配信可（加入前の無料曲には遡及しない）。自作歌詞の権利は本人に帰属。DL数に月間上限。v6はWarner Music・BMG・Believe/TuneCoreとの提携下で開発（WMGは2025-11に訴訟和解）だが、学習データ全体の内訳は非公開。著作権の扱いは地域で異なり、権利侵害リスクは利用者側",
@@ -1147,32 +1147,34 @@
    "モバイルアプリ",
    "Suno Studio（Premier）"
   ],
-  "summary_ja": "Sunoの標準モデル。安定した生成・編集向け。",
+  "summary_ja": "Sunoの標準モデルの改良版（12/14）。v6の音のこもりや長い曲の劣化を抑え、ボーカルと指示への追従を改善した。",
   "best_for_ja": "最高品質の歌もの・インストをすぐ作りたい人（商用利用はPro以上）。",
   "supersedes": [
+   "Suno v6",
    "Suno v5.5",
    "Suno v5",
    "Suno v4.5"
   ],
   "sources": [
-   "https://help.suno.com/en/articles/13924801",
-   "https://help.suno.com/en/articles/13924737",
+   "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+   "https://suno.com/v6.1",
+   "https://www.musicbusinessworldwide.com/suno-rolls-out-v6-1-ai-music-models-after-users-complain-of-muffled-audio/",
    "https://suno.com/pricing"
   ],
   "confidence": "medium",
   "rank": 15,
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-19",
   "series": "Suno standard",
-  "availability_ja": "Web・アプリのサービス。一般向け公式APIは未提供。",
+  "availability_ja": "Web・アプリのサービス（Pro／Premier／Platinum加入者に12/14から順次提供）。一般向け公式APIは未提供。旧v6・v6-wildも当面選択可との報道あり。",
   "availability_tier": "general"
  },
  {
-  "id": "suno-v6-wild",
+  "id": "suno-v6-1-wild",
   "access": "api",
-  "name": "Suno v6-wild",
+  "name": "Suno v6.1-wild",
   "org": "Suno",
   "country": "US",
-  "release": "2026-09-09",
+  "release": "2026-12-14",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
@@ -1182,8 +1184,8 @@
    "a2m"
   ],
   "spec": {
-   "max_duration_s": 480,
-   "other": "各版とも最大8分。v6・wildはPro／Premier向け、miniは全プラン。公式の一般APIは未提供。"
+   "max_duration_s": null,
+   "other": "v6.1・v6.1-wildはPro／Premier／Platinum向け（公式v6.1ページ）。miniは全プラン（v6.1の更新対象かは公式に記載なし）。v6の最長8分に対し、v6.1の上限は公式ページに記載なし（Max Modeで長い曲は追加クレジット）。公式の一般APIは未提供。"
   },
   "features": {
    "日本語歌詞": true,
@@ -1198,10 +1200,10 @@
   "rec_vram_gb": null,
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表",
-  "price_note": "v6・wildはPro／Premier、miniは全プラン。プラン料金・商用権は公式を確認。",
+  "price_note": "v6.1・v6.1-wildはPro／Premier／Platinum（加入者に12/14から順次提供）。Max Modeは追加クレジット。プラン料金・商用権は公式を確認。",
   "bench": [],
-  "quality_note": "版別の仕様・提供条件は公式資料を参照。旧行に束ねられていた別版の評価値は引き継がない。",
-  "ja_note": "公式の対応言語一覧は今回確認できず。HeartMuLa論文の日本語ベンチでSuno v5（PER 0.35）・v4.5（0.29）が評価対象になっており、前世代で日本語歌唱が可能なことは確認できる。v6の日本語の定量評価は未確認",
+  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。wildは1回の生成で旋律の変化を大きくし、実験的なジャンル向け。AAの音楽アリーナは12/19時点でv6.1未掲載（旧v6の値は引き継がない）。",
+  "ja_note": "公式は「多言語の発音を改善」とするが日本語の明記・定量評価はなし。前世代の日本語歌唱はHeartMuLa論文の日本語ベンチ（Suno v5 PER 0.35、v4.5 0.29）で確認できる程度",
   "license": "サービス利用規約（Suno）",
   "commercial": "conditional",
   "license_note": "無料プランの曲は個人・非商用のみ（収益化不可）。Pro/Premier加入中に作った曲は商用利用・配信可（加入前の無料曲には遡及しない）。自作歌詞の権利は本人に帰属。DL数に月間上限。v6はWarner Music・BMG・Believe/TuneCoreとの提携下で開発（WMGは2025-11に訴訟和解）だが、学習データ全体の内訳は非公開。著作権の扱いは地域で異なり、権利侵害リスクは利用者側",
@@ -1211,23 +1213,25 @@
    "モバイルアプリ",
    "Suno Studio（Premier）"
   ],
-  "summary_ja": "意外な展開・ジャンル混合を重視する実験的な版。",
+  "summary_ja": "v6-wildの改良版（12/14）。意外な展開・ジャンル混合を重視し、1回の生成で旋律の変化が大きい実験的な版。",
   "best_for_ja": "最高品質の歌もの・インストをすぐ作りたい人（商用利用はPro以上）。",
   "supersedes": [
+   "Suno v6-wild",
    "Suno v5.5",
    "Suno v5",
    "Suno v4.5"
   ],
   "sources": [
-   "https://help.suno.com/en/articles/13924801",
-   "https://help.suno.com/en/articles/13924737",
+   "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+   "https://suno.com/v6.1",
+   "https://www.musicbusinessworldwide.com/suno-rolls-out-v6-1-ai-music-models-after-users-complain-of-muffled-audio/",
    "https://suno.com/pricing"
   ],
   "confidence": "medium",
   "rank": 15,
-  "verified_at": "2026-11-01",
+  "verified_at": "2026-12-19",
   "series": "Suno wild",
-  "availability_ja": "Web・アプリのサービス。一般向け公式APIは未提供。",
+  "availability_ja": "Web・アプリのサービス（Pro／Premier／Platinum加入者に12/14から順次提供）。一般向け公式APIは未提供。旧v6・v6-wildも当面選択可との報道あり。",
   "availability_tier": "general"
  },
  {
@@ -1327,8 +1331,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1101,
-    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1099,
+    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
@@ -1378,7 +1382,7 @@
   "rank": 16,
   "hl": {
    "label": "AA Arena",
-   "value": 1101
+   "value": 1099
   },
   "series": "Mureka flagship",
   "availability_tier": "general"
@@ -1480,14 +1484,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1022,
-    "note": "7位。2026-10-25取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1020,
+    "note": "7位。2026-10-25取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 998,
-    "note": "8〜15位帯。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1000,
+    "note": "8〜15位帯。2026-10-20取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1518,7 +1522,7 @@
   "rank": 18,
   "hl": {
    "label": "AA Arena",
-   "value": 1022
+   "value": 1020
   },
   "series": "ElevenLabs Music",
   "availability_tier": "general"
@@ -1559,8 +1563,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1005,
-    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1007,
+    "note": "7〜12位帯（Medium=996、Small=946）。2026-10-20取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1590,7 +1594,7 @@
   "rank": 19,
   "hl": {
    "label": "AA Arena",
-   "value": 1005
+   "value": 1007
   },
   "series": "Stability Audio Large",
   "availability_tier": "general"

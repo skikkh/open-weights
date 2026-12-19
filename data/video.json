@@ -2554,5 +2554,89 @@
   "confidence": "medium",
   "rank": null,
   "release_note": "HFリポジトリの作成は12/2、推論コードとFP8・GGUF版の公開は12/10（公式README）"
+ },
+ {
+  "id": "muse-video-2",
+  "access": "api",
+  "name": "Muse Video 2",
+  "org": "Meta",
+  "country": "US",
+  "release": "2026-12-16",
+  "params_b": null,
+  "arch": "非公開",
+  "tasks": [
+   "t2v",
+   "i2v",
+   "r2v",
+   "v2v",
+   "edit",
+   "audio"
+  ],
+  "spec": {
+   "max_resolution": "720p（1280×720ほか6種の縦横比：16:9・9:16・4:3・3:4・1:1・21:9）",
+   "max_duration_s": 30,
+   "fps": 24,
+   "output": "MP4（H.264＋AAC音声）",
+   "inputs": "文章、参照画像最大20枚（人物・商品・場所・画風・先頭フレーム）、参照動画最大5本（合計30秒まで）、参照音声（声・音楽）最大5件",
+   "other": "1回4〜30秒（整数秒、既定10秒）。前の動画を渡して続きを生成（延長）、参照動画で画風変更・物体の追加削除・カメラ動きの変更（編集）。台詞（引用符で指定）と効果音を同時生成。生成は非同期（/v1/videos）。完成動画の保持は30日、ゼロデータ保持の対象外"
+  },
+  "features": {
+   "音声同時生成（台詞・効果音）": true,
+   "参照画像（最大20枚）": true,
+   "動画の延長": true,
+   "動画編集（参照動画）": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "API・サービス提供のみ",
+  "speed_note": null,
+  "bench": [
+   {
+    "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
+    "value": 1260,
+    "note": "AAの表示名はMuse Video 2 (720p)。全体1位（2位PixVerse V7 1209）。音声なしT2Vでも1位（1248）。AAへの追加は12/16（埋め込みデータ）、AA表示の公開日12/16。2026-12-19取得",
+    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+   },
+   {
+    "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
+    "value": 1185,
+    "note": "全体3位（範囲1〜3。HappyWan・PixVerse V7が1186）。音声なしI2Vでは1位（1184）。2026-12-19取得",
+    "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+   }
+  ],
+  "quality_note": "AAの文章→動画（音声あり）で2位に約50点差の1位（2026-12-19取得）。Meta自身はベンチマーク値を公表していない",
+  "ja_note": "公式資料に対応言語の一覧はなく、日本語の台詞・品質は未確認",
+  "license": "Meta Model API利用規約",
+  "commercial": "conditional",
+  "license_note": "重みは非公開。利用条件はMeta Model APIの規約を確認。完成動画はMeta側に30日保持",
+  "price_note": "Meta Model API：出力動画$0.08／秒（音声・参照画像込み、米ドル）、入力動画（参照動画・延長元）も$0.08／秒。30秒の生成で$2.40。解像度別の価格はなし（720pのみ）。Museアプリでも利用可",
+  "hf": "https://dev.meta.ai/docs/muse-video",
+  "tools": [
+   "Meta Model API",
+   "Museアプリ（muse.ai）",
+   "fal.ai",
+   "OpenRouter"
+  ],
+  "summary_ja": "Metaが12/16に公開した動画モデル。文章や最大20枚の参照画像から、台詞・効果音付きの720p動画を最長30秒で作り、続きの生成や動画の編集もできる。",
+  "best_for_ja": "人物や商品をそろえた音声付きの短い動画を、秒単価の安いAPIで作りたい場合",
+  "supersedes": [],
+  "sources": [
+   "https://research.meta.ai/blog/muse-video2-and-image2",
+   "https://dev.meta.ai/docs/muse-video",
+   "https://dev.meta.ai/docs/models",
+   "https://dev.meta.ai/docs/pricing-rate-limits",
+   "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+   "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+  ],
+  "confidence": "medium",
+  "hl": {
+   "label": "AA T2V",
+   "value": 1260
+  },
+  "series": "Meta Muse Video",
+  "availability_ja": "Meta Model API（muse-video-2.0）とMuseアプリで提供。fal.ai・OpenRouterでも提供。",
+  "availability_tier": "general",
+  "verified_at": "2026-12-19"
  }
 ]

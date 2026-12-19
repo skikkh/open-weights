@@ -93,88 +93,81 @@
   "pick_reason": "会話音声やIT用語でも崩れにくい"
  },
  {
-  "id": "haas-ja-v1-0",
-  "name": "Haas-ja-v1.0",
+  "id": "haas-ja-v1-5",
+  "name": "Haas-ja-v1.5",
   "org": "Third Intelligence",
   "country": "JP",
-  "release": "2026-10-30",
-  "params_m": 615.8,
-  "arch": "FastConformerエンコーダ＋TDTデコーダ。Parakeet-TDTの構造を参考に、予測ネットワークをLSTMからKimi Delta Attentionに変更。Third Intelligenceによるスクラッチ学習",
+  "release": "2026-12-17",
+  "params_m": 629.0,
+  "arch": "FastConformerエンコーダ（24層）＋TDTデコーダ（予測ネットワークはKimi Delta Attention）。v1.0のエンコーダ・予測ネットワーク・トークナイザを引き継ぎ、話者埋め込み（ReDimNet2-B6）による特定話者への追従と、逐語／意図の出力切り替えを追加",
   "lang": "ja-only",
   "ja_cer": [
    {
-    "dataset": "asr-ja-bench v1.1（5データセットの時間加重平均）",
-    "cer": 6.12,
-    "note": "開発元の評価。jacerで表記ゆれを正規化したCER strict（漢字/かなの違いも誤りとする）。同表でNemotron 3.5 Transcribe 6.89、Whisper large-v3 7.22、Parakeet TDT-CTC 0.6B ja 7.23、Qwen3-ASR-1.7B 7.59",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
-   },
-   {
-    "dataset": "JSUT basic5000",
-    "cer": 5.32,
-    "note": "開発元の評価、CER strict（jacer正規化）",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
+    "dataset": "asr-ja-bench v2.0（8サブセットの時間加重平均）",
+    "cer": 5.11,
+    "note": "開発元の評価。jacerで正規化したCER strict（漢字/かなの違いも誤り）、verbatimモード、高速推論エンジン。同じ表でv1.0は6.00。開発元は商用APIを含む36モデル中4位、公開モデルで最良としている。v1.0行のv1.1（5データセット）の値とは比較しない",
+    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
    },
    {
     "dataset": "TEDxJP-10K",
-    "cer": 8.35,
-    "note": "開発元の評価、CER strict（jacer正規化）",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
-   },
-   {
-    "dataset": "FLEURS ja",
-    "cer": 3.67,
-    "note": "開発元の評価、CER strict（jacer正規化）",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
-   },
-   {
-    "dataset": "JVNV（感情音声）",
-    "cer": 4.53,
-    "note": "開発元の評価、CER strict（jacer正規化）",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
+    "cer": 6.35,
+    "note": "開発元の評価、CER strict（v1.0は8.34）",
+    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
    },
    {
     "dataset": "SpeechBSD（ビジネス会話）",
-    "cer": 5.47,
-    "note": "開発元の評価、CER strict（jacer正規化）",
-    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.0"
+    "cer": 4.5,
+    "note": "開発元の評価、CER strict（v1.0は5.42）",
+    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
+   },
+   {
+    "dataset": "asr-ja-bench v2.0（ストリーミング、遅延0.8秒）",
+    "cer": 5.55,
+    "note": "開発元の評価。同じ重みで逐次処理した場合のCER strict（アルゴリズム遅延0.8秒、計算・通信時間は別）",
+    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
+   },
+   {
+    "dataset": "asr-ja-noise-bench（SNR 0〜30dBの平均）",
+    "cer": 5.07,
+    "note": "開発元の評価。スタジオ録音に5種類の雑音を混ぜた合成データ（v1.0は6.07）。実環境の雑音・会話は未測定と開発元が明記",
+    "source": "https://huggingface.co/third-intelligence/Haas-ja-v1.5"
    }
   ],
   "features": {
-   "streaming": false,
+   "streaming": true,
    "timestamps": null,
    "diarization": false,
-   "punctuation": null,
-   "long_form": true,
-   "live_captions": true
+   "punctuation": true,
+   "long_form": true
   },
-  "speed_note": "公式計測はH200 1枚・BF16・batch 512でRTFx 3,236（音声長÷処理時間）。大量バッチの処理量であり、1発話の応答遅延ではない。同じ評価表でParakeetは3,407、Nemotron 3.5 Transcribeは190、Whisper large-v3は212（Whisperのみbatch 256）。B200・batch 128では1時間の音声を約1秒で処理した公式デモあり。",
-  "hardware_note": "公式NeMo版はLinux＋NVIDIA GPU、Python 3.11以上、NeMo 2.7、flash-linear-attention（Triton/CUDA）が必要。この公式実装はCPU・macOS非対応。.nemo配布ファイルは1,232,384,000バイト（約1.23GB）で、必要VRAMとは別。最低VRAMは公式に明記なし。30秒超の音声はtranscribe_longformで無音付近を分割。非公式ONNX版（Sanami）はCPU／Mac、MLX版（mrjnzzz）はApple Silicon用で、別実装を使用する。公式版と同じ精度・速度を保証するものではなく、当サイトでは実機未検証。",
+  "speed_note": "開発元の計測でH200 1枚・batch 512の高速推論エンジン使用時RTFx 23,217（1時間の音声を約0.16秒）。v1.0公開時の推論コードの約7.3倍。大量バッチの処理量で、1発話の応答遅延ではない。Apple M5 MaxのCore ML版（FP16／INT8）でRTFx 約320〜330（1発話ずつ、開発元）",
+  "hardware_note": "公式パッケージhaas-asrはPython 3.11以上・NeMo 2.7で、NVIDIA GPU（CUDA）・Apple Silicon（MPS）・CPUに対応。公式のCore ML（macOS 15+／iOS 18+）・GGUF（Q8_0 634MB／Q4_K 344MB）・ONNX Runtime（INT8 733MB）版もあり、PyTorchなしで端末内実行できる（開発元の計測でCERはほぼ同じ5.12〜5.14%）。必要VRAMの公式記載はなく、当サイトでは実機未検証",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "license_note": "重みと推論コードともにApache-2.0。学習データはReazonSpeech、Common Voice 26.0、YODASと社内データの約4.6万時間",
-  "hf": "https://huggingface.co/third-intelligence/Haas-ja-v1.0",
-  "summary_ja": "日本のThird Intelligenceがスクラッチ学習した615.8Mの日本語専用ASR。開発元のasr-ja-bench v1.1で時間加重CER strictは6.12%。オフライン型だが、公式のライブ字幕デモも公開されています。",
-  "best_for_ja": "大量音声の一括書き起こしや、再認識方式のライブ字幕。カスタム語彙で表記と読みを指定できるが、誤挿入の可能性があり、フィラーを含む逐語録や出力形式の自由な制御には向かない。",
-  "supersedes": [],
+  "license_note": "重みと推論コードともにApache-2.0（同梱の第三者部品は各ライセンス）",
+  "hf": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+  "summary_ja": "日本のThird Intelligenceの日本語専用ASR（629M）。v1.0の後継で、開発元のasr-ja-bench v2.0の時間加重CER strictは5.11%（v1.0は6.00%）。同じ重みでストリーミングにも対応し、句読点の付与が改善しました。",
+  "best_for_ja": "GPUでの大量一括書き起こし、ライブ字幕（遅延0.56〜1.12秒推奨）、端末内の音声入力。フィラーを残す逐語（verbatim）と読みやすい意図（intended）を呼び出しごとに選べ、話者の短い録音を登録すると重なった声から1人を追える。話者ラベルは別の話者分離モデルとの組み合わせ",
+  "supersedes": [
+   "Haas-ja-v1.0"
+  ],
   "sources": [
-   "https://huggingface.co/third-intelligence/Haas-ja-v1.0",
-   "https://third-intelligence.com/ja/posts/haas-ja-v1-release",
+   "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+   "https://third-intelligence.com/ja/posts/haas-ja-v1-5-release",
    "https://github.com/third-intelligence/Haas-ASR",
    "https://huggingface.co/datasets/third-intelligence/asr-ja-bench",
-   "https://github.com/third-intelligence/Haas-ASR/blob/main/demos/README.md",
-   "https://huggingface.co/third-intelligence/Haas-ja-v1.0/commits/main",
-   "https://huggingface.co/Sanami/haas-ja-onnx",
-   "https://huggingface.co/mrjnzzz/Haas-ja-v1.0-mlx"
+   "https://huggingface.co/datasets/third-intelligence/asr-ja-noise-bench",
+   "https://huggingface.co/third-intelligence/Haas-ja-v1.5/commits/main"
   ],
   "confidence": "medium",
   "rank": 2,
   "pick": "GPUで速く・高精度",
-  "pick_reason": "Parakeet並みの速さで誤りが少ない。Apache-2.0",
+  "pick_reason": "公開モデルで誤りが少なく、同じ重みでストリーミングも可能。Apache-2.0",
   "streaming_label": "ネイティブストリーミング",
-  "capability_note": "モデル自体は発話全体を見るオフライン型。公式のライブ字幕デモは約250msごとに現在の発話を再認識する方式で、B200のデモではネットワーク込みの更新遅延中央値が約180ms。最終確定までの遅延とは異なる。話者分離は単体機能ではなく、別モデルNemotron-3-Diarizationとの組み合わせ。 句読点の付与機能は今回の公式資料で明確な保証を確認できず、対応は未確認として扱う。",
-  "release_note": "日付欄は公式発表の2026-10-30。HF履歴には10/22の重み登録があるが、その時点で一般公開されていたかは履歴だけでは判断できない。",
-  "verified_at": "2026-11-01",
-  "verified_hf_revision": "660728d39019e5e065046154beca44ac9a66a540"
+  "capability_note": "同じ重みでオフラインとバッファ付きストリーミング（過去5.6秒の文脈）の両方に対応。0.56秒未満の遅延設定では精度が大きく落ちる（開発元）。疑問符の付与は句点・読点より不安定。話者分離は単体機能ではなく、Nemotron-3-Diarizationとの組み合わせ例が公式リポジトリにある。カスタム語彙（表記と読み）に対応。",
+  "release_note": "日付はHFの重み登録（2026-12-17、コミット「Haas-ja-v1.5」）。リポジトリ自体は12/11作成だが、その時点で重みは登録されていなかった。公式リリースノートの掲載日は本文を取得できず未確認。",
+  "verified_at": "2026-12-19",
+  "verified_hf_revision": "47249ad0723ee1c8863f5c992325f7e83c69c6d0"
  },
  {
   "id": "ruby-asr-1-7b",
@@ -1389,5 +1382,57 @@
   "capability_note": "評価値はすべて開発元の自己評価。句読点・時刻の出力仕様はカードで確認できず未確認。話者分離付きは別モデル（streaming-multispeaker-transcription-1）。",
   "release_note": "日付はHFリポジトリ作成日（2026-12-10 UTC）。最終更新12/14。",
   "verified_at": "2026-12-16"
+ },
+ {
+  "id": "tinyasr",
+  "name": "TinyASR",
+  "org": "Telegram（Telegram Messenger Inc.。拠点のTelegram FZ-LLCはドバイ）",
+  "country": "AE",
+  "release": "2026-12-17",
+  "params_m": null,
+  "arch": "Zipformer系（開発元はZapformerと呼称）のストリーミングASR。言語グループごとの別モデルで、INT4量子化版（約30〜38MiB）とfloat32チェックポイントを配布",
+  "lang": "multilingual",
+  "ja_cer": [
+   {
+    "dataset": "FLEURS ja",
+    "cer": 7.7,
+    "note": "開発元の評価（日本語＝漢字かな混じり、正規化方法の記載なし）。同じ表でApple Speech 6.2、Apple Dictation 9.5、ML Kit 11.9。ひらがな・カタカナ出力は5.4",
+    "source": "https://huggingface.co/TelegramMessenger/TinyASR"
+   },
+   {
+    "dataset": "Common Voice 17 ja",
+    "cer": 15.1,
+    "note": "開発元の評価。同じ表でApple Speech 14.6、Apple Dictation 18.4、ML Kit 19.8",
+    "source": "https://huggingface.co/TelegramMessenger/TinyASR"
+   }
+  ],
+  "features": {
+   "streaming": true,
+   "timestamps": "word",
+   "diarization": false,
+   "punctuation": true,
+   "long_form": true
+  },
+  "speed_note": "開発元の計測で、全文脈の2回目の処理（beam=4）がApple M5 Pro（4スレッド）で約120倍速、ChromeのWebAssemblyで約60倍速、Galaxy Z Fold7で約39倍速。言語ごとの値ではない",
+  "hardware_note": "Rust製ライブラリ（C API・WebAssembly）で、スマートフォン・PC・ブラウザのCPUで動く。日本語モデルはgzip圧縮で37.0MiB、読み込み後のメモリは約46MB（開発元）。GPU不要。当サイトでは実機未検証",
+  "license": "GPL-3.0-or-later",
+  "commercial": "conditional",
+  "license_note": "ライブラリ・量子化モデル・float32チェックポイントともGPL-3.0以上。組み込んだアプリを配布する場合はGPLに従いソースの公開が必要（商用も同条件）。学習データは主にYODAS v3（CC BY 3.0）",
+  "hf": "https://huggingface.co/TelegramMessenger/TinyASR",
+  "summary_ja": "Telegramが公開した、75言語に対応する超小型の端末内ASR。日本語モデルは約37MiBで、FLEURS日本語のCERは7.7%（開発元）。ストリーミング・句読点・単語タイムスタンプ・言語判定・VADを備えます。",
+  "best_for_ja": "スマートフォンやブラウザでの完全オフラインの音声入力・字幕。精度より小ささ・軽さを優先する用途。GPLのため組み込み配布の条件に注意",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/TelegramMessenger/TinyASR",
+   "https://github.com/dkaraush/tinyasr",
+   "https://dkaraush.github.io/tinyasr/benchmark.html",
+   "https://telegram.org/privacy"
+  ],
+  "confidence": "medium",
+  "rank": 23,
+  "streaming_label": "ネイティブストリーミング",
+  "capability_note": "逐次出力の後に、確定した録音へ全文脈の2回目の処理をかけて精度を上げる方式。日本語はひらがな・カタカナのみの出力モードもある。話者分離はない。",
+  "release_note": "日付はHFの初回登録（2026-12-17、コミット「Initial release of tinyasr」）。",
+  "verified_at": "2026-12-19"
  }
 ]
