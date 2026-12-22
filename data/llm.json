@@ -1,5 +1,81 @@
 [
  {
+  "id": "edama-petit-0-1-31b-a3b",
+  "name": "edama-petit-0.1-31b-a3b",
+  "short": "edama-petit-0.1",
+  "family": "edama",
+  "org": "Third Intelligence（東京都千代田区）",
+  "country": "JP",
+  "release": "2026-12-21",
+  "arch": "MoE",
+  "total_b": 31.2,
+  "active_b": 3.2,
+  "native_precision": "BF16（一部の小さいパラメータはFP32）",
+  "weights_gb": 62.4,
+  "q4_gb": 17.8,
+  "context_k": 64,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "from_scratch": true,
+  "base_model": null,
+  "license": "Apache License 2.0",
+  "commercial": "yes",
+  "license_note": "Apache 2.0で商用可（公式発表も商用利用可と明記）。研究プレビューのため、本番利用での検証はされていないと注記。",
+  "hf": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+  "summary_ja": "東京のスタートアップThird Intelligenceが、海外モデルを使わずゼロから学習した日本語・英語向けの推論モデル（研究プレビュー）。NVIDIA Nemotron 3 Nanoと同じ型のMamba-2＋注意機構のハイブリッドMoEで、総31.2B・稼働約3.2B。約10兆トークンで事前学習し、3人のチームが約2.8か月で開発したと説明。",
+  "strengths": [
+   "japanese",
+   "efficiency",
+   "math",
+   "reasoning"
+  ],
+  "jp_bench": {
+   "nejumi": null,
+   "swallow_avg": null,
+   "jmmlu": 87.0,
+   "ja_mtbench": 7.8,
+   "other": "開発元の自社測定（judge: GLM-5.3-Flash）: ELYZA-tasks-100 4.2 / JamC-QA v1 81.5・v2 79.7 / JA SimpleQA 28.4 / JCulture 59.5 / JFBench 77.0 / M-IFEval(ja) 77.3 / MMLU-ProX(ja) 79.6 / J-MultiChallenge 54.9。同じ条件で測ったllm-jp-4.1-32b-a3b-thinkingは日本語MT-Bench 7.2・JamC-QA v1 55.1、PLaMo 3.1 Primeは8.1・60.5"
+  },
+  "jp_bench_note": "数値はすべてモデルカードの自社測定（同じ評価環境で比較モデルも測り直したもの）。第三者の評価（Nejumi・Swallow等）は12/22時点で未掲載。",
+  "bench": {
+   "swe_verified": 47.1,
+   "gpqa": 72.7,
+   "hle": null,
+   "aime": 82.5,
+   "lcb": 61.0,
+   "mmlu_pro": 82.7,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "モデルカードの自社測定（思考予算32,768トークン＋回答4,096）。AIMEは2025年版（2024年版86.7、2026年版88.3）、LiveCodeBenchはv6、GPQA Diamondは8回平均。SWE-bench Verifiedは汎用エージェント（terminus-2、64K文脈・1回試行）での値で、各社の公表値とは条件が違う。HLE-Verified 19.0、MMLU 87.8、IFEval 90.4。BFCL v4は一部カテゴリのみで60点満点中29.9と弱い。AA Intelligence Indexは未掲載。",
+  "aa_index": null,
+  "japanese_note": "日本語の知識（JamC-QA・JCulture）と指示追従（JFBench）は比較した同規模の海外モデルより高い（自社測定）。一方、短いコード生成や関数呼び出しは同規模のQwen・Gemmaに劣り、会話で他言語や方言が混ざることがあると開発元が注記。",
+  "deploy_note_ja": "BF16で約62.4GBのため80GB級GPU1枚（KVキャッシュの余地は小さい）。公式の量子化版があり、GGUFはQ4_0 17.8GB・NVFP4 19.6GB・Q4_K_M 24.2GB・Q8_0 33.2GB（llama.cppのcommit a102920で確認済みと記載）、FP8 32.6GB（vLLM）、MLXの4bit・8bit・NVFP4（約19.6〜34.5GB）。4bit級なら24GB GPUや32GB以上のMacに載る大きさ。vLLMはNemotron 3系の推論パーサーで動く。推論速度は未確認と開発元が明記。文脈は64Kトークンまで確認済み（設定上は262K）。",
+  "local_runtimes": [
+   "llama.cpp",
+   "MLX-LM"
+  ],
+  "engines": [
+   "vLLM",
+   "Transformers",
+   "llama.cpp",
+   "MLX-LM"
+  ],
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+   "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+   "https://prtimes.com/main/html/rd/p/000000011.000163535.html",
+   "https://www.itmedia.co.jp/aiplus/article/2612/21/2000004261/"
+  ],
+  "confidence": "high",
+  "verified_at": "2026-12-22",
+  "notes": "公式発表は12/21（PR TIMES 17:00）。HFリポジトリの作成は12/14、重みのアップロードは12/16（公開に切り替えた日時はHFから取れない）。研究プレビュー。52層（Mamba-2 23・MoE 23・注意6）、128専門家＋共有1で6個が動作。トークナイザーはサイバーエージェントのCALM3-22Bを基にした語彙65,280。思考は既定でオン（enable_thinking=Falseで省略可）。難問で思考が終わらない・反復する既知の問題があり、思考予算の上限設定を推奨。"
+ },
+ {
   "id": "mistral-5-flash",
   "name": "Mistral 5 Flash Preview (422B-A24B)",
   "short": "Mistral 5 Flash",
@@ -45,8 +121,8 @@
   },
   "bench_note": "公式モデルカード・ブログの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 40.4、Terminal-Bench 4.1 44.4、FrontierCode 2.0 24.9、AA-Briefcase 58.7、GDP.pdf 27、CritPt v2 Hard 53.5、HLE-Diamond 32.7、AA Coding Agent Index 43.1、AA Cyber Index 65.0（暫定）。Mistral社内の未公開PR課題（200件）で77%（Large 4は60%）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定。Highは未計測）。",
   "aa_index": 36.7,
-  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。日本語の独立評価・Nejumiは未確認。",
-  "deploy_note_ja": "公式重みは258.3GB（専門家はMXFP4）。公式の目安は8×H100・4×H200・2×B200/B300。推奨はMistral管理のvLLMフォーク（3トークンMTP投機デコード同梱）。llama.cppは12/17にnemochonkアーキテクチャを本体に統合し、ggml-orgのGGUF（Q2_K 約192GB、MXFP4 約233GB）がある。512GBのMac Studio（M5 Ultra）ではds4のQ8_0-MXFP4版（約240GB）で生成26〜37 tok/s（MTPあり）。256GB機は約220〜236GBのMLX版で文脈を小さくすれば載る。",
+  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。Nejumi Leaderboard 4は0.8594（12/20実行、推論max）で、公開重みではQwen3.8-2.4T-A95Bとほぼ並ぶ。",
+  "deploy_note_ja": "公式重みは258.3GB（専門家はMXFP4）。公式の目安は8×H100・4×H200・2×B200/B300。推奨はMistral管理のvLLMフォーク（3トークンMTP投機デコード同梱）。llama.cppは12/17にnemochonkアーキテクチャを本体に統合し（12/18にMTP対応も統合）、ggml-orgのGGUF（Q2_K 約192GB、MXFP4 約233GB）がある。512GBのMac Studio（M5 Ultra）ではds4のQ8_0-MXFP4版（約240GB）で生成26〜37 tok/s（MTPあり）。256GB機は約180GBのMLX版（botdevhq）で約33 tok/s。DGX Spark 1台でも約1.6〜2.6bitのVQ版（ds4-dfm-rs）で約37 tok/s（MTPあり、品質低下あり）。",
   "engines": [
    "vLLM（Mistralフォーク）",
    "llama.cpp",
@@ -61,12 +137,30 @@
    "https://github.com/mistral/Mistral5-NemoChonk-Preview",
    "https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF",
    "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF",
-   "https://artificialanalysis.ai/leaderboards/models"
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4",
+   "https://huggingface.co/Baekpica/NemoChonk-Flash-422B-A24B-Preview-VQ-GGUF",
+   "https://huggingface.co/botdevhq/Mistral-5-Flash-422B-MLX-256GB"
   ],
   "confidence": "high",
   "local_q": {
-   "summary_ja": "MXFP4の専門家をそのまま使う版で約230〜240GBあり、512GBのMac Studioなら生成30〜40 tok/s前後。128GB機1台には2bit（約192GB）でも載りません。",
+   "summary_ja": "MXFP4の専門家をそのまま使う版で約230〜240GBあり、512GBのMac Studioなら生成30〜40 tok/s前後。256GBのMac Studioでも約180GBのMLX版で約33 tok/s（MTPで約54）。128GB機1台には約1.6〜2.6bitまで縮めたVQ版（約117GB）でDGX Sparkに載り約37 tok/sですが、品質低下があります。",
    "quants": [
+    {
+     "name": "VQ（hVQ、Baekpica。ds4-dfm-rs用・DGX Spark 1台向け）",
+     "bits": 2.22,
+     "size_gb": 117.4,
+     "source": "https://huggingface.co/Baekpica/NemoChonk-Flash-422B-A24B-Preview-VQ-GGUF",
+     "note": "専門家は8次元ベクトル量子化（13bit、12層は8bitの残差段つき）で約1.6〜2.6bit、本体はQ4_K。常駐103.3GiB、トークン表と画像部はSSDから読む。元モデルとの一致率は生成文で94.3%・文書で89.9%",
+     "resident_gb": 110.9
+    },
+    {
+     "name": "MLX 256GB向け v3（botdevhq）",
+     "bits": 3.4,
+     "size_gb": 179.6,
+     "source": "https://huggingface.co/botdevhq/Mistral-5-Flash-422B-MLX-256GB",
+     "note": "テキスト部164.12GiB＋画像部3.16GiB。256GBのMac Studioで256K文脈まで確認"
+    },
     {
      "name": "Q2_K (ggml-org)",
      "bits": 3.64,
@@ -125,10 +219,26 @@
      "quant": "Q4_K-MXFP4（ds4、約231GB、MTPあり）",
      "gen_tok_s": 40.7,
      "source": "https://huggingface.co/mvid/NemoChonk-Flash-422B-A24B-Preview-ds4-GGUF"
+    },
+    {
+     "hardware": "NVIDIA DGX Spark 1台（128GB）",
+     "quant": "VQ 約1.6〜2.6bit（ds4-dfm-rs、MTP 3）",
+     "gen_tok_s": 37.0,
+     "source": "https://huggingface.co/Baekpica/NemoChonk-Flash-422B-A24B-Preview-VQ-GGUF"
+    },
+    {
+     "hardware": "Mac Studio M5 Ultra 256GB",
+     "quant": "MLX 256GB向け v3（botdevhq、約180GB）",
+     "gen_tok_s": 33.4,
+     "source": "https://huggingface.co/botdevhq/Mistral-5-Flash-422B-MLX-256GB"
     }
    ],
-   "note_ja": "ds4の値は96トークンの短いコード生成での計測（MTPなしはQ8_0で26.4 tok/s、サーバーでの中央値はMTPあり32.8 tok/s）。ds4のMistral 5対応は12/19時点でPR段階のブランチ。bitsはファイル容量を総422.1Bで割った目安。"
-  }
+   "note_ja": "ds4の値は96トークンの短いコード生成での計測（MTPなしはQ8_0で26.4 tok/s、サーバーでの中央値はMTPあり32.8 tok/s）。ds4のMistral 5対応は12/19時点でPR段階のブランチ。DGX SparkのVQ版は64K文脈・MTP 3提案での値（MTPなしは約17 tok/s、100万トークン時は17.7 tok/s）。botdevhqの256GB版はMTPなし33.4、MTPあり53.8 tok/s。bitsはファイル容量を総422.1Bで割った目安。"
+  },
+  "jp_bench": {
+   "nejumi": 0.8594
+  },
+  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-20実行、reasoning-max）。TOTAL_SCORE 0.8594（GLP平均0.839、ALT平均0.895）。公開重みの掲載モデルではQwen3.8-2.4T-A95B（0.8598）に次ぐ値。"
  },
  {
   "id": "mistral-5-nano",
@@ -176,8 +286,8 @@
   },
   "bench_note": "公式モデルカードの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 35.7、Terminal-Bench 4.1 32.8、FrontierCode 2.0 28.2、AA-Briefcase 54.6、AutomationBench 70.2、CritPt v2 Hard 40.0、HLE-Diamond 24.6、AA Coding Agent Index 31.1、AA Cyber Index 64.4（暫定）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定）。",
   "aa_index": 33.3,
-  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。日本語の独立評価・Nejumiは未確認。",
-  "deploy_note_ja": "公式重みは63.3GB（専門家MXFP4）で、公式の目安はH100またはH200 1枚。llama.cppは12/17に本体対応し、ggml-orgのMXFP4 GGUFは53.4GB（MTPドラフト3.5GB・画像用mmproj 1.8GBは別）で128GB機に載る。DGX Sparkでは、主要部をINT4に寄せたvLLMの改造レシピで生成71.5 tok/s（MTP 3、文脈100万トークン）、無改造のvLLMでは29.3 tok/s。M3 Max 128GBのllama.cppで28 tok/s（MTPドラフトで34 tok/s）。",
+  "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。Nejumi Leaderboard 4は0.8365（12/20実行、推論max）で、同じ100B未満の掲載モデル（Qwen4-35B-A3B 0.8029など）を上回る。",
+  "deploy_note_ja": "公式重みは63.3GB（専門家MXFP4）で、公式の目安はH100またはH200 1枚。llama.cppは12/17に本体対応し、ggml-orgのMXFP4 GGUFは53.4GB（MTPドラフト3.5GB・画像用mmproj 1.8GBは別）で128GB機に載る。DGX Sparkでは、主要部をINT4に寄せたvLLMの改造レシピで生成71.5 tok/s（MTP 3、文脈100万トークン）、無改造のvLLMでは29.3 tok/s。M3 Max 128GBのllama.cppで28 tok/s（MTPドラフトで34 tok/s）。12/18以降、Strata専用版（約38〜51GB、RTX 5090で214 tok/s）、Strix Halo向けvLLM版（約59GB、約52〜57 tok/s）、64GB／48GBのMac向けMLX版（約45GB／35GB）も出た。",
   "engines": [
    "vLLM（Mistralフォーク）",
    "llama.cpp",
@@ -192,11 +302,15 @@
    "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
    "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
    "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/discussions/21",
-   "https://artificialanalysis.ai/leaderboards/models"
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4",
+   "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata",
+   "https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB",
+   "https://huggingface.co/asf0/NemoChonk-Nano-95B-Strix-W4"
   ],
   "confidence": "high",
   "local_q": {
-   "summary_ja": "専門家をMXFP4のまま使うGGUF（約53GB）で128GB機1台に余裕で載り、DGX Sparkでは改造したvLLMで約72 tok/s。2bit級（約29GB）なら32GBのGPUにも収まる大きさです。",
+   "summary_ja": "専門家をMXFP4のまま使うGGUF（約53GB）で128GB機1台に余裕で載り、DGX Sparkでは改造したvLLMで約72 tok/s、Strix Halo（Ryzen AI Max+）でも専用vLLMで約57 tok/s。64GBのMacには約45GBの3bit級MLX版が載り約36 tok/s。RTX 5090ならStrataで約4bitのまま200 tok/s超が出ます。",
    "quants": [
     {
      "name": "IQ2_XXS（AtomicChat）",
@@ -211,16 +325,44 @@
      "source": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"
     },
     {
+     "name": "MLX 48GB向け v3（botdevhq）",
+     "bits": 2.96,
+     "size_gb": 35.2,
+     "source": "https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-48GB",
+     "note": "48GBの実機では未確認（64GB機をGPU上限36GiBに絞って計測）"
+    },
+    {
+     "name": "Strata Compact（strata-engine）",
+     "bits": 3.21,
+     "size_gb": 38.2,
+     "source": "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata",
+     "note": "専門家約2.9bit。Strata 0.2.35以降専用。VRAM 10GB＋メインメモリ32GBから動く"
+    },
+    {
      "name": "Q2_K (ggml-org)",
      "bits": 3.71,
      "size_gb": 44.2,
      "source": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF"
     },
     {
+     "name": "MLX 64GB向け v3（botdevhq）",
+     "bits": 3.75,
+     "size_gb": 44.6,
+     "source": "https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB",
+     "note": "専門家は一律3bit。テキスト部38.38GiB。元モデルとの一致率89.4%（開発元測定）"
+    },
+    {
      "name": "Q3_K_M（AtomicChat）",
      "bits": 4.0,
      "size_gb": 47.6,
      "source": "https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"
+    },
+    {
+     "name": "Strata Ultra（strata-engine）",
+     "bits": 4.26,
+     "size_gb": 50.7,
+     "source": "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata",
+     "note": "専門家約4.0bit。元モデルとの一致率98.25%（開発元測定）"
     },
     {
      "name": "MXFP4 (ggml-org)",
@@ -234,6 +376,13 @@
      "bits": 4.49,
      "size_gb": 53.4,
      "source": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+    },
+    {
+     "name": "Strix-W4（asf0、strix-vllm用）",
+     "bits": 4.93,
+     "size_gb": 58.7,
+     "source": "https://huggingface.co/asf0/NemoChonk-Nano-95B-Strix-W4",
+     "note": "Strix Halo（gfx1151）向けのMXFP4／MXFP8混合。libstrixのvLLMが必要。元モデルとの一致率92.0〜93.5%"
     },
     {
      "name": "公式（MXFP4専門家＋MXFP8）",
@@ -260,10 +409,38 @@
      "quant": "MXFP4専門家のGGUF（約58GB、llama.cpp、MTPドラフト）",
      "gen_tok_s": 34,
      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/discussions/21"
+    },
+    {
+     "hardware": "GeForce RTX 5090＋メインメモリ48GB以上",
+     "quant": "Strata Ultra（約4bit）",
+     "gen_tok_s": 214,
+     "source": "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata"
+    },
+    {
+     "hardware": "Apple M5 Max",
+     "quant": "Strata Ultra（約4bit）",
+     "gen_tok_s": 74,
+     "source": "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata"
+    },
+    {
+     "hardware": "Strix Halo（Ryzen AI Max+、128GB）",
+     "quant": "Strix-W4（strix-vllm、MTP 2）",
+     "gen_tok_s": 56.7,
+     "source": "https://huggingface.co/asf0/NemoChonk-Nano-95B-Strix-W4"
+    },
+    {
+     "hardware": "Mac mini M4 Pro 64GB",
+     "quant": "MLX 64GB向け v3（botdevhq）",
+     "gen_tok_s": 35.7,
+     "source": "https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB"
     }
    ],
-   "note_ja": "DGX Sparkの改造レシピはMTPなしで52.3 tok/s、4並列で合計90.8 tok/s、prefill約3,200 tok/s（8K〜33K）。M3 MaxはMTPなしで28 tok/s。bitsはファイル容量を総95.2Bで割った目安。"
-  }
+   "note_ja": "DGX Sparkの改造レシピはMTPなしで52.3 tok/s、4並列で合計90.8 tok/s、prefill約3,200 tok/s（8K〜33K）。M3 MaxはMTPなしで28 tok/s。Strataの値は0.2.35で短い会話8件の生成速度（下書きトークン併用でRTX 5090 238、M5 Max 87、Strix Halo 33 tok/s）。Strix-W4はMTPなしで51.6 tok/s、元の公式重みでも同じエンジンで37.3（MTP 2で47.8）tok/s。M4 Pro 64GBのMLX版はMTPありで42〜52 tok/s、prefill約375 tok/s。bitsはファイル容量を総95.2Bで割った目安。"
+  },
+  "jp_bench": {
+   "nejumi": 0.8365
+  },
+  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-20実行、reasoning-max）。TOTAL_SCORE 0.8365（GLP平均0.811、ALT平均0.882）。"
  },
  {
   "id": "zyphra-zaya1-5-8b-diffusion",
@@ -803,7 +980,7 @@
   "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Qwen4 35B A3B (Xhigh)、v5.0.2では24.7）。",
   "aa_index": 23.9,
   "japanese_note": "モデルカードに対応言語の記載なし。日本語の評価（Nejumi等）は未確認。コミュニティから日本語など英中以外の出力に簡体字や英単語が混ざるとの報告があり、出力層を補正する有志LoRAが公開されている（公式の確認ではない）。",
-  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（12/19取得、65K文脈）で生成はRTX 5090 316.9 tok/s（UD-Q4_K_M）、MacBook Pro M5 Pro 48GB 99.9 tok/s（Q4_K_M）、RTX Spark Laptop 85.4 tok/s（Q4_K_M）、DGX Spark 79.7 tok/s（NVFP4・vLLM）。M5 Pro 64GBとRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
+  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（12/22取得、65K文脈）で生成はRTX 5090 316.9 tok/s（UD-Q4_K_M）、MacBook Pro M5 Pro 48GB 100.0 tok/s（oMLXのoQ4e-mtp、35.2GB。12/19取得時はllama.cppのQ4_K_Mで99.9）、RTX Spark Laptop 85.4 tok/s（Q4_K_M）、DGX Spark 79.7 tok/s（NVFP4・vLLM）。M5 Pro 64GBとRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
   "local_runtimes": [
    "llama.cpp",
    "Ollama",
@@ -1513,7 +1690,8 @@
    "https://docs.sglang.io/cookbook/autoregressive/DeepSeek/DeepSeek-V4_1",
    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
+   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4",
+   "https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark"
   ],
   "confidence": "high",
   "jp_bench": {
@@ -1522,8 +1700,16 @@
   "jp_bench_note": "Nejumi Leaderboard 4に1214版の実行はまだない（12/16確認、最新実行は12/8）。以前の0.7541は1017版（10/19実行）の値で引き継がない。",
   "short": "DeepSeek V4.1 Flash",
   "local_q": {
-   "summary_ja": "2bitなら 256GB 機に常駐して約37 tok/s（1017版の実測）。1214版はM5 Ultra 256GBのMLX混合量子化で約67 tok/s。Engram 表を SSD に置けば 128GB 機（DGX Spark）でも動きます。",
+   "summary_ja": "2bitなら 256GB 機に常駐して約37 tok/s（1017版の実測）。1214版はM5 Ultra 256GBのMLX混合量子化で約67 tok/s。Engram 表を SSD に置けば 128GB 機（DGX Spark）でも動き、1214版の1.55bit版なら約34 tok/s（品質低下あり）。",
    "quants": [
+    {
+     "name": "EXL3 1.55bpw（Mia-AiLab、DGX Spark 1台向け）",
+     "bits": 1.55,
+     "size_gb": 319.4,
+     "source": "https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark",
+     "note": "本体＋DSparkドラフト＋画像部で116.6GB。Engram表（FP8 188.83GiB）は元の公式ファイルを使いNVMeに置く。元モデルとの一致率93.4%（開発元測定）",
+     "resident_gb": 116.6
+    },
     {
      "name": "UD-IQ1_S",
      "bits": 2.49,
@@ -1531,6 +1717,13 @@
      "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "うちEngram表(IQ4_NL)110.6GBはSSD上に置ける。RAM/VRAM必要量は残り122.4GB（Unsloth）",
      "resident_gb": 122.4
+    },
+    {
+     "name": "MLX 2bit",
+     "bits": 2.55,
+     "size_gb": 238.8,
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-MLX-2bit",
+     "note": "1017以前の版"
     },
     {
      "name": "UD-IQ1_M",
@@ -1549,12 +1742,24 @@
      "resident_gb": 165.3
     },
     {
+     "name": "MLX oQ2e-mtp",
+     "bits": 3.35,
+     "size_gb": 313.3,
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp"
+    },
+    {
      "name": "UD-Q2_K_XL",
      "bits": 3.58,
      "size_gb": 334.8,
      "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 199.6GB",
      "resident_gb": 199.6
+    },
+    {
+     "name": "MLX oQ2.5e-mtp",
+     "bits": 3.67,
+     "size_gb": 342.7,
+     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2.5e-mtp"
     },
     {
      "name": "DwarfStar ds41f-q2 (IQ2_XXS/Q2_K)",
@@ -1570,6 +1775,21 @@
      "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
      "note": "Engram以外 233.5GB。Unslothは256GB機（Mac Studio）向けと記載",
      "resident_gb": 233.5
+    },
+    {
+     "name": "MLX 混合2/3/4bit（botdevhq、256GB機向け）",
+     "bits": 4.49,
+     "size_gb": 419.4,
+     "source": "https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-256GB",
+     "note": "Engram表（int8）はSSDから読む。GPU常駐は約204.5GiB",
+     "resident_gb": 219.6
+    },
+    {
+     "name": "NVFP4 (NVIDIA)",
+     "bits": 4.59,
+     "size_gb": 429.0,
+     "source": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4",
+     "note": "1214以前の版（NVIDIA公式の1214版は12/16時点で未確認）"
     },
     {
      "name": "UD-Q3_K_XL",
@@ -1588,50 +1808,16 @@
      "resident_gb": 297.9
     },
     {
-     "name": "MLX oQ2e-mtp",
-     "bits": 3.35,
-     "size_gb": 313.3,
-     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2e-mtp"
-    },
-    {
-     "name": "MLX 混合2/3/4bit（botdevhq、256GB機向け）",
-     "bits": 4.49,
-     "size_gb": 419.4,
-     "source": "https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-256GB",
-     "note": "Engram表（int8）はSSDから読む。GPU常駐は約204.5GiB",
-     "resident_gb": 219.6
-    },
-    {
-     "name": "MLX 2bit",
-     "bits": 2.55,
-     "size_gb": 238.8,
-     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-MLX-2bit",
-     "note": "1017以前の版"
-    },
-    {
-     "name": "MLX oQ2.5e-mtp",
-     "bits": 3.67,
-     "size_gb": 342.7,
-     "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ2.5e-mtp"
-    },
-    {
-     "name": "NVFP4 (NVIDIA)",
-     "bits": 4.59,
-     "size_gb": 429.0,
-     "source": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-NVFP4",
-     "note": "1214以前の版（NVIDIA公式の1214版は12/16時点で未確認）"
+     "name": "公式重み（FP4/FP8混在）",
+     "bits": 5.46,
+     "size_gb": 510.3,
+     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
      "name": "MLX oQ4e-ngram-mtp",
      "bits": 5.47,
      "size_gb": 511.9,
      "source": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp"
-    },
-    {
-     "name": "公式重み（FP4/FP8混在）",
-     "bits": 5.46,
-     "size_gb": 510.3,
-     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     }
    ],
    "reports": [
@@ -1676,9 +1862,15 @@
      "quant": "Q2",
      "gen_tok_s": 21.8,
      "source": "https://github.com/antirez/ds4/blob/main/docs/DGX_SPARK.md"
+    },
+    {
+     "hardware": "DGX Spark 1台（Engram表はSSD）",
+     "quant": "1214 EXL3 1.55bpw（TensorFold、DSpark）",
+     "gen_tok_s": 34.0,
+     "source": "https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark"
     }
    ],
-   "note_ja": "1214版は1017版と構造・ファイルサイズが同じ。1214版の実測はまだ少なく、128GB機などの報告・レシピの多くは1017版での値。"
+   "note_ja": "1214版は1017版と構造・ファイルサイズが同じ。DGX Spark 1台の1.55bit版（Mia-AiLab、12/16〜17公開）は画面なしの専用機設定が前提で、prefillは8K〜256Kで1,750〜2,145 tok/s、DSparkなしでは約29 tok/s。128GB機の他の報告・レシピの多くは1017版での値。"
   },
   "verified_at": "2026-12-16"
  },
@@ -6335,7 +6527,7 @@
   "bench_note": "公式モデルカード（reasoning=xhigh）の自己申告：DeepSWE v1.1 74.1（1.0は4.4）、Terminal-Bench 4.1（AA）34.9、FrontierCode 2.0（AA）26.2、OSWorld v2.1 32.1、AA-Briefcase 1547、GDP.pdf 26.8、AutomationBench 65.0、HLE Diamond（AA）24.7、MMMU Pro 80、VideoMME v2 66.0。カード記載のAA Intelligence Index v5.0.2は34。SWE-bench Verified・GPQA・AIMEは未記載。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Xhigh）。旧Muse Glimmer-30Bのベンチ・Nejumi値（0.7754）は引き継がない。",
   "aa_index": 31.0,
   "japanese_note": "モデルカードに日本語の個別記載はない（多言語ではOmnilingual GAIAの英語以外73.0などを自己申告）。日本語の独立評価は未確認。",
-  "deploy_note_ja": "公式GGUF（INT4のQ4_K）は15.7GBで、画像用mmproj 1.7GB・DFlash-2ドラフト1.9GBを足しても約19GB。公式は24/32GBの一般向けGPU・Mac向けと説明。上流エンジンの1.5対応（llama.cppの動画・ハイブリッドKVキャッシュ、SGLang）は12/19時点でドラフトPR段階で、公式は対応が入るまで最適な速度は出ないと注記。Meta公式のmuse-inference（PyTorch／ExecuTorch）でも動く。",
+  "deploy_note_ja": "公式GGUF（INT4のQ4_K）は15.7GBで、画像用mmproj 1.7GB・DFlash-2ドラフト1.9GBを足しても約19GB。公式は24/32GBの一般向けGPU・Mac向けと説明。llama.cppは12/18に1.5の画像・動画入力対応（PR #35153）、12/19に動画のフレーム抽出修正を本体に統合。SWA部分のKVキャッシュ型を分ける対応（#35154）は12/22時点で未統合。SGLangも12/19に1.5対応（#59492）を統合。Meta公式のmuse-inference（PyTorch／ExecuTorch）でも動く。",
   "local_runtimes": [
    "llama.cpp",
    "muse-inference"
@@ -6357,10 +6549,11 @@
    "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
    "https://github.com/meta-models/muse-inference",
    "https://artificialanalysis.ai/leaderboards/models",
-   "https://hol.org/blog/meta-muse-glimmer-1-5"
+   "https://research.meta.ai/blog/muse-glimmer-1-5",
+   "https://github.com/ggml-org/llama.cpp/pull/35153"
   ],
   "confidence": "high",
-  "notes": "HFリポジトリの作成は12/10、公開は12/18（モデルカードの公開日は「December 2026」、公開日は報道による）。総29.6B（視覚エンコーダ約1.8B込み）、52層、ローカル3層＋グローバル1層の繰り返し（スライド窓2,048）。推論の強さはlow／medium／high／xhigh（既定xhigh）。"
+  "notes": "HFリポジトリの作成は12/10、公開は12/18（Meta公式ブログ「Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models」も12/18）。総29.6B（視覚エンコーダ約1.8B込み）、52層、ローカル3層＋グローバル1層の繰り返し（スライド窓2,048）。推論の強さはlow／medium／high／xhigh（既定xhigh）。"
  },
  {
   "id": "ifm-k2-horizon-mova-36b-a4b",

@@ -89,10 +89,10 @@
  },
  {
   "id": "typesafe-jev",
-  "name": "Jev 1.14（jev-latest／jev-preview とも 1.14.0）",
+  "name": "Jev 1.16（jev-1.16.0。jev-preview も 1.16、jev-latest は 1.14 のまま）",
   "org": "TypeSafe AI",
   "country": "US",
-  "release": "2026-10-14",
+  "release": "2026-12-16",
   "access": "api",
   "params_b": null,
   "arch": "「System One」モデル。LLMではなく、テキストを逐次生成しない並列サンプリング型の判断専用モデルと説明されている（規模・構造は非公開）",
@@ -108,7 +108,7 @@
    "inputs": "テキスト（文字列・JSONオブジェクト・テキスト配列）。画像はヘッダ（TypeSafe-Danger-Zone-Images: true）で有効にする実験的機能で、本番利用は非保証。音声・動画は非対応",
    "outputs": "Choice（定義済み選択肢から1つ）／Score（定義した尺度上の値）／Noul（はい・いいえの確率）の型付き回答と確率。一部の型はconfidenceも返す。1.14では単一物体のバウンディングボックスを返すBox型を追加",
    "languages": "英語が主で最も高精度。CJKを含む他言語も扱えるが精度は同等ではない（公式）",
-   "other": "POST /v1/systemone。2026-10-14にjev-1.14.0をjev-previewで公開し、その後jev-latest（安定版・SDK既定）も1.14.0に移行（公式Models、2026-10-25時点）。1.13は60日前予告で廃止予定。公式は「小幅な改善で、多言語の伸びが最大の見込み」とするが定量値は未公表。コンテキストは既定で1リクエスト64k・1質問32k、ヘッダ指定で262kまで拡張可（低速・低精度化と公式が注記）。OpenRouter、Cloudflare Workers AI、Vercel AI Gateway、Netlify AI Gateway、LLM Gatewayからも利用可。2026-09-15にステルスから登場（DCVC主導の4,000万ドルのシード）"
+   "other": "2026-12-16にjev-1.16.0を公開（初のLTSafe版で、少なくとも2028-12-16まで24か月提供し、廃止の12か月前に予告）。画像と長文の扱いを改善（いずれもDanger Zoneヘッダで有効化）。12/22時点で別名jev-previewは1.16.0、jev-latest（安定版・SDK既定）は1.14.0を指す。1.14・1.13は提供継続で、今回の公開に伴う廃止はない（公式変更履歴）。以下は1.14時点の記載：POST /v1/systemone。2026-10-14にjev-1.14.0をjev-previewで公開し、その後jev-latest（安定版・SDK既定）も1.14.0に移行（公式Models、2026-10-25時点）。公式は「小幅な改善で、多言語の伸びが最大の見込み」とするが定量値は未公表。コンテキストは既定で1リクエスト64k・1質問32k、ヘッダ指定で262kまで拡張可（低速・低精度化と公式が注記）。OpenRouter、Cloudflare Workers AI、Vercel AI Gateway、Netlify AI Gateway、LLM Gatewayからも利用可。2026-09-15にステルスから登場（DCVC主導の4,000万ドルのシード）"
   },
   "features": {
    "画像入力": false,
@@ -122,13 +122,13 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（重み非公開）",
-  "price_note": "入力 $0.042/1Mトークン（$42/10億トークン）、出力無料（公式Models、1.14・1.13とも同額）。TypeSafeは1判断あたり約$0.0004と主張",
+  "price_note": "入力 $0.042/1Mトークン（標準、1.16・1.14・1.13とも同額）、出力無料。1.16は2026-12-31まで50%引きの$0.021（2027-01-01から標準価格）。米国内限定エンドポイントは1.1倍（公式Models）。TypeSafeは1判断あたり約$0.0004と主張",
   "speed_note": "TypeSafe公称は端から端まで70〜500ms。Vals.aiの独立計測で約0.10秒/呼び出し（負荷下0.11秒、1文書64判断でも0.12秒）。Artificial Analysisの計測で0.13秒/タスク、Microsoftの比較計測では中央値240ms",
   "bench": [
    {
     "metric": "Artificial Analysis Decision Index v2.1",
-    "value": 66.2,
-    "note": "2026-11-19取得",
+    "value": 73.3,
+    "note": "Jev 1.16。2026-12-22取得（旧1.14は66.2）",
     "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    },
    {
@@ -156,7 +156,7 @@
     "source": "https://redreamality.com/blog/open-decision-models-2026-survey-benchmarks/"
    }
   ],
-  "quality_note": "このカテゴリを作った基準モデルで、/v1/systemone形式が事実上の標準になりつつある。独立評価では、範囲のはっきりした検証タスクで最先端LLMと誤差の範囲で並び、速度とコストで大きく勝つ。一方でLegalBenchは最下位、知識・推論系（HLE）は弱く、DI 0.3.1では平均confidence 0.81に対し正答率0.74と過信傾向がある。TypeSafe自身のベンチは他のフロンティアモデルとの一致率で測っている点にも注意。掲載のベンチ値は主にJev 1.13のもので、1.14の独立評価はまだ少ない",
+  "quality_note": "このカテゴリを作った基準モデルで、/v1/systemone形式が事実上の標準になりつつある。独立評価では、範囲のはっきりした検証タスクで最先端LLMと誤差の範囲で並び、速度とコストで大きく勝つ。一方でLegalBenchは最下位、知識・推論系（HLE）は弱く、DI 0.3.1では平均confidence 0.81に対し正答率0.74と過信傾向がある。TypeSafe自身のベンチは他のフロンティアモデルとの一致率で測っている点にも注意。掲載のベンチ値は主にJev 1.13のもので、1.14の独立評価はまだ少ない。AA判断指数ではJev 1.16が73.3で、1.14の66.2から上がった（2026-12-22取得）",
   "ja_note": "公式に「英語が主。CJKは扱えるが精度は同等ではない」と明記。日本語の判定に使う場合は自社データでの精度確認が必須",
   "license": "API（利用規約）",
   "commercial": "yes",
@@ -173,6 +173,7 @@
   "summary_ja": "エージェントの「どれを選ぶか」「はいかいいえか」を、文章を書かずに型付きの答えと確率で返す判断専用モデルです。このジャンルの火付け役で、速さと安さが最大の売りです。",
   "best_for_ja": "英語中心のワークフローで、1件の入力に多数の小さな判断（振り分け・要否判定・優先度付け）を高速・低コストで回したい場合",
   "supersedes": [
+   "Jev 1.14",
    "Jev 1.13"
   ],
   "sources": [
@@ -186,7 +187,8 @@
    "https://runtimewire.com/article/langchain-adds-jev-decision-model-agent-workflows",
    "https://alternativeto.net/news/2026/10/typesafe-ai-ships-jev-1-14-with-new-box-type-composable-images-and-longer-context-length/",
    "https://netlify.com/changelog/typesafe-jev-1-14-0-ai-gateway",
-   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+   "https://docs.typesafe.ai/changelog"
   ],
   "confidence": "medium",
   "rank": 2,
@@ -194,10 +196,12 @@
   "pick_reason": "入力 $0.042/100万トークン",
   "hl": {
    "label": "AA Arena",
-   "value": 66.2
+   "value": 73.3
   },
   "series": "typesafe-jev",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-22",
+  "release_note": "公式変更履歴（Jev 1.16、2026-12-16）。"
  },
  {
   "id": "microsoft-decision-1-1",
@@ -2465,8 +2469,15 @@
   "vram_note": "APIのみ（公開重みのd1-2Bとは別物）",
   "price_note": "入力$0.02／100万トークン（米ドル）、出力なし（Liquid公式docs）。上位のd1.3-ultraは$0.042。",
   "speed_note": null,
-  "bench": [],
-  "quality_note": "d1.3-ultraより下位の安価な既定モデル。AA判断指数には12/13時点で未掲載（旧d1.2は68.7）。日本語の判断精度を示す値はない。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Decision Index v2.1",
+    "value": 74.7,
+    "note": "2026-12-22取得（12/19以降に追加）。上位のd1.3-ultraは76.4",
+    "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   }
+  ],
+  "quality_note": "d1.3-ultraより下位の安価な既定モデル。AA判断指数v2.1で74.7（2026-12-22取得。d1.3-ultraは76.4、旧d1.2は68.7）。日本語の判断精度を示す値はない。",
   "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
   "license": "API（Liquid AI利用規約）",
   "commercial": "conditional",
@@ -2485,14 +2496,19 @@
   "sources": [
    "https://docs.liquid.ai/lfm/models/d1",
    "https://docs.liquid.ai/api/models.md",
-   "https://docs.liquid.ai/lfm/help/deprecations.md"
+   "https://docs.liquid.ai/lfm/help/deprecations.md",
+   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
   ],
   "confidence": "medium",
   "rank": null,
   "series": "Liquid d1",
   "availability_tier": "general",
-  "verified_at": "2026-12-13",
-  "release_note": "初公開日の公式記載なし。Liquid公式docsのモデル一覧への掲載を12/13に確認（12/10の確認時は未掲載）。"
+  "verified_at": "2026-12-22",
+  "release_note": "初公開日の公式記載なし。Liquid公式docsのモデル一覧への掲載を12/13に確認（12/10の確認時は未掲載）。",
+  "hl": {
+   "label": "AA Arena",
+   "value": 74.7
+  }
  },
  {
   "id": "qwen-audio-3-1-jev",

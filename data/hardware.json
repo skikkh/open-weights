@@ -1,7 +1,7 @@
 {
  "aa_local": {
   "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
-  "as_of": "2026-12-19 取得（機材にMacBook Pro M5 Pro 48GBが追加され6機種に。モデルは5→14（Gemma 4 26B A4B／31B、Nemotron 3.5 Lightning／Bolt E4B／Bolt 74B／Super VL、Nemotron 3 Super、Qwen3.6 27B、LFM3-1.7Bなどが追加）、結果は17→43件。既存結果の一部は再計測で値が変化。aa_indexはIntelligence Index v5.1で、v5.1の値が出ていないモデルは空欄）",
+  "as_of": "2026-12-22 取得（12/19から機材6機種・モデル14は同じ。MacBook Pro M5 Pro 48GBのQwen4 35B A3B・Inkling 2 Miniの2件がllama.cpp構成からoMLX（MLXのoQ4e量子化）に替わり、Inkling 2 Miniは完了30.0分→10.6分に短縮。結果は43件のまま。aa_indexはIntelligence Index v5.1で、v5.1の値が出ていないモデルは空欄）",
   "metric_ja": "同じエージェント作業（記録済みタスク8件・168ターン・172回のツール呼び出し、文脈は最大約56Kトークン）を最後までやり切るのにかかった時間。短いほど速い。ツールの実行時間は含まず、全構成で文脈65,536トークン・推論オンで計測。投機デコードの有無は構成ごとに異なる（各結果の注記を参照）。",
   "workload": {
    "key": "default",
@@ -131,7 +131,8 @@
     "active_b": 5.4,
     "quants": [
      "NVFP4",
-     "NVFP4/MXFP8 Mixed"
+     "NVFP4/MXFP8 Mixed",
+     "oQ4e"
     ],
     "released": "2026-11-20",
     "context_window_tokens": null,
@@ -198,7 +199,8 @@
     "quants": [
      "NVFP4",
      "Q4_K_M",
-     "UD-Q4_K_M"
+     "UD-Q4_K_M",
+     "oQ4e"
     ],
     "released": "2026-12-04",
     "context_window_tokens": null,
@@ -420,14 +422,26 @@
    {
     "model": "Inkling 2 Mini",
     "system_id": "macbook-pro-m5-pro-20gpu-48gb",
-    "quant": "NVFP4",
-    "completion_min": 30.0,
+    "quant": "oQ4e",
+    "completion_min": 10.6,
     "fits": true,
-    "output_tok_s": 31.9,
-    "prefill_tok_s": 250.2,
-    "ttft_median_ms": 2151,
-    "runtime": "llama-cpp/metal",
-    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 31.9 tok/s, prefill 250 tok/s, TTFT中央値 2151 ms; 重み ggml-org/Inkling-2-Mini-GGUF (18.1 GB); ctx 65536"
+    "output_tok_s": 69.0,
+    "prefill_tok_s": 1102.7,
+    "ttft_median_ms": 636,
+    "runtime": "omlx/metal",
+    "note": "omlx (metal) version: 0.8.4; 投機デコード=DSparkドラフト（AAのspeculation欄）; 生成 69.0 tok/s, prefill 1103 tok/s, TTFT中央値 636 ms; 重み mlx-community/Inkling-2-Mini-oQ4e-mtp (16.8 GB); ctx 65536"
+   },
+   {
+    "model": "Qwen4 35B A3B (Xhigh)",
+    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
+    "quant": "oQ4e",
+    "completion_min": 7.3,
+    "fits": true,
+    "output_tok_s": 100.0,
+    "prefill_tok_s": 1489.4,
+    "ttft_median_ms": 483,
+    "runtime": "omlx/metal",
+    "note": "omlx (metal) version: 0.8.5; 投機デコード=MTP自己ドラフト（設定ファイルのmtp_enabled、AAのspeculation欄は空）; 生成 100.0 tok/s, prefill 1489 tok/s, TTFT中央値 483 ms; 重み mlx-community/Qwen4-35B-A3B-oQ4e-mtp (35.2 GB); ctx 65536"
    },
    {
     "model": "Inkling 2 Mini",
@@ -632,18 +646,6 @@
     "ttft_median_ms": 100,
     "runtime": "llama-cpp/cuda",
     "note": "llama-cpp (cuda) version: 1.1.0-dev (build 1, commit 18264f8); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 465.6 tok/s, prefill 8553 tok/s, TTFT中央値 100 ms; 重み unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF (25.3 GB); ctx 65536"
-   },
-   {
-    "model": "Qwen4 35B A3B (Xhigh)",
-    "system_id": "macbook-pro-m5-pro-20gpu-48gb",
-    "quant": "Q4_K_M",
-    "completion_min": 9.0,
-    "fits": true,
-    "output_tok_s": 99.9,
-    "prefill_tok_s": 844.9,
-    "ttft_median_ms": 661,
-    "runtime": "llama-cpp/metal",
-    "note": "llama-cpp (metal) version: 1.1.0-dev (build 12969, commit 74e7f4465); 投機デコード=投機デコード設定あり（起動コマンドから。AAのspeculation欄は空）; 生成 99.9 tok/s, prefill 845 tok/s, TTFT中央値 661 ms; 重み ggml-org/Qwen4-35B-A3B-GGUF (32.9 GB); ctx 65536"
    },
    {
     "model": "Qwen4 35B A3B (Xhigh)",
@@ -887,7 +889,7 @@
    }
   ],
   "serving_configs_url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
-  "serving_configs_summary_ja": "各結果の起動コマンドを公開。12/19取得では43件中33件がllama.cpp（主に1.1.0-dev、b12887〜b12986）、DGX Sparkの10件はvLLM（0.31〜0.34系）またはSGLang（Inkling 2 Mini）で公式NVFP4などの重み。投機デコードはQwen3.6 35B A3B・Qwen3.8 27BのMTP自己ドラフト、Inkling 2 MiniのDSparkドラフト、Nemotron 3.5系のDFlash（LiLiCorr）ドラフトなど構成ごとに異なり、AAのspeculation欄が空の結果は起動コマンドから判定（各結果の注記）。共通: 文脈65,536トークン（一部は起動時に大きい文脈を確保）・並列1。",
+  "serving_configs_summary_ja": "各結果の起動コマンドを公開。12/22取得では43件中31件がllama.cpp（主に1.1.0-dev、b12887〜b12986）、DGX Sparkの10件はvLLM（0.31〜0.34系）またはSGLang（Inkling 2 Mini）で公式NVFP4などの重み、MacBook Pro 48GBの2件はoMLX（0.8.4〜0.8.5、mlx-communityのoQ4e-mtp）。投機デコードはQwen3.6 35B A3B・Qwen3.8 27B・Qwen4 35B A3B（oMLX）のMTP自己ドラフト、Inkling 2 MiniのDSparkドラフト、Nemotron 3.5系のDFlash（LiLiCorr）ドラフトなど構成ごとに異なり、AAのspeculation欄が空の結果は起動コマンドから判定（各結果の注記）。共通: 文脈65,536トークン（一部は起動時に大きい文脈を確保）・並列1。",
   "sources": [
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
    "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations/configs",
@@ -970,5 +972,5 @@
    "source": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
   }
  ],
- "summary_ja": "128GB機で巨大モデルを実用速度（毎秒20トークン以上）で動かすのはまだ難しく、DeepSeek V4.1 Flash や GLM-5.3 は SSD を併用して毎秒5〜10トークン程度です。256GB機なら DeepSeek V4.1 Flash の2bitが常駐して約37 tok/s。512GB の Mac Studio なら Muse Spark Open（2〜3bit、18〜21 tok/s）や GLM-5.3（4bit、約16 tok/s）、10月29日に重みが出た Mistral Large 4（2bit、約15 tok/s）が実用圏です。Kimi K3.1 Proの公式重みだけで約1.56TBあり、一般的なローカル機には載りません。Qwen3.8 2.4Tも1台では厳しく、512GBのMacを複数台つなぐ構成が必要です。12月17日に重みが出たMistral 5 Nano（95B、稼働6.7B）は専門家MXFP4のまま約53GBで128GB機に載り、DGX Sparkで約29 tok/s（無改造のvLLM）〜72 tok/s（改造レシピ）と、この容量帯では賢さと速さの釣り合いが良い選択肢です。Mac は入力の読み込み（prefill）が毎秒200トークン前後と遅いのが弱点です。なお2026年はメモリ不足で機材価格が大きく上がっており、DGX Spark は発売時の約1.7倍、RTX PRO 6000 は約1.9倍になっています。"
+ "summary_ja": "128GB機で巨大モデルを実用速度（毎秒20トークン以上）で動かすのはまだ難しく、DeepSeek V4.1 Flash や GLM-5.3 は SSD を併用して毎秒5〜10トークン程度です。256GB機なら DeepSeek V4.1 Flash の2bitが常駐して約37 tok/s。512GB の Mac Studio なら Muse Spark Open（2〜3bit、18〜21 tok/s）や GLM-5.3（4bit、約16 tok/s）、10月29日に重みが出た Mistral Large 4（2bit、約15 tok/s）が実用圏です。Kimi K3.1 Proの公式重みだけで約1.56TBあり、一般的なローカル機には載りません。Qwen3.8 2.4Tも1台では厳しく、512GBのMacを複数台つなぐ構成が必要です。12月17日に重みが出たMistral 5 Nano（95B、稼働6.7B）は専門家MXFP4のまま約53GBで128GB機に載り、DGX Sparkで約29 tok/s（無改造のvLLM）〜72 tok/s（改造レシピ）と、この容量帯では賢さと速さの釣り合いが良い選択肢です。12月中旬からは1.5〜2.6bit級まで縮めた専用版で、DGX Spark 1台でもDeepSeek V4.1 Flash 1214（約34 tok/s）やMistral 5 Flash（422B、約37 tok/s）が動く報告が出ていますが、品質低下があります。Mac は入力の読み込み（prefill）が毎秒200トークン前後と遅いのが弱点です。なお2026年はメモリ不足で機材価格が大きく上がっており、DGX Spark は発売時の約1.7倍、RTX PRO 6000 は約1.9倍になっています。"
 }

@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19",
- "next_update": "2026-12-22",
+ "updated_at": "2026-12-22",
+ "next_update": "2026-12-25",
  "rules": [
   "上部で公開モデル中心とフロンティア・有料を切り替えます。公開モデル側の汎用カテゴリは重み配布ありを、有料側はAPI・サービスを掲載。国産LLMではAPIモデルも通常一覧に含めます。",
   "同じ系列・役割は最新の提供版だけを載せます。High／Max等の推論設定やAPI名の別名で件数を増やしません。限定後継の一般提供までは現行の一般提供版を残します。",
@@ -13,6 +13,23 @@
   "3日ごとに最新情報を調べ直して更新します。"
  ],
  "changelog": [
+  {
+   "date": "2026-12-22",
+   "items": [
+    "置換（有料LLM）: Claude Opus 5.5 → Claude Opus 5.6、Claude Sonnet 5.5 → Claude Sonnet 5.6（Anthropic、12/21一般提供、料金は据え置きで入力$4／出力$20・入力$2／出力$10、AA v5.1でOpus 5.6が64.8で首位・Sonnet 5.6が59.1）。追加（有料LLM）: SubQ Savant 1.5（Subquadratic、12/21、プレビュー、400万トークン文脈、定価 入力$0.10／出力$0.50・12/27まで50%割引、AA v5.1で37.4）。",
+    "更新（API料金）: Claude Opus／Sonnet 5.6の料金に差し替え、SubQ Savant 1.5の料金を追加（41モデル・85経路）。OpenRouter経由の6経路の単価を更新（Kimi K3.1 ProのRelace・Wafer 2経路、DeepSeek V4.1 Flash 1214のWafer、GLM-5.3のWafer 2経路）、GPT-6-Cyberの長文時キャッシュ書込単価を追記。そのほかの直販料金は12/19と同じ。",
+    "保留: GPT-6.2 Cyber（12/21、Daybreak Redに加え個別承認が必要なためGPT-6-Cyberを維持）、GPT-Ada（12/21、OpenAI Voyager参加組織のみ・料金未公表）、Claude Mythos 5.2（限定提供）、MAI Code 2／2.1、Mi:dm K 3.0 Pro、Inkling Interaction。予定どおり未削除: Mercury 3（APIは12/28まで、12/29以降に削除）。",
+    "追加: edama-petit-0.1-31b-a3b（Third Intelligence、12/21公式発表。ゼロから学習した日本語・英語の推論MoE 31.2B-A3.2B、Apache-2.0、公式GGUF・MLXあり）を国産LLM（ローカル）に、Noetra-226B-A20B／Noetra-110B（12/18発表。国内の法人・団体の非商用利用に限り重みを申請制で提供）を国産LLMの参考モデル（限定提供）に追加",
+    "更新: Mistral 5 Flash／NanoにNejumi 4の値（0.8594／0.8365）を追加。Mistral 5 Flash／Nano・DeepSeek V4.1 Flash 1214の量子化版とローカル実行報告を更新し、載せ方レシピを5件追加（DGX Spark 1台でMistral 5 Flash約37 tok/s・DeepSeek約34 tok/s〈いずれも約1.6bit級で品質低下あり〉、RTX 5090＋StrataでMistral 5 Nano 214 tok/sなど）。AA Laptops & Workstationsを再取得（MacBook Pro 48GBの2件がoMLX構成に）、Muse Glimmer 1.5のllama.cpp・SGLang対応を反映",
+    "保留: 富士通 Kozuchi PHOTON 35B A3B（12/4発表、重み・APIは未提供で実証実験の段階）",
+    "置換（有料ASR・TTS）: Voxtral Mini Transcribe 3／Small Transcribe 3／Mini TTS 3 → Voxtral Mini Transcribe 3.1／Small Transcribe 3.1／Mini TTS 3.1（Mistral、12/21 Public Preview、同額、日本語は公式の言語表で確認）。Realtime 3.1は46言語の内訳が未公開のため保留し、Realtime 3を維持。",
+    "追加（有料ASR・TTS）: Deepgram Flux STT Multilingual v1.5（12/17、55言語・日本語対応）、Deepgram Flux TTS（日本語の既定の声4種）、MOSS-TTS-2.0-Pro-Preview（MOSI、プレビュー、公式文書でlanguage値に日本語・声のクローンを確認）。更新: Fish transcribe-stream-2に言いよどみ除去（12/19）を追記。",
+    "保留: LingX-TTS 2.0（日本語の記載なし）、MOSS-TTS-2.0-Flash-Preview・MOSS-Live 1.1、chibi-tts／chibi-asr（開発元の国が未確認）、Gemini Live Duplex 1・Inkling Interaction・Gradium Full-Duplex TTS（日本語未確認のまま）。",
+    "置換（有料）: Dreamina Seedance 2.5 → Seedance 2.6（BytePlus・火山方舟で一般提供、最長30秒・最大4K）、Mureka V9.5 → V9.6（API提供を確認、AA音楽ボーカル1位）、Tripo H3.1 → H3.5（公式に正式リリース）、Jev 1.14 → Jev 1.16（12/16公開、AA判断指数73.3）。",
+    "追加（公開）: SANA-Video 2.5（NVIDIA、16Bの音声付き動画生成、Apache-2.0）、FLiTo（Apple、画像→3D、研究用ライセンス）。",
+    "更新: Muse Image 2のAA値（T2I 1185・編集1160）、d1.3のAA判断指数74.7、画像・動画のAA値。保留: Seedance 2.6 Flash・Kling 4.5 Preview・Doubao-Seed-World-1.0 Preview（近日提供・限定提供）、Koa Decisions（API未提供）。"
+   ]
+  },
   {
    "date": "2026-12-19",
    "items": [
@@ -349,37 +366,26 @@
     "削除: pplx-decider v1.1 27B（後継 pplx-decider v1.2 に置換）",
     "確認: Mistral Large 4 の重みはまだ未公開。AA Intelligence Index（v4.3.2）と Nejumi Leaderboard 4 の値に変化なし。VOICEVOX 0.26.0 はプレリリースのため 0.25.2 のまま"
    ]
-  },
-  {
-   "date": "2026-10-20",
-   "items": [
-    "初版を公開：大型LLM 36件・ローカルLLM 28件（うち国産 14件）",
-    "音声認識 16件・音声合成 19件・Speech to Speech 14件・音楽 20件",
-    "画像 25件・動画 25件・3D 20件・Decision Model 14件（音楽〜Decision は API 提供も含む）",
-    "巨大LLMを量子化してローカル機に載せる表と、Artificial Analysis のローカル機実測（Laptops & Workstations）を追加",
-    "開発国を確認：Ornith（米国）、G9v3（中国）、Ruby-ASR（日本）、Seed-VC（シンガポール）、OpenVoice V2（米国）、Vela 2（オーストリア）。Kling 4.0・Vidu Q4・Mureka V9.5・Reve 2.1・Qwen-Image-3.0-Pro の公開日と料金を補完",
-    "定期確認：初版公開後の新しい公開・更新なし（確認のみ）。Mistral Large 4 の重みは10月27日公開予定のため未収録"
-   ]
   }
  ],
  "leaderboards": [
   {
    "name": "Artificial Analysis Intelligence Index v5.1",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "note": "9評価の合成点。12月にv5.0.2からv5.1へ改定（FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。AAは「v5.0.2とは直接比較できない」と明記）。12/19取得の表（309モデル）でv5.1の値が出ているのは94モデルだけのため、公開重みの掲載行はv5.1の値がある16件を更新し、v5.1の値がない行は空欄にした（v5.0.2の値は各行のベンチ注記に残した）。12/17公開のMistral 5 Flash（36.7）・Nano（33.3）、Muse Glimmer 1.5（31.0）を追加。旧v4系・v5.0.xとは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
+   "note": "9評価の合成点。12月にv5.0.2からv5.1へ改定（FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。AAは「v5.0.2とは直接比較できない」と明記）。12/22取得の表は313モデルで、v5.1の値が出ているのは97モデル。公開重みの行は12/19から新規・値の変化がなく、v5.1の値がある掲載行（Kimi K3.1 Pro 43.1、DeepSeek V4.1 Flash 1214 37.7、Mistral 5 Flash 36.7など）はそのまま、値がない行は空欄（v5.0.2の値は各行のベンチ注記に残した）。12/21公開のedama-petit-0.1は未掲載。旧v4系・v5.0.xとは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
   },
   {
    "name": "Artificial Analysis：Laptops & Workstations",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-22",
    "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
-   "note": "ローカル機で同じエージェント作業を終えるまでの完了時間。ローカルLLMページの実測表の出典。12/19の再取得で機材にMacBook Pro M5 Pro 48GBが加わり6機種、モデル14・結果43件に拡大（12/16は5機種・5モデル・17件）。MacBook Proの発売時MSRPは「Not yet set」表示に変わり、2026年10月の概算価格の表示はなくなった。"
+   "note": "ローカル機で同じエージェント作業を終えるまでの完了時間。ローカルLLMページの実測表の出典。12/22の再取得は6機種・14モデル・結果43件で12/19と同じ規模。MacBook Pro M5 Pro 48GBのQwen4 35B A3BとInkling 2 MiniがoMLX（MLXのoQ4e量子化）での計測に替わり、Inkling 2 Miniは完了時間が30.0分→10.6分に短縮。MacBook Proの発売時MSRPは引き続き「Not yet set」表示。"
   },
   {
    "name": "Nejumi LLM Leaderboard 4（日本語総合）",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-20",
    "url": "https://nejumi.ai/",
-   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/19時点も最新実行は12/8（Gemini 4 Neon、Qwen4-35B-A3B 0.8029）。国産モデル・Mistral 5・Muse Glimmer 1.5の新しい値はなし。"
+   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/22時点の最新実行は12/20のMistral 5 Flash（0.8594）・Mistral 5 Nano（0.8365、いずれも推論max）。国産モデル・edama-petit-0.1・Muse Glimmer 1.5の新しい値はなし。"
   },
   {
    "name": "LMArena Text（日本語カテゴリ含む）",
@@ -402,7 +408,7 @@
  ],
  "jp_note": "参考：Nejumi Leaderboard 4 では、海外オープンの最上位 Qwen3.8-2.4T-A95B が 0.860、Kimi K3.1 Pro が 0.856 です。国産の最上位 llm-jp-4.1-33b-thinking は 0.721 で、総合点では中国系の大型MoEと差があります。一方、日本固有の知識を問う JamC-QA では、国産や日本語追加学習のモデルが健闘しています。",
  "closed_refs": {
-  "llm": "Claude Fable 5.2（AA v5.1で61.6、11/9一般提供）、GPT-6.3 Astra（61.5、12/11提供開始）、Gemini 4 Neon（59.1）、Claude Opus 5.5（55.1）、Gemini 4 Carbon（55.1）、Gemini Helium（54.8、12/18一般提供、Hydrogenの後継）、GPT-6.2 Sol（53.8）、Claude Sonnet 5.5（52.0）、GPT-6.1 Terra（47.0）、Muse Wonder Full（46.5）、MiniMax M4（42.7、12/3にAPI提供開始。重み公開予定と公式説明・12/19時点でHFに重みなし）、Qwen4-Max（39.2）、GLM-5.4（37.2、12/2にAPI提供開始、重みはHFで未確認）、Muse Ember 1.1（37.1）など。重み公開済みのKimi K3.1 ProのAPI評価は43.1、Ling-3.2-flashは29.5、DeepSeek V4.1 Flash 1214は37.7（2026-12-19取得）。AAの指数は12/19までにv5.1へ改定され、v5.0.2の値とは比較できない。Reflection Beam 2.0の強化学習前チェックポイントとNex N3-Flash-Previewは、v5.1では指数未表示。",
+  "llm": "Claude Opus 5.6（AA v5.1で64.8、12/21一般提供、Opus 5.5の後継で同額）、Claude Fable 5.2（61.6）、GPT-6.3 Astra（61.5、12/11提供開始）、Claude Sonnet 5.6（59.1、12/21一般提供）、Gemini 4 Neon（59.1）、Gemini 4 Carbon（55.1）、Gemini Helium（54.8、12/18一般提供）、GPT-6.2 Sol（53.8）、GPT-6.1 Terra（47.0）、Muse Wonder Full（46.5）、MiniMax M4（42.7、12/3にAPI提供開始。重み公開予定と公式説明・12/22時点でHFに重みなし）、Qwen4-Max（39.2）、SubQ Savant 1.5（37.4、12/21プレビュー、400万トークン文脈）、GLM-5.4（37.2、12/2にAPI提供開始、重みはHFで未確認）、Muse Ember 1.1（37.1）など。重み公開済みのKimi K3.1 ProのAPI評価は43.1、Ling-3.2-flashは29.5、DeepSeek V4.1 Flash 1214は37.7（2026-12-22取得）。AAの指数は12/19までにv5.1へ改定され、v5.0.2の値とは比較できない。限定提供のClaude Mythos 5.2、OpenAIのGPT-6.2 Cyber（12/21、個別承認制）・GPT-Ada（12/21、Voyager参加組織のみ）は一般向けではない。",
   "jp": "PLaMo 3.1 Prime（PFN、10/27提供開始。国産LLM一覧に詳細）、Sarashina3.2 mini thinking・3.2v nano thinking（SB Intuitions、3 miniは11/27提供終了）、tsuzumi 2（NTT）、Takane（富士通）、cotomi v3（NEC）、Sakana Namazu / Fugu（Sakana AI。12/15に複数モデルを振り分けるオーケストレーションモデルFugu Max v2をAPI提供開始、100万トークンあたり入力$1.0・出力$4.5・キャッシュ$0.1）は重み非公開です（API・オンプレ提供）。",
   "asr": "OpenAI GPT-Transcribe / GPT-Live-Transcribe、Google Chirp 3、ElevenLabs Scribe v3 / v3 Live（11/9）、Soniox v6（11/3）、AmiVoice API、Azure AI Speech、Mistral Voxtral Mini / Small Transcribe 3・Mini Transcribe Realtime 3（10/20 API Public Preview）など。",
   "tts": "Eleven v4／Turbo、Gemini 3.8 Flash TTS／Flash-Lite TTS、Sonic 3.6、Fish Audio S3 Pro（12/2）・Drama 3 API、Aivis Cloud API、Mistral Voxtral Mini TTS 3、AssemblyAI-TTS-1.1（12/9）、Seed TTS 3.0（12/1）など。日本語対応を確認したCoda v2とFalcon 2.1も有料TTS一覧に掲載。",
@@ -419,7 +425,7 @@
    "release": null,
    "size_ja": "100〜500B（公式の公表範囲。正確な総数・稼働数は未公表）",
    "context_ja": "最大1,000万トークン（開発元の公表値）",
-   "availability_ja": "発表済み・提供待ち（Coming soon。12/19時点の公式ページでも同じ表示）。提供開始日・提供形態・料金・ライセンスは未確認。",
+   "availability_ja": "発表済み・提供待ち（Coming soon。12/22時点の公式ページでも同じ表示）。提供開始日・提供形態・料金・ライセンスは未確認。",
    "local_ja": "重みの配布は確認できず、ローカル実行可否・必要メモリは不明。",
    "summary_ja": "ゼロから事前学習した Mirendil-Base を短期間の事後学習で調整。テキスト・コード入力に対応し、長いログやエージェントの実行履歴、コードベースの解析を想定。",
    "sources": [
@@ -449,6 +455,48 @@
    ],
    "series": "PFN PLaMo Prime",
    "availability_tier": "general"
+  },
+  {
+   "id": "noetra-226b-a20b",
+   "name": "Noetra-226B-A20B",
+   "org": "Noetra（旧・日本AI基盤モデル開発。ソニーグループ・ソフトバンク・NEC・本田技研工業などが出資）",
+   "country": "JP",
+   "announced": "2026-12-18",
+   "release": "2026-12-18",
+   "size_ja": "総約226B（埋め込み・出力層込みで227.86B）・稼働約20B（19.94B）のMoE（公式テックブログ）",
+   "context_ja": "32,768トークン（公式テックブログ）",
+   "availability_ja": "限定提供。日本国内の法人・団体に、研究開発・社内業務などの非商用利用に限って学習済みの重みを提供（利用規約への同意と申請が必要、12/18受付開始）。Hugging Face等での一般公開・商用利用の予定は未発表。",
+   "local_ja": "承認された法人・団体は自社環境で動かせる（重みの提供）。個人は申請対象外。必要なGPU・メモリ量や量子化版は公式に記載なし。",
+   "price_ja": "無償（国内の法人・団体の非商用利用に限る。申請制）。商用ライセンス・API料金は未発表。",
+   "summary_ja": "経産省・NEDOの国産AI開発プロジェクト「FRONTia」の初成果。既存の重みを使わずゼロから事前学習した推論型のMoEで、外部ツールを使うエージェント作業に強いと説明。公式の8指標比較（IFBench・JFBench・ELYZA-tasks-100・日本語SimpleQA・JamC-QA・GPQA Diamond・日本語安全性・τ²-bench）の総合で、gpt-oss-120bやQwen3-235B-A22B-Thinking-2507を上回るとする（GPQA Diamondは下回る。数値は図のみ）。",
+   "sources": [
+    "https://www.noetra.co.jp/news/press/20261218_01/",
+    "https://zenn.dev/noetra_techblog/articles/090c0938ed32b7",
+    "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/"
+   ],
+   "series": "Noetra MoE",
+   "availability_tier": "limited"
+  },
+  {
+   "id": "noetra-110b",
+   "name": "Noetra-110B",
+   "org": "Noetra（旧・日本AI基盤モデル開発。ソニーグループ・ソフトバンク・NEC・本田技研工業などが出資）",
+   "country": "JP",
+   "announced": "2026-12-18",
+   "release": "2026-12-18",
+   "size_ja": "約110B（1,100億）の密（Dense）モデル（公式発表）",
+   "context_ja": "公式発表・テックブログに記載なし",
+   "availability_ja": "限定提供。日本国内の法人・団体に、研究開発・社内業務などの非商用利用に限って学習済みの重みを提供（利用規約への同意と申請が必要、12/18受付開始）。Hugging Face等での一般公開・商用利用の予定は未発表。",
+   "local_ja": "承認された法人・団体は自社環境で動かせる（重みの提供）。個人は申請対象外。必要なGPU・メモリ量や量子化版は公式に記載なし。",
+   "price_ja": "無償（国内の法人・団体の非商用利用に限る。申請制）。商用ライセンス・API料金は未発表。",
+   "summary_ja": "Noetraの2モデルのうち密モデルの方で、追加学習の土台向け。日本の文化・知識の理解、日本語の指示追従、安全性に強みがあると説明（公式。具体的な数値は未公表）。",
+   "sources": [
+    "https://www.noetra.co.jp/news/press/20261218_01/",
+    "https://zenn.dev/noetra_techblog/articles/090c0938ed32b7",
+    "https://www.itmedia.co.jp/aiplus/article/2612/18/2000004177/"
+   ],
+   "series": "Noetra Dense",
+   "availability_tier": "limited"
   }
  ]
 }

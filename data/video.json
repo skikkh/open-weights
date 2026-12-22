@@ -37,8 +37,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1161,
-    "note": "全体3位（1位Wan 3.0 1175、2位Utopai X 1166）、オープンウェイト1位。768p版。2026-10-31時点。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1160,
+    "note": "全体3位（1位Wan 3.0 1175、2位Utopai X 1166）、オープンウェイト1位。768p版。2026-10-31時点。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -49,8 +49,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1133,
-    "note": "全体4位、オープンウェイト1位（1位Seedance 2.5 1153）。I2V v2.1への改版で旧版（v1.1）の全体1位から変動。2026-10-31時点。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1132,
+    "note": "全体4位、オープンウェイト1位（1位Seedance 2.5 1153）。I2V v2.1への改版で旧版（v1.1）の全体1位から変動。2026-10-31時点。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    },
    {
@@ -96,7 +96,7 @@
   "pick_reason": "AA Video Arena T2V（音声あり）全体3位・オープン1位。日本語のセリフに対応",
   "hl": {
    "label": "AA Arena",
-   "value": 1161
+   "value": 1160
   }
  },
  {
@@ -139,14 +139,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1119,
-    "note": "全体13位（2026-11-10取得）。AAではMiniMax H3（768p）の派生として掲載。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1118,
+    "note": "全体13位（2026-11-10取得）。AAではMiniMax H3（768p）の派生として掲載。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, v2.1）ELO",
-    "value": 1112,
-    "note": "全体10位（2026-11-10取得）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1111,
+    "note": "全体10位（2026-11-10取得）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -450,14 +450,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1034,
-    "note": "全体15位。AAのAPI価格は「Coming soon」（2026-10-31時点）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1033,
+    "note": "全体15位。AAのAPI価格は「Coming soon」（2026-10-31時点）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, v1.1）ELO",
     "value": 1046,
-    "note": "旧版v1.1での値（全体11位）。2026-10-31時点のI2V v2.1（音声あり）には未掲載。I2V v2.1（音声あり）にも掲載（12/10は968、12/13は965）",
+    "note": "旧版v1.1での値（全体11位）。2026-10-31時点のI2V v2.1（音声あり）には未掲載。I2V v2.1（音声あり）にも掲載（12/10は968、12/13は965、12/22は967）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video/open-weights"
    }
   ],
@@ -487,7 +487,7 @@
   "rank": 6,
   "hl": {
    "label": "AA Arena",
-   "value": 1034
+   "value": 1033
   }
  },
  {
@@ -527,14 +527,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1156,
-    "note": "全体1位。2026-12-01取得（11/28と同値）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1155,
+    "note": "全体1位。2026-12-01取得（11/28と同値）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    },
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1149,
-    "note": "全体8位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1148,
+    "note": "全体8位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    }
   ],
@@ -561,7 +561,7 @@
   "confidence": "medium",
   "hl": {
    "label": "AA I2V",
-   "value": 1156
+   "value": 1155
   },
   "rank": 28,
   "series": "Sand.ai MAGI video",
@@ -1411,8 +1411,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, v2.1）ELO",
-    "value": 1127,
-    "note": "全体6位（2026-10-31時点）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1128,
+    "note": "全体6位（2026-10-31時点）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -1450,86 +1450,74 @@
   "availability_tier": "general"
  },
  {
-  "id": "seedance-2-5",
+  "id": "seedance-2-6",
   "access": "api",
-  "name": "Dreamina Seedance 2.5",
+  "name": "Dreamina Seedance 2.6",
   "org": "ByteDance Seed",
   "country": "CN",
-  "release": "2026-07-31",
+  "release": "2026-12",
   "params_b": null,
   "arch": null,
   "tasks": [
    "t2v",
    "i2v",
+   "flf2v",
    "r2v",
    "edit",
    "audio"
   ],
   "spec": {
-   "max_resolution": "1080p（Runway API上の最上位ティア）",
+   "max_resolution": "4K（720p・1080p・4K。1080p・4Kは10bit。480pは非対応）",
    "max_duration_s": 30,
-   "fps": null,
-   "other": "1パスで音声と映像を最長30秒まで同時生成し、複数回の延長で数分まで伸ばせる。1リクエストに画像30枚・動画10本・音声10本まで参照可能。指定したタイムスタンプだけを部分編集できる"
+   "fps": 24,
+   "output": "mp4／mov（音声付き）",
+   "inputs": "文章、参照画像（最大30）・参照動画（最大10、合計30秒まで）・参照音声（最大10、合計30秒まで）、開始・終了フレーム",
+   "languages": "台詞・音声付き生成は中・英・西・インドネシア・マレー・タイ・アラビア・葡・越・日・韓の11言語（2.5系と共通の公式記載）",
+   "other": "モデルID dreamina-seedance-2-6-261215（BytePlus ModelArk）／doubao-seedance-2-6-261215（火山方舟、2026年12月の新発表）。文章→動画、開始・終了フレーム→動画、参照→動画、動画編集・延長を1モデルで扱う。Draftモードは非対応（2.5は対応）。実在人物の顔を含む参照画像・動画は直接アップロードできない。公式は高い動きの表現・画面の美しさ・指示追従の向上と説明。軽量版の2.6 Flashは料金表に載ったが試用・APIは「近日提供」のため、Flashは2.5 Flashの行を維持。"
   },
   "features": {
    "音声同時生成": true,
    "参照被写体の保持（R2V）": true,
    "部分編集": true,
-   "動画延長": true
+   "動画延長": true,
+   "4K出力": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "API提供のみ",
   "speed_note": null,
-  "bench": [
-   {
-    "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1151,
-    "note": "全体4位（信頼区間で上位タイ、2026-10-31時点）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
-   },
-   {
-    "metric": "Artificial Analysis T2V Arena（音声なし, v2.1）ELO",
-    "value": 1108,
-    "note": "全体4位。値は2026-12-07取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
-   },
-   {
-    "metric": "Artificial Analysis I2V Arena（音声あり, v2.1）ELO",
-    "value": 1158,
-    "note": "全体1位（2026-10-31時点）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
-   }
-  ],
-  "quality_note": "T2V・I2Vとも最上位グループで、I2V（音声あり、v2.1）は全体1位。参照素材の数（画像30・動画10・音声10）が突出して多い。前世代の2.0は著作権・肖像権で米ハリウッド各社から強い抗議を受けた",
-  "ja_note": null,
+  "bench": [],
+  "quality_note": "AAの動画一覧には2026-12-22時点で未掲載（旧2.5はT2V 1151・I2V 1158。値は引き継がない）。公式の定量評価は確認できていない。",
+  "ja_note": "BytePlusの公式チュートリアルで、日本語を含む11言語の台詞・音声付き生成に対応と記載。日本語音声の品質は未確認。",
   "license": "API（ByteDance / BytePlus利用規約）",
   "commercial": "conditional",
-  "license_note": "BytePlus APIは米国では提供されていないとの報道。CapCut版は実在人物の顔を含む生成やIPの無断利用をブロックし、不可視透かしを付与（2.0の情報）",
-  "price_note": "Runway API経由: 出力$0.20/$0.30/$0.68/秒（480/720/1080p）＋入力動画$0.10〜$0.34/秒。AA掲載は1080p換算$34.12/分（主要モデル中で最も高い）",
-  "hf": "https://seed.bytedance.com/en/seedance",
-  "tools": [],
-  "summary_ja": "ByteDanceの最新動画モデルで、AAのI2Vで1位、T2Vでも4位。参照素材を大量に入れて長尺の音声付き動画を作れるが、料金は高め。",
-  "best_for_ja": "多数の参照素材を使って被写体と演出を細かく固定した広告・映像制作",
+  "license_note": "BytePlus ModelArk・火山方舟の利用規約に従う。利用には残高やリソースパックなどの条件がある（公式チュートリアル）。",
+  "price_note": "BytePlus（米ドル、100万トークンあたり）：動画入力なし 720p $11.70・1080p $12.80・4K $5.20、動画入力あり 720p $7.00・1080p $7.70・4K $3.20（480pは非対応）。公式の目安（16:9・5秒・動画入力なし）は720p 約$1.26（約$0.253／秒）、1080p 約$3.11（約$0.622／秒）、4K 約$5.05（約$1.011／秒）。旧2.5の720p目安（約$0.231／秒）より高い。",
+  "hf": "https://docs.byteplus.com/en/docs/modelark/seedance-2-6",
+  "tools": [
+   "BytePlus ModelArk",
+   "火山方舟"
+  ],
+  "summary_ja": "ByteDanceのSeedance新版。文章・画像・動画・音声の参照から、最長30秒・最大4Kの音声付き動画を作り、編集や延長もできる。",
+  "best_for_ja": "多数の参照素材で被写体と演出を固定しつつ、4Kまでの音声付き動画を作りたい広告・映像制作",
   "supersedes": [
+   "Dreamina Seedance 2.5",
    "Seedance 2.0",
    "Seedance 1.5 Pro"
   ],
   "sources": [
-   "https://en.wikipedia.org/wiki/Seedance_2.0",
-   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-   "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-   "https://docs.dev.runwayml.com/guides/pricing/",
-   "https://pinggy.io/blog/best_video_generation_ai_models/"
+   "https://docs.byteplus.com/en/docs/modelark/seedance-2-6",
+   "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+   "https://docs.byteplus.com/en/docs/modelark/model-list",
+   "https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh",
+   "https://www.rootdata.com/news/873525"
   ],
   "confidence": "medium",
   "rank": 19,
-  "hl": {
-   "label": "AA Arena",
-   "value": 1151
-  },
   "series": "ByteDance Seedance flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-22",
+  "release_note": "12/16に火山エンジンのFORCEで発表と報道。火山方舟の模型发布公告は2026年12月の項に「新发布」、BytePlusのチュートリアルは「一般提供、試用・API呼び出し可」と記載（12/22確認）。日付単位の提供開始日は公式で確認できないため月までにした（モデルIDの261215から推測しない）。"
  },
  {
   "id": "seedance-2-5-flash",
@@ -1571,8 +1559,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1126,
-    "note": "720p版。全体8位。2026-12-01取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1127,
+    "note": "720p版。全体8位。2026-12-01取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -1603,7 +1591,7 @@
   "release_note": "火山方舟の発表一覧で2026年11月の新発表。日付はスナップショットID（261115）から推測せず月までにしている。",
   "hl": {
    "label": "AA I2V",
-   "value": 1126
+   "value": 1127
   }
  },
  {
@@ -1651,8 +1639,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1063,
-    "note": "FLUX 3.1 (Quality)。全体25位（範囲23〜26）。2026-12-16取得",
+    "value": 1064,
+    "note": "FLUX 3.1 (Quality)。全体25位（範囲23〜26）。2026-12-16取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -1790,8 +1778,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, v2.1）ELO",
-    "value": 1115,
-    "note": "全体8位（2026-10-31時点）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1114,
+    "note": "全体8位（2026-10-31時点）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -1867,8 +1855,8 @@
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, v2.1）ELO",
-    "value": 1083,
-    "note": "全体14位（11/13取得）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1082,
+    "note": "全体14位（11/13取得）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -2010,14 +1998,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1143,
-    "note": "全体11位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1142,
+    "note": "全体11位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
-    "value": 1137,
-    "note": "全体6位（首位MAGI-2 1163）。2026-12-01取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1136,
+    "note": "全体6位（首位MAGI-2 1163）。2026-12-01取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    }
   ],
@@ -2050,7 +2038,7 @@
   "rank": 24,
   "hl": {
    "label": "AA I2V",
-   "value": 1137
+   "value": 1136
   },
   "series": "Kling flagship",
   "availability_tier": "general",
@@ -2219,8 +2207,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis I2V Arena ELO（Vidu Q4 Preview本体）",
-    "value": 1026,
-    "note": "全体17位（2026-11-07取得）。AAへの掲載は11/3で、モデルの初公開日ではない。T2Vの値は前世代Q3 Proの参考値。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1025,
+    "note": "全体17位（2026-11-07取得）。AAへの掲載は11/3で、モデルの初公開日ではない。T2Vの値は前世代Q3 Proの参考値。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    },
    {
@@ -2259,7 +2247,7 @@
   "rank": 27,
   "hl": {
    "label": "AA I2V",
-   "value": 1026
+   "value": 1025
   },
   "series": "Vidu flagship",
   "availability_tier": "general",
@@ -2554,6 +2542,76 @@
   "confidence": "medium",
   "rank": null,
   "release_note": "HFリポジトリの作成は12/2、推論コードとFP8・GGUF版の公開は12/10（公式README）"
+ },
+ {
+  "id": "sana-video-2-5",
+  "access": "open-weight",
+  "name": "SANA-Video 2.5",
+  "org": "NVIDIA",
+  "country": "US",
+  "release": "2026-12-07",
+  "params_b": 16.9,
+  "arch": "ハイブリッド線形アテンションのDiT（14Bの映像ストリーム＋2Bの音声ストリーム、線形:ソフトマックス層=3:1）。文章エンコーダQwen3-VL-4B、映像VAEはLTX-2.5、音声VAEはMiniMax-H3のもの",
+  "tasks": [
+   "t2v",
+   "audio"
+  ],
+  "spec": {
+   "max_resolution": "1344×768（768p）",
+   "max_duration_s": 15,
+   "fps": 24,
+   "output": "動画＋32kHzステレオ音声（台詞・効果音・環境音・音楽）",
+   "inputs": "文章のみ（ショット構成・台詞・音・音楽の記述）",
+   "languages": "台詞は英語・中国語",
+   "other": "5／10／15秒。1つの指示で複数ショットを切り替え、人物・場面を保つ。基本モデル（30〜40ステップ）と、8／4ステップで動く少ステップ版（CFGなし）を同梱。MiniMax-H3と同じ指示形式（T2VA）。"
+  },
+  "features": {
+   "音声同時生成": true,
+   "日本語の台詞": false,
+   "画像→動画": false,
+   "少ステップ版": true
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式に必要VRAMの記載なし。BF16の重みは約34GB（16.9B×2バイト）で、別に文章エンコーダ（4B）とVAEを読み込む。公式の速度はGB200での計測。",
+  "speed_note": "GB200 1基・1344×768・音声付きで、8ステップBF16は5秒動画を5.0秒、15秒動画を14.7秒。MXFP8と小型VAEデコーダを使う4ステップでは5秒動画を1.4秒（公式）。",
+  "bench": [
+   {
+    "metric": "VBench（総合）",
+    "value": 85.39,
+    "note": "公式値。8ステップの少ステップ版（基本モデル40ステップは85.50）。同じ表のLTX-2.5 distilledは83.37、H3-Turbo（LightX2V）は85.07",
+    "source": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5"
+   },
+   {
+    "metric": "HPSv3",
+    "value": 10.18,
+    "note": "公式値。8ステップ。MiniMax-H3（50ステップ）は9.13、LTX-2.5 distilledは8.61",
+    "source": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5"
+   }
+  ],
+  "quality_note": "公式表では、少ステップ版がMiniMax-H3の高速版やLTX-2.5 distilledより速く、VBench・VideoRewardでも上回る。開発元の自己評価のみで、AAの動画一覧には未掲載。",
+  "ja_note": "台詞は英語・中国語のみ（公式）。日本語の台詞は非対応。",
+  "license": "Apache-2.0",
+  "commercial": "conditional",
+  "license_note": "SANA-Video 2.5の重み（基本・少ステップ）と同梱の文章エンコーダはApache-2.0。推論時に別リポジトリから取得するLTX-2.5の映像VAEとMiniMax-H3の音声VAEは、それぞれのライセンスに従う（公式）。",
+  "hf": "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+  "tools": [
+   "NVlabs/Sana（公式推論コード）"
+  ],
+  "price_note": null,
+  "summary_ja": "NVIDIAの16Bの音声付き動画生成モデル。文章から最長15秒・768pの動画を台詞・効果音・音楽と同時に作り、少ステップ版はGB200で実時間より速い。",
+  "best_for_ja": "英語・中国語の台詞付き短尺動画を、自前のGPUで高速に作りたい研究・試作",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/Efficient-Large-Model/SANA-Video_2.5",
+   "https://nvlabs.github.io/Sana/Video25/",
+   "https://arxiv.org/abs/2611.37711",
+   "https://github.com/NVlabs/Sana/blob/main/docs/sana_video25.md",
+   "https://comfyui-wiki.com/en/news/2026-12-07-sana-video-2-5"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "release_note": "HFのリポジトリ作成は11/30、重みと推論コードの公開は12/7（ComfyUI Wikiの報道。公式の日付表記は未確認）。HFの最終更新は12/15。12/7〜12/19の確認で見落としていた。"
  },
  {
   "id": "muse-video-2",

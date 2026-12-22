@@ -1299,12 +1299,12 @@
   "availability_tier": "general"
  },
  {
-  "id": "mureka-v9-5",
+  "id": "mureka-v9-6",
   "access": "api",
-  "name": "Mureka V9.5",
+  "name": "Mureka V9.6",
   "org": "Mureka（Kunlun Tech）",
   "country": "CN",
-  "release": "2026-08-18",
+  "release": null,
   "params_b": null,
   "arch": "非公開",
   "tasks": [
@@ -1314,7 +1314,7 @@
   "spec": {
    "max_duration_s": null,
    "sample_rate": null,
-   "other": "Kunlun Tech（昆仑万维）が公式WeChatで2026-08-18に全プラットフォームへ順次公開と発表。7月のWAIC 2026で先行披露との報道あり。8/28にAPIで強化版mureka-9.5を公開、8/31にシンガポール発のプレスリリース。MusiCoT（音楽の思考連鎖）がベース。Proプランでステム・WAVダウンロード"
+   "other": "Mureka API（platform.mureka.ai）の歌詞→曲・指示→曲・インスト生成でmodel=mureka-9.6を指定できる（autoは最新の通常モデル）。V9.5・V9.6は120〜300秒の目標尺の指定に対応。公式の告知は「より新鮮な音、より良いボーカル、精密な制御」。運営はKunlun Tech（昆仑万维）。"
   },
   "features": {
    "日本語歌詞": true,
@@ -1327,29 +1327,23 @@
   "rec_vram_gb": null,
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表",
-  "price_note": "Webプラン: Basic $8/月（年$96、月400曲）/ Pro $24/月（年$288、月1,600曲、ステム・WAV DL）。開発者向けAPI（platform.mureka.ai）があるが、V9.5のAPI単価は今回確認できず",
+  "price_note": "Webプラン: Basic $8/月（年$96、月400曲）/ Pro $24/月（年$288、月1,600曲、ステム・WAV DL）（V9.5の時点で確認）。開発者向けAPIのV9.6別の単価は確認できず（Remixのmureka-9.5は$0.5/曲）。",
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1099,
-    "note": "3位（V9=1057）。v1.1公開時の記事ではV9から+51 Eloでシリーズ最大の伸びと紹介。2026-10-20取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1166,
+    "note": "1位（2位ACE Music v1 1155、Suno v6 1148）。AAへの追加は12/17。2026-12-22取得",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1082,
-    "note": "3〜6位で統計的に同率。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1144,
+    "note": "2位（1位Suno v6 1145）。2026-12-22取得",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
-   },
-   {
-    "metric": "WildSongBench SongBench Avg（Mureka 9）",
-    "value": 6.9377,
-    "note": "前版V9。商用システム中で最高（YuE2開発チーム評価）",
-    "source": "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/main/benchmark/results.md"
    }
   ],
-  "quality_note": "AA Music Arena v1.1でボーカル3位とSuno v6勢に次ぐ位置。前版Mureka 9もWildSongBenchで商用最高スコア",
-  "ja_note": "第三者情報では日本語を含む約10言語（中・英・日・韓・葡・西・独・仏・伊・露）に対応。V9.5の公式な対応言語一覧は確認できず。HeartMuLa論文の日本語ベンチでは旧版V7.6（PER 0.30）が評価されている",
+  "quality_note": "AA Music Arena v1.1でボーカル1位、インストでもSuno v6と1点差の2位（2026-12-22取得）。旧V9.5はボーカル1099・インスト1082。",
+  "ja_note": "第三者情報では日本語を含む約10言語（中・英・日・韓・葡・西・独・仏・伊・露）に対応。V9.6の公式な対応言語一覧は確認できず。",
   "license": "サービス利用規約（Mureka）",
   "commercial": "conditional",
   "license_note": "公式サイトはBasic以上に商用ライセンスを含むとし『フル商用権』を謳うが、適用プランの詳細は規約で要確認。学習データは非公開。運営はKunlun Tech（Pandaily、公式WeChatを引用したGate記事で確認）",
@@ -1358,9 +1352,10 @@
    "Webアプリ",
    "API（platform.mureka.ai）"
   ],
-  "summary_ja": "音楽アリーナでSunoに次ぐ3位の商用歌もの生成サービス。手頃な月額で大量に生成できる。",
+  "summary_ja": "AAの音楽アリーナでボーカル1位の商用歌もの生成。Web・APIの両方で使え、手頃な月額で大量に生成できる。",
   "best_for_ja": "Suno以外の高品質な選択肢を探す人、ステム付きで書き出したい人。",
   "supersedes": [
+   "Mureka V9.5",
    "Mureka V9",
    "Mureka V8",
    "Mureka V7.6"
@@ -1371,21 +1366,24 @@
    "https://alphasignal.ai/news/artificial-analysis-music-arena-v1-1-crowns-suno-v6-across-1-000-harder-prompts",
    "https://artificialanalysis.ai/music/leaderboard/vocals",
    "https://artificialanalysis.ai/music/leaderboard/instrumental",
-   "https://huggingface.co/datasets/m-a-p/WildSongBench/blob/main/benchmark/results.md",
    "https://arxiv.org/abs/2601.10547",
    "https://www.gate.com/en-us/news/detail/kunlun-wanwei-releases-mureka-v95-ai-music-generation-model-17843723",
    "https://www.globenewswire.com/news-release/2026/08/31/3353336/0/en/mureka-introduces-next-generation-ai-music-model-v9-5-advancing-toward-more-human-like-song-creation.html",
    "https://platform.mureka.ai/docs/en/changelog.html",
-   "https://pandaily.com/mureka-v9-5-ai-music-kunlun-tech-jul2026"
+   "https://pandaily.com/mureka-v9-5-ai-music-kunlun-tech-jul2026",
+   "https://platform.mureka.ai/",
+   "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html"
   ],
   "confidence": "medium",
   "rank": 16,
   "hl": {
    "label": "AA Arena",
-   "value": 1099
+   "value": 1166
   },
   "series": "Mureka flagship",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "release_note": "初公開日の公式記載なし。Mureka APIのモデル一覧（model=mureka-9.6）とAPIプラットフォームの告知「Introducing Mureka V9.6」で提供を確認（12/22）。AAへの追加は12/17で、公開日とはしない。",
+  "verified_at": "2026-12-22"
  },
  {
   "id": "lyria-4",

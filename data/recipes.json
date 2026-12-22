@@ -53,7 +53,7 @@
   {
    "name": "Strata",
    "url": "https://github.com/Niko1221/Strata",
-   "desc": "Qwen3.8-Flash-Next・DeepSeek-V4.1-Flash・Hy4 flash 用。よく使う専門家だけ VRAM、残りはメインメモリ・SSD。12GB GPU から動く（MIT、v0.2.6）"
+   "desc": "Qwen3.8-Flash-Next・DeepSeek-V4.1-Flash・Hy4 flash・Mistral 5 Nano 用。よく使う専門家だけ VRAM、残りはメインメモリ・SSD。10〜12GB GPU から動く（MIT、v0.2.35）"
   },
   {
    "name": "Project Maya",
@@ -83,12 +83,12 @@
   {
    "name": "ds4-dfm-rs",
    "url": "https://github.com/Baekpica/ds4-dfm-rs",
-   "desc": "ds4 系の Rust 実装。DGX Spark 1台で GLM-5.3-Flash・MiMo-V2.6-Flash・Solar Open 2 などを独自の混合量子化で 17〜31 tok/s"
+   "desc": "ds4 系の Rust 実装。DGX Spark 1台で GLM-5.3-Flash・MiMo-V2.6-Flash・Solar Open 2 などを独自の混合量子化で 17〜31 tok/s。12月にはMistral 5 Flash（422B）の約1.6bit版も1台で約37 tok/s"
   },
   {
    "name": "TensorFold",
    "url": "https://github.com/tonyd2wild/DeepSeek-V4.1-Flash-TP2-and-TP4-DGX-Sparks",
-   "desc": "DGX Spark を2〜4台つなぐ構成の定番。EXL3 量子化で DeepSeek-V4.1-Flash 73〜94 tok/s、Muse Spark Open も2台で動く"
+   "desc": "DGX Spark を2〜4台つなぐ構成の定番。EXL3 量子化で DeepSeek-V4.1-Flash 73〜94 tok/s、Muse Spark Open も2台で動く。1214版の1.55bit版なら1台で約34 tok/s"
   },
   {
    "name": "Gufo",
@@ -99,6 +99,11 @@
    "name": "dgpp",
    "url": "https://github.com/HawkBearPig/dgpp",
    "desc": "DGX Spark を複数台つないで Ergo などの超大型MoEを EXL3 で動かすエンジン。12/12に3・5・6台構成に対応"
+  },
+  {
+   "name": "libstrix（strix-vllm）",
+   "url": "https://github.com/asf0/libstrix",
+   "desc": "Strix Halo（Ryzen AI Max+）向けのvLLM改造版。MXFP4／MXFP8の独自量子化とNPU併用のprefillで、Mistral 5 Nanoを約52〜57 tok/s"
   }
  ],
  "recipes": [
@@ -2415,6 +2420,125 @@
    "note_ja": "公式重みを量子化し直さずに使う場合の目安。",
    "confidence": "medium",
    "llm_id": "mistral-5-nano"
+  },
+  {
+   "device": "rtx5090-32",
+   "verdict": "ram-offload",
+   "host_ram_gb": 48,
+   "engine": "Strata 0.2.35",
+   "engine_url": "https://github.com/Niko1221/Strata",
+   "quant": "Strata Ultra（専門家約4.0bit、strata-engine）",
+   "file_gb": 50.7,
+   "tricks": [
+    "よく使う専門家をVRAM、残りをメインメモリ（48GB以上）に置く",
+    "DMTP5ドラフト（任意、1.08GB）で238 tok/s",
+    "文脈は既定131K（最大1M）"
+   ],
+   "gen_tok_s": 214,
+   "prefill_tok_s": 2935,
+   "context": "短い会話8件・最大200トークン生成（1並列・greedy）。prefillは4,096トークン",
+   "measured": true,
+   "measured_on": "RTX 5090（開発元の計測、機材の詳細記載なし）",
+   "source": "https://huggingface.co/strata-engine/NemoChonk-Nano-95B-A7B-Preview-Strata",
+   "note_ja": "Strataの専用版（12/18公開、12/19に速度表を更新）。約2.9bitのCompact（38.2GB）なら242 tok/s。元モデルとの一致率はUltra 98.25%、Compact 94.58%（開発元測定）。",
+   "confidence": "medium",
+   "llm_id": "mistral-5-nano"
+  },
+  {
+   "device": "mbp-m5pro-64",
+   "verdict": "resident",
+   "host_ram_gb": null,
+   "engine": "mlx-serve（botdevhq、botdev-local 0.2.2以降）",
+   "engine_url": "https://github.com/botdevhq/mlx-serve",
+   "quant": "MLX 64GB向け v3（専門家一律3bit、botdevhq）",
+   "file_gb": 44.6,
+   "tricks": [
+    "全512専門家とMTPヘッドをメモリに常駐（テキスト部38.38GiB）",
+    "GPU上限48GiBのプリセット",
+    "MTPで42〜52 tok/s"
+   ],
+   "gen_tok_s": 35.7,
+   "prefill_tok_s": 374.9,
+   "context": "65,536文脈・1リクエスト・MTPなし。prefillは4,096トークン（61Kで344.8）",
+   "measured": false,
+   "measured_on": "（参考）Mac mini M4 Pro 64GB（帯域273GB/s）",
+   "source": "https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB",
+   "note_ja": "近い構成のM4 Pro 64GBでの値。M5 Proは帯域がやや広いので同等以上が見込める。元モデルとの一致率89.4%（開発元測定）で、3bit級としては品質の目減りが小さい。",
+   "confidence": "medium",
+   "llm_id": "mistral-5-nano"
+  },
+  {
+   "device": "ryzen-ai-halo-128",
+   "verdict": "resident",
+   "units": 1,
+   "engine": "strix-vllm（libstrix 0.3.5）",
+   "engine_url": "https://github.com/asf0/libstrix",
+   "quant": "Strix-W4（MXFP4／MXFP8混合、asf0）",
+   "file_gb": 58.7,
+   "tricks": [
+    "MTP 2トークン",
+    "prefillにNPUを自動併用",
+    "KVキャッシュfp8_ds_mla",
+    "GPU使用率0.80で131K文脈に43.8本分のKV"
+   ],
+   "gen_tok_s": 56.7,
+   "prefill_tok_s": 3173,
+   "context": "1リクエスト。MTPなしは2K〜64Kで51.6〜50.4 tok/s。prefillは8Kトークン",
+   "measured": false,
+   "measured_on": "（参考）AMD Strix Halo（gfx1151）機、機種名の記載なし",
+   "source": "https://huggingface.co/asf0/NemoChonk-Nano-95B-Strix-W4",
+   "note_ja": "同じチップ（Ryzen AI Max+）の別機種の値（12/21公開）。同じエンジンで公式重みのままでも37.3 tok/s（MTP 2で47.8）。元モデルとの一致率は92.0〜93.5%。Strata Ultraでは32〜33 tok/s。",
+   "confidence": "medium",
+   "llm_id": "mistral-5-nano"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "ds4-dfm-rs（PR #180のCUDA実装）",
+   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
+   "quant": "VQ（hVQ、専門家13bit／8次元＝約1.6bit、12層は残差段つき）＋本体Q4_K（Baekpica）",
+   "file_gb": 117.4,
+   "tricks": [
+    "常駐103.3GiB、トークン表と画像部はSSDから読む",
+    "MTP 3提案の投機デコード",
+    "52万トークンより古い疎注意のKVはSSDへ"
+   ],
+   "gen_tok_s": 37.0,
+   "prefill_tok_s": 1542,
+   "context": "64K地点（2K〜64Kの全文prefill掃引）。100万トークンでは生成17.7・prefill 1,110 tok/s",
+   "measured": true,
+   "measured_on": "DGX Spark（GB10）1台、2026-12-18〜19",
+   "source": "https://huggingface.co/Baekpica/NemoChonk-Flash-422B-A24B-Preview-VQ-GGUF",
+   "note_ja": "422Bを1台に載せた例。MTPなしは約17 tok/s。元モデルとの一致率は生成文94.3%・文書89.9%（開発元測定）で、約1.6bit級のため品質低下がある。",
+   "confidence": "medium",
+   "low_quality": true,
+   "llm_id": "mistral-5-flash"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "TensorFold（MiaAI-Lab 1台用レシピ）＋EXL3",
+   "engine_url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark",
+   "quant": "1214 EXL3 1.55bpw（専門家1〜2.5bitの混合、Mia-AiLab）",
+   "file_gb": 116.6,
+   "tricks": [
+    "Engram表（FP8 約189GiB）はNVMe",
+    "DSpark投機デコード（1.50bitで同梱）",
+    "画面なし運用・spark-atticなど専用機設定が必須",
+    "1M文脈（KV 4枠）"
+   ],
+   "gen_tok_s": 34.0,
+   "prefill_tok_s": 2145,
+   "context": "1並列（4並列で合計59.8 tok/s）。prefillは8K（256Kで1,750 tok/s）",
+   "measured": true,
+   "measured_on": "DGX Spark 1台（開発元の計測、2026-12-16〜17）",
+   "source": "https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark",
+   "note_ja": "1214版を1台で動かす例。元モデルとの一致率93.4%（2台構成の2.9bit版は97.1%）と開発元は説明するが、約1.5bit級なので品質低下ありとして扱う。DSparkなしでは約29 tok/s。",
+   "confidence": "medium",
+   "low_quality": true,
+   "llm_id": "deepseek-v4-1-flash"
   }
  ]
 }

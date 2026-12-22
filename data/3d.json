@@ -796,6 +796,58 @@
   "rank": 11
  },
  {
+  "id": "apple-flito",
+  "access": "open-weight",
+  "name": "FLiTo",
+  "org": "Apple",
+  "country": "US",
+  "release": "2026-12-14",
+  "params_b": null,
+  "arch": "LiTo（表面ライトフィールドのトークン化、ICLR 2026）の流れ照合モデルを1〜4ステップに蒸留した生成器。LiToのトークナイザで3Dガウシアン（視点依存の見え方）とメッシュに復号",
+  "tasks": [
+   "i23d"
+  ],
+  "spec": {
+   "output": "3Dガウシアン（視点依存の見え方つき）、メッシュ（SDF。PBRメッシュは開発中）",
+   "inputs": "画像1枚（518×518）",
+   "other": "1ステップ版（4.1GB）、4ステップ版2種（3.6／4.1GB）、蒸留元の25ステップ教師モデル、LiToトークナイザを配布。実行環境はMacまたはNVIDIA GPUのLinux。"
+  },
+  "features": {
+   "Gaussian Splat出力": true,
+   "メッシュ出力": true,
+   "PBRテクスチャ": false,
+   "Macで実行可": true,
+   "商用可（制限なし）": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式に必要VRAMの記載なし（1ステップ版の重みは4.1GB）。",
+  "speed_note": "画像→3Dガウシアンで、1ステップ版はB200・H100で0.2秒、M5 Max搭載MacBookで3.2秒。蒸留元の教師モデルはH100で6.5秒、M5 Maxで188秒（公式、Objaverse 50物体の平均。背景除去・保存は含まない）。",
+  "bench": [],
+  "quality_note": "1ステップで教師モデルに近い品質を保つことを狙った研究モデル（ICLR 2027）。公開時点で第三者の比較評価はない。PBRメッシュは開発中。",
+  "ja_note": null,
+  "license": "Apple Machine Learning Research Model License",
+  "commercial": "no",
+  "license_note": "重みはApple Machine Learning Research Model License（研究用途）。実行時に取得するDINOv2はApache-2.0、デモ既定の背景除去BRIA RMBG-2.0は非商用（公式）。",
+  "hf": "https://huggingface.co/apple/FLiTo",
+  "tools": [
+   "ml-flito（公式コード、デモ）"
+  ],
+  "price_note": null,
+  "summary_ja": "Appleの高速な画像→3D生成。1枚の画像から3Dガウシアンとメッシュを1ステップで作り、H100で0.2秒、MacBookでも約3秒で動く。",
+  "best_for_ja": "Macやローカル環境で画像から3D形状を高速に試す研究・試作（商用不可）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/apple/FLiTo",
+   "https://arxiv.org/abs/2612.29504",
+   "https://apple-aiml-research.github.io/ml-flito/",
+   "https://github.com/apple-aiml-research/ml-flito"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "release_note": "HFの公開は12/14。論文リンク等は12/21のカード更新で記載された。"
+ },
+ {
   "id": "hunyuan3d-part",
   "access": "open-weight",
   "name": "Hunyuan3D-Part（P3-SAM + X-Part）",
@@ -1066,12 +1118,12 @@
   "rank": 16
  },
  {
-  "id": "tripo-h3-1",
+  "id": "tripo-h3-5",
   "access": "api",
-  "name": "Tripo H3.1",
+  "name": "Tripo H3.5",
   "org": "VAST（Tripo AI）",
   "country": "CN",
-  "release": null,
+  "release": "2026-12",
   "params_b": null,
   "arch": "ネイティブ3D拡散（非公開）",
   "tasks": [
@@ -1083,13 +1135,13 @@
   ],
   "spec": {
    "output": "3Dモデル（GLB／FBX等）。PBRテクスチャ",
-   "other": "公式API（openapi.tripo3d.com v3）のモデルID v3.1-20260211。公式のModels & Versionsで「最新の高精細モデル」・推奨版。三角形の面数上限は標準150万・詳細200万。四角面出力・Smart Low-poly・パーツ生成に対応。後継のH3.5（v3.5-20261108）は12/9からAPIのパブリックプレビュー（台帳で追跡）。P2.0は役割が異なる現行系列"
+   "other": "公式API（openapi.tripo3d.com v3）のモデルID v3.5-20261108。公式のModels and Versionsで「最新の旗艦モデル」・推奨版。三角形の面数上限は標準200万・詳細ジオメトリで500万。入力画像のアップスケール（upscale、追加料金なし）に対応。四角面出力・Smart Low-polyは非対応で、必要な場合はH3.1（v3.1-20260211、提供継続）を指定する。12月に新テクスチャモデルS-v1.0-20261209（標準品質のみ、PBR・陰影除去）も追加。P2.0は役割が異なる現行系列"
   },
   "features": {
    "PBRテクスチャ": true,
    "テクスチャ生成": true,
    "複数視点入力": true,
-   "綺麗なトポロジー": true,
+   "綺麗なトポロジー": false,
    "パーツ分割": true,
    "リギング": true,
    "テキスト入力": true
@@ -1112,24 +1164,27 @@
    "ComfyUIノード",
    "Blender・Unity・Unreal等のプラグイン"
   ],
-  "price_note": "公式API料金（人民元、12/1から人民元表示、1クレジット=0.07元）：文章→3Dはテクスチャなし0.70元・標準テクスチャ1.40元、画像→3D・複数視点→3Dは1.40元・2.10元。追加：HDテクスチャ+0.70元、8Kテクスチャ+1.40元、詳細ジオメトリ+1.40元、四角面+0.35元、Smart Low-poly+0.70元、パーツ生成+1.40元。Webのクレジット料金とAPI料金は別。",
-  "summary_ja": "Tripo AIの高精細3D生成で、API上の推奨版。画像・テキスト・複数視点からモデルを作り、テクスチャ・リグ・パーツ分割までAPIで揃います。",
-  "best_for_ja": "細部の整った3D素材を、安定した一般提供版のAPIで量産したい場合",
+  "price_note": "公式API（人民元、1クレジット=0.07元）：文章・画像・複数視点→3Dとも同額で、テクスチャなし30クレジット（2.10元）、標準テクスチャ40（2.80元）、詳細テクスチャ50（3.50元）、8Kテクスチャ60（4.20元）。詳細ジオメトリは+15（+1.05元）、パーツ生成は+30（+2.10元）、アップスケールは追加なし。Webのクレジット料金とAPI料金は別。",
+  "summary_ja": "Tripo AIの旗艦3D生成の新版。画像・テキスト・複数視点から最大200万面（詳細モードで500万面）の高精細メッシュを作り、テクスチャ・リグ・パーツ分割までAPIで揃います。",
+  "best_for_ja": "ヒーローアセットや3Dプリントなど、細部の密度を重視する3D素材をAPIで作りたい場合",
   "supersedes": [
+   "Tripo H3.1",
    "Tripo v3.0",
    "Tripo v2.5"
   ],
   "sources": [
    "https://developers.tripo3d.com/en/docs/models-and-versions.md",
+   "https://developers.tripo3d.com/en/docs/changelog.md",
+   "https://developers.tripo3d.com/en/docs/h35-model.md",
    "https://developers.tripo3d.com/en/pricing.md",
-   "https://developers.tripo3d.com/en/docs/billing.md",
-   "https://developers.tripo3d.com/en/docs/generation-image-to-model/standard.md"
+   "https://developers.tripo3d.com/en/docs/billing.md"
   ],
   "confidence": "high",
   "rank": 17,
-  "verified_at": "2026-12-16",
+  "verified_at": "2026-12-22",
   "series": "Tripo high detail",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "release_note": "公式変更履歴の2026年12月の項で「H3.5正式リリース」と記載（日付単位の記載なし）。それ以前はAPIのパブリックプレビュー。"
  },
  {
   "id": "tripo-p2-0",
@@ -1279,7 +1334,7 @@
   ],
   "spec": {
    "output": "三角形のみの整ったローポリメッシュ（面数100〜30,000、既定15,000をtarget_polycountで指定）。テクスチャはMeshy N1（継ぎ目の少ない基本色）またはMeshy 7",
-   "other": "公式APIのSmart Topology系の最新一般提供版（ai_model: meshy-t2.5／meshy-smart-topology-latest）。12/1に画像から面数を自動で決めるauto_polycountを追加。画像1枚またはテキストから生成（複数画像→3Dは非対応）。高速版のMeshy T2（既定4,000面、部品を分けて出力）も提供。四角面主体のMeshy T3 Preview（12/7、meshy-t3-preview）はプレビューのため台帳で追跡"
+   "other": "公式APIのSmart Topology系の最新一般提供版（ai_model: meshy-t2.5）。12/1に画像から面数を自動で決めるauto_polycountを追加。画像1枚またはテキストから生成（複数画像→3Dは非対応）。高速版のMeshy T2（既定4,000面、部品を分けて出力）も提供。12/20から別名meshy-smart-topology-latestと、ai_modelを省いたsmart-topology指定は、四角面主体のMeshy T3 Preview（meshy-t3-preview、メッシュ10クレジット）を実行するよう変わった。T2.5はai_model: meshy-t2.5の明示で引き続き使える（T3はプレビューのため台帳で追跡）"
   },
   "features": {
    "綺麗なトポロジー": true,
@@ -1317,7 +1372,7 @@
   ],
   "confidence": "high",
   "rank": null,
-  "verified_at": "2026-12-16",
+  "verified_at": "2026-12-22",
   "series": "Meshy smart topology",
   "availability_tier": "general",
   "release_note": "2026-10-15は公式API変更履歴でImage to 3D・Text to 3Dへ追加された日（Webアプリでの提供日は未確認）"
