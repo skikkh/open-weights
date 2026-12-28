@@ -37,8 +37,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1129,
-    "note": "全体12位（11/13閲覧）。オープンウェイトの掲載モデルでは最上位。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1130,
+    "note": "全体12位（11/13閲覧）。オープンウェイトの掲載モデルでは最上位。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -108,14 +108,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1045,
-    "note": "全体22位・オープンウェイト2位（FLUX 3 Image Kleinの1043と僅差。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1046,
+    "note": "全体22位・オープンウェイト2位（FLUX 3 Image Kleinの1043と僅差。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1083,
-    "note": "全体20〜27位・オープンウェイト2位（1位はFIBO 2.0の1088。AA-Image-Editing v2.1、2026-10-25閲覧）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1084,
+    "note": "全体20〜27位・オープンウェイト2位（1位はFIBO 2.0の1088。AA-Image-Editing v2.1、2026-10-25閲覧）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -174,7 +174,7 @@
   "pick_reason": "AA Arena オープン上位。非商用",
   "hl": {
    "label": "AA Arena",
-   "value": 1045
+   "value": 1046
   }
  },
  {
@@ -284,8 +284,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1026,
-    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1025,
+    "note": "全体27位。AAではAPI提供版（$16/1000枚）として計測しており、オープン版と同一の設定かは未確認（2026-10-25閲覧）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -321,7 +321,7 @@
   "rank": 5,
   "hl": {
    "label": "AA Arena",
-   "value": 1026
+   "value": 1025
   }
  },
  {
@@ -365,8 +365,8 @@
    },
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1038,
-    "note": "全体21位・オープンウェイト1位（Qwen-Image-2.1の1042をわずかに上回る。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-10取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1037,
+    "note": "全体21位・オープンウェイト1位（Qwen-Image-2.1の1042をわずかに上回る。AA-Image-T2I v2.1、2026-10-25閲覧）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
@@ -1584,8 +1584,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1219,
-    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1220,
+    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    },
    {
@@ -1625,7 +1625,7 @@
   "confidence": "high",
   "hl": {
    "label": "AA 編集",
-   "value": 1219
+   "value": 1220
   },
   "rank": 19,
   "series": "Microsoft MAI Image generation",
@@ -1667,14 +1667,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1213,
-    "note": "全体4位（範囲3〜7）。2026-12-10取得。AA表示の公開時期は2026年12月。同日取得の旧2.1は1171。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1214,
+    "note": "全体4位（範囲3〜7）。2026-12-10取得。AA表示の公開時期は2026年12月。同日取得の旧2.1は1171。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1189,
-    "note": "全体5位（範囲5〜8）。2026-12-10取得。同日取得の旧2.1は1151。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1190,
+    "note": "全体5位（範囲5〜8）。2026-12-10取得。同日取得の旧2.1は1151。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -1707,7 +1707,7 @@
   "rank": 20,
   "hl": {
    "label": "AA Arena",
-   "value": 1213
+   "value": 1214
   },
   "series": "Google Nano Banana standard",
   "availability_tier": "general",
@@ -1859,8 +1859,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1165,
-    "note": "全体5〜6位タイ。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1166,
+    "note": "全体5〜6位タイ。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -1910,7 +1910,7 @@
   "rank": 22,
   "hl": {
    "label": "AA Arena",
-   "value": 1165
+   "value": 1166
   },
   "series": "xAI Grok Imagine Image",
   "availability_tier": "general"
@@ -1946,14 +1946,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1103,
-    "note": "全体16位。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1105,
+    "note": "全体16位。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1138,
-    "note": "全体7〜13位。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1139,
+    "note": "全体7〜13位。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -1999,7 +1999,7 @@
   "rank": 24,
   "hl": {
    "label": "AA Arena",
-   "value": 1103
+   "value": 1105
   },
   "series": "ByteDance Seedream Pro",
   "availability_tier": "general"
@@ -2039,8 +2039,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1182,
-    "note": "Quality 1183（Fastは1186）。2026-12-10取得。12/10時点のAAではQuality・Fastが別行（全体9位・8位）。値はQualityを代表値にした。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1183,
+    "note": "Quality 1183（Fastは1186）。2026-12-10取得。12/10時点のAAではQuality・Fastが別行（全体9位・8位）。値はQualityを代表値にした。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
@@ -2079,7 +2079,7 @@
   "rank": 25,
   "hl": {
    "label": "AA Arena",
-   "value": 1182
+   "value": 1183
   },
   "series": "BFL FLUX Image flagship",
   "availability_tier": "general",
@@ -2111,8 +2111,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 1092,
-    "note": "全体17位（2026-10-20確認）。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1093,
+    "note": "全体17位（2026-10-20確認）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-text"
    },
    {
@@ -2160,7 +2160,7 @@
   "rank": 26,
   "hl": {
    "label": "AA Arena",
-   "value": 1092
+   "value": 1093
   },
   "series": "Alibaba Qwen Image flagship Pro",
   "availability_tier": "general"
@@ -2198,14 +2198,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
-    "value": 984,
-    "note": "Ideogram 4.6 (High)、AAへの追加は11/24（11/25取得）。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 985,
+    "note": "Ideogram 4.6 (High)、AAへの追加は11/24（11/25取得）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1087,
-    "note": "Ideogram 4.6 (High)、11/25取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1088,
+    "note": "Ideogram 4.6 (High)、11/25取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -2238,7 +2238,7 @@
   "rank": 27,
   "hl": {
    "label": "AA Arena",
-   "value": 984
+   "value": 985
   },
   "series": "Ideogram flagship",
   "availability_tier": "general",
@@ -2414,8 +2414,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO（AA-Image-T2I v2.1）",
-    "value": 1093,
-    "note": "オープンウェイト1位（2位H3-Image 1066、3位Qwen-Image-2.1 1049）、全体では24位前後。2026-11-28取得。旧0.1-Designは1001。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1094,
+    "note": "オープンウェイト1位（2位H3-Image 1066、3位Qwen-Image-2.1 1049）、全体では24位前後。2026-11-28取得。旧0.1-Designは1001。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    }
   ],
@@ -2444,7 +2444,7 @@
   "rank": 2,
   "hl": {
    "label": "AA Arena",
-   "value": 1093
+   "value": 1094
   },
   "verified_at": "2026-11-28"
  },
@@ -2479,14 +2479,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO（AA-Image-T2I v2.1）",
-    "value": 1177,
-    "note": "全体7位。2K画像を1024pxに縮小して計測。AAの表示名は12/1時点で「Kling Image 4.0」（以前は(preview)付き）。2026-12-01取得。値は2026-12-13取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1178,
+    "note": "全体7位。2K画像を1024pxに縮小して計測。AAの表示名は12/1時点で「Kling Image 4.0」（以前は(preview)付き）。2026-12-01取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO（AA-Image-Editing v2.1）",
-    "value": 1181,
-    "note": "全体6位。2026-12-01取得。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1182,
+    "note": "全体6位。2026-12-01取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -2515,7 +2515,7 @@
   "verified_at": "2026-12-01",
   "hl": {
    "label": "AA Arena",
-   "value": 1177
+   "value": 1178
   }
  },
  {

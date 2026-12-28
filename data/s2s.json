@@ -1,19 +1,19 @@
 [
  {
-  "id": "llm-jp-moshi-v1",
-  "name": "LLM-jp-Moshi-v1",
+  "id": "llm-jp-live-v1",
+  "name": "LLM-jp-Live-v1",
   "org": "国立情報学研究所（NII）大規模言語モデル研究開発センター／LLM-jp 対話WG（東中竜一郎教授ら）",
   "country": "JP",
-  "release": "2026-02-25",
-  "params_b": 7,
-  "arch": "全二重マルチストリーム（Moshi: Mimiニューラルコーデック＋Temporal/Depth Transformer、ユーザーとモデルの2音声ストリーム＋内的独白テキスト）",
+  "release": "2026-12-25",
+  "params_b": 9.6,
+  "arch": "日本語LLM（LLM-jp-4-8B-Instruct、固定＋LoRA）に、逐次処理向けのWhisper large-v3エンコーダ（固定）と、MoshiのDepth Transformer・Mimiコーデックによる音声生成をつないだ全二重モデル。80ミリ秒ごとに聞きながらテキストと音声を出す",
   "tasks": [
    "dialogue"
   ],
   "spec": {
    "latency_ms": null,
    "languages": "日本語",
-   "other": "Kyutai moshiko-pytorch-bf16を初期値に、J-CHAT（ポッドキャスト対話 約69,000時間）で事前学習、LLM-jp-Zoom1（Zoom雑談 約1,000時間）でファインチューニング。HF表記は8B（BF16、重み約15.8GB）。テキストトークナイザはrinna/japanese-gpt2-medium由来、音声トークナイザはMimi"
+   "other": "学習した部分（LoRA・接続部・Depth Transformerなど）は約9.6億パラメータ（BF16で約1.9GB）。土台のLLM（約80億）・Whisperエンコーダ（約6億）・Mimiは初回実行時に各リポジトリから取得。ReazonSpeech 5,000時間・合成音声対話（全体で約5万時間）・LLM-jp-Zoom1で段階的に学習し、最後に話すタイミングを強化学習。声は架空の1話者で選べない。合計規模（約9.6B）は公式の部品表からの合算"
   },
   "features": {
    "全二重（割り込み可）": true,
@@ -25,75 +25,112 @@
   },
   "min_vram_gb": 24,
   "rec_vram_gb": null,
-  "vram_note": "公式モデルカード: VRAM 24GB以上のLinux GPUマシンが必要、macOSは非対応。BF16重みは約15.8GB。コミュニティによるcandle移植版（MtCedar/llm-jp-moshi-v1-candle）やq8量子化版（shunby/llm-jp-moshi-v1-q8）も存在するが、動作要件は未確認。",
-  "speed_note": "本モデル固有の遅延実測は未公開。ベースのMoshiは理論遅延160ms（Mimiフレーム80ms＋音響遅延80ms）、L4 GPUで実効約200ms（Kyutai公式README）。",
+  "vram_note": "公式GitHub：メモリ24GB以上のNVIDIA GPU（H200とRTX A5000 24GBで動作確認）。H200では約21.9GiBを使用。GPUメモリが30GB未満のときは入力の埋め込みをCPUに置き、GPU使用量を1.6GB減らす。moshi.serverでは動かず、専用の推論コードを使う。",
+  "speed_note": "80ミリ秒ごとに処理する設計。割り込まれてから話すのを止めるまでの時間などは公式GitHubのEVALUATION.mdに中央値で記載（ここでは転記していない）。",
   "bench": [
    {
-    "metric": "主観評価 自然性（5段階, LLM-jp-Zoom1）",
-    "value": 3.34,
-    "note": "対話継続タスク・クラウドソーシング。J-Moshi 2.43、実音声 4.51",
-    "source": "https://llm-jp.github.io/llm-jp-moshi/"
+    "metric": "JaQuAD（音声で質問）",
+    "value": 0.57,
+    "note": "公式GitHubの日本語ベンチマーク（2026年12月測定）。比べた日本語の全二重モデルの中で最高",
+    "source": "https://github.com/llm-jp/llm-jp-live-v1"
    },
    {
-    "metric": "主観評価 意味性（5段階, LLM-jp-Zoom1）",
-    "value": 2.84,
-    "note": "J-Moshi 2.10、実音声 4.50",
-    "source": "https://llm-jp.github.io/llm-jp-moshi/"
+    "metric": "ELYZA（Gemma 4 31Bによる自動採点）",
+    "value": 2.56,
+    "note": "Spoken-ELYZAは2.23。比べたモデルの中で最高",
+    "source": "https://github.com/llm-jp/llm-jp-live-v1"
    },
    {
-    "metric": "主観評価 自然性（5段階, 日本語CallHome）",
-    "value": 2.99,
-    "note": "J-Moshi 1.88、実音声 3.89",
-    "source": "https://llm-jp.github.io/llm-jp-moshi/"
+    "metric": "MT-Bench 1ターン目／2ターン目",
+    "value": 4.04,
+    "note": "2ターン目は3.59",
+    "source": "https://github.com/llm-jp/llm-jp-live-v1"
    },
    {
-    "metric": "NISQA（5段階, LLM-jp-Zoom1）",
-    "value": 3.72,
-    "note": "音声品質の自動評価。J-Moshi 3.35",
-    "source": "https://llm-jp.github.io/llm-jp-moshi/"
-   },
-   {
-    "metric": "LLM-as-a-judge 自然性（10段階, Tabidachi）",
-    "value": 5.69,
-    "note": "J-Moshi 5.10、実音声 6.87",
-    "source": "https://llm-jp.github.io/llm-jp-moshi/"
-   },
-   {
-    "metric": "Elyza（音声入力, GPT-4o判定）",
-    "value": 1.0,
-    "note": "Liquid AIによる第三者比較。LFM2.5-Audio-1.5B-JPは2.272、J-Moshiは1.034。雑談特化のため質問応答型タスクは苦手",
-    "source": "https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B-JP"
+    "metric": "Spoken Dialogue Arena 勝率（対LLM-jp-Moshi-v1.1-base）",
+    "value": 70,
+    "note": "%、引き分け除く。対Haru 122B（プレビュー）39%、対Haru 4B 68%、対J-Moshi-ext 81%、対LLM-jp-Moshi-v1 100%。音声品質はHaruの方が高い",
+    "source": "https://github.com/llm-jp/llm-jp-live-v1"
    }
   ],
-  "quality_note": "公式評価（対話継続タスク）で自然性・意味性ともJ-Moshiを上回り、NISQAなど音声品質指標もほぼ全条件で改善（TabidachiのUT-MOSと指示追従のみJ-Moshiがわずかに上）。ただし実音声との差は依然大きく、モデルカードは『プロトタイプで応答が不自然な場合がある』『偏り・不正確・不適切な内容を含みうる』と明記。雑談データ中心のため、Liquid AIの比較ではElyza系の質問応答スコアが最低水準（1.000）。",
-  "ja_note": "日本語専用の全二重音声対話モデル。日本語雑談約1,000時間（Zoom収録）で相づち・返答タイミングなど会話の『間合い』を学習。NIIは『日本語で商用利用可能な全二重音声対話モデルとして世界初』と発表。同じ研究グループ（東中教授）の前身J-Moshi（名古屋大学、研究用途のみのCC BY-NC 4.0）より聞き取りやすさ・自然さが向上。",
+  "quality_note": "日本語LLMを土台にしたため、質問応答などの言語能力がMoshi型の従来モデルより大きく上がった（NIIの発表）。開発元の対戦型評価（Spoken Dialogue Arena）ではタイミング・話し方・応答内容で比べたモデル中最高、音声の品質はHaru 122B・Haru 4Bが上。テキストで測ったllm-jp-evalの平均は土台LLMの0.519から0.442に下がる。固有名詞・数字の聞き取り、長い説明、雑音環境は苦手と明記。試作段階。",
+  "ja_note": "日本語専用。土台はLLM-jp-4-8B-Instruct。相づち、割り込まれたら話すのをやめる、相手が黙ったら話し直す、を1つのモデルで行う。",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "license_note": "Apache 2.0で商用利用可。音声トークナイザMimiはKyutai由来（Kyutaiの重みはCC-BY-4.0）。モデルカードに『なりすましや詐欺などの悪意ある目的での使用を意図したものではない』と明記し、利用による損害について開発者は責任を負わない旨を記載。",
-  "hf": "https://huggingface.co/llm-jp/llm-jp-moshi-v1",
+  "license_note": "Apache 2.0（NIIは商用利用可能なライセンスと発表）。重みにはKyutai Moshi（CC BY 4.0）を初期値に追加学習した部分を含む（NOTICE参照）。実行時に取得する土台LLM・Whisperはそれぞれのライセンス。なりすまし・詐欺目的での利用を意図しないと明記。",
+  "hf": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+  "tools": [
+   "公式推論コード（GitHub llm-jp/llm-jp-live-v1）"
+  ],
+  "summary_ja": "国立情報学研究所が12/25に公開した、日本語LLM（LLM-jp-4 8B）を土台にした全二重の音声対話モデルです。相づちや割り込みに対応しつつ、質問への受け答えがMoshi型の従来モデルより大きく良くなりました。Apache 2.0で商用利用できます。",
+  "best_for_ja": "日本語で雑談だけでなく質問にも答える音声対話の試作・研究（24GB以上のGPU）",
+  "supersedes": [],
+  "sources": [
+   "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+   "https://huggingface.co/llm-jp/llm-jp-live-v1",
+   "https://github.com/llm-jp/llm-jp-live-v1",
+   "https://llm-jp.github.io/llm-jp-live-v1/"
+  ],
+  "confidence": "high",
+  "rank": 1,
+  "pick": "日本語の全二重対話・質問にも答える",
+  "pick_reason": "日本語LLMが土台で受け答えが強い"
+ },
+ {
+  "id": "llm-jp-moshi-v1-1",
+  "name": "LLM-jp-Moshi-v1.1（base／topic-prompted）",
+  "org": "国立情報学研究所（NII）大規模言語モデル研究開発センター／LLM-jp 対話WG（東中竜一郎教授ら）",
+  "country": "JP",
+  "release": "2026-12-22",
+  "params_b": 7.7,
+  "arch": "全二重マルチストリーム（Moshi: Mimiニューラルコーデック＋Temporal/Depth Transformer、ユーザーとモデルの2音声ストリーム＋内的独白テキスト）。v1と同じJ-CHAT事前学習チェックポイントから追加学習",
+  "tasks": [
+   "dialogue"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "languages": "日本語",
+   "other": "LLM-jpが独自に作った日本語の合成対話コーパス（15話題・約4,000時間、train 93,679対話）とLLM-jp-Zoom1を混ぜて2エポック追加学習。v1.1-baseと、対話の冒頭で15話題から1つを文章で指定できるv1.1-topic-promptedの2種類。BF16の本体は約15.4GB（HF表記7.69B、FP32版はfp32タグ）。トークナイザはv1と同じ"
+  },
+  "features": {
+   "全二重（割り込み可）": true,
+   "相づち・間合いの学習": true,
+   "日本語対応": true,
+   "日本語専用": true,
+   "リアルタイム": true,
+   "CPU動作": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "v1.1のモデルカードは「必要なGPUメモリは推論時のdtypeなどに依存」とし、具体的な値を書いていない（v1のカードは24GB以上のLinux GPUとしていた）。BF16の本体は約15.4GB。Kyutai公式のmoshi.server（moshi<=0.2.2）でそのまま動く。macOSでの動作は未確認。",
+  "speed_note": "本モデル固有の遅延実測は未公開。ベースのMoshiは理論遅延160ms（Kyutai公式README）。",
+  "bench": [],
+  "quality_note": "公式の紹介ページはSpoken Dialogue Arena（評価者が名前を伏せた2モデルと2分以上ずつ話して選ぶ対戦型の評価）の選好率と4項目（音声品質・タイミング・話し方・応答内容）の図を載せ、v1より話題に沿った対話を続けられると説明。図の数値は本文に書かれていないため転記していない。同じ研究グループが12/25に公開したLLM-jp-Live-v1の評価では、LLM-jp-Liveがv1.1-baseに70%の勝率（引き分け除く）。モデルカードは試作段階で応答が不自然な場合があると明記。v1の評価値（自然性3.34など）は別チェックポイントのため引き継いでいない。",
+  "ja_note": "日本語専用の全二重音声対話モデル。相づち・割り込みに対応。topic-prompted版は対話の冒頭に話題を文章で与えると、その話題から雑談を始める。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache 2.0で商用利用可（両モデルとも）。初期値のKyutai Moshiの重みはCC BY 4.0。モデルカードは不自然な応答・誤情報・偏りや不適切な発言の可能性を明記。",
+  "hf": "https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-base",
   "tools": [
    "moshi（PyTorch, moshi<=0.2.2）",
-   "moshi.server（ブラウザWeb UI）",
-   "candle（コミュニティ移植）"
+   "moshi.server（ブラウザWeb UI）"
   ],
-  "summary_ja": "国立情報学研究所が公開した、相づちや割り込みもできる日本語の全二重音声対話モデルです。Apache 2.0で商用利用でき、前身のJ-Moshiより自然に会話できます。",
-  "best_for_ja": "日本語の雑談・相づちを含む自然な音声対話の研究、コールセンターや対話ロボットの試作",
+  "summary_ja": "国立情報学研究所が12/22に公開した、相づちや割り込みもできる日本語の全二重音声対話モデルの改良版です。約4,000時間の合成対話で学習し、v1より話題に沿って雑談を続けられます。話題を文章で指定できる版もあります。",
+  "best_for_ja": "日本語の雑談・相づちを含む自然な音声対話の研究、話題を決めた雑談デモ",
   "supersedes": [
+   "LLM-jp-Moshi-v1（2026-02-25）",
    "J-Moshi（nu-dialogue/j-moshi, 2025-01）",
    "J-Moshi-ext（nu-dialogue/j-moshi-ext, 2025-01）"
   ],
   "sources": [
-   "https://www.nii.ac.jp/news/upload/nii_newsrelease_20260225.pdf",
-   "https://huggingface.co/llm-jp/llm-jp-moshi-v1",
-   "https://llm-jp.github.io/llm-jp-moshi/",
-   "https://github.com/kyutai-labs/moshi",
-   "https://huggingface.co/nu-dialogue/j-moshi-ext",
-   "https://arxiv.org/abs/2506.02979"
+   "https://llmc.nii.ac.jp/topics/20261222/",
+   "https://llm-jp.github.io/llm-jp-moshi/v1.1/",
+   "https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-base",
+   "https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-topic-prompted",
+   "https://github.com/llm-jp/llm-jp-live-v1"
   ],
   "confidence": "high",
-  "rank": 1,
-  "pick": "日本語の全二重対話・商用OK",
-  "pick_reason": "相づち・割り込みができる"
+  "rank": 2
  },
  {
   "id": "lfm2-5-audio-1-5b-jp",
@@ -179,7 +216,7 @@
    "https://github.com/Liquid4All/liquid-audio"
   ],
   "confidence": "medium",
-  "rank": 2
+  "rank": 3
  },
  {
   "id": "qwen3-omni-30b-a3b",
@@ -267,7 +304,7 @@
    "https://gigazine.net/gsc_news/en/20260331-qwen3-5-omni"
   ],
   "confidence": "high",
-  "rank": 3,
+  "rank": 4,
   "pick": "日本語で話せる Omni",
   "pick_reason": "音声の入出力と翻訳を1つで"
  },
@@ -356,7 +393,7 @@
    "https://alphaxiv.org/abs/2604.27393"
   ],
   "confidence": "high",
-  "rank": 4
+  "rank": 5
  },
  {
   "id": "personaplex-7b-v1",
@@ -440,7 +477,7 @@
    "https://github.com/kyutai-labs/moshi"
   ],
   "confidence": "high",
-  "rank": 5
+  "rank": 6
  },
  {
   "id": "nemotronlabs-voicechat-11b",
@@ -520,7 +557,7 @@
    "https://betanews.com/article/linux-foundation-openmdw-osi-license/"
   ],
   "confidence": "medium",
-  "rank": 6
+  "rank": 7
  },
  {
   "id": "index-echo-s2st",
@@ -604,7 +641,7 @@
    "https://arxiv.org/abs/2609.40181"
   ],
   "confidence": "medium",
-  "rank": 7,
+  "rank": 8,
   "pick": "日英中の吹き替え翻訳",
   "pick_reason": "元の声のまま訳す"
  },
@@ -684,7 +721,7 @@
    "https://github.com/facebookresearch/seamless_communication"
   ],
   "confidence": "medium",
-  "rank": 8
+  "rank": 9
  },
  {
   "id": "hibiki-zero",
@@ -768,7 +805,7 @@
    "https://www.marktechpost.com/2026/02/13/kyutai-releases-hibiki-zero-a3b-parameter-simultaneous-speech-to-speech-translation-model-using-grpo-reinforcement-learning-without-any-word-level-aligned-data/"
   ],
   "confidence": "high",
-  "rank": 9
+  "rank": 10
  },
  {
   "id": "beatrice-2",
@@ -837,7 +874,7 @@
    "https://forest.watch.impress.co.jp/docs/serial/yajiuma/1611613.html"
   ],
   "confidence": "medium",
-  "rank": 10,
+  "rank": 11,
   "pick": "CPUでリアルタイム声変換",
   "pick_reason": "日本製。遅延約50ms"
  },
@@ -915,7 +952,7 @@
    "https://github.com/IAHispano/Applio/releases"
   ],
   "confidence": "high",
-  "rank": 11
+  "rank": 12
  },
  {
   "id": "seed-vc",
@@ -995,7 +1032,7 @@
    "https://github.com/Plachtaa"
   ],
   "confidence": "high",
-  "rank": 12
+  "rank": 13
  },
  {
   "id": "meanvc-2",
@@ -1077,7 +1114,7 @@
    "https://github.com/ASLP-lab/MeanVC"
   ],
   "confidence": "medium",
-  "rank": 13
+  "rank": 14
  },
  {
   "id": "openvoice-v2",
@@ -1149,7 +1186,7 @@
    "https://craft.co/myshell"
   ],
   "confidence": "medium",
-  "rank": 14
+  "rank": 15
  },
  {
   "id": "liquid-lfm3-audio-2b",
@@ -1203,7 +1240,7 @@
   ],
   "best_for_ja": "端末側で動く日本語の音声対話",
   "supersedes": [],
-  "rank": 10
+  "rank": 11
  },
  {
   "id": "liquid-lfm3-omni-2b",
@@ -1258,7 +1295,7 @@
   ],
   "best_for_ja": "端末側で動く日本語の音声対話・画像についての音声質問",
   "supersedes": [],
-  "rank": 11
+  "rank": 12
  },
  {
   "id": "higurashi-haru-4b",
@@ -1310,6 +1347,6 @@
    "https://higurashi.ai/company"
   ],
   "confidence": "high",
-  "rank": 15
+  "rank": 16
  }
 ]

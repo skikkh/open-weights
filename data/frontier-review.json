@@ -1,102 +1,102 @@
 {
- "as_of": "2026-12-22",
- "scope_ja": "AAの12一覧とSTTのサブ一覧（録音・ストリーミング）を12/22（00:05 UTCごろ以降）に再取得し、行名を台帳と照合（sha256は各一覧のHTML全体から計算。STT・音声対話の行数は数え方が揃わないため前回値のまま）。LLM一覧は309→313行（v5.1の値は97行）。新規はClaude Opus 5.6／Sonnet 5.6（5.5の行は消滅）・SubQ Savant 1.5・GPT-6.3 Astra (Max, Default System Prompt)で、公開重みの新規行・値の変化はなし。TTS各社の声111→112行（Voxtral Mini TTS 3.1）、同条件の声58→60行（LingX-TTS 2.0・Voxtral Mini TTS 3.1）、STT録音はVoxtral Small／Mini Transcribe 3.1が新規、S2Sは新規なし。画像87・編集62は行数同じでMuse Image 2（12/21追加）が新規、T2V 44行は変化なし、I2V 46→45（外れた1行は特定できず。今回から行名一覧を保存）、音楽ボーカル16・インスト20は変化なし、判断39→41（Jev 1.16・d1.3）。",
+ "as_of": "2026-12-28",
+ "scope_ja": "AAの12一覧とSTTのサブ一覧を12/28（00:05 UTCごろ以降）に再取得し、行名を台帳と照合（sha256は各一覧のHTML全体から計算。前回12/22以降、12/25の定期実行は行われていない）。LLM一覧は313→315行（指数のある行は100行）。AAの指数がv5.1→v5.1.1に小改定（Terminal-Bench系の実行環境・FrontierPhysicsの採点を更新）され、多くの行で0.1〜2点動いた。新規はKimi K3.2 Flash (Max)（43.7）・dfs-flash1（指数なし）・GPT-6.3 Astra (Persistent)（60.7）と、公開重みのLing 3.3 Flash（41.1）。GLM-5.4の各行は公開重み扱い（754B）に変わった。TTS各社の声113行（12/22以降の新モデルなし）、同条件の声60行で新規なし、STT録音はSeed ASR 2.5が新規、STTストリーミング・S2Sは新規なし。画像87・編集62は行数同じで新規なし、T2V 44→45・I2V 45→46（Kling 4.5 Preview・Dreamina Seedance 2.6が新規、各1行が外れたが特定できず。今回から行名一覧を保存）、音楽ボーカル16→17・インスト20→21（Lyria 4）、判断41→42（Drex Max v2.5が80.70で首位）。",
  "boards": [
   {
    "id": "llm",
    "category": "llm",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "rows": 313,
-   "snapshot_sha256": "28e5b4dafa81919855fce258b9f8d2d1284619d70fad26f7b69bf25ecdf86b7c",
-   "checked_at": "2026-12-22"
+   "rows": 315,
+   "snapshot_sha256": "76238703a3b2d919a40829e002d0ed6d7de25c5d3314822b5c967d38feaf3a66",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "image",
    "category": "image",
    "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
    "rows": 87,
-   "snapshot_sha256": "b5eb70f81843949472bcb6f5a1fe0de66265ba06bb57de049bc4363c2175721a",
-   "checked_at": "2026-12-22"
+   "snapshot_sha256": "0282452b96e08e699e379d83dfb20e0ad7d36ec465a66e4b43acbd4954c4d059",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "editing",
    "category": "image",
    "url": "https://artificialanalysis.ai/image/leaderboard/editing",
    "rows": 62,
-   "snapshot_sha256": "e16f18c75f592fb6438a325bf6f7ed6e005c00d4f4e0d773ab29870c8a413e32",
-   "checked_at": "2026-12-22"
+   "snapshot_sha256": "57fd278021dd69b5465275c4f27b1d12aef1115dd983de25f4158cf7b95a0595",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "video",
    "category": "video",
    "url": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-   "rows": 44,
-   "snapshot_sha256": "b3d5b61ef25871b8b30de4fecc3a6035515b44577cc6530e16994303ec36b11c",
-   "checked_at": "2026-12-22"
+   "rows": 45,
+   "snapshot_sha256": "4c269480e1ace4f6198820a9b1c89ecab6ff4d94ce06794033cdbcb0ac85fa7c",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "video-image",
    "category": "video",
    "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-   "rows": 45,
-   "snapshot_sha256": "c0bbe4f7f67a3ac1197ad55ef66dab04e50a1764a59c609d42143ffcec350a7d",
-   "checked_at": "2026-12-22"
+   "rows": 46,
+   "snapshot_sha256": "455e82ca1d61b1d6dab29359abe16779f1c7dcdd8266c0d6264d0aa735761ecb",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "provider",
    "category": "tts",
    "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
-   "rows": 112,
-   "snapshot_sha256": "e6e538ba0b182b51445bbc76c7305de63510cdd596a29b70910cc904e60698cb",
-   "checked_at": "2026-12-22"
+   "rows": 113,
+   "snapshot_sha256": "73e08b79de1d388b21f3de6690c917dfb91f42939466749c5b2ff86cdf200f2d",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "controlled",
    "category": "tts",
    "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
    "rows": 60,
-   "snapshot_sha256": "c72be0d718720a7f80f1f6fdfcfb5c904b09b53f9e953225c3aec294a7930346",
-   "checked_at": "2026-12-22"
+   "snapshot_sha256": "278757402555e0293eae25f163bf223517dfc6890e8cf874fbd9bfdda17b12c5",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "asr",
    "category": "asr",
    "url": "https://artificialanalysis.ai/speech-to-text",
    "rows": 66,
-   "snapshot_sha256": "41f02603c52910603b332dbd1c6307f38ef3e6044c19403f7647a40d5148e453",
-   "checked_at": "2026-12-22"
+   "snapshot_sha256": "047007288a68693245976182802e8646855936b557e304958b319d55093ce51f",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "speech",
    "category": "s2s",
    "url": "https://artificialanalysis.ai/speech-to-speech",
    "rows": 58,
-   "snapshot_sha256": "6d09b4b6a4b50ea86b90ba050a310f7b95f9d0e423777cd5b6f7f4c032164dc9",
-   "checked_at": "2026-12-22"
+   "snapshot_sha256": "df933e7f57df0ce277b07396ac41d4b16906abc2b38b92612a32c2d229f4f638",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "music-vocals",
    "category": "music",
    "url": "https://artificialanalysis.ai/music/leaderboard/vocals",
-   "rows": 16,
-   "snapshot_sha256": "911de426b2808d207ae2b04f22026e2d8bc76b9c910e2d5a187dea34ca061b54",
-   "checked_at": "2026-12-22"
+   "rows": 17,
+   "snapshot_sha256": "e9d29ca9bfc3993758e64442c549022dbcc8260ef6e1c7b71e6bab1af42a3577",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "music-instrumental",
    "category": "music",
    "url": "https://artificialanalysis.ai/music/leaderboard/instrumental",
-   "rows": 20,
-   "snapshot_sha256": "074d63aba266768114710d863de66470c4b58062341c8843b8ce48e437bce169",
-   "checked_at": "2026-12-22"
+   "rows": 21,
+   "snapshot_sha256": "47e6aeaca13d83cca897d893692a8d0e03f014e5abcdd65acbc823bd00e73192",
+   "checked_at": "2026-12-28"
   },
   {
    "id": "decision-new",
    "category": "decision",
    "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
-   "rows": 41,
-   "snapshot_sha256": "08abe24d1bbe011b1223cb60f4370d581aac277c8c854af35b5ae012e1e40e1a",
-   "checked_at": "2026-12-22"
+   "rows": 42,
+   "snapshot_sha256": "b19b028f7edd0b57251007a31ea08c94d5618c678070305c257e480b9c1ff0a3",
+   "checked_at": "2026-12-28"
   }
  ],
  "candidates": [
@@ -4683,7 +4683,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "AAで候補を確認。最新版・提供・日本語対応の一次情報を次回も追跡。（12/22：12/15の変更履歴で日本語を含む13言語の単一言語モデルを更新。ストリーミングは単一言語$0.0048／分（キャンペーン価格）。録音向けの料金表示を確認できておらず、Nova-3の行は次回判断）",
+   "reason": "AAで候補を確認。最新版・提供・日本語対応の一次情報を次回も追跡。（12/22：12/15の変更履歴で日本語を含む13言語の単一言語モデルを更新。ストリーミングは単一言語$0.0048／分（キャンペーン価格）。録音向けの料金表示を確認できておらず、Nova-3の行は次回判断）（12/28：12/21〜25の変更履歴は英語・仏独・エストニア語など他言語の単一言語モデル更新のみ。録音向け料金の掲載判断は継続）",
    "sources": [
     "https://artificialanalysis.ai/speech-to-text",
     "https://developers.deepgram.com/changelog",
@@ -6074,9 +6074,11 @@
    "boards": [
     "decision-new"
    ],
-   "disposition": "要確認",
-   "model_ids": [],
-   "reason": "Nace.AIの判断専用モデル（前回の「LLMの評価設定」は誤り）。Drex Max v1.1と合わせて提供条件・料金を追跡。Drex 2.0は公開重みと案内されるが未確認。",
+   "disposition": "旧版",
+   "model_ids": [
+    "nace-drex-max"
+   ],
+   "reason": "Nace.AIの判断専用モデル（前回の「LLMの評価設定」は誤り）。Drex Max v1.1と合わせて提供条件・料金を追跡。Drex 2.0は公開重みと案内されるが未確認。 12/28：後継のDrex Max v2.5（12/24一般提供、公式で料金・提供を確認）を掲載。旧版扱い（drex-max-v2は提供継続）。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://www.nace.ai/drex"
@@ -7716,7 +7718,7 @@
    ],
    "disposition": "旧版",
    "model_ids": [
-    "ling-3-2-flash"
+    "ling-3-3-flash"
    ],
    "reason": "12/7に重みが公開されたLing-3.2-flashに置換。12/10取得のAA一覧には行がない。旧版の評価値は引き継がない。",
    "sources": [
@@ -9412,11 +9414,12 @@
    "boards": [
     "llm"
    ],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
-    "glm-5-3"
+    "glm-5-4",
+    "glm-5-4-api"
    ],
-   "reason": "対応する掲載行に統合。推論強度は別モデルとして増やさない。 12/7取得のAA一覧ではdeprecated扱いで外れた（12/4以降）。掲載行のAA値は12/4までの照合値。",
+   "reason": "対応する掲載行に統合。推論強度は別モデルとして増やさない。 12/7取得のAA一覧ではdeprecated扱いで外れた（12/4以降）。掲載行のAA値は12/4までの照合値。 12/28：12/23にGLM-5.4の重みが公開され、公開側のGLM-5.3をGLM-5.4（llm.jsonのglm-5-4）に置換。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -9442,11 +9445,12 @@
    "boards": [
     "llm"
    ],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
-    "glm-5-3"
+    "glm-5-4",
+    "glm-5-4-api"
    ],
-   "reason": "対応する掲載行に統合。推論強度は別モデルとして増やさない。 12/7取得のAA一覧ではdeprecated扱いで外れた（12/4以降）。掲載行のAA値は12/4までの照合値。",
+   "reason": "対応する掲載行に統合。推論強度は別モデルとして増やさない。 12/7取得のAA一覧ではdeprecated扱いで外れた（12/4以降）。掲載行のAA値は12/4までの照合値。 12/28：12/23にGLM-5.4の重みが公開され、公開側のGLM-5.3をGLM-5.4（llm.jsonのglm-5-4）に置換。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -9945,7 +9949,7 @@
     "deepseek-v4-1-flash",
     "deepseek-v4-1-flash-1214-api"
    ],
-   "reason": "12/16取得のAA一覧に新規（v5.0.2で40.6、重み公開）。12/14にDeepSeek公式でAPI（deepseek-flash）・重みとも公開を確認し、1017版の行を置換（公開側・有料API側）。推論強度は別モデルとして増やさない。",
+   "reason": "12/16取得のAA一覧に新規（v5.0.2で40.6、重み公開）。12/14にDeepSeek公式でAPI（deepseek-flash）・重みとも公開を確認し、1017版の行を置換（公開側・有料API側）。推論強度は別モデルとして増やさない。 12/28：AA v5.1.1で39.6（(High)は37.4）。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://api-docs.deepseek.com/news/news261214/",
@@ -10704,9 +10708,11 @@
    "boards": [
     "decision-new"
    ],
-   "disposition": "要確認",
-   "model_ids": [],
-   "reason": "AA Decision Index 72.6（11/13、前回73.4）。Nace.AI（米国）の判断専用モデルでConsole・OpenRouterで提供と案内されるが、v1.1の提供開始日と版ごとの料金（OpenRouterのエンドポイントはdrex-max-20261016）を公式に確定できない。v1はHFで重み公開（Nace.AI Open RAIL-M）。 11/16：公式は「$0.03 per 1k decisions（50%の発売記念価格）」のみで、100万トークン単価・終了日・提供開始日は記載なし。保留継続。 12/16：AA 72.62（12/16、旧版表示）。v1.2・v2が追加された。",
+   "disposition": "旧版",
+   "model_ids": [
+    "nace-drex-max"
+   ],
+   "reason": "AA Decision Index 72.6（11/13、前回73.4）。Nace.AI（米国）の判断専用モデルでConsole・OpenRouterで提供と案内されるが、v1.1の提供開始日と版ごとの料金（OpenRouterのエンドポイントはdrex-max-20261016）を公式に確定できない。v1はHFで重み公開（Nace.AI Open RAIL-M）。 11/16：公式は「$0.03 per 1k decisions（50%の発売記念価格）」のみで、100万トークン単価・終了日・提供開始日は記載なし。保留継続。 12/16：AA 72.62（12/16、旧版表示）。v1.2・v2が追加された。 12/28：後継のDrex Max v2.5（12/24一般提供、公式で料金・提供を確認）を掲載。旧版扱い（drex-max-v2は提供継続）。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://www.nace.ai/drex",
@@ -10835,7 +10841,7 @@
    "model_ids": [
     "mercury-3"
    ],
-   "reason": "11/12の料金比較機能で公式現行表を照合。旧版2.5を置換。 12/16：公式の終了告知（12/28まで）が継続。12/29以降に削除予定。",
+   "reason": "11/12の料金比較機能で公式現行表を照合。旧版2.5を置換。 12/16：公式の終了告知（12/28まで）が継続。12/29以降に削除予定。 12/28：告知は「12/28まで」のまま（以後はAPI・データとも利用不可）。12/28は提供期間内のため残し、次回12/31に行と料金を削除する。",
    "sources": [
     "https://www.inceptionlabs.ai/models"
    ]
@@ -11165,7 +11171,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Anthropic（11/9、Fable 5.2と同時）。11/28も認証プログラム承認組織のみ（入力$8／出力$40、キャッシュ書込5分$10・1時間$16、Batch半額）。リリースノートに一般提供の告知なし。一般提供の旗艦Fable 5.2とは別系列の限定モデルとして保留を継続。 12/1：料金表・モデル一覧とも「limited availability」のまま、リリースノート（11/30まで）に一般提供の告知なし。 12/7：料金表は引き続き限定提供（$8／$40、キャッシュ$0.20）。リリースノート（12/4まで）に一般提供の告知はない。 12/10：料金表は引き続き「limited availability」、リリースノート（12/9まで）に一般提供の告知なし。保留を継続。 12/13：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/11まで）に一般提供の告知なし。保留を継続。 12/16：モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/16まで）に一般提供の告知なし。保留を継続。 12/19：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/18まで）に一般提供の告知なし。保留を継続。 12/22：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/21まで）に一般提供の告知なし。12/21のOpus 5.6は別系列。保留を継続。",
+   "reason": "Anthropic（11/9、Fable 5.2と同時）。11/28も認証プログラム承認組織のみ（入力$8／出力$40、キャッシュ書込5分$10・1時間$16、Batch半額）。リリースノートに一般提供の告知なし。一般提供の旗艦Fable 5.2とは別系列の限定モデルとして保留を継続。 12/1：料金表・モデル一覧とも「limited availability」のまま、リリースノート（11/30まで）に一般提供の告知なし。 12/7：料金表は引き続き限定提供（$8／$40、キャッシュ$0.20）。リリースノート（12/4まで）に一般提供の告知はない。 12/10：料金表は引き続き「limited availability」、リリースノート（12/9まで）に一般提供の告知なし。保留を継続。 12/13：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/11まで）に一般提供の告知なし。保留を継続。 12/16：モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/16まで）に一般提供の告知なし。保留を継続。 12/19：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/18まで）に一般提供の告知なし。保留を継続。 12/22：料金表・モデル一覧は引き続き「limited availability」（$8／$40）、リリースノート（12/21まで）に一般提供の告知なし。12/21のOpus 5.6は別系列。保留を継続。 12/28：料金表・モデル一覧とも「limited availability」のまま。リリースノート（12/22まで）に一般提供の告知なし。12/23にBedrockのEUリージョンへ広がったが、対象は引き続き認証プログラムの承認組織。",
    "sources": [
     "https://platform.claude.com/docs/en/release-notes/overview",
     "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -11376,11 +11382,11 @@
    "category": "video",
    "name": "Dreamina Seedance 2.5 Flash",
    "boards": [],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
-    "seedance-2-5-flash"
+    "seedance-2-6-flash"
    ],
-   "reason": "BytePlusの単価（100万トークン$7.0、動画入力あり$4.3、5秒の目安480p $0.34／720p $0.76）を確認し、Seedance 2.5とは別行で掲載。 11/25：AAの表記変更・追加（Seedance 2.5 Flash (720p)、PixVerse V6 Max、Kling Image 4.0）を確認。掲載済み。",
+   "reason": "BytePlusの単価（100万トークン$7.0、動画入力あり$4.3、5秒の目安480p $0.34／720p $0.76）を確認し、Seedance 2.5とは別行で掲載。 11/25：AAの表記変更・追加（Seedance 2.5 Flash (720p)、PixVerse V6 Max、Kling Image 4.0）を確認。掲載済み。 12/28：後継のSeedance 2.6 Flash（一般提供、1080p対応）に置換。2.5 Flashは提供継続。AA値（T2V 1117・I2V 1127、12/28）は2.6 Flashに引き継がない。",
    "sources": [
     "https://docs.byteplus.com/en/docs/ModelArk/1099320",
     "https://www.volcengine.com/docs/82379/1544106"
@@ -11511,7 +11517,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "OpenAI。11/28も料金表は「Legal model configurations」（gpt-6.2-astra-law、$8／$40、長文$16／$60、販促価格は少なくとも12/31まで）でTrusted Accessの申請制。変更履歴に一般提供の告知なし。掲載しない。 12/1：料金表は変化なし（販促価格は少なくとも12/31まで）、変更履歴の最新は11/24。 12/7：料金表は変化なし（販促価格は少なくとも12/31まで）。 12/13：料金表の法務向け構成は引き続きgpt-6.2-astra-law（6.3版はなし）、販促価格は少なくとも12/31まで。変更履歴（12/11まで）に一般提供の告知なし。 12/16：料金表の法務向け構成は引き続きgpt-6.2-astra-law（6.3版なし）、販促価格は少なくとも12/31まで。 12/22：料金表の法務向け構成にgpt-6.3-astra-law（$8／$40、長文$16／$60、販促価格は2027-03-31まで）が追加された。gpt-6.2-astra-lawは少なくとも12/31まで販促価格。Trusted Accessの申請制のまま、変更履歴に一般提供の告知なし。掲載しない。",
+   "reason": "OpenAI。11/28も料金表は「Legal model configurations」（gpt-6.2-astra-law、$8／$40、長文$16／$60、販促価格は少なくとも12/31まで）でTrusted Accessの申請制。変更履歴に一般提供の告知なし。掲載しない。 12/1：料金表は変化なし（販促価格は少なくとも12/31まで）、変更履歴の最新は11/24。 12/7：料金表は変化なし（販促価格は少なくとも12/31まで）。 12/13：料金表の法務向け構成は引き続きgpt-6.2-astra-law（6.3版はなし）、販促価格は少なくとも12/31まで。変更履歴（12/11まで）に一般提供の告知なし。 12/16：料金表の法務向け構成は引き続きgpt-6.2-astra-law（6.3版なし）、販促価格は少なくとも12/31まで。 12/22：料金表の法務向け構成にgpt-6.3-astra-law（$8／$40、長文$16／$60、販促価格は2027-03-31まで）が追加された。gpt-6.2-astra-lawは少なくとも12/31まで販促価格。Trusted Accessの申請制のまま、変更履歴に一般提供の告知なし。掲載しない。 12/28：料金表（12/22と同じ内容）に変化なし。掲載しない。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://openai.com/index/astra-for-law/",
@@ -11550,11 +11556,11 @@
    "category": "llm",
    "name": "Hy4 flash",
    "boards": [],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
     "hy4-flash"
    ],
-   "reason": "Tencent（中国）、HF作成11/17、総220B・稼働約11.7B、1M文脈、Tencent Hy License（MaaS大手は別許諾）。Hy4 previewとは役割の違う軽量版として別行。AA未掲載。",
+   "reason": "Tencent（中国）、HF作成11/17、総220B・稼働約11.7B、1M文脈、Tencent Hy License（MaaS大手は別許諾）。Hy4 previewとは役割の違う軽量版として別行。AA未掲載。 12/28：Hy4.1 flash（12/24公開）に置換（idはhy4-flashのまま）。AAの行はHy4 flashの値（v5.1.1で22.3）で、Hy4.1 flashの値ではない。",
    "sources": [
     "https://huggingface.co/tencent/Hy4-flash"
    ]
@@ -12055,7 +12061,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Microsoft（11/17）。GitHub Copilotでの提供（Code 2は$0.50／$2.50、Flashは$0.05／$0.25、2027-05-17まで）。11/28時点でFoundryの「Azureが直接販売するモデル」一覧はMAI-Code-1.1-Flashまでで、Foundryカタログのページもデータなし。一般API提供は一次資料で未確認のため保留。 12/1：Foundryの「Azureが直接販売するモデル」一覧は引き続きMAI-Code-1.1-Flashまで。GitHub Copilotの販促価格（2027-05-17まで）は変化なし。保留を継続。 12/7：Foundryの直販一覧は引き続きMAI-Code-1.1-Flashまで。 12/10：Microsoft一次資料で一般API提供の告知は見つからない（報道ではFlashのみFoundryで限定プレビュー）。保留を継続。 12/13：AA一覧に「MAI Code 2」の行（指数未表示）と「MAI Code 2.1 (Max)」が載った。GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧は引き続きMAI-Code-1.1-Flash（プレビュー）まで。一般API提供は一次資料で未確認のため保留を継続。 12/16：GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧はMAI-Code-1.1-Flashまで。保留を継続。 12/19：AA一覧の「MAI Code 2」は指数未表示のまま。GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、GitHub Changelog（12/18）でMAI-Code-1.1-FlashがCopilotで廃止されMAI Code 2 Flashが移行先に。Foundryの直販一覧は引き続きMAI-Code-1.1-Flash（プレビュー）まで。一般API提供は未確認のため保留を継続。 12/22：GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧は引き続きMAI-Code-1.1-Flashまで。保留を継続。",
+   "reason": "Microsoft（11/17）。GitHub Copilotでの提供（Code 2は$0.50／$2.50、Flashは$0.05／$0.25、2027-05-17まで）。11/28時点でFoundryの「Azureが直接販売するモデル」一覧はMAI-Code-1.1-Flashまでで、Foundryカタログのページもデータなし。一般API提供は一次資料で未確認のため保留。 12/1：Foundryの「Azureが直接販売するモデル」一覧は引き続きMAI-Code-1.1-Flashまで。GitHub Copilotの販促価格（2027-05-17まで）は変化なし。保留を継続。 12/7：Foundryの直販一覧は引き続きMAI-Code-1.1-Flashまで。 12/10：Microsoft一次資料で一般API提供の告知は見つからない（報道ではFlashのみFoundryで限定プレビュー）。保留を継続。 12/13：AA一覧に「MAI Code 2」の行（指数未表示）と「MAI Code 2.1 (Max)」が載った。GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧は引き続きMAI-Code-1.1-Flash（プレビュー）まで。一般API提供は一次資料で未確認のため保留を継続。 12/16：GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧はMAI-Code-1.1-Flashまで。保留を継続。 12/19：AA一覧の「MAI Code 2」は指数未表示のまま。GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、GitHub Changelog（12/18）でMAI-Code-1.1-FlashがCopilotで廃止されMAI Code 2 Flashが移行先に。Foundryの直販一覧は引き続きMAI-Code-1.1-Flash（プレビュー）まで。一般API提供は未確認のため保留を継続。 12/22：GitHub Copilotの料金表は変化なし（販促価格は2027-05-17まで）、Foundryの直販一覧は引き続きMAI-Code-1.1-Flashまで。保留を継続。 12/28：AAは指数なしのまま。新しい一次資料は見つからず保留を継続。",
    "sources": [
     "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
     "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
@@ -12866,7 +12872,7 @@
    ],
    "disposition": "日本語対象外",
    "model_ids": [],
-   "reason": "AAの音声対話一覧の公開重みモデル（2024年公開）。英語のみの音声対話。日本語版はLLM-jp-Moshi-v1として公開側に掲載済み。",
+   "reason": "AAの音声対話一覧の公開重みモデル（2024年公開）。英語のみの音声対話。日本語版はLLM-jp-Moshi-v1として公開側に掲載済み。 12/28：日本語版はLLM-jp-Moshi-v1.1（12/22）に置換。",
    "sources": [
     "https://huggingface.co/kyutai/moshiko-pytorch-bf16",
     "https://artificialanalysis.ai/speech-to-speech"
@@ -13080,11 +13086,11 @@
     "video",
     "video-image"
    ],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
-    "seedance-2-5-flash"
+    "seedance-2-6-flash"
    ],
-   "reason": "AAのT2V・I2V一覧の表示名（11/24追加）。720p版でT2V 18位1122、I2V 8位1132（12/1取得）。AAの公開日表示11/12は公式で未確認のため、掲載行の公開日は月までのまま。",
+   "reason": "AAのT2V・I2V一覧の表示名（11/24追加）。720p版でT2V 18位1122、I2V 8位1132（12/1取得）。AAの公開日表示11/12は公式で未確認のため、掲載行の公開日は月までのまま。 12/28：後継のSeedance 2.6 Flash（一般提供、1080p対応）に置換。2.5 Flashは提供継続。AA値（T2V 1117・I2V 1127、12/28）は2.6 Flashに引き継がない。",
    "sources": [
     "https://artificialanalysis.ai/video/leaderboard/text-to-video",
     "https://artificialanalysis.ai/video/leaderboard/image-to-video",
@@ -13144,7 +13150,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "KT（韓国）。12/1にAAへ追加（AAの記載日11/29、重み非公開、指数v5.0.2は10.6）。KTの公式発表・API提供・料金を一次資料で確認できず（検索でも旧版Mi:dm K 2.5 Proの情報のみ）。提供形態が確認できるまで保留。 12/4：報道ではKTが11/30に発表（総120B・稼働12B、Token Factory・OpenRouterでプレビュー、正式版は年内）。KT公式の発表文は取得できず、プレビューのため保留継続。 12/7：KT公式の正式版の告知は見つからない。OpenRouterはKT経路のみで、入力$0.20・出力$0.80・キャッシュ$0.04（AAは引き続き重み非公開・10.6）。保留を継続。 12/10：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（入力$0.20・出力$0.80・キャッシュ$0.04で変化なし）、AAは10.6のまま。保留を継続。 12/13：KT公式の正式版告知は見つからない（報道は11/30のプレビュー公開・年内に正式版の予定のまま）。OpenRouterはKT経路のみで単価変化なし（$0.20／$0.80／$0.04）、AAは10.6。保留を継続。 12/16：KT公式の正式版告知は見つからない（報道は年内に正式版の予定のまま）。OpenRouterはKT経路のみ、AAは10.6。保留を継続。 12/19：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（$0.20／$0.80／$0.04、文脈261,795）、AAはv5.1の指数未表示。保留を継続。 12/22：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（$0.20／$0.80／$0.04、文脈261,795）、AAはv5.1の指数未表示。保留を継続。",
+   "reason": "KT（韓国）。12/1にAAへ追加（AAの記載日11/29、重み非公開、指数v5.0.2は10.6）。KTの公式発表・API提供・料金を一次資料で確認できず（検索でも旧版Mi:dm K 2.5 Proの情報のみ）。提供形態が確認できるまで保留。 12/4：報道ではKTが11/30に発表（総120B・稼働12B、Token Factory・OpenRouterでプレビュー、正式版は年内）。KT公式の発表文は取得できず、プレビューのため保留継続。 12/7：KT公式の正式版の告知は見つからない。OpenRouterはKT経路のみで、入力$0.20・出力$0.80・キャッシュ$0.04（AAは引き続き重み非公開・10.6）。保留を継続。 12/10：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（入力$0.20・出力$0.80・キャッシュ$0.04で変化なし）、AAは10.6のまま。保留を継続。 12/13：KT公式の正式版告知は見つからない（報道は11/30のプレビュー公開・年内に正式版の予定のまま）。OpenRouterはKT経路のみで単価変化なし（$0.20／$0.80／$0.04）、AAは10.6。保留を継続。 12/16：KT公式の正式版告知は見つからない（報道は年内に正式版の予定のまま）。OpenRouterはKT経路のみ、AAは10.6。保留を継続。 12/19：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（$0.20／$0.80／$0.04、文脈261,795）、AAはv5.1の指数未表示。保留を継続。 12/22：KT公式の正式版告知は見つからない。OpenRouterはKT経路のみ（$0.20／$0.80／$0.04、文脈261,795）、AAはv5.1の指数未表示。保留を継続。 12/28：OpenRouterはKT経路のみ（$0.20／$0.80）で変化なし。正式版の告知は見つからない。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://openrouter.ai/kt/midm-k-3.0-pro",
@@ -13325,9 +13331,10 @@
    "boards": [],
    "disposition": "掲載",
    "model_ids": [
-    "glm-5-4"
+    "glm-5-4",
+    "glm-5-4-api"
    ],
-   "reason": "12/4追加（11/23発表の見落とし）。12/2 API提供開始。重みはHFで未確認のため有料側に掲載。重みが公開されたら公開側へ。",
+   "reason": "12/4追加（11/23発表の見落とし）。12/2 API提供開始。重みはHFで未確認のため有料側に掲載。重みが公開されたら公開側へ。 12/28（公開LLM担当）：zai-org/GLM-5.4（MXFP8）・-BF16・-FP8の重みを確認（初回コミット12/23、GLM-5.4 License）。公開側にGLM-5.4（id glm-5-4）を追加しGLM-5.3を置換。AA v5.1.1で(Max)37.2・(Low)26.5、重み公開扱いに変更。有料API行の扱い（glm-5-4-apiへの改名）は有料LLM担当。",
    "sources": [
     "https://docs.bigmodel.cn/cn/update/new-releases",
     "https://docs.z.ai/guides/llm/glm-5.4",
@@ -13359,7 +13366,7 @@
    "model_ids": [
     "amazon-ergo"
    ],
-   "reason": "12/4追加。12/1重み公開（HF Amazon-FMR/Ergo）・Bedrock同日提供。AA v5.0.2で38.0（重み公開）。料金比較にBedrockの単価を追加。",
+   "reason": "12/4追加。12/1重み公開（HF Amazon-FMR/Ergo）・Bedrock同日提供。AA v5.0.2で38.0（重み公開）。料金比較にBedrockの単価を追加。 12/28：AA v5.1.1で35.1。",
    "sources": [
     "https://huggingface.co/Amazon-FMR/Ergo",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
@@ -13387,11 +13394,11 @@
    "boards": [
     "llm"
    ],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
     "hy4-flash"
    ],
-   "reason": "12/4：AAに24.3で掲載（AA表記名）。掲載行のaa_indexを更新。",
+   "reason": "12/4：AAに24.3で掲載（AA表記名）。掲載行のaa_indexを更新。 12/28：Hy4.1 flash（12/24公開）に置換（idはhy4-flashのまま）。AAの行はHy4 flashの値（v5.1.1で22.3）で、Hy4.1 flashの値ではない。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -13778,11 +13785,11 @@
    "boards": [
     "llm"
    ],
-   "disposition": "掲載",
+   "disposition": "旧版",
    "model_ids": [
-    "ling-3-2-flash"
+    "ling-3-3-flash"
    ],
-   "reason": "inclusionAI（Ant百灵、中国）。12/7にHFで重みを公開（MIT、総560B・稼働25B、画像・動画入力、1M文脈）。公開LLM（大型）としてLing-3.1-flash-1019から置換。AA v5.0.2で32.7（12/10は重み公開扱い）。API提供の発表日（報道では11/6）と料金はAntの一次資料が未取得のまま。 12/13（有料LLM担当）：OpenRouterの経路はdeepinfra/fp4のみ（入力$0.30・出力$0.90・キャッシュ$0.06、文脈262,144）。12/10のmakora・deepinfra/bf16経路は一覧から消えた。Antの公式API料金は引き続き未取得。重み公開モデルのため有料行・料金比較には追加しない。 12/9〜12/12にDGX Spark 1台（約1.6bit、約19 tok/s）・M5 Ultra（約47 tok/s）などの配布者による実行報告を確認しlocal_qとレシピに反映。",
+   "reason": "inclusionAI（Ant百灵、中国）。12/7にHFで重みを公開（MIT、総560B・稼働25B、画像・動画入力、1M文脈）。公開LLM（大型）としてLing-3.1-flash-1019から置換。AA v5.0.2で32.7（12/10は重み公開扱い）。API提供の発表日（報道では11/6）と料金はAntの一次資料が未取得のまま。 12/13（有料LLM担当）：OpenRouterの経路はdeepinfra/fp4のみ（入力$0.30・出力$0.90・キャッシュ$0.06、文脈262,144）。12/10のmakora・deepinfra/bf16経路は一覧から消えた。Antの公式API料金は引き続き未取得。重み公開モデルのため有料行・料金比較には追加しない。 12/9〜12/12にDGX Spark 1台（約1.6bit、約19 tok/s）・M5 Ultra（約47 tok/s）などの配布者による実行報告を確認しlocal_qとレシピに反映。 12/28：12/24公開のLing-3.3-flashに置換。12/28のAA一覧でLing 3.2 Flashは29.5のまま残る。",
    "sources": [
     "https://huggingface.co/inclusionAI/Ling-3.2-flash",
     "https://artificialanalysis.ai/leaderboards/models",
@@ -13799,9 +13806,10 @@
    ],
    "disposition": "掲載",
    "model_ids": [
-    "glm-5-4"
+    "glm-5-4",
+    "glm-5-4-api"
    ],
-   "reason": "12/7取得のAA一覧に新規（v5.0.2で41.7）。掲載行に統合し、推論強度は別モデルとして増やさない。12/4からAmazon Bedrockでも提供（AWSの告知は750B規模と記載）。 12/19：AA v5.1で37.2。HF（zai-org）に重みなし。OpenRouterではMistral（nvfp4）・Nebius（fp8）・Baseten（fp8）など第三者の量子化経路が並ぶが、公式の重み公開は未確認。",
+   "reason": "12/7取得のAA一覧に新規（v5.0.2で41.7）。掲載行に統合し、推論強度は別モデルとして増やさない。12/4からAmazon Bedrockでも提供（AWSの告知は750B規模と記載）。 12/19：AA v5.1で37.2。HF（zai-org）に重みなし。OpenRouterではMistral（nvfp4）・Nebius（fp8）・Baseten（fp8）など第三者の量子化経路が並ぶが、公式の重み公開は未確認。 12/28（公開LLM担当）：zai-org/GLM-5.4（MXFP8）・-BF16・-FP8の重みを確認（初回コミット12/23、GLM-5.4 License）。公開側にGLM-5.4（id glm-5-4）を追加しGLM-5.3を置換。AA v5.1.1で(Max)37.2・(Low)26.5、重み公開扱いに変更。有料API行の扱い（glm-5-4-apiへの改名）は有料LLM担当。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
@@ -14603,9 +14611,10 @@
    ],
    "disposition": "掲載",
    "model_ids": [
-    "glm-5-4"
+    "glm-5-4",
+    "glm-5-4-api"
    ],
-   "reason": "12/10にAA一覧へ載った推論強度違いの行（35.9／31.0、Maxは41.7）。掲載行に統合。12/13もHF（zai-org）に重みなし。",
+   "reason": "12/10にAA一覧へ載った推論強度違いの行（35.9／31.0、Maxは41.7）。掲載行に統合。12/13もHF（zai-org）に重みなし。 12/28（公開LLM担当）：zai-org/GLM-5.4（MXFP8）・-BF16・-FP8の重みを確認（初回コミット12/23、GLM-5.4 License）。公開側にGLM-5.4（id glm-5-4）を追加しGLM-5.3を置換。AA v5.1.1で(Max)37.2・(Low)26.5、重み公開扱いに変更。有料API行の扱い（glm-5-4-apiへの改名）は有料LLM担当。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -14652,7 +14661,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Microsoft。12/13取得のAA一覧に新規（重み非公開、指数は未表示）。Microsoft AIのニュース一覧（12/8まで）・GitHub Copilotのモデル料金表・Foundryの直販一覧にMAI Code 2.1の記載はなく、一次資料で提供形態・料金を確認できない。保留。 12/16：AAは引き続き指数なし。GitHub Copilotの料金表・Foundryの直販一覧・GitHub Changelog（12/14まで）にMAI Code 2.1の記載なし。保留を継続。 12/19：AAは指数なしのまま。GitHub Copilotの料金表・Foundryの直販一覧・GitHub Changelog（12/18まで）にMAI Code 2.1の記載なし。保留を継続。 12/22：AAは指数なしのまま。GitHub Copilotの料金表・GitHub Changelog（12/21まで）に記載なし。保留を継続。",
+   "reason": "Microsoft。12/13取得のAA一覧に新規（重み非公開、指数は未表示）。Microsoft AIのニュース一覧（12/8まで）・GitHub Copilotのモデル料金表・Foundryの直販一覧にMAI Code 2.1の記載はなく、一次資料で提供形態・料金を確認できない。保留。 12/16：AAは引き続き指数なし。GitHub Copilotの料金表・Foundryの直販一覧・GitHub Changelog（12/14まで）にMAI Code 2.1の記載なし。保留を継続。 12/19：AAは指数なしのまま。GitHub Copilotの料金表・Foundryの直販一覧・GitHub Changelog（12/18まで）にMAI Code 2.1の記載なし。保留を継続。 12/22：AAは指数なしのまま。GitHub Copilotの料金表・GitHub Changelog（12/21まで）に記載なし。保留を継続。 12/28：AA一覧から行が消え「MAI Code 2」のみが残る（指数なし）。一次資料は見つからず保留を継続。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://microsoft.ai/news/",
@@ -15106,7 +15115,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "AA判断指数v2.1に12/13時点で79.14（全体1位）で掲載（Fastino、proprietary表示）。Fastino公式サイト・docsの変更履歴・HFはv1.2までで、v1.3の提供経路・料金・重み公開を確認できないため保留。 12/16：AA 79.14で全体1位のまま（proprietary表示）。Fastino公式サイト（12/14更新）・HFはv1.2（0.4B〜27B）までで、v1.3の提供経路・料金は引き続き確認できず保留。 12/19：AA 79.14（Koa Decisions (Preview) 80.64に次ぐ2位）。FastinoのHFは引き続きv1.2系（GLiDE-0.4B〜27B、最新11/4作成）までで、v1.3の公式情報なし。保留継続。 12/22：AA 79.14（2位）のまま。v1.3の公式情報は見つからず保留継続。",
+   "reason": "AA判断指数v2.1に12/13時点で79.14（全体1位）で掲載（Fastino、proprietary表示）。Fastino公式サイト・docsの変更履歴・HFはv1.2までで、v1.3の提供経路・料金・重み公開を確認できないため保留。 12/16：AA 79.14で全体1位のまま（proprietary表示）。Fastino公式サイト（12/14更新）・HFはv1.2（0.4B〜27B）までで、v1.3の提供経路・料金は引き続き確認できず保留。 12/19：AA 79.14（Koa Decisions (Preview) 80.64に次ぐ2位）。FastinoのHFは引き続きv1.2系（GLiDE-0.4B〜27B、最新11/4作成）までで、v1.3の公式情報なし。保留継続。 12/22：AA 79.14（2位）のまま。v1.3の公式情報は見つからず保留継続。 12/28：AA 79.14（3位）のまま。v1.3の公式情報は見つからず保留継続。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://docs.fastino.ai/changelog",
@@ -15122,7 +15131,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Sciforium。AA判断指数v2.1で74.41（AAの登録名はsolon-1-0-1210）。HF sciforium/Solon-1.0（11/19作成、Gemma 4 31Bベース、手動承認のゲート付き、ライセンス記載なし）と軽量版Solon-1.0-Flash。公式サイトにAPI・料金・ライセンス・国の記載がなく保留。 12/16：AA 74.41。AAの価格は$74/100万タスク。Sciforium公式の料金・ライセンス・国は引き続き未確認、HFはゲート付きのまま（最終更新11/25）。保留継続。 12/19：AA 74.41のまま。HFは手動承認のゲート付き・ライセンス記載なし（最終更新11/25）。公式の料金・国は未確認。保留継続。 12/22：AA 74.41のまま。新しい公式情報なし。",
+   "reason": "Sciforium。AA判断指数v2.1で74.41（AAの登録名はsolon-1-0-1210）。HF sciforium/Solon-1.0（11/19作成、Gemma 4 31Bベース、手動承認のゲート付き、ライセンス記載なし）と軽量版Solon-1.0-Flash。公式サイトにAPI・料金・ライセンス・国の記載がなく保留。 12/16：AA 74.41。AAの価格は$74/100万タスク。Sciforium公式の料金・ライセンス・国は引き続き未確認、HFはゲート付きのまま（最終更新11/25）。保留継続。 12/19：AA 74.41のまま。HFは手動承認のゲート付き・ライセンス記載なし（最終更新11/25）。公式の料金・国は未確認。保留継続。 12/22：AA 74.41のまま。新しい公式情報なし。 12/28：AA 74.41のまま。新しい公式情報なし。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://huggingface.co/sciforium/Solon-1.0",
@@ -15495,16 +15504,21 @@
   {
    "category": "music",
    "name": "Lyria 4",
-   "boards": [],
+   "boards": [
+    "music-vocals",
+    "music-instrumental"
+   ],
    "disposition": "掲載",
    "model_ids": [
     "lyria-4"
    ],
-   "reason": "Gemini API変更履歴（12/15）で一般提供（有料枠のみ、$0.10／リクエスト、編集の各ターンも課金）。48kHz・約45秒〜5分、インスト音源参照、複数ターン編集・ステム編集。画像入力なし。同日にLyria RealTime（lyria-realtime-exp）が終了。AAの音楽一覧には未掲載。",
+   "reason": "Gemini API変更履歴（12/15）で一般提供（有料枠のみ、$0.10／リクエスト、編集の各ターンも課金）。48kHz・約45秒〜5分、インスト音源参照、複数ターン編集・ステム編集。画像入力なし。同日にLyria RealTime（lyria-realtime-exp）が終了。AAの音楽一覧には未掲載。 12/28：AAの音楽一覧に追加（ボーカル1010・11位、インスト1071・7位）。掲載行にAA値を追加。",
    "sources": [
     "https://aistudio.google.com/docs/changelog",
     "https://aistudio.google.com/docs/music-generation",
-    "https://aistudio.google.com/docs/pricing"
+    "https://aistudio.google.com/docs/pricing",
+    "https://artificialanalysis.ai/music/leaderboard/vocals",
+    "https://artificialanalysis.ai/music/leaderboard/instrumental"
    ]
   },
   {
@@ -15547,13 +15561,15 @@
    "boards": [
     "decision-new"
    ],
-   "disposition": "要確認",
-   "reason": "AA判断指数v2.1で76.89（12/16、Nace.AI、proprietary表示）。DeepInfraのモデルページでは27B（Drex Max v1.2から学習、Qwen3.8-27B系）、$0.06/100万トークン、262Kトークン、Nace.AI独自規約。Nace.AI公式の提供開始日・料金・重み公開を確認できず保留。 12/19：AA 76.89のまま。報道では12/11公開・Nace独自APIとDeepInfraで提供とされるが価格が$0.04と$0.06で食い違い、Nace.AI公式の提供日・料金は確認できず保留継続。 12/22：AA 76.89のまま。報道・第三者（Vercel AI Gateway $0.04／100万入力トークン、DeepInfra $0.06）で価格が食い違い、Nace.AI公式の料金・提供日は確認できず保留継続。",
+   "disposition": "旧版",
+   "reason": "AA判断指数v2.1で76.89（12/16、Nace.AI、proprietary表示）。DeepInfraのモデルページでは27B（Drex Max v1.2から学習、Qwen3.8-27B系）、$0.06/100万トークン、262Kトークン、Nace.AI独自規約。Nace.AI公式の提供開始日・料金・重み公開を確認できず保留。 12/19：AA 76.89のまま。報道では12/11公開・Nace独自APIとDeepInfraで提供とされるが価格が$0.04と$0.06で食い違い、Nace.AI公式の提供日・料金は確認できず保留継続。 12/22：AA 76.89のまま。報道・第三者（Vercel AI Gateway $0.04／100万入力トークン、DeepInfra $0.06）で価格が食い違い、Nace.AI公式の料金・提供日は確認できず保留継続。 12/28：後継のDrex Max v2.5（12/24一般提供、公式で料金・提供を確認）を掲載。旧版扱い（drex-max-v2は提供継続）。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://deepinfra.com/nace-ai/drex-max-v2"
    ],
-   "model_ids": []
+   "model_ids": [
+    "nace-drex-max"
+   ]
   },
   {
    "category": "decision",
@@ -15561,12 +15577,14 @@
    "boards": [
     "decision-new"
    ],
-   "disposition": "要確認",
-   "reason": "AA判断指数v2.1で75.12（12/16、旧版表示）。後継とみられるDrex Max v2と合わせて公式の提供条件を追跡。",
+   "disposition": "旧版",
+   "reason": "AA判断指数v2.1で75.12（12/16、旧版表示）。後継とみられるDrex Max v2と合わせて公式の提供条件を追跡。 12/28：後継のDrex Max v2.5（12/24一般提供、公式で料金・提供を確認）を掲載。旧版扱い（drex-max-v2は提供継続）。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
    ],
-   "model_ids": []
+   "model_ids": [
+    "nace-drex-max"
+   ]
   },
   {
    "category": "decision",
@@ -15666,7 +15684,7 @@
    "model_ids": [
     "mistral-5-nano"
    ],
-   "reason": "12/19取得のAA一覧に新規（v5.1で33.3、重み公開、95B）。12/17にMistral公式ブログで発表、HFのNemoChonk-Nano-95B-A7B-Previewを確認し公開LLM（40〜100B）に追加。プレビュー版。Mistral APIでもプレビュー提供（有料側の扱いは有料LLM担当）。 12/22：AA v5.1は33.3のまま。Nejumi 4で0.8365（12/20実行）。正式版は未発表（Previewのまま）。",
+   "reason": "12/19取得のAA一覧に新規（v5.1で33.3、重み公開、95B）。12/17にMistral公式ブログで発表、HFのNemoChonk-Nano-95B-A7B-Previewを確認し公開LLM（40〜100B）に追加。プレビュー版。Mistral APIでもプレビュー提供（有料側の扱いは有料LLM担当）。 12/22：AA v5.1は33.3のまま。Nejumi 4で0.8365（12/20実行）。正式版は未発表（Previewのまま）。 12/28：AA v5.1.1で33.5。Nejumiの新しい実行・正式版はなし。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://mistral.ai/news/mistral-5/",
@@ -15715,7 +15733,7 @@
    "model_ids": [
     "kimi-k3-1-pro"
    ],
-   "reason": "12/19取得のAA一覧に新規（v5.1の値はまだなし）。掲載中のKimi K3.1 Proの推論強度違い（既定行はv5.1で43.1）。別モデルとして増やさない。",
+   "reason": "12/19取得のAA一覧に新規（v5.1の値はまだなし）。掲載中のKimi K3.1 Proの推論強度違い（既定行はv5.1で43.1）。別モデルとして増やさない。 12/28：(High)行は指数なし、新設の(Max)行が43.2。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
@@ -15803,7 +15821,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "12/19取得のAA一覧に新規（重み非公開、指数未表示、AA表記410B）。Thinking Machines Lab（米国）が12/17に発表した、音声・映像を常時受けて話すリアルタイム対話モデル（Inkling 2系、総約410B・稼働約11.6B）。公式サイトのプレイグラウンドで試用でき、Interaction APIは設計パートナー向けの待機リストのみで料金未公表。テキストLLMの有料API行は作らず、一般API・料金の公開を追跡（音声対話の分野にも該当）。 12/22：公式ニュース（12/18まで）に変化なし。Interaction APIは設計パートナー向けプレビューと待機リストのまま。",
+   "reason": "12/19取得のAA一覧に新規（重み非公開、指数未表示、AA表記410B）。Thinking Machines Lab（米国）が12/17に発表した、音声・映像を常時受けて話すリアルタイム対話モデル（Inkling 2系、総約410B・稼働約11.6B）。公式サイトのプレイグラウンドで試用でき、Interaction APIは設計パートナー向けの待機リストのみで料金未公表。テキストLLMの有料API行は作らず、一般API・料金の公開を追跡（音声対話の分野にも該当）。 12/22：公式ニュース（12/18まで）に変化なし。Interaction APIは設計パートナー向けプレビューと待機リストのまま。 12/28：AA一覧・OpenRouterとも変化なし。一般API・料金は未公表。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://thinkingmachines.ai/news/inkling-interaction/"
@@ -15958,7 +15976,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Gradium、12/17公開。2〜3人の会話台本を声同士が相手を聞きながら同時に生成する対話向けTTS（話者別の音声ファイル、相づち・割り込み）。2026-12-31まで0クレジット。ガイドの推奨ペアは英語・フランス語のみで、日本語での利用可否・品質の記載がない。Gradium TTSの日本語の声もベータのため、別行は作らない。（12/22もガイドの推奨ペアは英語・フランス語のみ。12/18のリリースノートはStudioの更新のみ）",
+   "reason": "Gradium、12/17公開。2〜3人の会話台本を声同士が相手を聞きながら同時に生成する対話向けTTS（話者別の音声ファイル、相づち・割り込み）。2026-12-31まで0クレジット。ガイドの推奨ペアは英語・フランス語のみで、日本語での利用可否・品質の記載がない。Gradium TTSの日本語の声もベータのため、別行は作らない。（12/22もガイドの推奨ペアは英語・フランス語のみ。12/18のリリースノートはStudioの更新のみ）（12/28：公式ブログは12/31まで無料の表示のまま、日本語の記載なし）",
    "sources": [
     "https://docs.gradium.ai/guides/release-notes/2026-12.md",
     "https://docs.gradium.ai/guides/full-duplex-tts.md"
@@ -16046,7 +16064,7 @@
    "boards": [],
    "disposition": "日本語対象外",
    "model_ids": [],
-   "reason": "HF 12/17、Apache-2.0、Qwen3-Omni-30B-A3Bベースの音声認識。カードの言語は中国語・英語のみ。",
+   "reason": "HF 12/17、Apache-2.0、Qwen3-Omni-30B-A3Bベースの音声認識。カードの言語は中国語・英語のみ。（12/28：12/23公開の小型版dots.scribe-mini〈Qwen3-ASR-1.7Bベース〉も中国語・英語のみ）",
    "sources": [
     "https://huggingface.co/dots-studio/dots.scribe"
    ]
@@ -16100,7 +16118,7 @@
    ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "12/19取得のAA判断指数v2.1に新規で80.64（全体1位、Salesforce、proprietary表示）。Salesforce公式（11/6発表）ではHyperClassifierの次版で、Gemmaベース、文章・画像・音声から選択・可否・採点を1回で返す。提供はTrailheadアカウントでのデモ（labs.agentforce.com）のみで、開発者向けAPIは今後予定、料金・対応言語・規模は未公表。有料APIとして提供されていないため保留。 12/22：AA 80.64で1位のまま。開発者向けAPI・料金の公式発表は見つからず保留継続。",
+   "reason": "12/19取得のAA判断指数v2.1に新規で80.64（全体1位、Salesforce、proprietary表示）。Salesforce公式（11/6発表）ではHyperClassifierの次版で、Gemmaベース、文章・画像・音声から選択・可否・採点を1回で返す。提供はTrailheadアカウントでのデモ（labs.agentforce.com）のみで、開発者向けAPIは今後予定、料金・対応言語・規模は未公表。有料APIとして提供されていないため保留。 12/22：AA 80.64で1位のまま。開発者向けAPI・料金の公式発表は見つからず保留継続。 12/28：AA 80.64でDrex Max v2.5（80.70）に次ぐ2位。開発者向けAPI・料金の公式発表は見つからず保留継続。",
    "sources": [
     "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
     "https://www.salesforce.com/news/stories/koa-decisions-salesforce-decision-models/"
@@ -16157,19 +16175,24 @@
   {
    "category": "video",
    "name": "Seedance 2.6",
-   "boards": [],
+   "boards": [
+    "video",
+    "video-image"
+   ],
    "disposition": "掲載",
    "model_ids": [
     "seedance-2-6"
    ],
-   "reason": "12/16にVolcano EngineのFORCE（上海）で発表されたと複数報道。CapCut・Dreaminaが先行提供予定で、API・料金・提供開始日は発表時点で未定と報道。ByteDance Seedの公式ページ・料金表は確認できず、Seedance 2.5の行を維持。AA未掲載。 12/22：BytePlus ModelArkのチュートリアルで「Dreamina-Seedance-2.6は一般提供、試用・API呼び出し可」（dreamina-seedance-2-6-261215）、火山方舟の模型发布公告2026年12月の項に「doubao-seedance-2-6-261215 新发布」と確認。料金表（100万トークンあたり、動画入力なし720p $11.70・1080p $12.80・4K $5.20）も掲載。Seedance 2.5を置換して掲載。2.6 Flashは別候補で保留。",
+   "reason": "12/16にVolcano EngineのFORCE（上海）で発表されたと複数報道。CapCut・Dreaminaが先行提供予定で、API・料金・提供開始日は発表時点で未定と報道。ByteDance Seedの公式ページ・料金表は確認できず、Seedance 2.5の行を維持。AA未掲載。 12/22：BytePlus ModelArkのチュートリアルで「Dreamina-Seedance-2.6は一般提供、試用・API呼び出し可」（dreamina-seedance-2-6-261215）、火山方舟の模型发布公告2026年12月の項に「doubao-seedance-2-6-261215 新发布」と確認。料金表（100万トークンあたり、動画入力なし720p $11.70・1080p $12.80・4K $5.20）も掲載。Seedance 2.5を置換して掲載。2.6 Flashは別候補で保留。 12/28：AAのT2V・I2V一覧に「Dreamina Seedance 2.6」として12/24に追加（T2V 1238・3位、I2V 1217・2位。AA表示の公開日12/16、$37.32/分。I2Vは実在人物に見える開始画像を拒否したため一部の問題のみで計測とAAが注記）。掲載行にAA値を追加。",
    "sources": [
     "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension",
     "https://wavespeed.ai/blog/ai-news/seedance-2-6-whats-new-and-api/",
     "https://testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon",
     "https://docs.byteplus.com/en/docs/modelark/seedance-2-6",
     "https://docs.byteplus.com/en/docs/modelark/model-pricing",
-    "https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh"
+    "https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh",
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    ]
   },
   {
@@ -16351,7 +16374,7 @@
    "model_ids": [
     "subq-savant-1-5"
    ],
-   "reason": "Subquadratic（米国）。12/22取得のAA一覧に新規（v5.1で37.4、重み非公開）。公式ブログ（12/21）でSubQ APIとOpenRouterでの提供開始、料金（定価 入力$0.10／出力$0.50、12/27まで50%割引）を確認。公式文書の状態表示は「Early access」のため、プレビューとして掲載。",
+   "reason": "Subquadratic（米国）。12/22取得のAA一覧に新規（v5.1で37.4、重み非公開）。公式ブログ（12/21）でSubQ APIとOpenRouterでの提供開始、料金（定価 入力$0.10／出力$0.50、12/27まで50%割引）を確認。公式文書の状態表示は「Early access」のため、プレビューとして掲載。 12/28：AA v5.1.1で37.5。50%割引は12/27 23:59 PSTで終了のため料金を定価（$0.10／$0.50）に変更。状態表示は「Early access」のまま。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models",
     "https://subq.ai/subq-savant-1-5",
@@ -16369,7 +16392,7 @@
    "model_ids": [
     "gpt-6.3-astra"
    ],
-   "reason": "12/22取得のAA一覧に新規（指数未表示・価格欄なし）。AAが既定のシステムプロンプトで測った評価設定の行で、別のAPIモデルではない。GPT-6.3 Astraの行に統合。",
+   "reason": "12/22取得のAA一覧に新規（指数未表示・価格欄なし）。AAが既定のシステムプロンプトで測った評価設定の行で、別のAPIモデルではない。GPT-6.3 Astraの行に統合。 12/28：AA一覧からこの行は消え、「GPT-6.3 Astra (Max)」（61.5）が残る。",
    "sources": [
     "https://artificialanalysis.ai/leaderboards/models"
    ]
@@ -16380,7 +16403,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "OpenAI、12/21（変更履歴・公式ブログ）。Responses APIのみ・テキスト入力のみのセキュリティ研究向けモデル。料金は入力$40・キャッシュ$2・書込$50（12時間$100）・出力$200、272K超は$80／$4／$300。Daybreak Redに加えて個別のモデル承認が必要（Daybreakガイド）で、Red承認組織全体が使えるGPT-6-Cyberより対象が狭い。同系列の限定行（GPT-6-Cyber）を置換すると利用できる組織が減るため、承認範囲が6-Cyberと同等になるまで保留。12/21にAmazon Bedrockでも対象顧客に提供。",
+   "reason": "OpenAI、12/21（変更履歴・公式ブログ）。Responses APIのみ・テキスト入力のみのセキュリティ研究向けモデル。料金は入力$40・キャッシュ$2・書込$50（12時間$100）・出力$200、272K超は$80／$4／$300。Daybreak Redに加えて個別のモデル承認が必要（Daybreakガイド）で、Red承認組織全体が使えるGPT-6-Cyberより対象が狭い。同系列の限定行（GPT-6-Cyber）を置換すると利用できる組織が減るため、承認範囲が6-Cyberと同等になるまで保留。12/21にAmazon Bedrockでも対象顧客に提供。 12/28：変更履歴の最新は12/21のまま。Daybreakガイドも「Red＋個別のモデル承認」のまま（GPT-6-CyberはRedのみ）。OpenRouterにも12/21に掲載されたが「Access is limited」。保留を継続。",
    "sources": [
     "https://developers.openai.com/api/docs/changelog",
     "https://developers.openai.com/api/docs/models/gpt-6.2-cyber",
@@ -16395,7 +16418,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "OpenAI、12/21発表。新プログラムOpenAI Voyagerの最初のモデルで、参加は選ばれた組織のみ（Amazon Bedrockでもgated preview、GitHub Copilotでも一部顧客向けprivate preview）。OpenAI APIのモデルページ・料金表に記載がなく、料金未公表。AA一覧にもない。一般提供・料金の公開を追跡。",
+   "reason": "OpenAI、12/21発表。新プログラムOpenAI Voyagerの最初のモデルで、参加は選ばれた組織のみ（Amazon Bedrockでもgated preview、GitHub Copilotでも一部顧客向けprivate preview）。OpenAI APIのモデルページ・料金表に記載がなく、料金未公表。AA一覧にもない。一般提供・料金の公開を追跡。 12/28：料金表（12/22と同じ内容）・変更履歴に記載なし、AA一覧にもなし。保留を継続。",
    "sources": [
     "https://openai.com/index/voyager",
     "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
@@ -16463,7 +16486,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "Mistral、12/21にPublic Preview（voxtral-mini-transcribe-realtime-3-1、$0.008／分、46言語・方言、話し終わり判定・即時確定）。公式の言語ページは46言語の内訳を載せておらず（一覧は録音向け54言語とTTSのみ）、日本語を確認できないため掲載中のRealtime 3を置換せず保留。AAのストリーミング一覧には12/22時点で未掲載。",
+   "reason": "Mistral、12/21にPublic Preview（voxtral-mini-transcribe-realtime-3-1、$0.008／分、46言語・方言、話し終わり判定・即時確定）。公式の言語ページは46言語の内訳を載せておらず（一覧は録音向け54言語とTTSのみ）、日本語を確認できないため掲載中のRealtime 3を置換せず保留。AAのストリーミング一覧には12/22時点で未掲載。（12/28：モデルページ・言語ページとも46言語の内訳なし。保留継続）",
    "sources": [
     "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
     "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
@@ -16581,24 +16604,32 @@
    "category": "video",
    "name": "Seedance 2.6 Flash",
    "boards": [],
-   "disposition": "要確認",
-   "model_ids": [],
-   "reason": "12/22：BytePlusの料金表にdreamina-seedance-2-6-flash-261215（720p・1080p、動画入力なし720p $4.70／100万トークン）が載ったが、チュートリアルでは「試用・API呼び出しは近日提供」。提供開始まで保留し、一般提供中のSeedance 2.5 Flashを維持。",
+   "disposition": "掲載",
+   "model_ids": [
+    "seedance-2-6-flash"
+   ],
+   "reason": "12/22：BytePlusの料金表にdreamina-seedance-2-6-flash-261215（720p・1080p、動画入力なし720p $4.70／100万トークン）が載ったが、チュートリアルでは「試用・API呼び出しは近日提供」。提供開始まで保留し、一般提供中のSeedance 2.5 Flashを維持。 12/28：BytePlusのチュートリアル（12/27更新）で「近日提供」の表記が消え、2.6系として2.6と並んで利用案内（dreamina-seedance-2-6-flash-261215）。火山方舟の12月の発表一覧でも「新发布」。料金表は定価（動画入力なし480p $5.20・720p $4.70・1080p $4.20／100万トークン）と期間限定20%引き（12/22 21:00 UTC+8から）。一般提供と判断し、Seedance 2.5 Flashを置換して掲載。AA未掲載。",
    "sources": [
     "https://docs.byteplus.com/en/docs/modelark/seedance-2-6",
-    "https://docs.byteplus.com/en/docs/modelark/model-pricing"
+    "https://docs.byteplus.com/en/docs/modelark/model-pricing",
+    "https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh"
    ]
   },
   {
    "category": "video",
    "name": "Kling 4.5 Preview",
-   "boards": [],
+   "boards": [
+    "video",
+    "video-image"
+   ],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "12/22：Kling公式ブログ（12/14）で発表。1回で最長45秒、最終出力1080p（480pのDraftモードあり）、日本語を含む多言語の台詞。提供は会員の先行利用と一部の企業・開発者向けAPIのみで、正式版の日付・API料金は未公表。限定プレビューのため保留し、一般提供のKling 4.0を維持。AA未掲載。",
+   "reason": "12/22：Kling公式ブログ（12/14）で発表。1回で最長45秒、最終出力1080p（480pのDraftモードあり）、日本語を含む多言語の台詞。提供は会員の先行利用と一部の企業・開発者向けAPIのみで、正式版の日付・API料金は未公表。限定プレビューのため保留し、一般提供のKling 4.0を維持。AA未掲載。 12/28：AAのT2V・I2V一覧に12/23追加（T2V 1269・1位、I2V 1246・1位、AA表示の公開日12/14、$14.76/分）。公式の正式版・API料金表は見つからず（再販業者の価格は$0.04〜0.066/秒で食い違い）、Previewの限定提供のため保留継続。Kling 4.0を維持。",
    "sources": [
     "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
-    "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/"
+    "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/",
+    "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "https://artificialanalysis.ai/video/leaderboard/image-to-video"
    ]
   },
   {
@@ -16621,7 +16652,7 @@
    "boards": [],
    "disposition": "要確認",
    "model_ids": [],
-   "reason": "12/22：火山方舟の模型发布公告2026年12月の項に「doubao-seed-world-1-0-preview-261215、世界模型、新发布（邀测）」。リアルタイムに音声付きの世界を生成し、キー・マウス・自然言語で操作。API利用は客户经理経由の招待制で、料金・海外提供は未確認のため保留（Genie 4と同種の用途）。",
+   "reason": "12/22：火山方舟の模型发布公告2026年12月の項に「doubao-seed-world-1-0-preview-261215、世界模型、新发布（邀测）」。リアルタイムに音声付きの世界を生成し、キー・マウス・自然言語で操作。API利用は客户经理経由の招待制で、料金・海外提供は未確認のため保留（Genie 4と同種の用途）。 12/28：火山方舟の発表一覧（12/27更新）でも「新发布（邀测）」のまま。保留継続。",
    "sources": [
     "https://www.volcengine.com/docs/ark/model-release-announcement?lang=zh"
    ]
@@ -16654,9 +16685,433 @@
     "https://docs.typesafe.ai/models",
     "https://docs.typesafe.ai/changelog"
    ]
+  },
+  {
+   "category": "llm",
+   "name": "Ling 3.3 Flash",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "ling-3-3-flash"
+   ],
+   "reason": "12/28：AA一覧に新規（v5.1.1で41.1、重み公開、560B、AAの公開日表示は12/25）。inclusionAI（Ant百灵、中国）が12/24にHFで重みを公開（MIT、総560B・稼働25B、画像・動画入力、1M文脈）。公開LLM（大型）としてLing-3.2-flashを置換。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Kimi K3.1 Pro (Max)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "kimi-k3-1-pro"
+   ],
+   "reason": "12/28取得のAA一覧に新規の推論強度行（v5.1.1で43.2、重み公開）。掲載中のKimi K3.1 Proに統合し、別モデルとして増やさない。有料API行（kimi-k3-1-pro-api）の注記は有料LLM担当。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Hy4.1 flash",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "hy4-flash"
+   ],
+   "reason": "Tencent（中国）。HFリポジトリ作成12/22、重みのコミット12/24。総220B（Engram 63.5B込み）・稼働約11.7B、1M文脈、Tencent Hy License。Hy4 flashの後継として同じ行（id hy4-flash）を置換。公式INT4版・公式系GGUF（AngelSlim）あり。AA未掲載。",
+   "sources": [
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "llm-jp-4.2-8b-thinking",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "llm-jp-4-2-8b-thinking"
+   ],
+   "reason": "国立情報学研究所LLMC（日本）。12/25に技術ブログで公開（HF作成12/22、Apache-2.0）。4.1と同じ事前学習モデルに強化学習・統合・蒸留を加えた8B推論モデルで、llm-jp-4.1-8b-thinkingを置換。32B-A3B・33Bの4.2版は準備中（日付なし）のため4.1版を維持。",
+   "sources": [
+    "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+    "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "llm-jp-4.1-8b-thinking",
+   "boards": [],
+   "disposition": "旧版",
+   "model_ids": [
+    "llm-jp-4-2-8b-thinking"
+   ],
+   "reason": "12/28：llm-jp-4.2-8b-thinkingに置換。4.1のNejumi（0.6921）・MT-Benchの値は引き継がない。",
+   "sources": [
+    "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking",
+    "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "GPT-OSS-Swallow-20B-RL-v0.2",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "gpt-oss-swallow-20b-rl"
+   ],
+   "reason": "東京科学大学・産総研（日本）。12/24公開（プロジェクトページの更新履歴、Apache-2.0）。ツール呼び出し・エージェント対応、128K文脈。v0.1の行（id gpt-oss-swallow-20b-rl）を置換し、v0.1の評価値は引き継がない。120B版はv0.1のまま。",
+   "sources": [
+    "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+    "https://swallow-llm.github.io/gptoss-swallow.ja.html"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "GPT-OSS-Swallow-20B-RL-v0.1",
+   "boards": [],
+   "disposition": "旧版",
+   "model_ids": [
+    "gpt-oss-swallow-20b-rl"
+   ],
+   "reason": "12/28：v0.2（12/24公開）に置換。",
+   "sources": [
+    "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1",
+    "https://swallow-llm.github.io/gptoss-swallow.ja.html"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Nemotron Labs Dory2.0 4B",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "nvidia-dory-2-0-4b"
+   ],
+   "reason": "NVIDIA（米国）。カードのRelease Dateは12/22、OpenMDW-1.1。ループ型4BモデルでDory 1.0 4Bを置換。公式NVFP4（約3.5GB）・GGUF（BF16）あり。英語のみ。AA未掲載。",
+   "sources": [
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Nemotron Labs Dory 1.0 4B",
+   "boards": [],
+   "disposition": "旧版",
+   "model_ids": [
+    "nvidia-dory-2-0-4b"
+   ],
+   "reason": "12/28：Dory2.0 4Bに置換。",
+   "sources": [
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "12/22〜12/28の派生・対象外（公開LLM担当）",
+   "boards": [],
+   "disposition": "選定範囲外",
+   "model_ids": [],
+   "reason": "他組織のモデルを土台にした派生・特化モデル: inclusionAI/Agent-Venus-35BA3B・125BA6B（Qwen3.8系の派生）、InternScience/Sage-A1.5-27B（Qwen3.8-27Bの派生、科学調査用）、OpenMOSS-Team/ETA-RL-27B（ロボット操作用、Qwen3.5系）、inclusionAI/Uni-Merge各種（マージ）、FermionResearch/Neutrino-2（Inkling-2-Miniの派生）、llm-jp/sci-llm-jp-4-8b-thinking（llm-jp-4-8b-baseを科学分野向けに調整）。研究プレビュー: internlm/Sage-NCP-Preview-9B（英中、Next Concept Predictionの研究版）。アクセス制限: AlmawaveLabs/Velvet2-12B-A2.7B（イタリア、申請制）。Kimi K3.2 Flashはmoonshotaiに重みなし（HFの同名リポジトリは第三者の無検閲版で公式ではない）。量子化・無検閲版（GLM-5.4・Ling-3.3・Hy4.1の派生多数）も対象外。",
+   "sources": [
+    "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+    "https://huggingface.co/InternScience/Sage-A1.5-27B",
+    "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+    "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+    "https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking",
+    "https://huggingface.co/AlmawaveLabs/Velvet2-12B-A2.7B",
+    "https://huggingface.co/FermionResearch/Neutrino-2",
+    "https://huggingface.co/moonshotai"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Kimi K3.2 Flash (Max)",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "kimi-k3-2-flash-api"
+   ],
+   "reason": "Moonshot AI（中国）。12/28取得のAA一覧に新規（v5.1.1で43.7、重み非公開扱い、$0.30／$1.20）。公式ブログ（12/22）でKimiの各アプリで提供開始、APIと重みは数週間以内に公開予定と説明。Kimi API Platformは12/28時点で営業経由のみだが、OpenRouterのMoonshot AI経路（12/25掲載）で利用できるため、段階的展開（rollout）として掲載。K3.1 Proとは役割が違う別系列（Flash）。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://www.kimi.com/blog/kimi-k3-2-flash",
+    "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+    "https://platform.kimi.ai/docs/pricing/chat",
+    "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "dfs-flash1",
+   "boards": [
+    "llm"
+   ],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "depthfirst。12/28取得のAA一覧に新規（重み非公開、指数・価格は未表示、AA表記は総763B・文脈1M）。AAのモデルページでは12/22公開・API提供元なし。開発元の国・提供形態・料金を一次資料で確認できていないため保留。",
+   "sources": [
+    "https://artificialanalysis.ai/leaderboards/models",
+    "https://artificialanalysis.ai/models/dfs-flash1"
+   ]
+  },
+  {
+   "category": "llm",
+   "name": "Doubao-Seed-2.2-turbo／Coze-2.2-turbo",
+   "boards": [],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "ByteDance（火山方舟）。2026年12月の模型发布公告で doubao-seed-2-2-turbo-261215・coze-2-2-turbo-261215 が「新发布」。料金表（12/27更新）では入力長1,024K以下で入力3元・キャッシュ0.15元・出力15元（100万トークンあたり、音声入力は別料金）。中国本土の火山方舟のみで、海外のBytePlus ModelArkの料金表には未掲載。AA一覧にもなく、日本語の対応・評価も未確認のため保留。Seed-Evolving（同額）は版を固定しない更新型のため対象外。",
+   "sources": [
+    "https://www.volcengine.com/docs/82379/1159178",
+    "https://www.volcengine.com/docs/82379/1544106",
+    "https://docs.byteplus.com/en/docs/modelark/model-pricing"
+   ]
+  },
+  {
+   "category": "asr",
+   "name": "Seed ASR 2.5",
+   "boards": [
+    "asr"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "seed-asr-2-5"
+   ],
+   "reason": "12/28：AAのSTT一覧（録音）に12/24追加（ByteDance Seed、BytePlus経由、AA-WER指数1.59%で1位、$2／1,000分）。BytePlusのAudio File ASR文書で「標準モードはSeed ASR 2.5」、language指定にja-JP、課金表で従量$0.12／時間を確認し有料ASRへ追加。英語中心のAA値は日本語精度に使わない。提供開始日は公式記載なしでnull。",
+   "sources": [
+    "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+    "https://docs.byteplus.com/docs/en/byteplusvoice/asrbilling",
+    "https://artificialanalysis.ai/speech-to-text"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "LLM-jp-Moshi-v1.1（base／topic-prompted）",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "llm-jp-moshi-v1-1"
+   ],
+   "reason": "NII LLMC、12/22公開（公式トピックス）。Apache-2.0。v1と同じJ-CHAT事前学習から、合成対話約4,000時間とLLM-jp-Zoom1で追加学習。話題を文章で指定できるtopic-prompted版も同時公開（同じ行にまとめる）。LLM-jp-Moshi-v1を置換。",
+   "sources": [
+    "https://llmc.nii.ac.jp/topics/20261222/",
+    "https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-base",
+    "https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-topic-prompted"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "LLM-jp-Moshi-v1",
+   "boards": [],
+   "disposition": "旧版",
+   "model_ids": [
+    "llm-jp-moshi-v1-1"
+   ],
+   "reason": "12/28：後継のLLM-jp-Moshi-v1.1（12/22）に置換。v1の評価値は引き継がない。",
+   "sources": [
+    "https://huggingface.co/llm-jp/llm-jp-moshi-v1",
+    "https://llmc.nii.ac.jp/topics/20261222/"
+   ]
+  },
+  {
+   "category": "s2s",
+   "name": "LLM-jp-Live-v1",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "llm-jp-live-v1"
+   ],
+   "reason": "NII、12/25プレスリリース（HFリポジトリ作成12/18・更新12/24）。日本語LLM（LLM-jp-4-8B-Instruct）を土台にした全二重音声対話、Apache-2.0。Moshi型とは構造が違う別系列のため、LLM-jp-Moshi-v1.1とは別行で追加。開発元のArena評価でv1.1-baseに勝率70%。",
+   "sources": [
+    "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+    "https://huggingface.co/llm-jp/llm-jp-live-v1",
+    "https://github.com/llm-jp/llm-jp-live-v1"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "Drama-3-Japanese v2（Aratako）",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "drama-3-japanese-v2"
+   ],
+   "reason": "Aratako（日本の個人開発者）、HF 12/27。Fish Audio Community License。Drama 3（10/29版）を日本語約8.2万時間でLoRA学習した第2版。読み正答率94.81%（作者評価）。参照音声最大3本（書き起こし付き）のクローンとVoice caption。v1（drama-3-japanese）を置換。",
+   "sources": [
+    "https://huggingface.co/Aratako/Drama-3-Japanese-v2"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "Drama-3-Japanese（v1）",
+   "boards": [],
+   "disposition": "旧版",
+   "model_ids": [
+    "drama-3-japanese-v2"
+   ],
+   "reason": "12/28：同じ作者の後継v2（12/27）に置換。v1の評価値は引き継がない。",
+   "sources": [
+    "https://huggingface.co/Aratako/Drama-3-Japanese"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "LongTail-TTS（SakanaAI）",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "sakana-longtail-tts"
+   ],
+   "reason": "Sakana AI（東京）、HF 12/23・公式ブログ。Qwen3-TTS-1.7B-Baseの日本語追加学習版で難読語の読みに特化（SpeechFreq-Yomiで出現しない語の正答率92%、開発元評価）。内蔵の1話者のみ（preset-only）、非商用ライセンス。",
+   "sources": [
+    "https://huggingface.co/SakanaAI/longtail-tts",
+    "https://github.com/SakanaAI/longtail-tts",
+    "https://pub.sakana.ai/j-tts/"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "ZONOS3-Small",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "zonos3-small"
+   ],
+   "reason": "Zyphra（米国）、公式ブログ12/22（HF作成12/17）、Apache-2.0、総61B・稼働3.9B。TTS・ASR・音声理解の統合モデル。公式の主要言語表に日本語。参照音声（最長240秒、書き起こし任意）のゼロショットのクローンとVoice Design。日本語の評価値はなく、ASRとしての日本語性能も未確認のため公開側TTSのみに追加（ASRには入れていない）。ZONOS3-Miniは小型の別段として継続。",
+   "sources": [
+    "https://huggingface.co/Zyphra/ZONOS3-Small",
+    "https://www.zyphra.com/our-work/zonos3-small"
+   ]
+  },
+  {
+   "category": "tts",
+   "name": "Trelis streaming-text-to-speech-2／dots.scribe-mini／inworld voice-isolator-v1.5（12/22〜27のHF新着）",
+   "boards": [],
+   "disposition": "日本語対象外",
+   "model_ids": [],
+   "reason": "12/28：HF新着（12/21以降）のいいね上位。Trelis streaming-text-to-speech-2（12/23、Qwen3-TTS-1.7B-CustomVoiceベース、英仏独西葡伊の6言語）、dots-studio dots.scribe-mini（12/23、Qwen3-ASR-1.7Bベース、カードの言語は中国語・英語のみ）は日本語対象外。inworld voice-isolator-v1.5（12/22）は声の分離で合成・認識モデルではない。ほかは個人の派生・他言語向け（Telugu・Turkish等）。",
+   "sources": [
+    "https://huggingface.co/Trelis/streaming-text-to-speech-2",
+    "https://huggingface.co/dots-studio/dots.scribe-mini",
+    "https://huggingface.co/inworld/voice-isolator-v1.5"
+   ]
+  },
+  {
+   "category": "decision",
+   "name": "Drex Max v2.5",
+   "boards": [
+    "decision-new"
+   ],
+   "disposition": "掲載",
+   "model_ids": [
+    "nace-drex-max"
+   ],
+   "reason": "12/28：AA判断指数v2.1に新規で80.70（全体1位、Koa Decisions (Preview) 80.64と同点圏）。Nace.AI公式ブログ（12/24）で一般提供（Nace API、drex-max-v2.5、drex-latestも12/24からv2.5）、Gemma 4 31Bベース、入力$0.035／100万トークン・出力無料、262,144トークン、テキスト・画像入力を確認。重み公開・対応言語の記載なし。新規掲載。",
+   "sources": [
+    "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+    "https://www.nace.ai/blog/drex-max-v2-5",
+    "https://www.nace.ai/drex",
+    "https://www.nace.ai/pricing"
+   ]
+  },
+  {
+   "category": "decision",
+   "name": "SenseNova-Decision-4B",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "sensenova-decision-4b"
+   ],
+   "reason": "HF sensenova（12/21作成、12/23公開告知、Apache-2.0、Qwen3.5-4Bベース）。SenseTimeの判断モデルで、選択・可否・採点に加え画像内の枠と動画内の時間区間を返す。公式GGUF（12/24）。主な言語は中英。評価は自社計測（Decision Index 0.4.1 Text Public 75.80・Vision Public 79.02）のみ。新規掲載。",
+   "sources": [
+    "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+    "https://github.com/OpenSenseNova/SenseNova-Decision"
+   ]
+  },
+  {
+   "category": "decision",
+   "name": "MOBIUS-1（30B）",
+   "boards": [],
+   "disposition": "掲載",
+   "model_ids": [
+    "vllm-sr-mobius-1"
+   ],
+   "reason": "HF vllm-sr（12/22作成、Apache-2.0、約28.4B、FP8・INT4版あり）。vLLM Semantic Routerの判断モデル新シリーズMOBIUS 1.0の最初のモデルで、文章・画像・動画・PDFに確率付きで答え、抽出・検証などの拡張を持つ。評価は自社計測（Jev公開スイート74.02、Decision Bench 95.14%）のみ。d3系とは別シリーズとして新規掲載。",
+   "sources": [
+    "https://huggingface.co/vllm-sr/mobius-1"
+   ]
+  },
+  {
+   "category": "3d",
+   "name": "Seed3D 3.0",
+   "boards": [],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "ByteDance Seed公式ブログ（12/14）で正式発表。1〜6枚の参照画像から最大4K形状・4K／8K PBRテクスチャ、5段階の精度設定、パーツ単位の調整。英語版は「APIはBytePlusで提供予定」、中国語版の報道では即夢で先行提供・火山エンジンのAPIは後日。12/28時点でAPI・料金は未公開のため保留し、API提供中のSeed3D 2.0を維持。12/22までの確認で見落としていた。",
+   "sources": [
+    "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+    "https://cryptobriefing.com/bytedance-seed3d-3-0-4k-geometry-8k-textures/"
+   ]
+  },
+  {
+   "category": "3d",
+   "name": "HY-World 3",
+   "boards": [],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "Tencent Hunyuan、12/22発表（技術報告は12/21）。画像・文章・パノラマから歩き回れて編集できる3D世界を作る世界モデル。12/28時点でHFの重み・ライセンス・提供時期は未確認（tencentの新着は12/21以降にHY-World 3なし）。公開されたらHY-World 2.0の置換を判断。",
+   "sources": [
+    "https://technode.com/2026/12/23/tencent-launches-hy-world-3-to-turn-images-into-editable-3d-worlds/",
+    "https://huggingface.co/tencent/HY-World-2.0"
+   ]
+  },
+  {
+   "category": "video",
+   "name": "EverWorld-Omni-1.0（Base／Turbo）",
+   "boards": [],
+   "disposition": "選定範囲外",
+   "model_ids": [],
+   "reason": "HF EverWorld（12/23作成）。MiniMax-H3を微調整した33Bの音声付き動画生成（開始・終了フレームと画像・動画・音声の参照を組み合わせる）。MiniMax H3 Community License（EU・英国・韓国・米国は利用地域外）。既存モデルの派生で、開発元の実体・国も公式情報で確認できないため掲載しない。",
+   "sources": [
+    "https://huggingface.co/EverWorld/EverWorld-Omni-1.0"
+   ]
+  },
+  {
+   "category": "music",
+   "name": "Skyaudio（Mureka API：TTS・声のデザイン・効果音）",
+   "boards": [],
+   "disposition": "要確認",
+   "model_ids": [],
+   "reason": "Mureka API変更履歴（12/18）に「Skyaudio text-to-speech／voice design／text-to-audio」の新APIが追加。音楽生成ではなく音声合成・効果音の系統。モデルの仕様・対応言語・料金は未確認。音声担当と次回確認。",
+   "sources": [
+    "https://platform.mureka.ai/docs/en/changelog.html"
+   ]
+  },
+  {
+   "category": "decision",
+   "name": "12/21〜12/27の派生・対象外のメディア・判断モデル",
+   "boards": [],
+   "disposition": "選定範囲外",
+   "model_ids": [],
+   "reason": "HF新着で確認した個人・派生のモデル（MiniMax-H3の派生〈CrispVAE、AmaFloat、SingularityV3、H3-Vanish-Anything〉、SnapRef-Moss-v4、Anima派生、Krea2のNSFW派生、PrunaAI P-Q-Image-2.1-Outpaint、TencentARC GAE-D128-1B〈研究用の潜在空間〉、Kandinsky ImageSR 2.0 Flash（Diffusers版）、個人の判断・分類モデル〈IceWall-8B、GPT2Decision、guardrail-e4b など〉）。いずれも派生・研究用・個人のため掲載しない。",
+   "sources": [
+    "https://huggingface.co/models?sort=created"
+   ]
   }
  ],
- "follow_up_ja": "次回12/25も全カテゴリを確認。LLM：edama-petit-0.1の第三者評価（Nejumi・AA）・正式版、Noetraの一般公開・商用ライセンス、富士通PHOTONの提供、Mistral 5正式版とAA Laptops掲載、Muse Glimmer 1.5のNejumi・llama.cpp #35154、DeepSeek 1214のNejumi・NVFP4版、AA v5.1で空欄の公開重みの再計測、InfiX・Viridian・Beam 2.0・Nex N3-Flash・MiniMax M4・GLM-5.4・Step 5の重み、Qwen4の他サイズ、GigaChat4、ZAYA1.5、Fern 0.1、Xing4.1、Flint 1.1・Raon-1 mini・Cascade-3、PFN不正アクセスの続報、Sarashina・PLaMo 3.1 Primeの料金。有料LLM：Mercury 3（APIは12/28まで、12/29以降の実行で行・料金を削除）、SubQ Savant 1.5の割引終了（12/27 PST）と一般提供、GPT-6.2 Cyberの承認範囲（広がればGPT-6-Cyberを置換）・GPT-Adaの一般提供・料金、火山方舟のdoubao-seed-2-2-turbo等、Gemini Heliumのキャッシュ書込課金とHydrogenの終了日、MiniMax M4 Highspeedの初提供日、Solar Mini 4.5割引（1/7）・Solar Mini 4終了（12/30）、Hy4割引、OpenAI販促、PLaMo 3 Translate無償期間、Mistral 5の正式価格、Inkling Interaction・MAI Code 2／2.1・Claude Mythos 5.2・Mi:dm K 3.0 Pro・JT-4.1 Flash。音声：Voxtral Realtime 3.1の日本語と3.0系の非推奨化、Deepgram Flux Multilingualの別名切替・Nova-3の掲載判断、MOSS-TTS-2.0-Pro正式版・Flash-Preview・MOSS-Live 1.1、LingX-TTS 2.0・LingX-Live-1の対応言語、chibi-tts／chibi-asrの開発元の国、Gemini Live Duplex 1・GPT-Live-1.1の非推奨化・Inkling Interaction、Gradium Full-Duplex TTS、Fish transcribe-1の12/31廃止と1/1価格改定、Soniox v5の2/1削除。メディア・判断：Seedance 2.6 FlashのAPI提供（出たら2.5 Flashを置換）とSeedance 2.6のAA掲載、Kling 4.5正式版・API料金、Doubao-Seed-World-1.0、Mureka V9.6のAPI単価・初公開日、Tripo H3.5・Jev 1.16の第三者評価とjev-latestの切替、Meshy T3正式版、Koa DecisionsのAPI・料金、Muse Video 2の日本語台詞、Suno v6.1のAA掲載、Dust 9B、PixVerse V7 Max、Bach 1.0 Pro・Agnes Video 3.0・Vivix W1.2・GLiDE v1.3・Solon 1.0・Drex Max v2・Xing-VL2.0-Decision・Gavel-1（27B）・Direct3D-V3、Solar Decide（12/23 KST）、FLUX 3.1 Video／Image割引、SANA-Video 2.5の公式公開日。",
+ "follow_up_ja": "次回12/31も全カテゴリを確認。統合：Mureka Skyaudio（音声合成として音声担当で確認）、happyoyster-1.5-adventure（Alibabaの世界モデル、画像・動画担当で確認）。LLM：GLM-5.4・Ling-3.3-flash・Hy4.1 flashのNejumi・ローカル実測（llama.cpp本体への統合、Hy4.1はPR #32517）、Hy4.1 flashのAA掲載、llm-jp-4.2の32B-A3B・33B版とNejumi、GPT-OSS-Swallow v0.2のSwallow LB・Nejumi値と120B版、Dory2.0のvLLM・llama.cpp統合、edama-petit-0.1の第三者評価、Noetraの一般公開、富士通PHOTONの提供、Mistral 5正式版とAA Laptops掲載、Muse Glimmer 1.5のNejumi・llama.cpp #35154、DeepSeek 1214のNejumi・NVFP4版、Kimi K3.2 Flashの重み、MiniMax M4・Step 5の重み、Qwen4の他サイズ、Fern 0.1、PFN不正アクセスの続報、Sarashina・PLaMo 3.1 Primeの料金。有料LLM：Mercury 3（12/31の実行で行・料金を削除）、Kimi K3.2 FlashのAPI一般提供・重み公開・日本語、SubQ Savant 1.5の一般提供、dfs-flash1の提供形態・開発元、Doubao-Seed-2.2-turboの海外提供、GPT-6.2 Cyberの承認範囲・GPT-Adaの一般提供・料金、Claude Mythos 5.2、Gemini Heliumのキャッシュ書込課金とHydrogenの終了日、MiniMax M4 Highspeedの初提供日とM4の重み、Solar Mini 4.5割引（1/7）・Hy4割引（1/1）・OpenAI販促（12/31）・PLaMo 3 Translate無償期間（1/31）、Mistral 5の正式価格、Inkling Interaction・MAI Code 2・Mi:dm K 3.0 Pro・JT-4.1 Flash。音声：LLM-jp-Live・LLM-jp-Moshi-v1.1の第三者評価、ZONOS3-Smallの日本語評価とASRとしての日本語性能、Seed ASR 2.5の提供開始日・ストリーミング版、Drama-3-Japanese v2・LongTail-TTSの第三者評価、Voxtral Realtime 3.1の日本語と3.0系の非推奨化、Deepgram Flux Multilingualの別名切替・Nova-3の掲載判断、MOSS-TTS-2.0-Pro正式版・Flash-Preview・MOSS-Live 1.1、LingX-TTS 2.0・LingX-Live-1の対応言語、chibi-tts／chibi-asrの開発元の国、Gemini Live Duplex 1・GPT-Live-1.1の非推奨化・Inkling Interaction、Gradium Full-Duplex TTS（1/1以降の料金）、Fish transcribe-1の12/31廃止と1/1価格改定、Soniox v5の2/1削除。メディア・判断：Kling 4.5の正式版・API料金（出たらKling 4.0を置換）、Seed3D 3.0のAPI提供（出たら2.0を置換）、HY-World 3の重み、Seedance 2.6 FlashのAA掲載と割引終了（個人1/14・法人1/31）、Doubao-Seed-World-1.0、Drex Max v2.5の公開ベンチ・重み、SenseNova-Decision-4B・MOBIUS-1のAA掲載、Mureka Skyaudio・V9.6のAPI単価、Meshy T3正式版、Koa DecisionsのAPI・料金、jev-latestの1.16移行と1.16割引終了（12/31）、Muse Video 2の日本語台詞、Suno v6.1のAA掲載、GLiDE v1.3・Solon 1.0、Bach 1.0 Pro・Agnes Video 3.0・Vivix W1.2・Migu、Gavel-1（27B）、Xing-VL2.0-Decision、Direct3D-V3、Hi3D V3.0 Flash、MAI-Image-2.7の一般提供、Vidu Q4正式版、PixVerse V7 Max、FLUX 3.1 Image割引終了（12/31）・Video割引終了（1/6）、Solar Decide正式版。",
  "added_model_ids": [
   "agnes-video-2-5",
   "agnes-video-2-5-flash",
@@ -16802,7 +17257,6 @@
   "muse-ember-1-1",
   "nanbeige-4-3-3b",
   "nex-n3-266b-base",
-  "ling-3-2-flash",
   "plamo-3-8b-fin-omni-exp1",
   "plamo-3-0-8b-fin-omni-exp1",
   "assemblyai-tts-1-1",
@@ -16878,7 +17332,21 @@
   "sana-video-2-5",
   "mureka-v9-6",
   "tripo-h3-5",
-  "apple-flito"
+  "apple-flito",
+  "ling-3-3-flash",
+  "llm-jp-4-2-8b-thinking",
+  "nvidia-dory-2-0-4b",
+  "kimi-k3-2-flash-api",
+  "seed-asr-2-5",
+  "llm-jp-live-v1",
+  "llm-jp-moshi-v1-1",
+  "drama-3-japanese-v2",
+  "sakana-longtail-tts",
+  "zonos3-small",
+  "seedance-2-6-flash",
+  "nace-drex-max",
+  "sensenova-decision-4b",
+  "vllm-sr-mobius-1"
  ],
  "known_date_conflicts": [
   {

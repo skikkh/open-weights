@@ -1416,8 +1416,21 @@
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表（ストリーミングは生成完了までまとめて返す）",
   "price_note": "Gemini API: lyria-4 $0.10／リクエスト（米ドル、編集の各ターンも1リクエスト、ブロックされた要求は課金なし、無料枠なし）。旧lyria-3.5（$0.08／曲、画像入力対応）とlyria-3-clip-preview（30秒、$0.04）は提供継続",
-  "bench": [],
-  "quality_note": "公式はLyria 3.5より長い曲・音源参照・反復編集向けで、新規の音楽開発の推奨モデルと説明。AAの音楽一覧には12/16時点で未掲載（旧3.5の評価値は引き継がない）",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Music Arena ボーカル Elo",
+    "value": 1010,
+    "note": "AA-Music v1.1。全体11位（範囲10〜15）。12/22以降にAAへ追加。旧Lyria 3.5は1054、Lyria 3 Proは1050。2026-12-28取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
+   },
+   {
+    "metric": "Artificial Analysis Music Arena インスト Elo",
+    "value": 1071,
+    "note": "AA-Music v1.1。全体7位（範囲4〜8）。旧Lyria 3.5は1069。2026-12-28取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
+   }
+  ],
+  "quality_note": "公式はLyria 3.5より長い曲・音源参照・反復編集向けで、新規の音楽開発の推奨モデルと説明。AAの音楽アリーナには12/22以降に追加され、ボーカル1010（11位）・インスト1071（7位）（2026-12-28取得）。ボーカルは旧Lyria 3.5（1054）より低く、インストはほぼ同じ（3.5は1069）。",
   "ja_note": "公式ドキュメントは『プロンプトの言語で歌詞を生成し、発音や歌い方を合わせる』と記載。日本語を明示した対応言語一覧・日本語品質の評価はなし",
   "license": "Gemini API / Google 利用規約",
   "commercial": "conditional",
@@ -1439,13 +1452,19 @@
    "https://aistudio.google.com/docs/music-generation",
    "https://aistudio.google.com/docs/pricing",
    "https://aistudio.google.com/docs/models",
-   "https://deepmind.google/models/lyria/"
+   "https://deepmind.google/models/lyria/",
+   "https://artificialanalysis.ai/music/leaderboard/vocals",
+   "https://artificialanalysis.ai/music/leaderboard/instrumental"
   ],
   "confidence": "high",
   "rank": 17,
   "series": "Google Lyria flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-16"
+  "verified_at": "2026-12-28",
+  "hl": {
+   "label": "AA インスト",
+   "value": 1071
+  }
  },
  {
   "id": "eleven-music-v2-5",

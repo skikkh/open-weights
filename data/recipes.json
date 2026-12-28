@@ -682,28 +682,6 @@
    "host_ram_gb": 256,
    "engine": "llama.cpp",
    "engine_url": "https://github.com/ggml-org/llama.cpp",
-   "quant": "Unsloth UD-IQ1_S",
-   "file_gb": 216.7,
-   "tricks": [
-    "-ngl 99 --n-cpu-moe N",
-    "--cache-type-k q4_1 --cache-type-v q4_1"
-   ],
-   "gen_tok_s": null,
-   "prefill_tok_s": null,
-   "context": "—",
-   "measured": false,
-   "measured_on": "（参考）RTX PRO 6000 Blackwell 96GB×2＋RAM 128GBでUD-IQ2_M（238.6GB）が生成11.3・prefill 82.7 tok/s（--tensor-split 64,36 --n-cpu-moe 22、64K文脈）",
-   "source": "https://www.xda-developers.com/you-can-run-a-744b-model-on-your-own-hardware/",
-   "note_ja": "実測なし（RTX 5090＋RAM 256GB）。UD-IQ1_Sは元モデルとのtop-1一致72.6%と劣化が大きい。参考値はVRAM 192GB機なので5090単体ではかなり遅いはず。",
-   "confidence": "low",
-   "llm_id": "glm-5-3"
-  },
-  {
-   "device": "rtx5090-32",
-   "verdict": "ram-offload",
-   "host_ram_gb": 256,
-   "engine": "llama.cpp",
-   "engine_url": "https://github.com/ggml-org/llama.cpp",
    "quant": "AesSedai BPW2.0",
    "file_gb": 255.8,
    "tricks": [
@@ -871,27 +849,6 @@
    "note_ja": "実測なし。Q2でも96.5GBで64GBには常駐できない。Mac向けStrataフォークの例ではMaya-S24に約89GB必要。",
    "confidence": "low",
    "llm_id": "glm-5-3-flash"
-  },
-  {
-   "device": "mbp-m5pro-64",
-   "verdict": "no",
-   "host_ram_gb": null,
-   "engine": "ds4（--ssd-streaming）",
-   "engine_url": "https://github.com/antirez/ds4",
-   "quant": "GLM 5.3 IQ2_XXS",
-   "file_gb": 211.1,
-   "tricks": [
-    "--ssd-streaming"
-   ],
-   "gen_tok_s": null,
-   "prefill_tok_s": null,
-   "context": "—",
-   "measured": false,
-   "measured_on": "（参考）M5 Max 128GB・エキスパートキャッシュ61.35GiBで生成4.09〜5.11 t/s",
-   "source": "https://github.com/antirez/ds4/blob/main/docs/SSD_STREAMING.md",
-   "note_ja": "128GBのM5 Maxでも約5 t/sなので、帯域もキャッシュも約半分の64GB M5 Proでは実用的ではない（動作自体は可能）。",
-   "confidence": "medium",
-   "llm_id": "glm-5-3"
   },
   {
    "device": "mbp-m5pro-64",
@@ -1480,29 +1437,6 @@
   {
    "device": "dgx-spark-128",
    "verdict": "cluster",
-   "units": 4,
-   "engine": "vLLM 0.23.1rc1.dev190（DCP4）",
-   "engine_url": "https://github.com/tonyd2wild/GLM-5.3-Int4-Int8Mix-TP4-4x-DGX-Spark",
-   "quant": "Int4-Int8Mix（KVはNVFP4）",
-   "file_gb": null,
-   "tricks": [
-    "4台でTP＋Decode-Context-Parallel",
-    "DFlash2（k=7）",
-    "NVFP4 KV"
-   ],
-   "gen_tok_s": 53.3,
-   "prefill_tok_s": null,
-   "context": "524,288。構造化出力（1〜300を数える）のピーク値",
-   "measured": true,
-   "measured_on": "DGX Spark 4台、2026-09-29時点のデータ",
-   "source": "https://www.contextstudios.ai/local-ai/tonyd2wild--glm-5.3-int4-int8mix-tp4-4x-dgx-spark",
-   "note_ja": "744Bは4台必要。53.3 tok/sは予測しやすい出力でのピークで、普通の文章ではかなり遅くなるはず。1台でSSDから読む方式は同級のGLM-5.2で約2 tok/sと実用外。",
-   "confidence": "low",
-   "llm_id": "glm-5-3"
-  },
-  {
-   "device": "dgx-spark-128",
-   "verdict": "cluster",
    "units": 2,
    "engine": "Muspark on TensorFold v1.0.11",
    "engine_url": "https://github.com/ajensenwaud/muspark-2dgx",
@@ -1834,27 +1768,6 @@
    "llm_id": "step-5-preview"
   },
   {
-   "device": "ryzen-ai-halo-128",
-   "verdict": "no",
-   "units": 1,
-   "engine": "ds4（ROCm）--ssd-streaming",
-   "engine_url": "https://github.com/antirez/ds4/blob/main/docs/SSD_STREAMING.md",
-   "quant": "IQ2_XXS full（196.58GiB）",
-   "file_gb": 211.1,
-   "tricks": [
-    "SSDからエキスパートを読む"
-   ],
-   "gen_tok_s": null,
-   "prefill_tok_s": null,
-   "context": "記載なし",
-   "measured": false,
-   "measured_on": "実測なし",
-   "source": "https://github.com/antirez/ds4/blob/main/docs/SSD_STREAMING.md",
-   "note_ja": "実測なし。ds4のSSD読みで起動はできるが、帯域が倍以上ある128GB Macでも4〜5 tok/sなので実用外。",
-   "confidence": "medium",
-   "llm_id": "glm-5-3"
-  },
-  {
    "device": "rtx-spark-128",
    "verdict": "resident",
    "units": 1,
@@ -2174,99 +2087,6 @@
    "llm_id": "mistral-large-4"
   },
   {
-   "device": "rtx5090-32",
-   "verdict": "ram-offload",
-   "host_ram_gb": 64,
-   "quant": "Strata SQ-64",
-   "file_gb": 129.6,
-   "tricks": [
-    "使用メモリ（RAM＋VRAM）は約59.4GiB、残りはSSDから読む",
-    "全パック共通のEngram表（Q8、67.6GB）は別ファイル",
-    "内蔵DFly2で投機デコード"
-   ],
-   "gen_tok_s": 90,
-   "prefill_tok_s": 1694,
-   "context": "128K文脈（生成90〜111 tok/s）",
-   "measured": true,
-   "measured_on": "RTX 5090（メインメモリ量の記載なし）",
-   "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "note_ja": "開発者の自己申告。公式GGUF（最小約135GB）より小さいメモリで動き、64GBのメインメモリから使える。",
-   "engine": "Strata 0.2.18（strata-hy4 0.1.64）",
-   "engine_url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "confidence": "medium",
-   "llm_id": "hy4-flash"
-  },
-  {
-   "device": "ryzen-ai-halo-128",
-   "verdict": "ssd",
-   "units": 1,
-   "quant": "Strata SQ-64",
-   "file_gb": 129.6,
-   "tricks": [
-    "使用メモリは約59.4GiB、残りはSSDから読む",
-    "Engram表（Q8、67.6GB）は共通の別ファイル",
-    "内蔵DFly2で投機デコード"
-   ],
-   "gen_tok_s": 51,
-   "prefill_tok_s": 728,
-   "context": "4K〜128K文脈（生成51〜60 tok/s）",
-   "measured": true,
-   "measured_on": "Ryzen AI Max+ 395（Strix Halo 128GB）",
-   "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "note_ja": "開発者の自己申告。128GB機なら元モデルに最も近いSQ-128（使用メモリ約107.5GiB）も選べるが、その速度は未記載。",
-   "engine": "Strata 0.2.18（strata-hy4 0.1.64）",
-   "engine_url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "confidence": "medium",
-   "llm_id": "hy4-flash"
-  },
-  {
-   "device": "dgx-spark-128",
-   "verdict": "ssd",
-   "units": 1,
-   "quant": "Strata SQ-64",
-   "file_gb": 129.6,
-   "tricks": [
-    "使用メモリは約59.4GiB、残りはSSDから読む",
-    "Engram表（Q8、67.6GB）は共通の別ファイル",
-    "内蔵DFly2で投機デコード"
-   ],
-   "gen_tok_s": 43.9,
-   "prefill_tok_s": 924,
-   "context": "4K文脈",
-   "measured": true,
-   "measured_on": "DGX Spark（GB10 128GB）",
-   "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "note_ja": "開発者の自己申告。SQ-128なら元モデルとのずれが最も小さいが、その速度は未記載。",
-   "engine": "Strata 0.2.18（strata-hy4 0.1.64）",
-   "engine_url": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-   "confidence": "medium",
-   "llm_id": "hy4-flash"
-  },
-  {
-   "device": "dgx-spark-128",
-   "verdict": "resident",
-   "units": 1,
-   "engine": "ds4-dfm-rs（#172でGB10対応、計測は#174）",
-   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
-   "quant": "VQ-GGUF（hVQ：専門家を8次元ベクトル量子化で1.5bit、本体Q4_K、約1.6bit）",
-   "file_gb": 116.14,
-   "tricks": [
-    "専門家ネットワークをベクトル量子化（VQ）で約1.5bitに圧縮",
-    "埋め込み（約1.2GiB）と画像エンコーダーはSSDから必要時だけ読む",
-    "内蔵MTPで2トークン先読み（生成約25 tok/s）"
-   ],
-   "gen_tok_s": 19.06,
-   "prefill_tok_s": 1089.4,
-   "context": "2K〜64Kの掃引の中央値（MTP2個併用で生成24.66 tok/s）。YaRNで1M文脈のテキストにも対応（約100万トークンのprefillは131〜243 tok/s）",
-   "measured": true,
-   "measured_on": "DGX Spark (GB10) 1台、2026-12-12",
-   "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
-   "note_ja": "560BのLing-3.2-flashを1台に収めた版。画像・動画入力も使える。本体を約1.6bitまで縮めているため品質低下が大きい。配布者の自己計測。",
-   "confidence": "medium",
-   "low_quality": true,
-   "llm_id": "ling-3-2-flash"
-  },
-  {
    "device": "dgx-spark-128",
    "verdict": "cluster",
    "units": 6,
@@ -2539,6 +2359,142 @@
    "confidence": "medium",
    "low_quality": true,
    "llm_id": "deepseek-v4-1-flash"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "ds4-dfm-rs（glm54_vq、PR #184）",
+   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
+   "quant": "VQ-GGUF（Baekpica hVQ、約1.7bit）",
+   "file_gb": 157.0,
+   "tricks": [
+    "専門家ネットワークをベクトル量子化（VQ）で圧縮",
+    "短い文脈では専門家の最大73%をメモリに置き、残りはSSDから読む",
+    "MTPで最大2トークン先読み"
+   ],
+   "gen_tok_s": 7.1,
+   "prefill_tok_s": 387,
+   "context": "2K〜64Kの掃引の平均（512K文脈では生成3.3 tok/s）",
+   "measured": true,
+   "measured_on": "DGX Spark (GB10) 1台（配布者の自己計測）",
+   "source": "https://huggingface.co/Baekpica/GLM-5.4-VQ-GGUF",
+   "note_ja": "754BのGLM-5.4を全専門家のまま1台で動かす版。約1.7bitまで縮めているうえSSD読みが入るため、遅く品質低下も大きい。短い入力でも約60GBをSSDから読むため最初の応答まで約10秒かかる。",
+   "confidence": "medium",
+   "low_quality": true,
+   "llm_id": "glm-5-4"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "resident",
+   "units": 1,
+   "engine": "ds4-dfm-rs（#189以降）",
+   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
+   "quant": "VQ-GGUF（Baekpica hVQ：専門家12〜13bit/8次元＝約1.5bit、本体Q4_K）",
+   "file_gb": 129.46,
+   "tricks": [
+    "専門家ネットワークをベクトル量子化（VQ）で約1.5bitに圧縮",
+    "画像部はSSDからマップ",
+    "公式DSparkドラフトで先読み（生成25.85 tok/s）"
+   ],
+   "gen_tok_s": 19.42,
+   "prefill_tok_s": 1346.7,
+   "context": "2K〜64Kの掃引（ドラフトなし）。1Mトークン文脈・画像・動画にも対応",
+   "measured": true,
+   "measured_on": "DGX Spark (GB10) 1台（配布者の自己計測）",
+   "source": "https://huggingface.co/Baekpica/Ling-3.3-flash-VQ-GGUF",
+   "note_ja": "560BのLing-3.3-flashを1台に収めた版（読み込む重みは約108GiB）。約1.5bitまで縮めているため品質低下が大きい。別の配布者（j-llm、115.91GB）は入力128トークンで31.92 tok/sを報告。",
+   "confidence": "medium",
+   "low_quality": true,
+   "llm_id": "ling-3-3-flash"
+  },
+  {
+   "device": "rtx-spark-128",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "llama.cpp（未統合のPR #32517）",
+   "engine_url": "https://github.com/ggml-org/llama.cpp/pull/32517",
+   "quant": "SPARK-4Bit-Fast（AngelSlim公式系、NVFP4系）",
+   "file_gb": 159.6,
+   "tricks": [
+    "約63GBの共通Engram表はSSD・メインメモリ側に置ける",
+    "内蔵DFly2.1ドラフターで投機デコード"
+   ],
+   "gen_tok_s": 31.95,
+   "prefill_tok_s": 799,
+   "context": "4K文脈（16K・32Kでも生成33 tok/s前後）",
+   "measured": true,
+   "measured_on": "RTX Spark 128GB（開発元側AngelSlimの測定）",
+   "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+   "note_ja": "開発元側の自己申告。容量は148.6GiBをGBに換算。コード生成では最大40 tok/s。llama.cpp本体には未統合のため、PRのブランチを使う。",
+   "confidence": "medium",
+   "llm_id": "hy4-flash"
+  },
+  {
+   "device": "dgx-spark-128",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "ds4-dfm-rs（PR #187）",
+   "engine_url": "https://github.com/Baekpica/ds4-dfm-rs",
+   "quant": "VQ-GGUF（Baekpica、専門家5.125bit）",
+   "file_gb": 248.84,
+   "tricks": [
+    "Engram表（128.7GB）はSSDに置き、行ごとに読む",
+    "DFly2.1（Q8_0）で2トークン先読み"
+   ],
+   "gen_tok_s": 21.32,
+   "prefill_tok_s": 1347.2,
+   "context": "2K〜64Kの32点の平均。約100万トークンの文脈でも生成約20 tok/s",
+   "measured": true,
+   "measured_on": "DGX Spark (GB10) 1台（配布者の自己計測）",
+   "source": "https://huggingface.co/Baekpica/Hy4.1-flash-VQ-GGUF",
+   "note_ja": "専門家を約5bitで残すため品質低下は小さい。容量は任意ファイル14.8GBを含む合計で、メモリに置くのはEngram表を除いた部分。",
+   "confidence": "medium",
+   "llm_id": "hy4-flash"
+  },
+  {
+   "device": "mbp-m5pro-64",
+   "verdict": "ssd",
+   "units": 1,
+   "engine": "Strata（PR #7120）",
+   "engine_url": "https://github.com/Niko1221/Strata",
+   "quant": "IQ2（AngelSlim公式系）",
+   "file_gb": null,
+   "tricks": [
+    "Engram表はSSDから読む",
+    "MTP（k=2）で先読み"
+   ],
+   "gen_tok_s": null,
+   "prefill_tok_s": null,
+   "context": "8K文脈",
+   "measured": false,
+   "measured_on": "（参考）Mac mini M4 Pro 64GBで生成17.3 tok/s・prefill 125〜127 tok/s",
+   "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+   "note_ja": "同じ64GBでもM4 Pro（Mac mini）の値で、M5 Proの実測ではない。IQ2のどちらの版（IQ2_AH／IQ2_CH）かはカードに記載なし。",
+   "confidence": "low",
+   "llm_id": "hy4-flash"
+  },
+  {
+   "device": "rtx5090-32",
+   "verdict": "ram-offload",
+   "host_ram_gb": null,
+   "engine": "Strata",
+   "engine_url": "https://github.com/Niko1221/Strata",
+   "quant": "Q4_K_M（AngelSlim公式系）＋DFly2.1 Q8_0",
+   "file_gb": 168.3,
+   "tricks": [
+    "VRAM 16GiBの予算で専門家をメインメモリ側に置く",
+    "DFly2.1ドラフターで投機デコード（コードで47.6 tok/s）"
+   ],
+   "gen_tok_s": null,
+   "prefill_tok_s": null,
+   "context": "4K入力・512出力、文脈上限33,024",
+   "measured": false,
+   "measured_on": "（参考）NVIDIA GPU（VRAM 16GiBの予算、機種の記載なし）で生成36.8 tok/s（文章、ドラフトなし）",
+   "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+   "note_ja": "RTX 5090での実測ではない。必要なメインメモリ量の記載もない。",
+   "confidence": "low",
+   "llm_id": "hy4-flash"
   }
  ]
 }

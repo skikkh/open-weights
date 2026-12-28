@@ -569,10 +569,10 @@
  },
  {
   "id": "voicevox",
-  "name": "VOICEVOX（ENGINE 0.26.2 / CORE 0.17.1）",
+  "name": "VOICEVOX（ENGINE 0.27.0 / CORE 0.17.2）",
   "org": "VOICEVOX（ヒホ／Hiroshiba）",
   "country": "JP",
-  "release": "2026-11-14",
+  "release": "2026-12-26",
   "params_m": null,
   "arch": "OpenJTalk系の日本語言語処理＋音素長・ピッチ予測＋ニューラル音声合成（ONNX Runtime、VVM音声モデル）",
   "ja_support": "native",
@@ -586,7 +586,7 @@
   },
   "ja_metrics": [],
   "quality_note": "アクセント句・アクセント位置・イントネーションを細かく手で直せるため読みの破綻が起きにくく、実用面の安定感が強み。一方、自然さは最新モデルより劣るという評価が多い（個人比較で日本語の自然さ3/5）。キャラクターごとにノーマル・あまあま等のスタイルがある。2026年もずんだもん等に加え新キャラクターを継続追加。",
-  "latency_note": "個人計測でRTF 0.12（CPU動作）。ENGINE 0.26.0が2026年10月に正式版となりストリーミング音声合成APIが入った。CORE 0.17.1のstreaming_synthesisは約0.3秒ずつ音声を出し、再生を0.数秒で始められる（新しいVVM形式v2が必要、Java/C APIは未対応）。ENGINE 0.26.1（10/31）・0.26.2（11/14）とアプリ0.26.2（11/1）・0.26.3（11/15）は一部Windows環境で合成・起動できない問題などの修正版で、合成方式・速度の変更はない。",
+  "latency_note": "個人計測でRTF 0.12（CPU動作）。ENGINE 0.26.0が2026年10月に正式版となりストリーミング音声合成APIが入った。CORE 0.17.1のstreaming_synthesisは約0.3秒ずつ音声を出し、再生を0.数秒で始められる（新しいVVM形式v2が必要、Java/C APIは未対応）。ENGINE 0.26.1（10/31）・0.26.2（11/14）とアプリ0.26.2（11/1）・0.26.3（11/15）は一部Windows環境で合成・起動できない問題などの修正版で、合成方式・速度の変更はない。 ENGINE 0.27.0（12/26タグ）とアプリ0.27.0（12/27タグ）・CORE 0.17.2（12/24タグ）は、ソング（歌唱）の改良（テンション編集、48kHz合成、音素ごとの乱数シード）と、インストーラーからの音声合成エンジン導入などが中心で、トークの合成方式・速度の変更は確認していない（公式の変更履歴とgitのコミット題名で確認）。",
   "hardware_note": "CPUで実用速度。GPU（CUDA/DirectML）も任意。Windows/macOS/Linux、C API・Python wheel・各種言語ラッパーあり。ENGINE 0.26.0でWindows/Linuxは高性能CPUコアを優先して使う。",
   "license": "VOICEVOXソフトウェア利用規約＋音声ライブラリ（キャラクター）ごとの規約／CORE（0.16以降）はMIT",
   "commercial": "conditional",
@@ -595,40 +595,44 @@
   "summary_ja": "ずんだもんなどのキャラクター声で知られる無料の日本語読み上げソフトで、CPUだけで速く動き、アクセントを手作業で細かく直せる。声は収録済みのキャラクターから選ぶ方式。",
   "best_for_ja": "動画・配信の読み上げ、アクセントを確実に制御したい用途、CPUのみの環境",
   "supersedes": [
-   "VOICEVOX ENGINE 0.26.1以前",
-   "VOICEVOX CORE 0.17.0以前"
+   "VOICEVOX ENGINE 0.26.2以前",
+   "VOICEVOX CORE 0.17.1以前"
   ],
   "sources": [
+   "https://voicevox.hiroshiba.jp/update_history/",
+   "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.27.0",
+   "https://github.com/VOICEVOX/voicevox/releases/tag/0.27.0",
+   "https://github.com/VOICEVOX/voicevox_core/releases/tag/0.17.2",
    "https://github.com/VOICEVOX/voicevox_engine/releases",
    "https://github.com/VOICEVOX/voicevox_core/releases",
-   "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.2",
-   "https://github.com/VOICEVOX/voicevox/releases/tag/0.26.3",
-   "https://github.com/VOICEVOX/voicevox/releases/tag/0.26.1",
-   "https://github.com/VOICEVOX/voicevox_core/releases/tag/0.17.1",
-   "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.0",
    "https://github.com/VOICEVOX/voicevox_core",
    "https://voicevox.hiroshiba.jp/term/",
    "https://qiita.com/GeneLab_999/items/bc07147b589a93bf6114"
   ],
   "confidence": "high",
   "rank": 10,
-  "voice_cloning_note": "公開VVMに含まれる学習済みキャラクター・スタイルを選ぶ方式。任意の録音を入力して未学習話者の声を即時クローンする公開APIではない（ENGINE 0.26.2・アプリ0.26.3は不具合修正のみで、声づくり機能の追加なし）。",
+  "voice_cloning_note": "公開VVMに含まれる学習済みキャラクター・スタイルを選ぶ方式。任意の録音を入力して未学習話者の声を即時クローンする公開APIではない（ENGINE 0.27.0・アプリ0.27.0の変更点にも声づくり機能の追加はない）。",
   "voice_cloning_sources": [
    "https://github.com/VOICEVOX/voicevox_engine",
    "https://github.com/VOICEVOX/voicevox_engine/releases/tag/0.26.2"
   ],
-  "voice_cloning_verified_at": "2026-12-01"
+  "voice_cloning_verified_at": "2026-12-28"
  },
  {
-  "id": "drama-3-japanese",
-  "name": "Drama-3-Japanese",
+  "id": "drama-3-japanese-v2",
+  "name": "Drama-3-Japanese v2",
   "org": "Aratako（個人開発者）",
   "country": "JP",
-  "release": "2026-10-22",
+  "release": "2026-12-27",
   "params_m": 35900,
-  "arch": "Fish Audio Drama 3（MoE 35B・トークンあたり3Bアクティブ、LLM+コーデック）を約7万時間の日本語音声でLoRA微調整（rank 32、埋め込みと音声デコーダも学習）",
+  "arch": "Fish Audio Drama 3（2026-10-29版、MoE 35B・トークンあたり3Bアクティブ、LLM+コーデック）を約8.2万時間の日本語音声でLoRA微調整（rank 32、埋め込みと音声デコーダも学習）。学習データ・注釈はIrodori-TTS-v5-Smallと同じ",
   "ja_support": "native",
   "voice_cloning": "zero-shot",
+  "voice_cloning_note": "同じ話者の参照クリップを最大3本、それぞれの書き起こし付きで指定してクローン（公式の使い方では書き起こしが必要）。利用者による対象話者の追加学習は不要。参照音声の代わりに声の説明文（Voice caption、日本語・英語）で声をつくるVoice Designも可能だが、1回の生成ではどちらか一方のみ。話し方の説明文（Style caption）とタグは両方に併用できる。",
+  "voice_cloning_sources": [
+   "https://huggingface.co/Aratako/Drama-3-Japanese-v2"
+  ],
+  "voice_cloning_verified_at": "2026-12-28",
   "features": {
    "streaming": null,
    "emotion_control": true,
@@ -639,45 +643,42 @@
   "ja_metrics": [
    {
     "metric": "常用漢字の読み正答率（Joyo Kanji Yomi Parakeet版）",
-    "value": 93.188,
-    "note": "%、参照音声・キャプションなし、13,536文×5回。元のDrama 3は92.021%",
-    "source": "https://huggingface.co/Aratako/Drama-3-Japanese"
+    "value": 94.81,
+    "note": "%、参照音声・キャプション・タグなし、13,536文×5回、SGLang-Omni v0.3.0。元のDrama 3は93.20%",
+    "source": "https://huggingface.co/Aratako/Drama-3-Japanese-v2"
    },
    {
     "metric": "Kana-CER（Joyo Kanji Yomi・Parakeet版）",
-    "value": 6.548,
-    "note": "%。元のDrama 3は7.474%。文単位のKana-CERは2.087%で元モデル（1.421%）の方が良い",
-    "source": "https://huggingface.co/Aratako/Drama-3-Japanese"
+    "value": 6.43,
+    "note": "%（上限なし）。元のDrama 3は21.02%（止まらない一部の出力で大きくなる）。1件あたり上限1の値は4.07%（元5.42%）、文単位は1.00%（元2.37%）",
+    "source": "https://huggingface.co/Aratako/Drama-3-Japanese-v2"
    },
    {
     "metric": "SIM（JVS 100話者・CAM++・参照3クリップ）",
-    "value": 0.7688,
-    "note": "元のDrama 3は0.7769（元モデルの方がわずかに高い）",
-    "source": "https://huggingface.co/Aratako/Drama-3-Japanese"
+    "value": 0.7739,
+    "note": "元のDrama 3は0.7883（元モデルの方が高い）。参照1クリップでは0.7324（元0.7529）",
+    "source": "https://huggingface.co/Aratako/Drama-3-Japanese-v2"
    }
   ],
-  "quality_note": "Fish Audio Drama 3を日本語向けに追加学習した版で、漢字の読み正答率と単語レベルの誤りは元モデルより改善。一方で文単位の誤り率や声の似ている度合いは元モデルをわずかに下回る。日本語の感情・演技タグ（[笑いながら]など）とキャプションでの声質指定に対応するが、効きにばらつきがあり、途中で止まる・無音になる場合があると作者が明記。単一話者の読み上げ向けで、元モデルの複数話者の掛け合いは対象外。",
+  "quality_note": "Fish Audio Drama 3を日本語向けに追加学習した版の第2版。v1と比べ、土台が10/29版のDrama 3に、学習データがIrodori-TTS-v5-Smallと同じ日本語約8.2万時間になり、声の説明（Voice caption）と話し方の説明（Style caption）が分かれ、タグがDrama 3と同じ英語の自由記述タグ＋7種の範囲タグになった（v1の日本語タグは使えない）。漢字の読み・文単位の誤り率は元モデルより改善、声の似ている度合いは元モデルをわずかに下回る。途中で止まる・無音が続く場合があると作者が明記。単一話者の読み上げ向け。Voice Design・Style caption・タグは自動評価なし。",
   "latency_note": "公式の速度値なし（元のDrama 3はH200で初回音声まで中央値88.9ms）。",
-  "hardware_note": "重みは約39.6GB（BF16+FP8）＋コーデック1.87GB。公式のVRAM要件はないが、元のDrama 3と同じく48GB級GPUが目安。推論は元のFish Speech / SGLang-Omniのコードでモデルパスを差し替えて使う。",
+  "hardware_note": "重みは約36B（HF表記35.9B）。公式のVRAM要件はないが、元のDrama 3と同じく48GB級GPUが目安。推論は元のFish Speech／SGLang-Omniのコードでモデルパスを差し替えて使う。第三者のGGUF変換（speech.cpp向け）もHFに出ているが動作は未確認。",
   "license": "Fish Audio Community License v1.0（元モデルから継承）",
   "commercial": "conditional",
   "license_note": "元モデルのライセンスを継承。年間売上50万米ドル未満の事業者は商用無料、それ以上や第三者向けの音声生成API提供は別契約が必要（詳細はFish Audio Drama 3の項を参照）。日本語以外の言語は評価されていない。",
-  "hf": "https://huggingface.co/Aratako/Drama-3-Japanese",
-  "summary_ja": "Fish Audio Drama 3を約7万時間の日本語音声で追加学習した版で、漢字の読みの正確さが元モデルより上がった。声のクローンや感情タグに対応するが、動かすには大きなGPUが必要。",
-  "best_for_ja": "Drama 3の表現力を日本語の読み上げで使いたい人、感情タグつきのナレーション",
-  "supersedes": [],
+  "hf": "https://huggingface.co/Aratako/Drama-3-Japanese-v2",
+  "summary_ja": "Fish Audio Drama 3を約8.2万時間の日本語音声で追加学習した版の第2版（12/27）。漢字の読みの正確さが元モデルより上がり、声の説明文と話し方の説明文を分けて指定できる。声のクローンにも対応するが、動かすには大きなGPUが必要。",
+  "best_for_ja": "Drama 3の表現力を日本語の読み上げで使いたい人、声の説明文やタグで演技を付けたナレーション",
+  "supersedes": [
+   "Drama-3-Japanese（v1, 2026-10-22）"
+  ],
   "sources": [
-   "https://huggingface.co/Aratako/Drama-3-Japanese",
-   "https://huggingface.co/api/models/Aratako/Drama-3-Japanese",
+   "https://huggingface.co/Aratako/Drama-3-Japanese-v2",
+   "https://huggingface.co/api/models/Aratako/Drama-3-Japanese-v2",
    "https://huggingface.co/fishaudio/drama-3"
   ],
   "confidence": "high",
-  "rank": 11,
-  "voice_cloning_note": "同じ話者の参照クリップを最大3本指定してクローン。日本語へのLoRA学習は配布モデルの作成工程であり、利用者が毎回対象話者を追加学習する必要があるという意味ではない。Voice Designとクローンは別モード。",
-  "voice_cloning_sources": [
-   "https://huggingface.co/Aratako/Drama-3-Japanese"
-  ],
-  "voice_cloning_verified_at": "2026-11-01"
+  "rank": 11
  },
  {
   "id": "fish-audio-drama-3",
@@ -2011,5 +2012,96 @@
    "https://docs.gradium.ai/guides/release-notes/2026-12.md"
   ],
   "voice_cloning_verified_at": "2026-12-13"
+ },
+ {
+  "id": "sakana-longtail-tts",
+  "name": "LongTail-TTS",
+  "org": "Sakana AI",
+  "country": "JP",
+  "release": "2026-12-23",
+  "params_m": 1900,
+  "arch": "Qwen3-TTS-12Hz-1.7B-Baseを、ルビ付きで読ませる教師モデルで合成・検証した難読語の音声（HardToRead、約13.9万時間）と実音声で追加学習（CustomVoice形式、話者エンコーダなし）",
+  "ja_support": "native",
+  "voice_cloning": "preset-only",
+  "voice_cloning_note": "内蔵の1話者（ref_audio、JVSコーパスの話者のx-vectorを作者の許可を得て使用）のみ。CustomVoice形式で話者エンコーダを持たず、参照音声による声のクローンやVoice Designの機能はない。",
+  "voice_cloning_sources": [
+   "https://huggingface.co/SakanaAI/longtail-tts"
+  ],
+  "voice_cloning_verified_at": "2026-12-28",
+  "features": {
+   "streaming": false,
+   "emotion_control": false,
+   "instruction_control": false,
+   "dialogue": false,
+   "accent_control": false
+  },
+  "ja_metrics": [
+   {
+    "metric": "SpeechFreq-Yomi 文の正答率（ポッドキャストの書き起こしに出てこない語）",
+    "value": 92.0,
+    "note": "%、開発元の評価（ルビなしの平文入力）。同条件でGemini 3.8 Flash TTS 77%、実データのみで学習 50%、元のQwen3-TTS 42%。全体96.6%・対象語91.6%",
+    "source": "https://github.com/SakanaAI/longtail-tts"
+   }
+  ],
+  "quality_note": "難読語・文語的な漢字語・地名（例：仄聞、指宿市、四月一日）をルビや読みのヒントなしで正しく読むことに特化した日本語TTS。読みの正確さの評価は開発元のもので、自然さ・声質の評価値は未確認。声は1種類のみ。",
+  "latency_note": "公式の速度値なし。既定は非ストリーミング（non_streaming_mode=True）。",
+  "hardware_note": "Linux・Python 3.12・NVIDIA GPUが必要（公式の使い方）。HF表記1.9B（BF16）。必要なVRAMの公式値はない。",
+  "license": "Sakana AI LongTail-TTS Non-Commercial License v1.0（重み）／推論・評価コードはMIT",
+  "commercial": "no",
+  "license_note": "重み・内蔵話者・派生モデル・生成音声は非商用ライセンス。MITの推論コードを使っても重みの商用利用権は得られないと明記。",
+  "hf": "https://huggingface.co/SakanaAI/longtail-tts",
+  "summary_ja": "Sakana AIが12/23に公開した、難しい漢字語の読みに強い日本語TTS（Qwen3-TTS 1.7Bの追加学習版）。ルビなしの文章でも珍しい語を正しく読みやすいが、声は1種類のみで非商用。",
+  "best_for_ja": "難読語・専門用語の多い文章の読み上げの研究・比較（非商用）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/SakanaAI/longtail-tts",
+   "https://github.com/SakanaAI/longtail-tts",
+   "https://pub.sakana.ai/j-tts/",
+   "https://arxiv.org/abs/2611.37197"
+  ],
+  "confidence": "high",
+  "rank": 40
+ },
+ {
+  "id": "zonos3-small",
+  "name": "ZONOS3-Small",
+  "org": "Zyphra",
+  "country": "US",
+  "release": "2026-12-22",
+  "params_m": 61000,
+  "arch": "潜在MoE（総61B・稼働3.9B、48層のGated DeltaNet＋全体注意のハイブリッド）の音声言語モデル。15fps・10コードブック・44.1kHzのZAC 1コーデック。TTS・音声認識・音声理解・翻訳を1モデルで行う",
+  "ja_support": "multilingual",
+  "voice_cloning": "zero-shot",
+  "voice_cloning_note": "1本または複数の参照クリップ（合計最長240秒、書き起こしは任意）から声をまねる。対象話者の追加学習は不要。文章による声づくり（Voice Design）、複数話者の掛け合い（話者ごとに参照音声か説明文）にも対応。日本語での動作は公式に例がなく未確認。",
+  "voice_cloning_sources": [
+   "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "https://www.zyphra.com/our-work/zonos3-small"
+  ],
+  "voice_cloning_verified_at": "2026-12-28",
+  "features": {
+   "streaming": true,
+   "emotion_control": true,
+   "instruction_control": true,
+   "dialogue": true,
+   "accent_control": null
+  },
+  "ja_metrics": [],
+  "quality_note": "公式は100以上の主要言語（東アジアの欄に日本語）で、ZTTS2-Eval（35言語のクリーン条件）の平均WER 4.84%で比較23システム中最良とする。日本語単独の評価値は公式に記載がない。音声認識はOpen ASR Leaderboardの多言語部門（10言語）で公開重み中1位とするが、日本語が対象言語かは未確認。",
+  "latency_note": "公式（H100 80GB・q8の専用エンジン）：登録済みの声で初回音声まで p95 70ms（同時1）〜220ms（同時16）。",
+  "hardware_note": "公式の専用エンジン（zonos3-serve）はNVIDIA Hopper向け。エキスパートの重みはq8版約59GB、NVFP4版約33GB、BF16版約118GB（ほかに稠密部約4GB・コーデック約4GB）。2GPUでのBF16実行例あり。vLLM-Omni・Transformersにも対応。家庭用GPU1枚では載らない規模。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0（HFモデルカード）。学習データの一部も公開（ZONOS3-dataset）。",
+  "hf": "https://huggingface.co/Zyphra/ZONOS3-Small",
+  "summary_ja": "Zyphraが12/22に公開した、音声合成・音声認識・音声理解を1つでこなす大型の音声モデル（総61B・稼働3.9B）。100以上の言語で参照音声からの声まね・文章での声づくり・掛け合いができる。日本語は対応言語に入っているが評価値はない。",
+  "best_for_ja": "商用OKの多言語TTS・声のクローンをデータセンターGPUで動かしたい場合（日本語品質は要確認）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "https://www.zyphra.com/our-work/zonos3-small",
+   "https://github.com/Zyphra/ZONOS3-Small"
+  ],
+  "confidence": "medium",
+  "rank": 41
  }
 ]

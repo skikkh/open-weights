@@ -1,5 +1,474 @@
 [
  {
+  "id": "glm-5-4",
+  "name": "GLM-5.4",
+  "short": "GLM-5.4",
+  "family": "GLM-5.4",
+  "org": "Z.ai（Zhipu AI）",
+  "country": "CN",
+  "release": "2026-12-23",
+  "arch": "MoE（Loop Transformer：前段26層のあと28層を2回繰り返し、後段24層。専門家256中8＋共有1、DSA系の疎注意）",
+  "total_b": 754.0,
+  "active_b": null,
+  "native_precision": "MXFP8（公式のBF16版・FP8版リポジトリも公開）",
+  "weights_gb": 780.3,
+  "context_k": 1048.576,
+  "modality": [
+   "text",
+   "image",
+   "video"
+  ],
+  "mode": "thinking",
+  "license": "GLM-5.4 License（MITベースの独自ライセンス）",
+  "commercial": "conditional",
+  "license_note": "MaaS（APIなどで第三者に推論・微調整を提供する事業）を営み、グループの年間売上が10億ドルを超える場合は、商用利用の前にZ.aiのセキュリティ審査が必要。それ以外はMIT同等。GLM-5.3のライセンス（100億ドル超が対象）より基準額が下がった。",
+  "hf": "https://huggingface.co/zai-org/GLM-5.4",
+  "summary_ja": "Z.aiの新しい旗艦で、同じ層のまとまりを2回通すLoop Transformerを初めて採用した。公式は2〜3T級のモデルに匹敵すると説明（自己申告）。コードを土台に幅広い作業をこなす「Generalized Coding」を掲げ、画像・動画も入力できる。APIは12/2から提供され、12/23にHugging Faceで重みが公開された。",
+  "strengths": [
+   "coding",
+   "agent",
+   "tool-use",
+   "long-context",
+   "reasoning",
+   "vision"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "モデルカードにベンチマークの数値表はなく、ブログ（z.ai/blog/glm-5.4）は今回本文を取得できていないため空欄。aa_indexはAA Intelligence Index v5.1.1（2026-12-28取得、GLM-5.4 (Max)）37.2。AAは12/28の一覧でGLM-5.4の行を重み公開扱いに変更した（12/22までは重み非公開扱い）。Lowは26.5、Highは指数なし。GLM-5.3の値は引き継がない。",
+  "aa_index": 37.2,
+  "japanese_note": "モデルカードの言語タグは英語・中国語。GLM-5.4の日本語評価・Nejumiは未掲載（GLM-5.3のNejumi値0.8287は別モデルのため引き継がない）。",
+  "deploy_note_ja": "公式のMXFP8版で約780GB（BF16版は約1.5TB）。公式はSGLang・vLLM・TokenSpeed・Transformersの手順を案内。コミュニティのGGUF（Xylolabs）はテキストのみで同社のllama.cpp分岐版を指定しており、IQ1_M 約184GB・IQ2_S 約233GB・IQ2_M 約269GB・IQ3_S 約331GB・Q4_K_M 約428GB。MLX 4bit（約422〜428GB）、EXL3 3.0bpw（約288GB）、NVFP4（約466GB）もある。llama.cpp本体にもglm-loopの構造名が入っているが、本体だけでの動作は確認していない。GLM-5.3の量子化ファイル・実測速度は流用していない。",
+  "engines": [
+   "SGLang",
+   "vLLM",
+   "TokenSpeed",
+   "Transformers",
+   "llama.cpp",
+   "MLX"
+  ],
+  "supersedes": [
+   "GLM-5.3",
+   "GLM-5.2",
+   "GLM-5.1",
+   "GLM-5"
+  ],
+  "notes": "APIは12/2提供開始（有料側のGLM-5.4 API行）。HFのリポジトリは12/1作成だが、中身の初回コミットは2026-12-23 11:21 UTC（LICENSE更新は同日15:32）で、公開日は12/23とした（報道も12/23）。総パラメータ約754BはHFの集計で、Z.aiは公表していない（AWSの告知は750B規模）。稼働パラメータは未公表。",
+  "sources": [
+   "https://huggingface.co/zai-org/GLM-5.4",
+   "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE",
+   "https://huggingface.co/zai-org/GLM-5.4-BF16",
+   "https://huggingface.co/api/models/zai-org/GLM-5.4/commits/main",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://huggingface.co/Xylolabs/GLM-5.4-GGUF",
+   "https://huggingface.co/Baekpica/GLM-5.4-VQ-GGUF",
+   "https://huggingface.co/inferencerlabs/GLM-5.4-MLX-Q4"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-28",
+  "local_q": {
+   "summary_ja": "4bit（約420GB）で512GBのMac Studioに載り約11 tok/s。DGX Spark 1台でもSSD併用の専用版（約1.7bit、157GB）で動くが約7 tok/sです。",
+   "quants": [
+    {
+     "name": "VQ-GGUF（Baekpica hVQ、専門家をベクトル量子化）",
+     "bits": 1.67,
+     "size_gb": 157.0,
+     "source": "https://huggingface.co/Baekpica/GLM-5.4-VQ-GGUF",
+     "note": "ds4-dfm-rs専用。短い文脈では専門家の最大73%をメモリに置き、残りはSSDから読む"
+    },
+    {
+     "name": "IQ1_M（Xylolabs）",
+     "bits": 1.95,
+     "size_gb": 183.8,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-GGUF"
+    },
+    {
+     "name": "IQ2_S（Xylolabs）",
+     "bits": 2.47,
+     "size_gb": 232.9,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-GGUF"
+    },
+    {
+     "name": "IQ2_M（Xylolabs）",
+     "bits": 2.85,
+     "size_gb": 268.5,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-GGUF"
+    },
+    {
+     "name": "EXL3 3.0bpw（Xylolabs）",
+     "bits": 3.06,
+     "size_gb": 288.4,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-EXL3-3.0bpw"
+    },
+    {
+     "name": "IQ3_S（Xylolabs）",
+     "bits": 3.51,
+     "size_gb": 331.1,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-GGUF"
+    },
+    {
+     "name": "MLX 4bit（Xylolabs）",
+     "bits": 4.48,
+     "size_gb": 422.2,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-MLX-4bit"
+    },
+    {
+     "name": "Q4_K_M（Xylolabs）",
+     "bits": 4.54,
+     "size_gb": 427.6,
+     "source": "https://huggingface.co/Xylolabs/GLM-5.4-GGUF"
+    },
+    {
+     "name": "MLX Q4（inferencerlabs）",
+     "bits": 4.54,
+     "size_gb": 428.3,
+     "source": "https://huggingface.co/inferencerlabs/GLM-5.4-MLX-Q4",
+     "note": "MTP部（約5.6GB）は別"
+    },
+    {
+     "name": "NVFP4（RadixArk）",
+     "bits": 4.95,
+     "size_gb": 466.1,
+     "source": "https://huggingface.co/RadixArk/GLM-5.4-NVFP4"
+    }
+   ],
+   "reports": [
+    {
+     "hardware": "Mac Studio M3 Ultra 512GB",
+     "quant": "MLX Q4（Inferencer、使用メモリ約398GiB）",
+     "gen_tok_s": 10.8,
+     "source": "https://huggingface.co/inferencerlabs/GLM-5.4-MLX-Q4"
+    },
+    {
+     "hardware": "DGX Spark（GB10、128GB）1台（SSD併用）",
+     "quant": "VQ-GGUF（Baekpica、約1.7bit、ds4-dfm-rs、MTP 2トークン）",
+     "gen_tok_s": 7.1,
+     "source": "https://huggingface.co/Baekpica/GLM-5.4-VQ-GGUF"
+    }
+   ],
+   "note_ja": "bitsはファイル容量×8÷総パラメータ約754Bの概算。速度は配布者の自己計測。M3 UltraはMTP併用で約12.5 tok/s（コード）。DGX Sparkの値は2K〜64K文脈の平均で、512K文脈では3.3 tok/sまで落ちる。2bit〜3bit級のGGUFでの実測報告は今回見つけていない。"
+  }
+ },
+ {
+  "id": "ling-3-3-flash",
+  "name": "Ling-3.3-flash",
+  "short": "Ling 3.3 Flash",
+  "family": "Ling 3.x",
+  "org": "Ant Group（inclusionAI / 百灵）",
+  "country": "CN",
+  "release": "2026-12-24",
+  "arch": "MoE（Kimi Delta Attention線形注意63層と圧縮疎注意CSA 9層の7:1ハイブリッド、専門家512中8＋共有1）",
+  "total_b": 560,
+  "active_b": 25,
+  "native_precision": "FP8（BF16・FP32の一部テンソルを含む）",
+  "weights_gb": 566.7,
+  "context_k": 1048.576,
+  "modality": [
+   "text",
+   "image",
+   "video"
+  ],
+  "mode": "hybrid",
+  "license": "MIT",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+  "summary_ja": "Ling-3.2-flashと同じ規模（総560B・稼働25B）のまま、開発元の説明ではAA Intelligence Indexを30から41に上げた後継。注意機構の一部を圧縮疎注意（CSA）に替え、1Mトークン文脈をそのまま扱う。科学分野の推論、多段の業務の自動化、文書の読み取りが伸び、事実の誤り（ハルシネーション）も減ったとする。画像・動画も入力できる。",
+  "strengths": [
+   "agent",
+   "coding",
+   "reasoning",
+   "vision",
+   "tool-use",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": null,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（自己申告、Ling-3.2-flashとの比較）: Terminal-Bench-Science 0.1 19.1%→39.0%、HLE Diamond 18.5→37.1、AutomationBench-AA 64.4→78.7、GDP.pdf全条件達成率24.8%→38.0%、AA-Omniscienceのハルシネーション率34.7%→20.8%（正答率31.8%→34.0%）。標準の表の項目は公表なし。aa_indexはAA Intelligence Index v5.1.1（2026-12-28取得、Ling 3.3 Flash、重み公開扱い）41.1。Ling-3.2-flashの値（29.5）は引き継がない。",
+  "aa_index": 41.1,
+  "japanese_note": "モデルカードの言語タグは英語・中国語で、日本語の評価・Nejumiは未掲載。",
+  "deploy_note_ja": "公式配布はFP8で約567GB。公式の推奨はH200／B200級8枚（GB300なら4枚）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。投機デコード用の公式ドラフト（Ling-3.3-flash-dspark）も公開。コミュニティのGGUF（Xylolabs）は同社のllama.cpp分岐版が必要（公式のllama.cppは読み込みを拒否するとカードに記載）で、IQ1_M 約139GB・IQ2_S 約171GB・IQ2_M 約194GB・IQ3_M 約255GB・Q4_K_M 約337GB。MLX 3bit（約257GB）・4bit（約326GB）、DGX Spark 1台向けの専用版（約116〜129GB）もある（local_q参照）。旧版の量子化ファイル・実測速度は流用していない。",
+  "engines": [
+   "SGLang",
+   "vLLM",
+   "llama.cpp",
+   "MLX"
+  ],
+  "supersedes": [
+   "Ling-3.2-flash",
+   "Ling-3.1-flash-1019",
+   "Ling-3.1-flash",
+   "Ling-3.0-flash",
+   "Ling-2.6-1T",
+   "Ring-2.6-1T",
+   "Ling-2.6-flash"
+  ],
+  "notes": "HFリポジトリ作成・重みのアップロードは2026-12-24（MIT）。AAの一覧は公開日を12/25と表示。Antの発表文・API料金表は今回取得していない。HF集計の総パラメータは約564.5B（MTP等を含む）で、560B/25Bはカード公称値。config上の最大文脈は1,048,576トークン（YaRNなし）。",
+  "sources": [
+   "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+   "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+   "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash",
+   "https://artificialanalysis.ai/leaderboards/models",
+   "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF",
+   "https://huggingface.co/Baekpica/Ling-3.3-flash-VQ-GGUF"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-28",
+  "local_q": {
+   "summary_ja": "専用エンジンで約1.5〜1.6bitまで縮めた版（約116〜129GB）なら、DGX Spark 1台で約19〜32 tok/sの報告がありますが、品質低下が大きめです。2bit級（約171GB）は192GB以上、4bit級（約326〜337GB）は512GB機が目安です。",
+   "quants": [
+    {
+     "name": "hVQ（j-llm、専用ランタイム）",
+     "bits": 1.64,
+     "size_gb": 115.91,
+     "source": "https://huggingface.co/j-llm/Ling-3.3-flash-hVQ-564B-one-dgx",
+     "note": "テキストのみ。配布者独自の実行環境が必要"
+    },
+    {
+     "name": "VQ-GGUF（Baekpica hVQ、専門家12〜13bit/8次元＋本体Q4_K）",
+     "bits": 1.83,
+     "size_gb": 129.46,
+     "source": "https://huggingface.co/Baekpica/Ling-3.3-flash-VQ-GGUF",
+     "note": "ds4-dfm-rs専用。画像部・DSparkドラフトを含む。読み込む重みは約108GiB"
+    },
+    {
+     "name": "IQ1_M（Xylolabs）",
+     "bits": 1.97,
+     "size_gb": 139.1,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "IQ2_S（Xylolabs）",
+     "bits": 2.42,
+     "size_gb": 171.0,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "IQ2_M（Xylolabs）",
+     "bits": 2.76,
+     "size_gb": 194.4,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "IQ3_M（Xylolabs）",
+     "bits": 3.62,
+     "size_gb": 255.2,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "MLX 3bit（Xylolabs）",
+     "bits": 3.64,
+     "size_gb": 257.2,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-MLX-3bit"
+    },
+    {
+     "name": "Q3_K_M（Xylolabs）",
+     "bits": 3.94,
+     "size_gb": 277.7,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "MLX 4bit（Xylolabs）",
+     "bits": 4.62,
+     "size_gb": 325.7,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-MLX-4bit"
+    },
+    {
+     "name": "Q4_K_M（Xylolabs）",
+     "bits": 4.77,
+     "size_gb": 336.9,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    },
+    {
+     "name": "Q5_K_M（Xylolabs）",
+     "bits": 5.75,
+     "size_gb": 406.0,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-GGUF"
+    }
+   ],
+   "reports": [
+    {
+     "hardware": "DGX Spark（GB10、128GB）1台",
+     "quant": "VQ-GGUF（Baekpica、約1.5bit級、ds4-dfm-rs、ドラフトなし）",
+     "gen_tok_s": 19.42,
+     "source": "https://huggingface.co/Baekpica/Ling-3.3-flash-VQ-GGUF"
+    },
+    {
+     "hardware": "DGX Spark（GB10、128GB）1台",
+     "quant": "hVQ（j-llm、115.91GB、入力128トークン時の中央値）",
+     "gen_tok_s": 31.92,
+     "source": "https://huggingface.co/j-llm/Ling-3.3-flash-hVQ-564B-one-dgx"
+    },
+    {
+     "hardware": "DGX Spark 3台（ConnectX-7接続、TP=3）",
+     "quant": "EXL3 3.4bpw（steppi、TensorFold、ドラフトなし）",
+     "gen_tok_s": 28.0,
+     "source": "https://huggingface.co/steppi/Ling-3.3-flash-EXL3-3.4bpw"
+    },
+    {
+     "hardware": "H200（GPUメモリを24GiBに制限）＋メインメモリ129GiB以上",
+     "quant": "IQ1_M（Strata、Xylolabsの拡張版）",
+     "gen_tok_s": 30,
+     "source": "https://huggingface.co/Xylolabs/Ling-3.3-flash-Strata"
+    }
+   ],
+   "note_ja": "bitsはファイル容量×8÷総パラメータ約564.5Bの概算。速度はいずれも配布者の自己計測。DSparkドラフト併用ではBaekpica版が25.85 tok/s、3台構成がコードで59.3 tok/s。j-llm版は入力1,024トークンでは13.63 tok/sに落ちる。H200の値は24GB級GPUの代わりにメモリを制限した測定で、RTX 5090の実測ではない。"
+  }
+ },
+ {
+  "id": "llm-jp-4-2-8b-thinking",
+  "name": "llm-jp-4.2-8b-thinking",
+  "short": "llm-jp-4.2-8b",
+  "family": "LLM-jp",
+  "org": "国立情報学研究所（NII）大規模言語モデル研究開発センター（LLMC）",
+  "country": "JP",
+  "release": "2026-12-25",
+  "arch": "Dense",
+  "total_b": 8.6,
+  "active_b": null,
+  "native_precision": "BF16（公式FP8版・GGUF版あり）",
+  "weights_gb": 17.2,
+  "q4_gb": 5.5,
+  "context_k": 64,
+  "modality": [
+   "text"
+  ],
+  "mode": "thinking",
+  "from_scratch": true,
+  "base_model": null,
+  "license": "Apache License 2.0",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+  "summary_ja": "LLM-jp-4.2シリーズの最初の公開モデル（8B Dense推論モデル）。4.1と同じ事前学習済みモデルに、分野別の強化学習・モデル統合・蒸留を加え、開発元の5分野評価の総合点が55.45から67.14に上がった（エージェント+19.89pt、推論+15.85pt）。学習に使ったSFT・DPO・RLデータも公開。",
+  "strengths": [
+   "japanese",
+   "efficiency",
+   "reasoning",
+   "agent"
+  ],
+  "jp_bench": {
+   "nejumi": null,
+   "swallow_avg": null,
+   "jmmlu": null,
+   "ja_mtbench": null,
+   "other": "開発元の評価（知識・推論・コーディング・指示追従・エージェントの5分野平均、0〜100）: 総合67.14（llm-jp-4.1-8b-thinkingは55.45、同条件のQwen3.5-9Bは67.02）。Qwen3.5-9Bと比べて指示追従は高く、推論は低い"
+  },
+  "jp_bench_note": "値はモデルカード・技術ブログ（2026-12-25）の自己申告。Nejumi・Swallow LBには未掲載。4.1版の値は引き継がない",
+  "bench": {
+   "gpqa": null,
+   "mmlu_pro": null,
+   "aime": null,
+   "lcb": null,
+   "swe_verified": null
+  },
+  "bench_note": "技術ブログの学習手法比較（reasoning effort high、公開モデルの評価とは別設定）ではAIME 2024〜2026が76.46、LiveCodeBench v6が57.49、SWE-bench Verifiedが36.60。評価設定が異なるため表の欄には入れていない。",
+  "aa_index": null,
+  "japanese_note": "評価の多くが日本語ベンチ（JamC-QA、JMMLU、JGPQA、M-IFEval JAなど）。研究開発用で本番サービスへの直接利用は想定していないと明記。",
+  "deploy_note_ja": "BF16で約17GBのため24GB GPU1枚。公式GGUFのQ4_K_Mは約5.5GBでノートPCやMacでも動く。最大65,536トークン。投機デコード用のEAGLE-3ドラフト（llm-jp-4.2-8b-thinking-eagle3）も公開。ツール呼び出し前の推論を次の手順でも参照する新しいチャットテンプレート（v2.1.1）を使う。",
+  "engines": [
+   "vLLM",
+   "SGLang",
+   "Transformers",
+   "llama.cpp"
+  ],
+  "supersedes": [
+   "llm-jp-4.1-8b-thinking",
+   "llm-jp-4-8b-thinking",
+   "llm-jp-4-8b-instruct",
+   "llm-jp-3.1-13b-instruct4"
+  ],
+  "notes": "32B-A3B・33Bの4.2版は「準備が整い次第公開予定」（日付の記載なし）のため、4.1版の行を維持。HFリポジトリ作成は12/22、重みのコミットは12/24、技術ブログでの公開告知は12/25。",
+  "sources": [
+   "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+   "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-GGUF",
+   "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/"
+  ],
+  "confidence": "high",
+  "verified_at": "2026-12-28"
+ },
+ {
+  "id": "nvidia-dory-2-0-4b",
+  "name": "Nemotron Labs Dory2.0 4B",
+  "short": "Dory2.0 4B",
+  "family": "Nemotron Labs Dory",
+  "org": "NVIDIA",
+  "country": "US",
+  "release": "2026-12-22",
+  "arch": "Dense（ループ型：入力14層＋共有24層を1〜4回＋出力14層。Gated DeltaProductと注意のハイブリッド）",
+  "total_b": 4.116,
+  "active_b": null,
+  "native_precision": "BF16（公式NVFP4版・GGUFあり）",
+  "weights_gb": 8.2,
+  "q4_gb": 3.5,
+  "context_k": 262.144,
+  "modality": [
+   "text"
+  ],
+  "mode": "thinking",
+  "license": "OpenMDW-1.1",
+  "commercial": "yes",
+  "license_note": "OpenMDW-1.1に従い商用・改変・再配布が可能。表示・ライセンス通知などの条件を保持する。",
+  "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+  "summary_ja": "同じ層のまとまりを1〜4回繰り返して通す4Bのループ型モデルの第2版。ループ数を要求ごとに変えて速度と精度を調整でき、4回ではAIME25 94.6・SWE-bench Verified 65.5と、比較対象の大きいモデルに並ぶ値を公式が報告。ループを増やすと出力が短くなる。",
+  "strengths": [
+   "reasoning",
+   "math",
+   "efficiency",
+   "agent"
+  ],
+  "bench": {
+   "swe_verified": 65.5,
+   "gpqa": 75.6,
+   "hle": 15.8,
+   "aime": 94.6,
+   "lcb": 77.4,
+   "mmlu_pro": null,
+   "terminal_bench2": 30.1,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（NVIDIA測定、1回ずつ、ループ4回）。aimeはAIME25、terminal_bench2欄はTerminal-Bench 2.1。ループ1回ではGPQA 65.7・AIME25 74.8・SWE-bench Verified 47.1・LCB v6 57.8。ほかにτ³-Banking 19.7、AA-LCR 73.0、IFBench 76.0（ループ4回）。",
+  "aa_index": null,
+  "japanese_note": "公式カードの対応言語は英語のみ。日本語での評価は未確認。",
+  "deploy_note_ja": "BF16で約8.2GB、公式NVFP4は約3.5GB（Blackwell世代GPU向け）。公式GGUFはBF16（約8.2GB）のみ。vLLMはPR #69214（審査中）の分岐版、llama.cppはPR #32766の分岐版が必要とカードに記載。最後のループのKVだけを保持する設定で、ループを増やしても注意のKVメモリは1回分のまま。",
+  "engines": [
+   "vLLM",
+   "llama.cpp",
+   "Transformers"
+  ],
+  "supersedes": [
+   "Nemotron Labs Dory 1.0 4B"
+  ],
+  "sources": [
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+   "https://research.nvidia.com/labs/nemotron/dory2.0/",
+   "https://openmdw.ai/license/1-1/"
+  ],
+  "confidence": "high",
+  "verified_at": "2026-12-28",
+  "notes": "カードのRelease Dateは2026-12-22（HFリポジトリ作成は12/20、カード追加は12/22）。"
+ },
+ {
   "id": "edama-petit-0-1-31b-a3b",
   "name": "edama-petit-0.1-31b-a3b",
   "short": "edama-petit-0.1",
@@ -284,8 +753,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 35.7、Terminal-Bench 4.1 32.8、FrontierCode 2.0 28.2、AA-Briefcase 54.6、AutomationBench 70.2、CritPt v2 Hard 40.0、HLE-Diamond 24.6、AA Coding Agent Index 31.1、AA Cyber Index 64.4（暫定）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定）。",
-  "aa_index": 33.3,
+  "bench_note": "公式モデルカードの値（Max設定、AA測定値の引用）：AA Intelligence Index v5.0.2 35.7、Terminal-Bench 4.1 32.8、FrontierCode 2.0 28.2、AA-Briefcase 54.6、AutomationBench 70.2、CritPt v2 Hard 40.0、HLE-Diamond 24.6、AA Coding Agent Index 31.1、AA Cyber Index 64.4（暫定）。aa_indexはAA Intelligence Index v5.1（2026-12-19取得、Max設定）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（Mistral 5 Nano (Max)。v5.1では33.3）。",
+  "aa_index": 33.5,
   "japanese_note": "モデルカードの対応言語に日本語（ja）を明記（約50言語）。Nejumi Leaderboard 4は0.8365（12/20実行、推論max）で、同じ100B未満の掲載モデル（Qwen4-35B-A3B 0.8029など）を上回る。",
   "deploy_note_ja": "公式重みは63.3GB（専門家MXFP4）で、公式の目安はH100またはH200 1枚。llama.cppは12/17に本体対応し、ggml-orgのMXFP4 GGUFは53.4GB（MTPドラフト3.5GB・画像用mmproj 1.8GBは別）で128GB機に載る。DGX Sparkでは、主要部をINT4に寄せたvLLMの改造レシピで生成71.5 tok/s（MTP 3、文脈100万トークン）、無改造のvLLMでは29.3 tok/s。M3 Max 128GBのllama.cppで28 tok/s（MTPドラフトで34 tok/s）。12/18以降、Strata専用版（約38〜51GB、RTX 5090で214 tok/s）、Strix Halo向けvLLM版（約59GB、約52〜57 tok/s）、64GB／48GBのMac向けMLX版（約45GB／35GB）も出た。",
   "engines": [
@@ -440,7 +909,8 @@
   "jp_bench": {
    "nejumi": 0.8365
   },
-  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-20実行、reasoning-max）。TOTAL_SCORE 0.8365（GLP平均0.811、ALT平均0.882）。"
+  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-20実行、reasoning-max）。TOTAL_SCORE 0.8365（GLP平均0.811、ALT平均0.882）。",
+  "verified_at": "2026-12-28"
  },
  {
   "id": "zyphra-zaya1-5-8b-diffusion",
@@ -630,186 +1100,6 @@
   "verified_at": "2026-12-10"
  },
  {
-  "id": "ling-3-2-flash",
-  "name": "Ling-3.2-flash",
-  "short": "Ling 3.2 Flash",
-  "family": "Ling 3.x",
-  "org": "Ant Group（inclusionAI / 百灵）",
-  "country": "CN",
-  "release": "2026-12-07",
-  "arch": "MoE（Kimi Delta Attention線形注意とGated MLAの7:1ハイブリッド、専門家512中8＋共有1）",
-  "total_b": 560,
-  "active_b": 25,
-  "native_precision": "FP8（BF16・FP32の一部テンソルを含む）",
-  "weights_gb": 574.7,
-  "context_k": 1048.576,
-  "modality": [
-   "text",
-   "image",
-   "video"
-  ],
-  "mode": "hybrid",
-  "license": "MIT",
-  "commercial": "yes",
-  "license_note": null,
-  "hf": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-  "summary_ja": "Ant GroupのLing 3系の新版で、画像・動画も入力できるネイティブのマルチモーダルMoE（総560B、稼働25B）。開発元の比較では、既存コードでの多段の開発作業（DeepSWE）が前版の59.7%から72.1%に伸び、長い業務文書の扱いや文書のOCRも強化した。",
-  "strengths": [
-   "agent",
-   "coding",
-   "vision",
-   "tool-use",
-   "long-context"
-  ],
-  "bench": {
-   "swe_verified": null,
-   "gpqa": null,
-   "hle": null,
-   "aime": null,
-   "lcb": null,
-   "mmlu_pro": null,
-   "terminal_bench2": null,
-   "tau2": null,
-   "browsecomp": null
-  },
-  "bench_note": "公式モデルカード（自己申告）: DeepSWE 72.1%（Ling-3.1-flash-1019は59.7%）、Terminal-Bench-Science 0.1 19.1%（同4.3%）、GDP.pdf全条件達成率24.8%（同12.6%）、OmniDocBench 1.5 92.1、AA-Briefcase v1.1 Elo 1,534。カードはAA Intelligence Index v5.0.2を30→33と丸め値で記載。aa_indexは12/10取得のAA一覧（v5.0.2）の値32.7（AAは12/7に重み非公開扱いで掲載、12/10は重み公開扱い）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Ling 3.2 Flash、v5.0.2では32.7）。",
-  "aa_index": 29.5,
-  "japanese_note": "モデルカードに対応言語・日本語の評価の記載なし。Nejumiは未掲載。",
-  "deploy_note_ja": "公式配布はFP8で約575GB。公式の推奨はH200級8枚（1M文脈はYaRN拡張、config上のネイティブは262,144トークン）で、SGLang（専用Dockerイメージ）・vLLMの手順あり。コミュニティのGGUF（Xylolabs）は llama.cpp 本体のb13072で動くと記載（テキストのみ）で、IQ1_S 約135GB・IQ2_M 約203GB・IQ3_M 約264GB・Q4_K_M 約346GB。MLX 6bit級（inferencerlabs、約463GB）、NVFP4（約331GB）、EXL3 3.4bpw（約243GB）もある。専用エンジン向けの量子化（ds4-dfm-rsのVQ-GGUF、TensorFoldのEXL3、oMLX、Strata-X）と配布者の速度報告が12/9〜12/12に出た（local_q参照）。旧版の量子化ファイル・実測速度は流用していない。",
-  "engines": [
-   "SGLang",
-   "vLLM",
-   "llama.cpp",
-   "MLX"
-  ],
-  "supersedes": [
-   "Ling-3.1-flash-1019",
-   "Ling-3.1-flash",
-   "Ling-3.0-flash",
-   "Ling-2.6-1T",
-   "Ring-2.6-1T",
-   "Ling-2.6-flash"
-  ],
-  "notes": "HFリポジトリ作成・重み公開は2026-12-07（MIT）。API提供は11/6発表・ZenMux経由の掲載は11/5との報道（IT之家）があり、Antの一次資料（発表文・料金表）は未取得のため、releaseは重みの公開日にした。HF集計の総パラメータは約572.6B（MTP層を含む）で、560B/25Bはカード公称値。",
-  "sources": [
-   "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-   "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.2-flash",
-   "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF",
-   "https://artificialanalysis.ai/leaderboards/models",
-   "https://ithome.com/1/023/043.htm",
-   "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
-   "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp"
-  ],
-  "confidence": "medium",
-  "verified_at": "2026-12-13",
-  "local_q": {
-   "summary_ja": "専用エンジンの約1.6bit版（116GB）ならDGX Spark 1台で約19 tok/s（MTP併用で約25）の報告がありますが、品質低下が大きめです。2bit台後半の版（194GB）はM5 Ultra 256GBで約47 tok/s、4bit級は512GB機が目安です。",
-   "quants": [
-    {
-     "name": "VQ-GGUF（Baekpica hVQ、専門家1.5bit＋本体Q4_K）",
-     "bits": 1.62,
-     "size_gb": 116.14,
-     "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF",
-     "note": "ds4-dfm-rs専用。埋め込み・画像部はSSDから読む"
-    },
-    {
-     "name": "IQ1_S",
-     "bits": 1.91,
-     "size_gb": 134.88,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    },
-    {
-     "name": "IQ1_M",
-     "bits": 2.09,
-     "size_gb": 147.54,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    },
-    {
-     "name": "oQ2e（junmo-k、oMLX用）",
-     "bits": 2.67,
-     "size_gb": 194.0,
-     "source": "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp",
-     "note": "oMLXの未リリース版が必要"
-    },
-    {
-     "name": "IQ2_M",
-     "bits": 2.88,
-     "size_gb": 203.21,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    },
-    {
-     "name": "IQ2_M（Lowkey-Loki、Strata-X用）",
-     "bits": 2.98,
-     "size_gb": 213.07,
-     "source": "https://huggingface.co/Lowkey-Loki/Ling-3.2-flash-IQ2_M-GGUF"
-    },
-    {
-     "name": "IQ3_M",
-     "bits": 3.75,
-     "size_gb": 264.06,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    },
-    {
-     "name": "EXL3 4.0bpw（BobClawblaw、TensorFold用）",
-     "bits": 4.0,
-     "size_gb": 312.9,
-     "source": "https://huggingface.co/BobClawblaw/Ling-3.2-flash-EXL3-4bpw"
-    },
-    {
-     "name": "Q4_K_M",
-     "bits": 4.91,
-     "size_gb": 345.84,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    },
-    {
-     "name": "MLX Q6i（inferencerlabs）",
-     "bits": 6.5,
-     "size_gb": 467.8,
-     "source": "https://huggingface.co/inferencerlabs/Ling-3.2-flash-MLX-Q6i"
-    },
-    {
-     "name": "Q6_K",
-     "bits": 6.76,
-     "size_gb": 476.61,
-     "source": "https://huggingface.co/Xylolabs/Ling-3.2-flash-GGUF"
-    }
-   ],
-   "reports": [
-    {
-     "hardware": "DGX Spark（GB10、128GB）1台",
-     "quant": "VQ-GGUF（Baekpica、約1.6bit、ds4-dfm-rs）",
-     "gen_tok_s": 19.1,
-     "source": "https://huggingface.co/Baekpica/Ling-3.2-flash-VQ-GGUF"
-    },
-    {
-     "hardware": "Mac Studio（M5 Ultra 256GB）",
-     "quant": "oQ2e（oMLX、MTP併用、ピーク約201GiB）",
-     "gen_tok_s": 46.5,
-     "source": "https://huggingface.co/junmo-k/Ling-3.2-flash-oQ2e-mtp"
-    },
-    {
-     "hardware": "Mac Studio（M5 Ultra 512GB）",
-     "quant": "EXL3 4.0bpw（TensorFold、投機なし）",
-     "gen_tok_s": 34.3,
-     "source": "https://huggingface.co/BobClawblaw/Ling-3.2-flash-EXL3-4bpw"
-    },
-    {
-     "hardware": "Mac Studio（M3 Ultra 512GB）",
-     "quant": "MLX Q6i（Inferencer、使用メモリ約432GiB）",
-     "gen_tok_s": 18.5,
-     "source": "https://huggingface.co/inferencerlabs/Ling-3.2-flash-MLX-Q6i"
-    },
-    {
-     "hardware": "RTX 3080 20GB×2＋メインメモリ125GiB＋NVMe",
-     "quant": "IQ2_M（Strata-X、SSD併用・MTP投機）",
-     "gen_tok_s": 19.3,
-     "source": "https://huggingface.co/Lowkey-Loki/Ling-3.2-flash-IQ2_M-GGUF"
-    }
-   ],
-   "note_ja": "bitsは配布元カードの1重みあたりビット数（VQ-GGUF・Strata-X用IQ2_M・MLX Q6iはファイル容量÷総パラメータ572.6Bからの概算、EXL3は291.4GiBをGBに換算）。標準のGGUF（Xylolabs）はテキストのみ。速度はいずれも配布者の自己計測で、M5 Ultra・M3 Ultra・RTX 3080構成はAAの5機種に含まれない。投機デコード併用ではDGX Spark 24.7、M5 Ultra 512GB（DFlash2）76.4 tok/s。"
-  }
- },
- {
   "id": "plamo-3-8b-fin-omni-exp1",
   "name": "PLaMo 3 8B Fin Omni exp1（plamo-3-8b-fin-omni-exp1）",
   "short": "PLaMo 3 Fin Omni 8B",
@@ -977,10 +1267,10 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Qwen4 35B A3B (Xhigh)、v5.0.2では24.7）。",
-  "aa_index": 23.9,
+  "bench_note": "公式モデルカードのベンチマークは画像のみで数値の表がないため空欄（二次情報の読み取り値は転記しない）。aa_indexはAA Intelligence Index v5.0.2（2026-12-07取得、Xhigh設定）24.7。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Qwen4 35B A3B (Xhigh)、v5.0.2では24.7）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（Qwen4 35B A3B (Xhigh) 23.97。v5.1では23.9）。",
+  "aa_index": 24.0,
   "japanese_note": "モデルカードに対応言語の記載なし。日本語の評価（Nejumi等）は未確認。コミュニティから日本語など英中以外の出力に簡体字や英単語が混ざるとの報告があり、出力層を補正する有志LoRAが公開されている（公式の確認ではない）。",
-  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（12/22取得、65K文脈）で生成はRTX 5090 316.9 tok/s（UD-Q4_K_M）、MacBook Pro M5 Pro 48GB 100.0 tok/s（oMLXのoQ4e-mtp、35.2GB。12/19取得時はllama.cppのQ4_K_Mで99.9）、RTX Spark Laptop 85.4 tok/s（Q4_K_M）、DGX Spark 79.7 tok/s（NVFP4・vLLM）。M5 Pro 64GBとRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
+  "deploy_note_ja": "公式BF16は約114GB（N-gram埋め込み約20.5B・MTP約2B・画像エンコーダー込み、HF上の総数約56.8B）、公式FP8は約60GB。ggml-orgのQ4_K_Mは約32.9GB（うちN-gram表約4.9GB）、UnslothのUD-Q4_K_Mは約35.2GB（うちN-gram表11.5GB）。N-gram表はSSD・メインメモリに置ける（Unsloth、Strata）。AAの実測（12/28取得、65K文脈）で生成はRTX 5090 353.9 tok/s（ggml-orgのQ4_K_M＋MTPドラフト、12/23再計測。以前はUD-Q4_K_Mで316.9）、MacBook Pro M5 Pro 48GB 100.0 tok/s（oMLXのoQ4e-mtp、35.2GB。12/19取得時はllama.cppのQ4_K_Mで99.9）、RTX Spark Laptop 102.7 tok/s（Q4_K_M＋MTPドラフト、以前は85.4）、DGX Spark 79.7 tok/s（NVFP4・vLLM）。M5 Pro 64GBとRyzen AI Haloの実測はAA未掲載。BF16はH200 1枚でvLLM＋MTP、単発約330 tok/s（HFブログ）。",
   "local_runtimes": [
    "llama.cpp",
    "Ollama",
@@ -1012,7 +1302,7 @@
    "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4"
   ],
   "confidence": "high",
-  "verified_at": "2026-12-07",
+  "verified_at": "2026-12-28",
   "jp_bench": {
    "nejumi": 0.8029
   },
@@ -1272,8 +1562,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Amazon Ergo、v5.0.2では38.0）。",
-  "aa_index": 34.8,
+  "bench_note": "公式モデルカードの自己申告。標準項目の値は公表なし。DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、ProgramBench 23.5、GDPval-AA 86.2。aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得）38.0。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Amazon Ergo、v5.0.2では38.0）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（Amazon Ergo。v5.1では34.8）。",
+  "aa_index": 35.1,
   "japanese_note": "モデルカードの言語表記は英語のみ。Nejumi Leaderboard 4では0.8295（推論あり設定）。",
   "deploy_note_ja": "公式MXFP4で約626GB、MXFP8で約1,167GB、BF16で約2,216GB。GPUサーバー（B300×8級）が目安で、一般的なPCには載らない。2bit級のGGUF（約361〜368GB）や3bit級のMLX（約436GB）なら、512GBのMac Studio級に収まる。M3 Ultraで3bit級MLXが約12.9 tok/s（500トークン生成、Inferencer、開発者の自己申告）。推測デコード用の小型モデルErgo-dspark（3.24B）も同時配布。",
   "engines": [
@@ -1375,7 +1665,7 @@
    "nejumi": 0.8295
   },
   "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-12-02実行、reasoning-enabled）",
-  "verified_at": "2026-12-13"
+  "verified_at": "2026-12-28"
  },
  {
   "id": "kimi-k3-1-pro",
@@ -1419,8 +1709,8 @@
    "tau2": null,
    "browsecomp": 92.1
   },
-  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。 12/10取得のAA一覧（v5.0.2）で46.5→46.6に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Kimi K3.1 Pro、v5.0.2では46.6）。",
-  "aa_index": 43.1,
+  "bench_note": "公式モデルカード自己申告。Terminal-Bench 4.0は65.7、Kimi Code Bench 3.0 Long-horizonは61.2、HLE-Full（ツールあり）は70.0、BrowseCompは92.1。異なる版・ツール条件の指標を同じ欄へ混ぜない。aa_indexはAPI版のAA Intelligence Index v5.0.1（2026-11-05取得）46.5で、公開重みをこのサイトが実測した値ではない。 12/10取得のAA一覧（v5.0.2）で46.5→46.6に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Kimi K3.1 Pro、v5.0.2では46.6）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（Kimi K3.1 Pro (Max)。12/28の一覧で(Max)行が新設され、v5.1では43.1。(High)行は指数なし）。",
+  "aa_index": 43.2,
   "japanese_note": "日本語の評価は未確認。",
   "deploy_note_ja": "公式MXFP4重み96ファイルの合計は約1,561.3GB。8×B300級の大容量GPUサーバーが目安で、一般的なPCやGPU1枚には載らない。旧K3のGGUF・剪定版・実測速度は新版へ流用しない。",
   "engines": [
@@ -1450,176 +1740,7 @@
    "nejumi": 0.8557
   },
   "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-11-06実行のmoonshotai/Kimi-K3.1-Pro reasoning-max）",
-  "verified_at": "2026-11-28"
- },
- {
-  "id": "glm-5-3",
-  "name": "GLM-5.3",
-  "family": "GLM-5.3",
-  "org": "Z.ai（Zhipu AI）",
-  "country": "CN",
-  "release": "2026-08-28",
-  "arch": "MoE",
-  "total_b": 744,
-  "active_b": 40,
-  "native_precision": "FP8（BF16版リポジトリも公開）",
-  "weights_gb": 755.6,
-  "context_k": 1049,
-  "modality": [
-   "text"
-  ],
-  "mode": "thinking",
-  "license": "GLM-5.3 License（MITベースの独自ライセンス）",
-  "commercial": "conditional",
-  "license_note": "MaaS事業を営み、グループ年商が100億ドルを超える場合のみ、商用利用前にZ.aiのセキュリティ審査が必要。それ以外はMIT同等。GLM-5.2までは純MITだったが5.3で変更された。",
-  "hf": "https://huggingface.co/zai-org/GLM-5.3",
-  "summary_ja": "GLM-5.2と同じベースモデルを後学習だけで強化した、Z.aiの744B MoEフラッグシップ。コーディングと長時間エージェント作業、サイバーセキュリティ（脆弱性発見）でオープンモデル最上位級。",
-  "strengths": [
-   "coding",
-   "agent",
-   "tool-use",
-   "long-context",
-   "reasoning"
-  ],
-  "bench": {
-   "swe_verified": null,
-   "gpqa": null,
-   "hle": null,
-   "aime": null,
-   "lcb": null,
-   "mmlu_pro": null,
-   "terminal_bench2": 88.2,
-   "tau2": null,
-   "browsecomp": null
-  },
-  "bench_note": "モデルカード自己申告（reasoning_effort=max）。terminal_bench2欄はTerminal-Bench 2.1（Claude Code 2.1.207ハーネス）。その他: Terminal-Bench 3.0 28.3、DeepSWE v1.1 66.9、CyberGym 84.5、HLE w/ tools 62.5、AutomationBench 48.2、GDPval-AA v2 1769。ツールなしHLEとGPQAは自社カードに記載なし。AA指数v4.3.2（2026-10-20取得、Max設定。lowは34.3）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では44.8）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 11/25にAA Intelligence Index v5.0.2（Terminal-Bench 4.1→4.0の置換、FrontierCode-AA 2.0の再採点）で再照合し31.7→31.6に更新。 12/7取得のAA一覧では、GLM-5.3がdeprecated扱いで外れ、GLM-5.4 (Max)（重み非公開）が載った。公開重みは5.3のままなので、aa_indexは12/4までの照合値31.6を残す。 2026-12-19：AA Intelligence Index v5.1（12月改定、v5.0.2とは直接比較できない）ではまだ値が出ていないため空欄にした（v5.0.2では31.6）。",
-  "aa_index": null,
-  "japanese_note": "5.3自体の日本語評価は未確認。前世代GLM-5はNejumi Leaderboard 4（2026/3/6版）で総合0.7884（全体19位）という参考値がある。",
-  "deploy_note_ja": "FP8で約756GB。8×H200（約1.13TB）1ノードが目安で、BF16（約1.5TB）なら8×B300か2ノード。unslothのGGUFがあり、UD-Q4_K_XL 約467GBは512GB級Mac、UD-Q2_K_XL 約254GB／UD-IQ1_S 約217GBは256GB級機が目安。KTransformersでCPU+GPUのハイブリッド推論、Ascend NPU（vLLM-Ascend/xLLM）にも対応。",
-  "engines": [
-   "vLLM",
-   "SGLang",
-   "TokenSpeed",
-   "Transformers",
-   "KTransformers",
-   "llama.cpp",
-   "MLX"
-  ],
-  "supersedes": [
-   "GLM-5.2",
-   "GLM-5.1",
-   "GLM-5"
-  ],
-  "notes": "2026-08-14にAPI公開、サイバー能力の伸びを受けた安全性評価のため重み公開は08-28に遅れた。HF上の総パラメータ表示（約753B）はMTP層を含むとみられ、744B/40Bは同一ベースのGLM-5公称値。思考量はreasoning_effortでlow/high/maxを選ぶ（思考オフの記載はない）。上海AI研のAtria-Dawn-Preview（GLM-5.2ベース、MIT）という派生モデルもある。",
-  "sources": [
-   "https://huggingface.co/zai-org/GLM-5.3",
-   "https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE",
-   "https://huggingface.co/zai-org/GLM-5",
-   "https://huggingface.co/zai-org/GLM-5.2",
-   "https://gigazine.net/gsc_news/en/20260829-glm-5-3-open/",
-   "https://huggingface.co/unsloth/GLM-5.3-GGUF",
-   "https://artificialanalysis.ai/leaderboards/models",
-   "https://blog.qualiteg.com/llm-ranking-2026-03/"
-  ],
-  "confidence": "high",
-  "jp_bench": {
-   "nejumi": 0.8287
-  },
-  "jp_bench_note": "Nejumi Leaderboard 4（2026-10-19 時点、W&B 公開データから再構成）",
-  "short": "GLM-5.3",
-  "local_q": {
-   "summary_ja": "4bit（約420GB）で 512GB の Mac Studio に載り約16 tok/s。128GB 機は SSD 併用で約5 tok/s と実用的ではありません。",
-   "quants": [
-    {
-     "name": "DwarfStar/llama.cpp IQ2_XXS (antirez)",
-     "bits": 2.27,
-     "size_gb": 211.1,
-     "source": "https://huggingface.co/antirez/glm-5.3-gguf"
-    },
-    {
-     "name": "UD-IQ1_S",
-     "bits": 2.33,
-     "size_gb": 216.7,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    },
-    {
-     "name": "UD-IQ2_M",
-     "bits": 2.57,
-     "size_gb": 238.6,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF",
-     "note": "Unsloth: 256GB機（DGX Spark 2台、Mac Studio）向け"
-    },
-    {
-     "name": "UD-Q2_K_XL",
-     "bits": 2.73,
-     "size_gb": 253.9,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    },
-    {
-     "name": "UD-IQ3_XXS",
-     "bits": 3.03,
-     "size_gb": 281.7,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    },
-    {
-     "name": "UD-Q3_K_XL",
-     "bits": 3.69,
-     "size_gb": 343.0,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    },
-    {
-     "name": "MLX 4bit",
-     "bits": 4.5,
-     "size_gb": 418.3,
-     "source": "https://huggingface.co/mlx-community/GLM-5.3-4bit"
-    },
-    {
-     "name": "NVFP4 (NVIDIA)",
-     "bits": 4.99,
-     "size_gb": 464.1,
-     "source": "https://huggingface.co/nvidia/GLM-5.3-NVFP4"
-    },
-    {
-     "name": "UD-Q4_K_XL",
-     "bits": 5.02,
-     "size_gb": 467.3,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    },
-    {
-     "name": "AWQ INT4 (cyankiwi)",
-     "bits": 5.25,
-     "size_gb": 488.2,
-     "source": "https://huggingface.co/cyankiwi/GLM-5.3-AWQ-INT4"
-    },
-    {
-     "name": "Q8_0",
-     "bits": 8.62,
-     "size_gb": 801.4,
-     "source": "https://huggingface.co/unsloth/GLM-5.3-GGUF"
-    }
-   ],
-   "reports": [
-    {
-     "hardware": "Mac Studio M3 Ultra 512GB",
-     "quant": "MLX 4bit",
-     "gen_tok_s": 15.8,
-     "source": "https://huggingface.co/inferencerlabs/GLM-5.3-MLX-Q4i"
-    },
-    {
-     "hardware": "Mac Studio M3 Ultra 512GB ×2",
-     "quant": "MLX 4bit",
-     "gen_tok_s": 21.8,
-     "source": "https://github.com/exo-explore/exo/pull/2317"
-    },
-    {
-     "hardware": "MacBook Pro M5 Max 128GB（SSD併用）",
-     "quant": "IQ2_XXS",
-     "gen_tok_s": 5.1,
-     "source": "https://github.com/antirez/ds4/blob/main/docs/SSD_STREAMING.md"
-    }
-   ],
-   "note_ja": null
-  }
+  "verified_at": "2026-12-28"
  },
  {
   "id": "deepseek-v4-1-flash",
@@ -1664,8 +1785,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "1214版モデルカード自己申告（Claude Codeハーネスで評価）：Terminal-Bench 4.1 61.1（1017版39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（ネット接続なしの82問の公式部分集合）、THU-ResearchMath 65.7。GPQA・HLE・SWE-bench Verified等は1214版のカードに記載がないため欄は空欄（1017版の値は引き継がない）。aa_indexはAA Intelligence Index v5.0.2の2026-12-16取得値（1214 Max）。AAの一覧では1017版の3行が外れ、1214版（Max）1行に置き換わった（1017 Maxは32.4）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（DeepSeek V4.1 Flash 1214 (Max)、v5.0.2では40.6）。",
-  "aa_index": 37.7,
+  "bench_note": "1214版モデルカード自己申告（Claude Codeハーネスで評価）：Terminal-Bench 4.1 61.1（1017版39.2）、Terminal-Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（ネット接続なしの82問の公式部分集合）、THU-ResearchMath 65.7。GPQA・HLE・SWE-bench Verified等は1214版のカードに記載がないため欄は空欄（1017版の値は引き継がない）。aa_indexはAA Intelligence Index v5.0.2の2026-12-16取得値（1214 Max）。AAの一覧では1017版の3行が外れ、1214版（Max）1行に置き換わった（1017 Maxは32.4）。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（DeepSeek V4.1 Flash 1214 (Max)、v5.0.2では40.6）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（DeepSeek V4.1 Flash 1214 (Max)。v5.1では37.7、(High)は37.4）。",
+  "aa_index": 39.6,
   "japanese_note": "1214版の日本語評価は未確認。旧1017版はNejumi Leaderboard 4で総合0.7541（参考、1214版には引き継がない）。",
   "deploy_note_ja": "公式重みは約510GB（FP8とFP4の混在、HF実ファイル合計510.3GB）。構造・サイズは1017版と同じで、8×H200や4×GB300/B300で1ノード。UnslothのGGUF（1214）はUD-Q2_K_XL 約335GB、UD-IQ1_S 約233GB（うちEngram表110.6GBはSSD上に置ける）。Q8_0はllama.cpp本体で読み込めるとUnslothが記載。ds4（DwarfStar）のQ2・MXFP4も1214版に切り替わった。MLX版（mlx-community oQ系）もある。",
   "engines": [
@@ -1872,7 +1993,7 @@
    ],
    "note_ja": "1214版は1017版と構造・ファイルサイズが同じ。DGX Spark 1台の1.55bit版（Mia-AiLab、12/16〜17公開）は画面なしの専用機設定が前提で、prefillは8K〜256Kで1,750〜2,145 tok/s、DSparkなしでは約29 tok/s。128GB機の他の報告・レシピの多くは1017版での値。"
   },
-  "verified_at": "2026-12-16"
+  "verified_at": "2026-12-28"
  },
  {
   "id": "mimo-v2-6-pro",
@@ -1917,8 +2038,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "Pro-RLモデルカード自己申告。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 71.9、Terminal-Bench 4.0 34.9、OSWorld-Verified 82.0、Toolathlon-Verified 76.9、AutomationBench 53.1、CyberGym 94.0。GPQA/HLEはカードに記載なし。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では46.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（MiMo-V2.6-Pro、v5.0.2では29.9）。",
-  "aa_index": 27.4,
+  "bench_note": "Pro-RLモデルカード自己申告。terminal_bench2欄はTerminal-Bench 2.1。他にDeepSWE v1.1 71.9、Terminal-Bench 4.0 34.9、OSWorld-Verified 82.0、Toolathlon-Verified 76.9、AutomationBench 53.1、CyberGym 94.0。GPQA/HLEはカードに記載なし。AA指数v4.3.2（2026-10-20取得）。 aa_indexはAA Intelligence Index v5.0（2026-10-27改定、2026-10-31取得）の値（旧v4.3.2では46.3）。 現在のaa_indexはAA Intelligence Index v5.0.1の2026-11-05取得値と照合済み。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（MiMo-V2.6-Pro、v5.0.2では29.9）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（MiMo-V2.6-Pro 27.48。v5.1では27.4）。",
+  "aa_index": 27.5,
   "japanese_note": null,
   "deploy_note_ja": "公式重みは約574GB（FP8＋MXFP4）。vLLMの公式例はTP8（8×H200 1ノード）、SGLangの高スループット例は2ノードTP16。8×H100（640GB）だとKVキャッシュの余裕がほぼない。mlx-communityのMLX版（mxfp4-q8）とコミュニティGGUFがあり、512GB級Macも候補になる。",
   "engines": [
@@ -2007,7 +2128,8 @@
     }
    ],
    "note_ja": "Unsloth版なし（unslothはMiMo-V2.5-Proまで）。bartowskiも未確認"
-  }
+  },
+  "verified_at": "2026-12-28"
  },
  {
   "id": "qwen3-8-2-4t-a95b",
@@ -2939,16 +3061,16 @@
  },
  {
   "id": "hy4-flash",
-  "name": "Hy4 flash",
-  "short": "Hy4 flash",
+  "name": "Hy4.1 flash",
+  "short": "Hy4.1 flash",
   "family": "Tencent Hy4",
   "org": "Tencent（Hy / 混元）",
   "country": "CN",
-  "release": "2026-11-17",
-  "arch": "MoE（LatentMoE 512専門家中16＋共有1、疎注意とスライディング窓注意の1:3、Engram n-gram埋め込み）",
-  "total_b": 220.25,
+  "release": "2026-12-24",
+  "arch": "MoE（LatentMoE 512専門家中16＋共有1、疎注意IndexPoolとスライディング窓注意の1:3、Engram n-gram埋め込み、iHC）",
+  "total_b": 220.26,
   "active_b": 11.7,
-  "native_precision": "BF16（公式FP8版あり）",
+  "native_precision": "BF16（公式INT4版あり）",
   "weights_gb": 440.5,
   "context_k": 1048.576,
   "modality": [
@@ -2958,111 +3080,124 @@
   "mode": "hybrid",
   "license": "Tencent Hy License v1.0",
   "commercial": "conditional",
-  "license_note": "Apache-2.0を基にした独自ライセンス。API等で推論を提供するMaaS事業者は、年間売上5,000万ドル超などの条件に当たると別途書面の許諾が必要。",
-  "hf": "https://huggingface.co/tencent/Hy4-flash",
-  "summary_ja": "Tencent Hy4の低コスト版。総220B（うち63.5BはEngram埋め込み）で1トークンあたり約11.7Bだけ動かし、画像入力と1M文脈に対応する。",
+  "license_note": "Apache-2.0を基にした独自ライセンス。API等で推論を提供するMaaS事業者は、年間売上5,000万ドル超などの条件に当たると別途書面の許諾が必要（社内利用のみは対象外）。",
+  "hf": "https://huggingface.co/tencent/Hy4.1-flash",
+  "summary_ja": "Tencent Hy4 flashの後継（総220B、うち63.5BはEngram埋め込み、1トークンあたり約11.7B）。事後学習を増やし、スライド・文書・表計算の作業、1つの指示からのフロントエンド作成、PC操作（OSWorld 2.1で74.9%、Hy4 flashから+6.8pt）を強化した。画像入力と1M文脈に対応。",
   "strengths": [
-   "coding",
    "agent",
+   "coding",
    "vision",
    "long-context",
    "efficiency"
   ],
   "bench": {},
-  "bench_note": "モデルカードのベンチは画像中心のため数値は転記していない。 aa_indexはAA Intelligence Index v5.0.2（2026-12-04取得、表記名Tencent Hy4 Flash）24.3。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Tencent Hy4 Flash、v5.0.2では24.3）。",
-  "aa_index": 22.3,
-  "japanese_note": "モデルカードに日本語対応の記載なし。",
-  "deploy_note_ja": "BF16で約440GB。公式GGUF（AngelSlim）はQ4_K_Mで約168GB、IQ2_AHで約135GB（いずれも2分割の合計、画像用mmproj約1GBは別）。0.85Bの投機的デコード用ドラフター（DFly2）を内蔵。",
+  "bench_note": "公式モデルカード（自己申告）: OSWorld 2.1 74.9%（Hy4 flashより+6.8pt）。事前学習ベースの比較ではMMLU-Pro 71.1、SuperGPQA 57.8など（Hy4 Baseより低い）。事後学習モデルの他のベンチは画像中心のため転記していない。AAにHy4.1 flashの行はまだなく、AAの「Tencent Hy4 Flash」（v5.1.1で22.3）は旧版のため aa_index は空欄にした。",
+  "aa_index": null,
+  "japanese_note": "モデルカードに日本語対応の記載なし。Nejumiは未掲載（Hy4 flashの0.8199は別チェックポイントのため引き継がない）。",
+  "deploy_note_ja": "BF16で約440GB、公式INT4版は約215GB（vLLMで8枚構成の例）。公式系のGGUF（AngelSlim）はIQ2_CH 約126GB・IQ2_AH 約135GB・Q3_K 約155GB・SPARK-4Bit 約163GB・Q4_K_M 約168GB（いずれも約63GBの共通Engram表を含み、表はSSD・メインメモリに置ける）。llama.cppは未統合のPR #32517のブランチが必要とカードに記載。Strata対応（PR #7120）。0.85Bの投機デコード用ドラフター（DFly2.1）を内蔵。Hy4 flashの量子化ファイル・実測は流用していない。",
   "engines": [
    "vLLM",
    "SGLang",
    "llama.cpp",
    "Strata"
   ],
-  "supersedes": [],
-  "notes": "Hy4 preview（770B）とは役割の違う軽量版として別行。HFリポジトリ作成は11/17（GGUFは11/16）。活性パラメータはテキスト11.3B＋画像0.43B。",
-  "sources": [
-   "https://huggingface.co/tencent/Hy4-flash",
-   "https://hy.tencent.ai/research/hy4-flash",
-   "https://huggingface.co/tencent/Hy4-flash/blob/main/LICENSE",
-   "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
-   "https://wandb.ai/llm-leaderboard/nejumi-leaderboard4",
-   "https://huggingface.co/strata-engine/Hy4-Flash-Strata"
+  "supersedes": [
+   "Hy4 flash"
   ],
-  "confidence": "high",
-  "verified_at": "2026-11-28",
+  "notes": "HFリポジトリ作成は12/22、重みのコミットは12/24（報道も12/24公開）。活性パラメータはテキスト11.3B＋画像0.43B。開発元はAPI料金をHy4 flashと同じと説明（有料側の扱いは有料LLM担当）。同時にHy4（旗艦）の考えすぎを減らす更新も告知されたが、tencent/Hy4の重みの更新は確認していない。",
+  "sources": [
+   "https://huggingface.co/tencent/Hy4.1-flash",
+   "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE",
+   "https://huggingface.co/tencent/Hy4.1-flash-INT4",
+   "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+   "https://huggingface.co/strata-engine/Hy4.1-Flash-Strata",
+   "https://huggingface.co/Baekpica/Hy4.1-flash-VQ-GGUF"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-28",
   "local_q": {
-   "summary_ja": "専用エンジンStrataのパックなら、64GBのメインメモリ＋8GB以上のGPUから動き、RTX 5090で約90〜111 tok/s（開発者の測定）。公式GGUFはIQ2_AH（約135GB）で192GB以上の機材向け。",
+   "summary_ja": "公式系GGUF（AngelSlim）でM5 Max 128GBが約48 tok/s（Q4_K_M）、RTX Spark 128GBが約32 tok/s（SPARK-4Bit-Fast）と、128GB機で実用速度が出る報告（いずれも開発元側の測定、llama.cppは未統合のPR版）。Strataなら64GBのMac miniでも約17 tok/s。",
    "quants": [
     {
-     "name": "IQ2_AH (AngelSlim公式)",
-     "bits": null,
+     "name": "IQ2_CH（AngelSlim公式）",
+     "bits": 4.58,
+     "size_gb": 126.1,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
+    },
+    {
+     "name": "IQ2_AH（AngelSlim公式）",
+     "bits": 4.85,
      "size_gb": 135.0,
-     "source": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF"
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     },
     {
-     "name": "Q3_K (AngelSlim公式)",
-     "bits": null,
+     "name": "Q3_K（AngelSlim公式）",
+     "bits": 5.58,
      "size_gb": 155.4,
-     "source": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF"
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     },
     {
-     "name": "Q4_K_M (AngelSlim公式)",
-     "bits": null,
-     "size_gb": 168.4,
-     "source": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF"
+     "name": "SPARK-4Bit（AngelSlim公式、NVFP4系）",
+     "bits": 5.84,
+     "size_gb": 162.5,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF",
+     "note": "Spark機向け。2.7GiB小さいSPARK-4Bit-Fastもある"
     },
     {
-     "name": "Strata SQ-64",
-     "bits": null,
-     "size_gb": 129.6,
-     "resident_gb": 63.8,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-     "note": "パック62.0GB＋共通Engram表（Q8）67.6GB。使用メモリ（RAM＋VRAM）は約59.4GiB"
+     "name": "Q4_K_M（AngelSlim公式）",
+     "bits": 6.05,
+     "size_gb": 168.3,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     },
     {
-     "name": "Strata SQ-96",
-     "bits": null,
-     "size_gb": 157.2,
-     "resident_gb": 91.4,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-     "note": "パック89.6GB＋共通Engram表67.6GB。使用メモリ約85.1GiB"
+     "name": "INT4（Tencent公式、safetensors）",
+     "bits": 7.82,
+     "size_gb": 215.4,
+     "source": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
+     "note": "vLLM・SGLang向け"
     },
     {
-     "name": "Strata SQ-128",
+     "name": "VQ-GGUF（Baekpica、専門家5.125bit）",
      "bits": null,
-     "size_gb": 181.2,
-     "resident_gb": 115.4,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata",
-     "note": "パック113.7GB＋共通Engram表67.6GB。使用メモリ約107.5GiB。元モデルとのずれ（KL）が最も小さい"
+     "size_gb": 248.84,
+     "source": "https://huggingface.co/Baekpica/Hy4.1-flash-VQ-GGUF",
+     "note": "ds4-dfm-rs専用。Engram表（128.7GB）はSSDから読む。任意ファイル14.8GBを含む合計"
     }
    ],
    "reports": [
     {
-     "hardware": "RTX 5090 32GB＋メインメモリ（128K文脈）",
-     "quant": "Strata SQ-64",
-     "gen_tok_s": 90,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata"
+     "hardware": "MacBook Pro M5 Max 128GB",
+     "quant": "Q4_K_M（llama.cpp PR #32517、4K文脈）",
+     "gen_tok_s": 48.13,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     },
     {
-     "hardware": "Ryzen AI Max+ 395（Strix Halo 128GB）",
-     "quant": "Strata SQ-64",
-     "gen_tok_s": 51,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata"
+     "hardware": "RTX Spark 128GB",
+     "quant": "SPARK-4Bit-Fast（llama.cpp PR #32517、4K文脈）",
+     "gen_tok_s": 31.95,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     },
     {
-     "hardware": "DGX Spark（GB10 128GB、4K文脈）",
-     "quant": "Strata SQ-64",
-     "gen_tok_s": 43.9,
-     "source": "https://huggingface.co/strata-engine/Hy4-Flash-Strata"
+     "hardware": "DGX Spark（GB10、128GB）1台",
+     "quant": "VQ-GGUF（Baekpica、ds4-dfm-rs、DFly2.1併用）",
+     "gen_tok_s": 21.32,
+     "source": "https://huggingface.co/Baekpica/Hy4.1-flash-VQ-GGUF"
+    },
+    {
+     "hardware": "NVIDIA GPU（VRAM 16GiBの予算）＋メインメモリ",
+     "quant": "Q4_K_M（Strata、ドラフトなし）",
+     "gen_tok_s": 36.8,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
+    },
+    {
+     "hardware": "Mac mini M4 Pro 64GB",
+     "quant": "IQ2（Strata、MTP k=2、8K文脈）",
+     "gen_tok_s": 17.3,
+     "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
     }
    ],
-   "note_ja": "各版とも2分割目（約63.4GB）はEngram埋め込みで共通。サイズはHFのファイル一覧の合計。 Strataの速度は開発者（strata-engine）による自己申告で、Strata 0.2.18・DFly2投機デコードありの値。Strataパックの使用メモリはカードのGiB表記をGBに換算し、残り（主にEngram表）はSSDから読む。"
-  },
-  "jp_bench": {
-   "nejumi": 0.8199
-  },
-  "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-11-18実行のtencent/Hy4-flash reasoning-max、vLLM）"
+   "note_ja": "bitsはAngelSlimのカードのbpw（Engram表込み）。IQ2_CH・INT4はファイル容量×8÷総パラメータ約220.3Bの概算。各版とも約63GBのEngram表は共通。速度はいずれも配布者・開発元側の自己計測。Strataの16GiB予算の測定はGPUの機種の記載がない。"
+  }
  },
  {
   "id": "qwen3-8-27b",
@@ -6205,17 +6340,17 @@
  },
  {
   "id": "gpt-oss-swallow-20b-rl",
-  "name": "GPT-OSS-Swallow-20B-RL-v0.1",
+  "name": "GPT-OSS-Swallow-20B-RL-v0.2",
   "family": "Swallow",
   "org": "東京科学大学（岡崎研究室・横田研究室）／産業技術総合研究所",
   "country": "JP",
-  "release": "2026-02-20",
+  "release": "2026-12-24",
   "arch": "MoE",
   "total_b": 20.9,
   "active_b": 3.6,
-  "native_precision": "BF16（公式MXFP4量子化版あり）",
+  "native_precision": "BF16（v0.2は量子化版の公式配布なし）",
   "weights_gb": 41.8,
-  "context_k": 32,
+  "context_k": 131.072,
   "modality": [
    "text"
   ],
@@ -6225,31 +6360,32 @@
   "license": "Apache License 2.0",
   "commercial": "yes",
   "license_note": "ベースのgpt-oss-20bもApache 2.0",
-  "hf": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1",
-  "summary_ja": "gpt-oss-20bに日本語の継続事前学習、SFT、RLVRを施した推論モデル。公式は、20B以下のオープンLLMで日本語と英語のタスク平均がともに最高だとしている。",
+  "hf": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+  "summary_ja": "gpt-oss-20bに日本語の継続事前学習、SFT、強化学習を施した推論モデルのv0.2。v0.1からツール呼び出し・エージェント作業に対応し、最大文脈を128Kトークンに広げた。公式はエージェント系の日本語・英語7タスクすべてでgpt-oss-20bを上回ったとしている（実用性はまだ限定的とも記載）。",
   "strengths": [
    "japanese",
    "reasoning",
-   "math",
+   "agent",
+   "tool-use",
    "efficiency"
   ],
   "jp_bench": {
-   "nejumi": 0.6424,
-   "swallow_avg": 0.568,
+   "nejumi": null,
+   "swallow_avg": null,
    "jmmlu": null,
-   "ja_mtbench": 7.26,
-   "other": "Swallow LB v2: 英語平均0.752 / JamC-QA 0.562 / MMLU-ProX(ja) 0.746 / 日本語GPQA 0.650。公式ページの公表値は日本語平均0.606・英語平均0.788・日本語MT-Bench 0.872"
+   "ja_mtbench": null,
+   "other": "公式: エージェント系の日本語・英語全7タスクでgpt-oss-20bを上回り、日本語の質問応答と顧客対応ではNVIDIA-Nemotron-3.5-Lightning-30B-A3Bも上回る（数値は図のみで今回は転記していない）"
   },
-  "jp_bench_note": "swallow_avg、ja_mtbench（0〜1の値を10倍）、benchはSwallow LLM Leaderboard v2（事後学習モデル版、reasoning effort medium）の値 Nejumi値0.6424は11/22にNejumi公式レポートの集計対象ラン（W&B、leaderboard_tableのTOTAL_SCORE）から取得。画面描画そのものとの照合はしていない。",
+  "jp_bench_note": "v0.2の値。v0.1のNejumi（0.6424）・Swallow LB v2の値は別チェックポイントのため引き継がない。公式はSwallow LLM Leaderboard v2にも結果を掲載したとしているが、今回は数値を取得していない",
   "bench": {
-   "gpqa": 67.6,
-   "mmlu_pro": 73.8,
-   "aime": 85.4,
-   "lcb": 66.5,
+   "gpqa": null,
+   "mmlu_pro": null,
+   "aime": null,
+   "lcb": null,
    "swe_verified": null
   },
-  "japanese_note": "公式はベース比でJamC-QA +13.0pt、日本語GPQA +4.2pt、AIME 24-25 +23.3ptと報告。JHumanEvalは誤差範囲でわずかに下がった。",
-  "deploy_note_ja": "BF16で約42GBのため1×A100/H100 80GB。公式MXFP4版（約14GB）なら16〜24GB GPUやMacでも動く。推奨上限は32Kトークン。",
+  "japanese_note": "v0.1で強化した日本語の知識・翻訳に加え、v0.2では機械翻訳・高難度STEM・指示追従も向上したと公式が説明。推論の深さ（reasoning effort）はmedium固定を推奨。",
+  "deploy_note_ja": "BF16で約42GBのため1×A100/H100 80GB。v0.2は公式の量子化版（v0.1にあったMXFP4版）がない。最大131,072トークン。ツール呼び出しはvLLMの --tool-call-parser openai で使う。",
   "engines": [
    "vLLM",
    "SGLang",
@@ -6259,17 +6395,18 @@
    "LM Studio"
   ],
   "supersedes": [
+   "GPT-OSS-Swallow-20B-RL-v0.1",
    "GPT-OSS-Swallow-20B-SFT-v0.1",
    "Llama 3.1 Swallow 8B Instruct v0.5"
   ],
   "sources": [
-   "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1",
-   "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.1-MXFP4",
+   "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
    "https://swallow-llm.github.io/gptoss-swallow.ja.html",
    "https://swallow-llm.github.io/leaderboard/index-post.ja.html"
   ],
   "confidence": "high",
-  "verified_at": "2026-11-22"
+  "verified_at": "2026-12-28",
+  "notes": "v0.2は2026-12-24公開（プロジェクトページの更新履歴）。同時にCPT版・SFT版（v0.2.1）も公開。120B版はv0.1のまま（別行）。"
  },
  {
   "id": "abeja-qwen3-14b-agentic-256k",
@@ -6333,72 +6470,6 @@
    "https://swallow-llm.github.io/leaderboard/index-post.ja.html"
   ],
   "confidence": "medium"
- },
- {
-  "id": "llm-jp-4-1-8b-thinking",
-  "name": "llm-jp-4.1-8b-thinking",
-  "family": "LLM-jp",
-  "org": "国立情報学研究所（NII）大規模言語モデル研究開発センター（LLMC）",
-  "country": "JP",
-  "release": "2026-09-28",
-  "arch": "Dense",
-  "total_b": 8.6,
-  "active_b": null,
-  "native_precision": "BF16",
-  "weights_gb": 17.2,
-  "context_k": 64,
-  "modality": [
-   "text"
-  ],
-  "mode": "thinking",
-  "from_scratch": true,
-  "base_model": null,
-  "license": "Apache License 2.0",
-  "commercial": "yes",
-  "license_note": null,
-  "hf": "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking",
-  "summary_ja": "LLM-jp-4.1シリーズの8B Dense推論モデル。国産フルスクラッチモデルの中で、手元のGPU1枚で動かせる最小構成にあたる。",
-  "strengths": [
-   "japanese",
-   "efficiency"
-  ],
-  "jp_bench": {
-   "nejumi": 0.6921,
-   "swallow_avg": null,
-   "jmmlu": null,
-   "ja_mtbench": 7.58,
-   "other": "llm-jp-judge（judge: gpt-5.4）: MT-Bench英語 7.67 / AnswerCarefully 3.92 / llm-jp-instructions 3.67（同条件でgpt-oss-20bは7.33 / 7.85 / 3.55 / 3.16）。参考として旧llm-jp-4-8b-thinkingはSwallow LB v2で日本語平均0.448"
-  },
-  "jp_bench_note": "MT-BenchはLLM-jpのモデルカードの値（judge: gpt-5.4、10点満点）。4.1版はSwallow LB v2に未掲載",
-  "bench": {
-   "gpqa": null,
-   "mmlu_pro": null,
-   "aime": null,
-   "lcb": null,
-   "swe_verified": null
-  },
-  "japanese_note": "日本語MT-Benchは同条件でgpt-oss-20bやgpt-4oを上回る。安全性（AnswerCarefully）も4.0版から改善した。",
-  "deploy_note_ja": "BF16で約17GBのため24GB GPU1枚。公式GGUF量子化版ならノートPCやMacでも動く。最大65,536トークン。",
-  "engines": [
-   "vLLM",
-   "SGLang",
-   "Transformers",
-   "llama.cpp",
-   "Ollama",
-   "LM Studio"
-  ],
-  "supersedes": [
-   "llm-jp-4-8b-thinking",
-   "llm-jp-4-8b-instruct",
-   "llm-jp-3.1-13b-instruct4"
-  ],
-  "sources": [
-   "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking",
-   "https://huggingface.co/llm-jp/llm-jp-4.1-8b-thinking-gguf",
-   "https://llmc.nii.ac.jp/topics/llm-jp-4-1/",
-   "https://www.nii.ac.jp/news/release/2026/0403.html"
-  ],
-  "confidence": "high"
  },
  {
   "id": "google-gemma-4-26b-a4b",
@@ -9222,52 +9293,6 @@
   "q4_unverified": true
  },
  {
-  "id": "nvidia-dory-1-0-4b",
-  "name": "Nemotron Labs Dory 1.0 4B",
-  "short": "Nemotron Labs Dory 1.0 4B",
-  "family": "Nemotron Labs Dory 1.0 4B",
-  "org": "NVIDIA",
-  "country": "US",
-  "release": "2026-10-16",
-  "arch": "Dense",
-  "total_b": 3.975,
-  "active_b": null,
-  "native_precision": "BF16",
-  "weights_gb": 7.951,
-  "context_k": 262.144,
-  "modality": [
-   "text"
-  ],
-  "mode": "thinking",
-  "license": "OpenMDW-1.1",
-  "commercial": "yes",
-  "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-  "summary_ja": "同じ層を繰り返し通すことで、保存する重みを増やさず推論の計算量を変えられる4Bモデル。ループ数を1・2・4回に変えて速度と品質を調整できる。",
-  "strengths": [
-   "reasoning",
-   "efficiency",
-   "agent"
-  ],
-  "bench": {},
-  "aa_index": null,
-  "japanese_note": "公式カードの主対象言語は英語。日本語での独立評価は未確認。",
-  "deploy_note_ja": "BF16約7.95GB。公式GGUFのQ5_K_Mは約3.67GBだが5bit版であり4bit実測とは区別。反復数・文脈長でKVキャッシュと速度が変わる。",
-  "engines": [
-   "Transformers",
-   "llama.cpp"
-  ],
-  "supersedes": [],
-  "sources": [
-   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF",
-   "https://openmdw.ai/license/1-1/"
-  ],
-  "confidence": "high",
-  "verified_at": "2026-10-28",
-  "license_note": "OpenMDW-1.1に従い商用・改変・再配布が可能。表示・ライセンス通知などの条件を保持する。",
-  "q4_unverified": true
- },
- {
   "id": "nvidia-nemotron-3-5-bolt-e4b",
   "name": "Nemotron 3.5 Bolt E4B（BF16 / 4GB版）",
   "short": "Nemotron 3.5 Bolt E4B（BF16 / 4GB版）",
@@ -10022,8 +10047,8 @@
    "tau2": null,
    "browsecomp": null
   },
-  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。 12/10取得のAA一覧（v5.0.2）で30.6→30.7に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Inkling 2 Small、v5.0.2では30.7）。",
-  "aa_index": 27.8,
+  "bench_note": "公式発表（effort 0.99、温度1.0）: SWE-bench Pro v2 Hard 86.3%、DeepSWE v1.1 72.1%、FrontierCode v2.0 25.4%、HLE-Diamond 28.7%、MMMU Pro 81.6%。AA Index 30.6はTinker提供版の評価（v5.0.1、11/13照合でも同値）で、公開重みの独立実測ではない。 12/10取得のAA一覧（v5.0.2）で30.6→30.7に更新。 2026-12-19：AA Intelligence Index v5.1（12月改定。FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。v5.0.2とは直接比較できない）の値に更新（Inkling 2 Small、v5.0.2では30.7）。 2026-12-28：AA Intelligence Index v5.1.1（12月下旬の小改定。Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新し、FrontierPhysicsの採点を修正）の値に更新（Inkling 2 Small 27.88。v5.1では27.8）。",
+  "aa_index": 27.9,
   "japanese_note": "モデルカードは「英語＋一般的な多言語能力」とのみ記載。日本語の個別の評価・対応明記はない。",
   "deploy_note_ja": "公式NVFP4版は実ファイル約393.5GBで、合計500GB以上のVRAMを持つGPUクラスタが必要（公式カード）。MXFP8版は約622.8GBで800GB以上。BF16版の配布はない。SGLang・vLLM・TokenSpeed・Unsloth・Transformersに対応。文脈長はカード記載の最大1Mトークン。",
   "engines": [
@@ -10095,7 +10120,7 @@
    "nejumi": 0.8332
   },
   "jp_bench_note": "Nejumi Leaderboard 4（W&B公開データ、2026-11-16実行のthinkingmachines/Inkling-2-Small reasoning-max）",
-  "verified_at": "2026-11-28"
+  "verified_at": "2026-12-28"
  },
  {
   "id": "tml-inkling-2-mini",

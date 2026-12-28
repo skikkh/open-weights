@@ -2627,5 +2627,241 @@
   ],
   "confidence": "high",
   "rank": null
+ },
+ {
+  "id": "nace-drex-max",
+  "name": "Drex Max v2.5",
+  "org": "Nace.AI",
+  "country": "US",
+  "release": "2026-12-24",
+  "access": "api",
+  "params_b": null,
+  "arch": "GoogleのGemma 4 31Bを基にした判断専用モデル（公式）。文章を生成せず、1回で各選択肢の較正済み確率を返す",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": 134,
+   "inputs": "テキスト・画像（1リクエスト最大262,144トークン）",
+   "outputs": "各選択肢・はい/いいえ・採点の確率",
+   "languages": "公式に対応言語の記載なし",
+   "other": "モデルID drex-max-v2.5。drex-latest とモデル名省略時は12/24から v2.5 に向く。drex-max-v2 も引き続き利用可。遅延134msはAAの計測による1タスクあたりの時間（v2は300ms）"
+  },
+  "features": {
+   "画像入力": true,
+   "重み公開": false,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "APIのみ（v2.5の重み公開の記載なし）",
+  "price_note": "公式：入力$0.035／100万トークン（v2と同額）、出力は無料（米ドル）。新規の対象アカウントに$5の無料枠。",
+  "speed_note": "AA計測で1タスク134ms（公式ブログ）。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Decision Index v2.1",
+    "value": 80.7,
+    "note": "2026-12-28取得（埋め込みデータの80.70を丸め）。全体1位（2位Koa Decisions (Preview) 80.64とほぼ同点）。旧Drex Max v2は76.9。AAのコスト表示は$119／100万タスク",
+    "source": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+   }
+  ],
+  "quality_note": "AAの判断指数で首位（Koa Decisions (Preview)と同点圏）。公式は各評価のうちAA-SymmetryとHLE-MultiChoiceで1位と説明。v2で公表した公開ベンチ（Public Decision Index）の値はv2.5ではまだ出していない。日本語の判断精度を示す値ではない。",
+  "ja_note": "対応言語の公式記載なし。日本語での判断精度は未確認。",
+  "license": "API（Nace.AI利用規約）",
+  "commercial": "conditional",
+  "license_note": "Nace API（console.nace.ai）で一般提供。旧Drex Max v1はHFで重み公開（Nace.AI Open RAIL-M）、軽量のDrex 2.0も公開重みと案内されるが、v2.5の重み公開は記載なし。",
+  "hf": "https://www.nace.ai/blog/drex-max-v2-5",
+  "tools": [
+   "Nace API（console.nace.ai）"
+  ],
+  "summary_ja": "米Nace.AIの判断専用APIの新版（12/24）。Gemma 4 31Bが基盤で、文章と画像を読んで各選択肢の確率を返す。AAの判断指数80.7で首位、入力100万トークン$0.035・出力無料。",
+  "best_for_ja": "画面や画像を含む判断・振り分けを、安く速くAPIで行いたい場合",
+  "supersedes": [
+   "Drex Max v2",
+   "Drex Max v1.2",
+   "Drex Max v1.1"
+  ],
+  "sources": [
+   "https://www.nace.ai/blog/drex-max-v2-5",
+   "https://www.nace.ai/drex",
+   "https://www.nace.ai/pricing",
+   "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+  ],
+  "confidence": "high",
+  "rank": null,
+  "series": "Nace.AI Drex Max",
+  "availability_tier": "general",
+  "verified_at": "2026-12-28",
+  "hl": {
+   "label": "AA判断",
+   "value": 80.7
+  }
+ },
+ {
+  "id": "sensenova-decision-4b",
+  "name": "SenseNova-Decision-4B",
+  "org": "SenseTime（SenseNova）",
+  "country": "CN",
+  "release": "2026-12-23",
+  "access": "open-weight",
+  "params_b": 4.5,
+  "arch": "Qwen3.5-4B（画像・言語モデル）に予測用のヘッドを足した判断モデル。生成せず1回の順伝播で最大255択の確率、画像内の位置（枠）、動画内の時間区間を返す",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify"
+  ],
+  "spec": {
+   "latency_ms": null,
+   "inputs": "状態（テキスト・JSON）＋質問と候補、任意で画像または動画1本。文脈は最大256Kトークン",
+   "outputs": "choice（1〜255択の確率）、noul（はい・いいえ）、score（1〜10段階）、bbox（画像内の枠）、temporal_grounding（動画内の開始・終了秒）",
+   "languages": "主な言語は中国語・英語（公式）",
+   "other": "HFのリポジトリ作成は12/21、公式の公開告知は12/23。12/24に公式のGGUF版（Q8 4.5GB・Q4_K_M 2.8GB、共通の画像用プロジェクタ0.67GB）を追加。Python（Safetensors）実行とHTTPサービス・Gradioを同梱"
+  },
+  "features": {
+   "画像入力": true,
+   "動画入力": true,
+   "確率・信頼度を返す": true,
+   "量子化版あり": true,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式の要件はない。BF16の重みは約9.1GB（HFの表示で約45億パラメータ）、公式GGUFはQ4_K_Mで2.8GB＋プロジェクタ0.67GB。CPU・Apple MPSでも動くと公式に記載",
+  "price_note": null,
+  "speed_note": "公式の速度値は未記載。",
+  "bench": [
+   {
+    "metric": "Decision Index 0.4.1 Vision Public（開発元）",
+    "value": 79.02,
+    "note": "画像11ベンチ。開発元は4B級で1位と説明。自社計測",
+    "source": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+   },
+   {
+    "metric": "Decision Index 0.4.1 Text Public（開発元）",
+    "value": 75.8,
+    "note": "テキスト37ベンチ。分野別はツール・自動化90.15、言語理解77.60、検索・分類77.28、芸術・好み69.11、知識・推論65.30。自社計測",
+    "source": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+   }
+  ],
+  "quality_note": "公開ベンチの自社計測で、4Bながらテキスト75.8・画像79.0と高い。物体の位置や動画内の時間区間も答えられる。AA判断指数・第三者の評価は未掲載（12/28時点）。",
+  "ja_note": "主な言語は中国語・英語と記載。日本語の記載・評価なし。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0（ベースのQwen3.5-4BもApache-2.0）。",
+  "hf": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+  "tools": [
+   "Transformers（同梱のinference.py）",
+   "GGUFランタイム（公式GitHub）",
+   "HTTPサービス・Gradio（同梱）"
+  ],
+  "summary_ja": "中国SenseTimeが12/23に公開した4Bの判断モデル。文章・画像・動画を読み、選択や可否の確率に加えて、画像内の位置や動画内の時間も返す。公式GGUFで手元のPCでも動く。",
+  "best_for_ja": "画像・動画も含む判断や位置の特定を、小さなモデルで手元で回したい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+   "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4",
+   "https://github.com/OpenSenseNova/SenseNova-Decision"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "hl": {
+   "label": "DI 0.4.1 画像",
+   "value": 79.0
+  },
+  "verified_at": "2026-12-28"
+ },
+ {
+  "id": "vllm-sr-mobius-1",
+  "name": "MOBIUS-1（30B）",
+  "org": "vLLM Semantic Router（vLLMプロジェクト）",
+  "country": "US",
+  "release": "2026-12-22",
+  "access": "open-weight",
+  "params_b": 28.4,
+  "arch": "判断モデルの新シリーズMOBIUS 1.0の最初のモデル。言語モデル26.51B＋画像エンコーダ（計約28.4B）で、LMヘッドの代わりに1.7Mの読み出し層を持ち、文章を生成せずに確率を返す。抽出・範囲・検証・関係・枠・追跡の6つの拡張（各約0.1B）を後付けできる",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify",
+   "guard",
+   "judge"
+  ],
+  "spec": {
+   "latency_ms": 92,
+   "inputs": "テキスト・JSON、画像（1枚1.6MPまで、1リクエスト64枚まで）、動画（最長10分）、PDF（最大50ページ）。入力と最長の質問で65,536位置",
+   "outputs": "選択（最大255択）・はい/いいえ・採点（最大10段階）の確率。拡張で項目抽出・固有表現の範囲・回答の裏付け検証・96種の関係・画像内の枠・動画の追跡",
+   "languages": "記載なし",
+   "other": "1回の読み込みで最大4,096問（vLLM-SRランタイム）。遅延92msは公式のJevボード遅延セットでの中央値（AMD Instinct MI325X 1枚、1リクエストずつ）。FP8・INT4版あり。無料APIあり（app.vllm-sr.ai）"
+  },
+  "features": {
+   "画像入力": true,
+   "動画入力": true,
+   "PDF入力": true,
+   "確率・信頼度を返す": true,
+   "量子化版あり": true,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": 64,
+  "rec_vram_gb": 80,
+  "vram_note": "公式：BF16は約64GBのGPU 1枚（CUDA・ROCm）。6つの拡張で約3.4GB増える。FP8・INT4版ならより小さいGPUで動く（各VRAMは公式未記載）",
+  "price_note": null,
+  "speed_note": "1,024問（2,000トークンの文章）を1回で2.7秒、128問で542ms（MI325X 1枚、FP8、自社計測）",
+  "bench": [
+   {
+    "metric": "Jev Decision Index 公開スイート（edition 0.3、開発元）",
+    "value": 74.02,
+    "note": "±0.48。開発元が選定に使っていない半分の問題での自社計測。公式ボードの値が出たら置き換えると説明",
+    "source": "https://huggingface.co/vllm-sr/mobius-1"
+   },
+   {
+    "metric": "Jev Decision Index 公開画像スイート（edition 0.3、開発元）",
+    "value": 77.65,
+    "note": "ボードに提出した全問の実行（自社計測）",
+    "source": "https://huggingface.co/vllm-sr/mobius-1"
+   },
+   {
+    "metric": "Decision Bench（bench-v4）正答率",
+    "value": 95.14,
+    "note": "%。1,071問中1,019問。12/24時点の62件中1位（2位Microsoft-Decision-1.1 94.96%）。ボードのハーネスを開発元が公開APIで実行",
+    "source": "https://huggingface.co/vllm-sr/mobius-1"
+   }
+  ],
+  "quality_note": "自社計測では公開スイート74.0、Decision Benchで62件中1位。判断に加えて文書の項目抽出・回答の裏付け検証・画像や動画内の位置まで1モデルで扱える。AA判断指数・第三者の評価は未掲載（12/28時点）。",
+  "ja_note": "言語の記載なし。日本語での判断精度は未評価。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。",
+  "hf": "https://huggingface.co/vllm-sr/mobius-1",
+  "tools": [
+   "Transformers（AutoModel、trust_remote_code）",
+   "vLLM-SRランタイム",
+   "FP8・INT4量子化版",
+   "無料API（app.vllm-sr.ai）"
+  ],
+  "summary_ja": "vLLMの開発陣営による判断モデルの新シリーズMOBIUS 1.0の最初のモデル（12/22）。文章・画像・動画・PDFを1回読むだけで最大4,096問に確率付きで答え、文書の項目抽出や回答の検証もできる。",
+  "best_for_ja": "PDFや画像を含む書類の判定・抽出・検証を、1つの公開モデルでまとめて行いたい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/vllm-sr/mobius-1",
+   "https://huggingface.co/vllm-sr/mobius-1-FP8",
+   "https://huggingface.co/vllm-sr/mobius-1-INT4"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "hl": {
+   "label": "公開DI 0.3",
+   "value": 74.0
+  },
+  "verified_at": "2026-12-28",
+  "notes": "公開日欄はHFのリポジトリ作成日（12/22）。Decision 3.0（d3系）とは別シリーズのため別行で掲載。"
  }
 ]
