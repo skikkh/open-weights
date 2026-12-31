@@ -37,8 +37,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1130,
-    "note": "全体12位（11/13閲覧）。オープンウェイトの掲載モデルでは最上位。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1131,
+    "note": "全体12位（11/13閲覧）。オープンウェイトの掲載モデルでは最上位。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -114,8 +114,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1084,
-    "note": "全体20〜27位・オープンウェイト2位（1位はFIBO 2.0の1088。AA-Image-Editing v2.1、2026-10-25閲覧）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1082,
+    "note": "全体20〜27位・オープンウェイト2位（1位はFIBO 2.0の1088。AA-Image-Editing v2.1、2026-10-25閲覧）。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -371,8 +371,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1063,
-    "note": "全体23〜31位・オープンウェイト3位（FIBO 2.0 1088、Qwen-Image-2.1 1081に次ぐ。2026-10-25閲覧）。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1064,
+    "note": "全体23〜31位・オープンウェイト3位（FIBO 2.0 1088、Qwen-Image-2.1 1081に次ぐ。2026-10-25閲覧）。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -556,8 +556,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 934,
-    "note": "全体54〜59位。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 935,
+    "note": "全体54〜59位。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -1568,7 +1568,7 @@
   ],
   "spec": {
    "max_resolution": null,
-   "other": "11/17（Ignite）に画像生成と編集の両方で提供開始。透過背景、細かい部分編集、文字描画の改善。高速版MAI-Image-2.7-Flashは有料一覧に別行。10/27の編集のみのプレビューを経て正式名に。"
+   "other": "11/17（Ignite）に画像生成と編集の両方で提供開始。透過背景、細かい部分編集、文字描画の改善。高速版MAI-Image-2.7-Flashは有料一覧に別行。10/27の編集のみのプレビューを経て正式名に。（12/31確認：Microsoft Foundryのモデルカタログでも Lifecycle は Preview のまま）"
   },
   "features": {
    "テキストからの生成": true,
@@ -1584,8 +1584,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1220,
-    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1219,
+    "note": "全体1位（2026-11-19取得）。Microsoftは「GPT Image 2.6 Sunburst (max)を4 ELO上回り、費用は約5分の1」と説明。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    },
    {
@@ -1625,12 +1625,12 @@
   "confidence": "high",
   "hl": {
    "label": "AA 編集",
-   "value": 1220
+   "value": 1219
   },
   "rank": 19,
   "series": "Microsoft MAI Image generation",
   "availability_tier": "preview",
-  "verified_at": "2026-12-13"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "nano-banana-3",
@@ -1865,8 +1865,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1117,
-    "note": "全体11〜17位。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1119,
+    "note": "全体11〜17位。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -2035,7 +2035,7 @@
   "rec_vram_gb": null,
   "vram_note": null,
   "speed_note": "公式ブログでは1MPで約3秒。4Kは図で13〜20秒程度。",
-  "price_note": "公式料金（米ドル／1枚、出力のメガピクセル区分、生成と編集は同額）: quality 1MP $0.030・2MP $0.042・4MP $0.060・8MP $0.130・12MP $0.203・16MP $0.280、fast 1MP $0.015・4MP $0.040・16MP $0.110。発売記念で12/3〜17は50%引き、12/17〜31は25%引き（12/19時点は25%引きの期間。BFLリリースノートで12/19に再確認、終了後は上記の定価）。",
+  "price_note": "公式料金（米ドル／1枚、出力のメガピクセル区分、生成と編集は同額）: quality 1MP $0.030・2MP $0.042・4MP $0.060・8MP $0.130・12MP $0.203・16MP $0.280、fast 1MP $0.015・4MP $0.040・16MP $0.110。発売記念で12/3〜17は50%引き、12/17〜31は25%引き（25%引きは12/31で終了し、2027-01-01から上記の定価。12/31にBFLリリースノートを再確認し、延長の告知はなし）。",
   "bench": [
    {
     "metric": "Artificial Analysis Text-to-Image Arena ELO",
@@ -2083,7 +2083,7 @@
   },
   "series": "BFL FLUX Image flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-19"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "qwen-image-3-0-pro",
@@ -2100,7 +2100,7 @@
   ],
   "spec": {
    "max_resolution": "2048×2048",
-   "other": "2026-07-22にQwen-Image-3.0シリーズを発表（当初は招待制）、2026-08-04にQwen Cloud APIで一般提供。生成と編集を同じモデルIDで扱い、編集は入力画像1〜3枚、1回最大6枚出力、プロンプトは約4.5kトークンまで。10px級の小さな文字や新聞・絵コンテなど文字の多いレイアウトが得意で、12言語の文字描画をうたう。標準版Qwen-Image-3.0（$0.03/枚、AA 1070）もある。重みは未公開。後継のQwen-Image-3.1は2026-09-22の云栖大会で披露されたが未公開"
+   "other": "2026-07-22にQwen-Image-3.0シリーズを発表（当初は招待制）、2026-08-04にQwen Cloud APIで一般提供。生成と編集を同じモデルIDで扱い、編集は入力画像1〜3枚、1回最大6枚出力、プロンプトは約4.5kトークンまで。10px級の小さな文字や新聞・絵コンテなど文字の多いレイアウトが得意で、12言語の文字描画をうたう。標準版Qwen-Image-3.0（$0.03/枚、AA 1070）もある。重みは未公開。後継のQwen-Image-3.1は2026-09-22の云栖大会で披露されたが未公開。2026-12-30に生成・編集統合のQwen-Image-3.5（別行）が出たが、3.0-Pro・3.0もModel Studioのモデル一覧・料金表で提供継続（12/31確認）"
   },
   "features": {},
   "min_vram_gb": null,
@@ -2117,8 +2117,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1092,
-    "note": "全体18位（2026-10-20確認）。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1090,
+    "note": "全体18位（2026-10-20確認）。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/text-to-image/arena/leaderboard-image"
    },
    {
@@ -2204,8 +2204,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO",
-    "value": 1088,
-    "note": "Ideogram 4.6 (High)、11/25取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1089,
+    "note": "Ideogram 4.6 (High)、11/25取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],
@@ -2485,8 +2485,8 @@
    },
    {
     "metric": "Artificial Analysis Image Editing Arena ELO（AA-Image-Editing v2.1）",
-    "value": 1182,
-    "note": "全体6位。2026-12-01取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1180,
+    "note": "全体6位。2026-12-01取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/image/leaderboard/editing"
    }
   ],

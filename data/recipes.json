@@ -2495,6 +2495,29 @@
    "note_ja": "RTX 5090での実測ではない。必要なメインメモリ量の記載もない。",
    "confidence": "low",
    "llm_id": "hy4-flash"
+  },
+  {
+   "device": "rtx5090-32",
+   "verdict": "ram-offload",
+   "host_ram_gb": 96,
+   "engine": "Abyss（ac4da5e＋IndexShareパッチ）",
+   "engine_url": "https://github.com/zephel01/Abyss",
+   "quant": "IQ3_XXS（wsjwong、専門家IQ3_XXS・ほかQ8_0）",
+   "file_gb": 113.2,
+   "tricks": [
+    "全10,752個の専門家をVRAMとpinned RAMに置き、CPUとGPUの両方で計算",
+    "MTP層は除外",
+    "Q8_0のK・V投影は32MiBの再利用バッファで展開"
+   ],
+   "gen_tok_s": null,
+   "prefill_tok_s": null,
+   "context": "16,384トークン（思考あり）",
+   "measured": true,
+   "measured_on": "RTX 5090 32GB（400W）＋Ryzen 7 9800X3D＋DDR5 96GB（Linux）",
+   "source": "https://huggingface.co/wsjwong/Xing4.1-Flash-IQ3_XXS-GGUF/blob/main/NOTES.md",
+   "note_ja": "1台で動いた報告。tok/sの記載はなく、68問で1回の応答は中央値23.02秒（思考・やり直し込み）、合格は54問。GPUの空きは約1.4GiB、スワップも約1.7GiB使い、余裕は小さい。16K文脈ではコードを書く前に文脈を使い切る問題があった。",
+   "confidence": "medium",
+   "llm_id": "xing4-1-flash"
   }
  ]
 }

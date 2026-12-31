@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28",
- "next_update": "2026-12-31",
+ "updated_at": "2026-12-31",
+ "next_update": "2027-01-01",
  "rules": [
   "上部で公開モデル中心とフロンティア・有料を切り替えます。公開モデル側の汎用カテゴリは重み配布ありを、有料側はAPI・サービスを掲載。国産LLMではAPIモデルも通常一覧に含めます。",
   "同じ系列・役割は最新の提供版だけを載せます。High／Max等の推論設定やAPI名の別名で件数を増やしません。限定後継の一般提供までは現行の一般提供版を残します。",
@@ -13,6 +13,31 @@
   "3日ごとに最新情報を調べ直して更新します。"
  ],
  "changelog": [
+  {
+   "date": "2026-12-31",
+   "items": [
+    "置換（公開LLM）: Xing4.1-Preview → Xing4.1-Flash（中国電信AI・中国、12/30にHFで重み公開。総285B／稼働17B、Apache-2.0、1M文脈、疎注意の選択結果を層の間で共有するIndexShareを追加。AA v5.1.1で32.6。公式の量子化版はなく、第三者のIQ3_XXS〈約113GB〉でRTX 5090＋メモリ96GBの1台で動いた報告を載せ方レシピに追加）。",
+    "追加（公開LLM）: LLaDA3.0-Air-Preview（Ant inclusionAI・中国、12/30、MIT。Ling-3.2-air〈124B-A5.5B〉を拡散と自己回帰の併用で継続学習した画像対応モデルで、通常の生成より2.4〜3.3倍速いと自己申告。BF16で約250GB）。",
+    "追加（国産LLM）: sci-llm-jp-4-8b-thinking（NII LLMC、12/28告知、Apache-2.0。llm-jp-4-8b-baseに学術論文の追加学習と強化学習を加えた日英の科学向け8B推論モデル。開発元の科学ベンチ11課題平均64.9〈llm-jp-4.1-8b-thinkingは53.2〉、GPQA Diamond日本語版68.6。汎用のllm-jp-4.2-8b-thinkingとは別行）。",
+    "更新: Nemotron Labs Dory2.0 4Bに公式NVFP4 GGUF（約4.6GB、12/28）を追記。Hy4.1 flashに2bit級（STQ-2.25）でRTX 5080 16GB＋メモリ64GBが約83 tok/sという配布者の報告を追加。",
+    "確認のみ: AA Intelligence Indexはv5.1.1のままで、掲載中の公開重みモデルの値は変化なし（DeepSeek V4.1 Flash 1214に(Low)・(Non-reasoning)の行が新設）。AA Laptops & Workstationsは12/23以降の再計測なし。Nejumiは12/20以降の新しい実行なし。国産LLMの新しい公開・国産APIの料金変更は確認できず、LLM-jp-4.2の32B-A3B・33Bは未公開。Fern 0.1は引き続きComing soon。",
+    "削除（有料LLM）: Mercury 3（Inception）。Mercury API全体が12/28で提供終了（後継なし）のため、行と料金を削除し台帳では旧版扱いに。",
+    "更新（有料LLM）: Kimi K3.2 Flashの公式API（Kimi API Platform）が一般提供になったため、段階的展開から通常の提供に変更（公式の変更履歴は「2026年12月」、単価は入力$0.30／出力$1.20／キャッシュ$0.006で同じ。重みは未公開）。AA指数は掲載中の有料LLMすべてで12/28と同じ（v5.1.1）。",
+    "更新（API料金）: Kimi K3.2 Flashの公式経路を「限定」から提供中に、Tencent TokenHub経路（入力2／出力8／キャッシュ0.04中国元）を追加。SubQ Savant 1.5の50%割引が1/3 17:00（米太平洋時間）まで延長されたため、割引価格（入力$0.05／出力$0.25）と1/4からの定価に変更。OpenRouterのKimi K3.1 Pro（Wafer us）の出力を$8.10→$6.50に。Mercury 3を外して40モデル・77経路。そのほかの直販料金は12/28と同じ。",
+    "保留: MAI Code 2（AAに新規、一般APIでの提供・料金が未確認）、dfs-flash1、Doubao-Seed-2.2-turbo、GPT-6.2 Cyber（個別承認制のためGPT-6-Cyberを維持）、GPT-Ada、Claude Mythos 5.2。",
+    "置換（公開・音声対話）: MiniCPM-o 4.5 → MiniCPM-o 5.5（OpenBMB、12/29重み公開、Apache-2.0。総35B・稼働3BのMoEで、話しながら考えたり道具を使ったりできる全二重オムニモデル。音声会話は英語・中国語のみで日本語は対応表になし）。",
+    "置換（有料TTS）: Qwen-Audio-3.1-TTS-Plus → Qwen-Audio-4-TTS（Alibaba、12/30。日本語はシステム声・クローン声とも対応言語に明記、$0.2／1万文字。参照音声からのクローンは可、Voice Designは非対応で3.1系のみ）。置換（有料ASR）: Qwen-Audio-3.1-ASR-Flash → Qwen-Audio-4-ASR（5分までの録音、153言語に日本語、$0.00003／秒）、Qwen-Audio-3.1-ASR-Flash-Streaming → Qwen-Audio-4-ASR-Streaming（$0.00005／秒）。",
+    "保留: qwen-audio-4-live（Alibabaの全二重音声対話、12/30。対応言語の一覧がなく日本語を確認できない）、Voxtral Mini Transcribe Realtime 3.1（引き続き46言語の内訳なし）、Mureka Skyaudio（仕様・言語が公開文書になし）、AAに新しく出たAzure Dragon HD Omni V2・Palabra TTS v1・Spero v1（公式で版・日本語を確認できず）。日本語対象外: LLaDA3.0-Live（inclusionAI、中国語・英語のみ）、Hojo-ASR-V2、peel-listen-1、mili-tts。",
+    "公開（重み）: MAGI-2（Sand AI、482B MoE、540p／720p・最長30秒の音声付き動画、非商用は無料・商用は別契約）。MAGI-2 Preview を置換（API版MAGI-2の行は継続）",
+    "置換: Meshy T2.5 → Meshy T3（12/30正式版、四角面主体のローポリ、Smart Topologyの既定）",
+    "追加（有料）: Qwen-Image-3.5（Alibaba、12/30、画像生成・編集の統合、出力1K $0.012／枚〜、AA T2I 1190・編集1196）",
+    "追加（有料・限定）: Kling 4.5 Preview（快手、公式API 480p $0.066・1080p $0.246／秒、AA T2V 1270・I2V 1246で首位。一般提供のKling 4.0は継続）",
+    "追加（有料）: HappyOyster 1.5 Adventure（Alibaba、12/22、リアルタイムの世界モデル）、HappyShrimp 2.0（Alibaba、12/25、音楽生成、北京リージョンのみ・1曲0.2元〜）",
+    "追加（公開）: MOBIUS-1 Flash（9B、判断、Apache-2.0、INT4で12GB GPU）、Mundus Dev（Sperid Labs、24GB GPUで動く3D世界生成）",
+    "更新: Suno v6.1／v6.1-wild にAA音楽アリーナの値を追加（v6.1はボーカル1150・インスト1148）。画像・動画・音楽のAA値を2026-12-31取得に更新（いずれも±3以内）",
+    "更新: FLUX 3.1 Image の発売記念割引の終了（12/31）、Jev 1.16 の割引終了（12/31、jev-latest は1.14のまま）を料金欄に明記"
+   ]
+  },
   {
    "date": "2026-12-28",
    "items": [
@@ -358,43 +383,26 @@
     "追加（予告）: Mistral Large 4（Mistral AI、1T MoE・アクティブ52B、10/6発表、重みは10月末に公開予定。AA 38）",
     "確認: 音声・音楽・画像・動画・3D・Decision Model に、公開日が予告された未公開モデルはなし"
    ]
-  },
-  {
-   "date": "2026-10-25",
-   "items": [
-    "追加: MiniMax-M3.1-Flash（MiniMax、428B MoE・アクティブ23B。4〜8bitで配布される重みは約252GB。年商2,000万ドル超は書面許諾が必要。量子化版の表も追加）",
-    "削除: MiniMax-M3（後継 MiniMax-M3.1-Flash に置換）",
-    "追加: Drama-3-Japanese（Aratako、Fish Audio Drama 3 を日本語で追加学習した36B MoE の音声合成）",
-    "追加: Hi3D V1.0（Hi3D、画像から3D形状を作るモデル。最大1536³、条件付き商用可）",
-    "追加: MOSS-Image Base / SFT（MOSI.AI、5Bの画像生成。JSONで配置を指定できる。Apache-2.0。前回の収録漏れ）",
-    "追加: HeyGen Video 1（HeyGen、API提供の動画生成。AA T2V（音声あり）で3位。前回の収録漏れ）",
-    "更新: VOICEVOX を ENGINE 0.26.0 / CORE 0.17.1 に（正式版になりストリーミング合成に対応）",
-    "更新: GLiDE（Fastino）の重みが公開され「API提供」から「重み公開」に（V1.2、27B、条件付き商用可）",
-    "更新: H2O-Lightning-4B を v1.4.0 に、Jev の安定版を 1.14 に統一、OpenAI Decisions API の一般提供（GA）開始を反映、mammoth-1／elephant-1 の画像入力対応を追記",
-    "更新: 画像・動画の AA アリーナ値を10/25時点に（FLUX 3 Image Klein がT2Iでオープン1位）。音楽アリーナのボーカル Elo も更新",
-    "更新: Kimi K3 に後継 Kimi K3.1 Pro（10/23にAPI発表、重みは未公開）を追記",
-    "確認: Mistral Large 4 の重みはまだ未公開。AA Intelligence Index（v4.3.2）に変化なし。Nejumi Leaderboard 4 は今回取得できず据え置き"
-   ]
   }
  ],
  "leaderboards": [
   {
    "name": "Artificial Analysis Intelligence Index v5.1.1",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-31",
    "url": "https://artificialanalysis.ai/leaderboards/models",
-   "note": "9評価の合成点。12月にv5.0.2からv5.1へ改定（FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。AAは「v5.0.2とは直接比較できない」と明記）。12月下旬にv5.1.1へ小改定（Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新、FrontierPhysicsの採点を修正）。12/28取得の表は315モデルで、v5.1.1の値が出ているのは100モデル。公開重みの新規はLing 3.3 Flash（41.1）で、GLM-5.4（37.2）は重み公開扱いに変わった。Kimi K3.1 Pro（43.2、(Max)行が新設）、DeepSeek V4.1 Flash 1214（39.6、(Max)行が新設）、Amazon Ergo（35.1）、Mistral 5 Nano（33.5）などは値が変わった。旧v4系・v5.0.xとは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
+   "note": "9評価の合成点。12月にv5.0.2からv5.1へ改定（FrontierPhysicsがCritPt v2 Hardに替わり、AutomationBench-AA 1.5・GDP.pdf v1.1に更新。AAは「v5.0.2とは直接比較できない」と明記）。12月下旬にv5.1.1へ小改定（Terminal-Bench 4.1・Terminal-Bench-Science 0.1の実行環境をmini-swe-agent 3.1.0に更新、FrontierPhysicsの採点を修正）。12/31取得の表は321モデルで、v5.1.1の値が出ているのは106モデル。公開重みの新規はXing4.1-flash（32.6）で、DeepSeek V4.1 Flash 1214に(Low)35.4・(Non-reasoning)25.3の行が増えた。掲載中の公開重みモデルの値は12/28から変わっていない。旧v4系・v5.0.xとは尺度が異なり比較できません。日本語能力や公開重みのローカル実測を直接表す指標ではありません。"
   },
   {
    "name": "Artificial Analysis：Laptops & Workstations",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-31",
    "url": "https://artificialanalysis.ai/hardware-inference-stack/laptops-workstations",
-   "note": "ローカル機で同じエージェント作業を終えるまでの完了時間。ローカルLLMページの実測表の出典。12/28の再取得は6機種・14モデル・結果43件で12/22と同じ規模。12/23に7件が再計測で差し替わり、RTX 5090のQwen3.6 35B A3BはvLLMのNVFP4で生成555 tok/s（完了1.6分→1.3分）、Qwen4 35B A3BはMTPドラフト付きQ4_K_MでRTX 5090 354 tok/s・RTX Spark Laptop 103 tok/sに上がった。MacBook Proの発売時MSRPは引き続き空欄。"
+   "note": "ローカル機で同じエージェント作業を終えるまでの完了時間。ローカルLLMページの実測表の出典。12/31の再取得も6機種・14モデル・結果43件で、最新の計測は12/23のまま（12/23にRTX 5090のQwen3.6 35B A3BがvLLMのNVFP4で生成555 tok/s、Qwen4 35B A3BがMTPドラフト付きQ4_K_MでRTX 5090 354 tok/s・RTX Spark Laptop 103 tok/sなど7件が再計測）。MacBook Proの発売時MSRPは引き続き空欄。"
   },
   {
    "name": "Nejumi LLM Leaderboard 4（日本語総合）",
    "as_of": "2026-12-20",
    "url": "https://nejumi.ai/",
-   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/28時点の最新実行は12/20のMistral 5 Flash（0.8594）・Mistral 5 Nano（0.8365、いずれも推論max）で、その後の新しい実行はない。GLM-5.4・Ling-3.3-flash・Hy4.1 flash・llm-jp-4.2-8b・GPT-OSS-Swallow v0.2・edama-petit-0.1の値はまだない。"
+   "note": "W&B の公開データ（leaderboard4タグの実行結果のTOTAL_SCORE）から組み立て直した値で、公式の表示と完全には一致しない可能性があります。12/31時点の最新実行は12/20のMistral 5 Flash（0.8594）・Mistral 5 Nano（0.8365、いずれも推論max）で、その後の新しい実行はない。GLM-5.4・Ling-3.3-flash・Hy4.1 flash・Xing4.1-Flash・llm-jp-4.2-8b・GPT-OSS-Swallow v0.2・edama-petit-0.1の値はまだない。"
   },
   {
    "name": "LMArena Text（日本語カテゴリ含む）",
@@ -417,7 +425,7 @@
  ],
  "jp_note": "参考：Nejumi Leaderboard 4 では、海外オープンの最上位 Qwen3.8-2.4T-A95B が 0.860、Kimi K3.1 Pro が 0.856 です。国産の最上位 llm-jp-4.1-33b-thinking は 0.721 で、総合点では中国系の大型MoEと差があります。一方、日本固有の知識を問う JamC-QA では、国産や日本語追加学習のモデルが健闘しています。",
  "closed_refs": {
-  "llm": "Claude Opus 5.6（AA v5.1.1で65.2、12/21一般提供）、Claude Fable 5.2（61.9）、GPT-6.3 Astra（61.5）、Gemini 4 Neon（59.4）、Claude Sonnet 5.6（59.3）、Gemini Helium（55.3）、Gemini 4 Carbon（55.3）、GPT-6.2 Sol（53.8）、GPT-6.1 Terra（47.1）、Muse Wonder Full（46.5）、Kimi K3.2 Flash（43.7、12/22にアプリで提供開始、公式APIは営業経由のみでOpenRouterでは利用可、重みは公開予定）、MiniMax M4（43.4、重み公開予定と公式説明・12/28時点でHFに重みなし）、Muse Wonder（40.3）、Qwen4-Max（39.4）、SubQ Savant 1.5（37.5、プレビュー）、Muse Ember 1.1（37.4）など。GLM-5.4（37.2）は12/23に重みが公開された。重み公開済みのKimi K3.1 ProのAPI評価は43.2、DeepSeek V4.1 Flash 1214は39.6（2026-12-28取得）。AAの指数は12月下旬にv5.1.1へ小改定（Terminal-Bench系の実行環境とFrontierPhysicsの採点を更新）され、12/22までのv5.1の値から多くのモデルで0.1〜2点ほど動いた。限定提供のClaude Mythos 5.2、OpenAIのGPT-6.2 Cyber（個別承認制）・GPT-Ada（Voyager参加組織のみ）は一般向けではない。",
+  "llm": "Claude Opus 5.6（AA v5.1.1で65.2、12/21一般提供）、Claude Fable 5.2（61.9）、GPT-6.3 Astra（61.5）、Gemini 4 Neon（59.4）、Claude Sonnet 5.6（59.3）、Gemini Helium（55.3）、Gemini 4 Carbon（55.3）、GPT-6.2 Sol（53.8）、GPT-6.1 Terra（47.1）、Muse Wonder Full（46.5）、Kimi K3.2 Flash（43.7、12/22にアプリで提供開始、12月下旬に公式APIでも一般提供、重みは公開予定）、MiniMax M4（43.4、重み公開予定と公式説明・12/28時点でHFに重みなし）、Muse Wonder（40.3）、Qwen4-Max（39.4）、SubQ Savant 1.5（37.5、プレビュー）、Muse Ember 1.1（37.4）など。GLM-5.4（37.2）は12/23に重みが公開された。重み公開済みのKimi K3.1 ProのAPI評価は43.2、DeepSeek V4.1 Flash 1214は39.6（2026-12-31取得、12/28から変化なし）。AAの指数は12月下旬にv5.1.1へ小改定（Terminal-Bench系の実行環境とFrontierPhysicsの採点を更新）され、12/22までのv5.1の値から多くのモデルで0.1〜2点ほど動いた。限定提供のClaude Mythos 5.2、OpenAIのGPT-6.2 Cyber（個別承認制）・GPT-Ada（Voyager参加組織のみ）は一般向けではない。",
   "jp": "PLaMo 3.1 Prime（PFN、10/27提供開始。国産LLM一覧に詳細）、Sarashina3.2 mini thinking・3.2v nano thinking（SB Intuitions、3 miniは11/27提供終了）、tsuzumi 2（NTT）、Takane（富士通）、cotomi v3（NEC）、Sakana Namazu / Fugu（Sakana AI。12/15に複数モデルを振り分けるオーケストレーションモデルFugu Max v2をAPI提供開始、100万トークンあたり入力$1.0・出力$4.5・キャッシュ$0.1）は重み非公開です（API・オンプレ提供）。",
   "asr": "OpenAI GPT-Transcribe / GPT-Live-Transcribe、Google Chirp 3、ElevenLabs Scribe v3 / v3 Live（11/9）、Soniox v6（11/3）、AmiVoice API、Azure AI Speech、Mistral Voxtral Mini / Small Transcribe 3・Mini Transcribe Realtime 3（10/20 API Public Preview）など。",
   "tts": "Eleven v4／Turbo、Gemini 3.8 Flash TTS／Flash-Lite TTS、Sonic 3.6、Fish Audio S3 Pro（12/2）・Drama 3 API、Aivis Cloud API、Mistral Voxtral Mini TTS 3、AssemblyAI-TTS-1.1（12/9）、Seed TTS 3.0（12/1）など。日本語対応を確認したCoda v2とFalcon 2.1も有料TTS一覧に掲載。",
@@ -434,7 +442,7 @@
    "release": null,
    "size_ja": "100〜500B（公式の公表範囲。正確な総数・稼働数は未公表）",
    "context_ja": "最大1,000万トークン（開発元の公表値）",
-   "availability_ja": "発表済み・提供待ち（Coming soon。12/28時点の公式ページでも同じ表示）。提供開始日・提供形態・料金・ライセンスは未確認。",
+   "availability_ja": "発表済み・提供待ち（Coming soon。12/31時点の公式ページでも同じ表示）。提供開始日・提供形態・料金・ライセンスは未確認。",
    "local_ja": "重みの配布は確認できず、ローカル実行可否・必要メモリは不明。",
    "summary_ja": "ゼロから事前学習した Mirendil-Base を短期間の事後学習で調整。テキスト・コード入力に対応し、長いログやエージェントの実行履歴、コードベースの解析を想定。",
    "sources": [

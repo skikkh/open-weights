@@ -108,7 +108,7 @@
    "inputs": "テキスト（文字列・JSONオブジェクト・テキスト配列）。画像はヘッダ（TypeSafe-Danger-Zone-Images: true）で有効にする実験的機能で、本番利用は非保証。音声・動画は非対応",
    "outputs": "Choice（定義済み選択肢から1つ）／Score（定義した尺度上の値）／Noul（はい・いいえの確率）の型付き回答と確率。一部の型はconfidenceも返す。1.14では単一物体のバウンディングボックスを返すBox型を追加",
    "languages": "英語が主で最も高精度。CJKを含む他言語も扱えるが精度は同等ではない（公式）",
-   "other": "2026-12-16にjev-1.16.0を公開（初のLTSafe版で、少なくとも2028-12-16まで24か月提供し、廃止の12か月前に予告）。画像と長文の扱いを改善（いずれもDanger Zoneヘッダで有効化）。12/22時点で別名jev-previewは1.16.0、jev-latest（安定版・SDK既定）は1.14.0を指す。1.14・1.13は提供継続で、今回の公開に伴う廃止はない（公式変更履歴）。以下は1.14時点の記載：POST /v1/systemone。2026-10-14にjev-1.14.0をjev-previewで公開し、その後jev-latest（安定版・SDK既定）も1.14.0に移行（公式Models、2026-10-25時点）。公式は「小幅な改善で、多言語の伸びが最大の見込み」とするが定量値は未公表。コンテキストは既定で1リクエスト64k・1質問32k、ヘッダ指定で262kまで拡張可（低速・低精度化と公式が注記）。OpenRouter、Cloudflare Workers AI、Vercel AI Gateway、Netlify AI Gateway、LLM Gatewayからも利用可。2026-09-15にステルスから登場（DCVC主導の4,000万ドルのシード）"
+   "other": "2026-12-16にjev-1.16.0を公開（初のLTSafe版で、少なくとも2028-12-16まで24か月提供し、廃止の12か月前に予告）。画像と長文の扱いを改善（いずれもDanger Zoneヘッダで有効化）。12/31時点でも別名jev-previewは1.16.0、jev-latest（安定版・SDK既定）は1.14.0を指す（公式Models）。1.14・1.13は提供継続で、今回の公開に伴う廃止はない（公式変更履歴）。以下は1.14時点の記載：POST /v1/systemone。2026-10-14にjev-1.14.0をjev-previewで公開し、その後jev-latest（安定版・SDK既定）も1.14.0に移行（公式Models、2026-10-25時点）。公式は「小幅な改善で、多言語の伸びが最大の見込み」とするが定量値は未公表。コンテキストは既定で1リクエスト64k・1質問32k、ヘッダ指定で262kまで拡張可（低速・低精度化と公式が注記）。OpenRouter、Cloudflare Workers AI、Vercel AI Gateway、Netlify AI Gateway、LLM Gatewayからも利用可。2026-09-15にステルスから登場（DCVC主導の4,000万ドルのシード）"
   },
   "features": {
    "画像入力": false,
@@ -122,7 +122,7 @@
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "APIのみ（重み非公開）",
-  "price_note": "入力 $0.042/1Mトークン（標準、1.16・1.14・1.13とも同額）、出力無料。1.16は2026-12-31まで50%引きの$0.021（2027-01-01から標準価格）。米国内限定エンドポイントは1.1倍（公式Models）。TypeSafeは1判断あたり約$0.0004と主張",
+  "price_note": "入力 $0.042/1Mトークン（標準、1.16・1.14・1.13とも同額）、出力無料。1.16は2026-12-31（UTC）まで50%引きの$0.021で、2027-01-01 00:00 UTCから標準価格（12/31に公式Modelsで再確認）。米国内限定エンドポイントは1.1倍（公式Models）。TypeSafeは1判断あたり約$0.0004と主張",
   "speed_note": "TypeSafe公称は端から端まで70〜500ms。Vals.aiの独立計測で約0.10秒/呼び出し（負荷下0.11秒、1文書64判断でも0.12秒）。Artificial Analysisの計測で0.13秒/タスク、Microsoftの比較計測では中央値240ms",
   "bench": [
    {
@@ -200,7 +200,7 @@
   },
   "series": "typesafe-jev",
   "availability_tier": "general",
-  "verified_at": "2026-12-22",
+  "verified_at": "2026-12-31",
   "release_note": "公式変更履歴（Jev 1.16、2026-12-16）。"
  },
  {
@@ -2372,7 +2372,7 @@
   "rank": null,
   "series": "Upstage Solar Decide",
   "availability_tier": "preview",
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-31",
   "summary_ja": "韓国Upstageの判断専用API（ベータ）。Solar Mini 4を基に、512Kトークンの文書を丸ごと渡して分類・採点・可否判定ができ、出力は無料。",
   "best_for_ja": "韓国語を含む長い文書の振り分けや規程チェックを安く行いたい場合"
  },
@@ -2430,7 +2430,7 @@
   "rank": null,
   "series": "Upstage Solar Decide Flash",
   "availability_tier": "preview",
-  "verified_at": "2026-12-10",
+  "verified_at": "2026-12-31",
   "summary_ja": "Upstageの判断専用API（ベータ）の低遅延版。通常版と同じ形式・512Kの文脈で、応答の速さを重視している。",
   "best_for_ja": "チャットボットやエージェントの振り分けなど、速さが重要な判断"
  },
@@ -2863,5 +2863,84 @@
   },
   "verified_at": "2026-12-28",
   "notes": "公開日欄はHFのリポジトリ作成日（12/22）。Decision 3.0（d3系）とは別シリーズのため別行で掲載。"
+ },
+ {
+  "id": "vllm-sr-mobius-1-flash",
+  "name": "MOBIUS-1 Flash（9B）",
+  "org": "vLLM Semantic Router（vLLMプロジェクト）",
+  "country": "US",
+  "release": "2026-12-28",
+  "access": "open-weight",
+  "params_b": 7.9,
+  "arch": "ループTransformer：32層のうち中間12層（4層×3ブロック）を同じ重みで2回通し、実質44層の深さで判断する。文章を生成せず確率を返す読み出し層。MOBIUS-1（30B）と同じ6つの拡張（抽出・範囲・検証・関係・枠・追跡）を後付けできる",
+  "tasks": [
+   "predicate",
+   "choice",
+   "score",
+   "route",
+   "classify",
+   "guard",
+   "judge"
+  ],
+  "spec": {
+   "latency_ms": 70,
+   "inputs": "テキスト、画像、動画、PDF",
+   "outputs": "選択（最大255択）・はい/いいえ・採点（最大10段階）の確率。拡張で項目抽出・範囲・回答の裏付け検証・96種の関係・画像内の枠・動画の追跡",
+   "languages": "記載なし",
+   "other": "1リクエストで最大4,096問、256問まで1回の読み込みを共有。遅延70msはFP8・1問・2,000トークンの文章での中央値（AMD Instinct MI325X 1枚、公式）。BF16 15.7GiB、FP8 9.2GiB、INT4 6.4GiB（公式量子化版あり）。HFのパラメータ表示は約7.9B（公式名は9B）"
+  },
+  "features": {
+   "画像入力": true,
+   "動画入力": true,
+   "PDF入力": true,
+   "確率・信頼度を返す": true,
+   "量子化版あり": true,
+   "日本語対応（公式明記）": false
+  },
+  "min_vram_gb": 12,
+  "rec_vram_gb": 24,
+  "vram_note": "公式：500件の混在リクエストを通せた最小のカードはINT4で12GB、FP8で16GB、BF16で24GB。6つの拡張を全部載せるとBF16 18.1GiB・FP8 11.8GiB・INT4 9.4GiB",
+  "price_note": null,
+  "speed_note": "FP8で64問222ms、1,024問2.09秒、4,096問8.3秒（MI325X 1枚、自社計測）",
+  "bench": [
+   {
+    "metric": "Decision Bench（bench-v4）正答率",
+    "value": 93.1,
+    "note": "%。1,071問中997問（BF16。FP8 92.8%・INT4 92.3%）。ボードのハーネスを開発元が実行した自社計測。同表でMOBIUS-1（30B）95.1%",
+    "source": "https://huggingface.co/vllm-sr/mobius-1-flash"
+   },
+   {
+    "metric": "Jev Decision Index 公開スイート（開発元）",
+    "value": 71.5,
+    "note": "37ベンチ。同じ表でMOBIUS-1（30B）73.5、Nemotron 3.5 Decision 8B 70.6、Jev 1.16 64.6（いずれも開発元の計測）",
+    "source": "https://huggingface.co/vllm-sr/mobius-1-flash/blob/main/EVALUATION.md"
+   }
+  ],
+  "quality_note": "自社計測でDecision Bench 93.1%、Jev公開スイート71.5。12GBのGPUでも動く大きさで、30B版に近い精度と画像・動画・PDFの判断、抽出・検証などの拡張を持つ。AA判断指数・第三者の評価は未掲載（12/31時点）。",
+  "ja_note": "言語の記載なし。日本語での判断精度は未評価。",
+  "license": "Apache-2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。",
+  "hf": "https://huggingface.co/vllm-sr/mobius-1-flash",
+  "tools": [
+   "Transformers（AutoModel、trust_remote_code）",
+   "vLLM-SRランタイム",
+   "FP8・INT4量子化版"
+  ],
+  "summary_ja": "MOBIUS 1.0シリーズの小型版（12/28）。中間の層を2回通すループ構造で、9B級ながら30B版に近い判断精度を出し、INT4なら12GBのGPUで動く。",
+  "best_for_ja": "手元の12〜24GBのGPUで、書類・画像・動画の判定や抽出を速く回したい場合",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/vllm-sr/mobius-1-flash",
+   "https://huggingface.co/vllm-sr/mobius-1-flash/blob/main/EVALUATION.md"
+  ],
+  "confidence": "medium",
+  "rank": null,
+  "hl": {
+   "label": "Decision Bench",
+   "value": 93.1
+  },
+  "verified_at": "2026-12-31",
+  "notes": "公開日欄はHFのリポジトリ作成日（12/28）。30B版とはサイズが違うため別行。"
  }
 ]

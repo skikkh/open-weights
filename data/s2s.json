@@ -309,21 +309,20 @@
   "pick_reason": "音声の入出力と翻訳を1つで"
  },
  {
-  "id": "minicpm-o-4-5",
-  "name": "MiniCPM-o 4.5",
+  "id": "minicpm-o-5-5",
+  "name": "MiniCPM-o 5.5",
   "org": "OpenBMB（清華大学NLP研究室・面壁智能）",
   "country": "CN",
-  "release": "2026-02",
-  "params_b": 9,
-  "arch": "Omni-Flow全二重オムニ（SigLip2＋Whisper-medium＋Qwen3-8B＋CosyVoice2、入出力ストリームを共通タイムラインに整列）",
+  "release": "2026-12-29",
+  "params_b": 36,
+  "arch": "全二重オムニエージェント（35B-A3BのMoE。テキスト部はQwen3.5系MoE〈256エキスパート中8稼働〉、音声エンコーダWhisper-medium、MiniCPM-V 4.7の視覚部、MiniCPM TTS＋token2wav。映像・音声の入力、発話、推論、ツール実行を時分割で1本のタイムラインに並べる）",
   "tasks": [
    "omni",
    "dialogue"
   ],
   "spec": {
-   "latency_ms": 600,
-   "languages": "音声会話は英語・中国語（バイリンガル）。視覚・OCRは30言語超",
-   "other": "映像・音声を連続入力しながらテキスト＋音声を同時出力。1Hzで発話するか判断し、観察に基づく能動的な声かけも可能。短い参照音声でボイスクローン。int4/GGUF（16サイズ）提供。latency_msは初回トークンまでの時間"
+   "languages": "モデルカードの言語は英語・中国語のみ。参照音声の言語指定（ref_audio_lang）も中国語・英語のみ",
+   "other": "映像・音声を連続で受けながら話し、考え、ツールを呼ぶ全二重エージェント。会話を止めずに裏で長い作業を走らせる仕組み（CPM-o Desktop）あり。参照音声で話し声を指定できる。BF16・GGUF・GPTQ・AWQ・INT4を公式配布。12/23に先行してModelBestのAPIで提供開始"
   },
   "features": {
    "全二重（割り込み可）": true,
@@ -334,63 +333,70 @@
    "能動的発話": true,
    "Mac動作": true
   },
-  "min_vram_gb": 12,
-  "rec_vram_gb": 28,
-  "vram_note": "公式: GPUメモリ bf16 19.0GB／int4 11.0GB。llama.cpp-omniは半二重でApple M3/M4/M5の16GB RAMまたはNVIDIA 12GB、全二重でApple M4 Max 24GB RAMまたはNVIDIA 12GB。PyTorch版Webデモ（NVIDIA GPU）は28GB以上。論文要旨は『12GB未満RAMのエッジ機器で全二重動作』と記載。",
-  "speed_note": "公式推論効率表: 初回トークンまで0.6秒（bf16/int4とも）、デコード154.3 tok/s（bf16）・212.3 tok/s（int4）。",
+  "min_vram_gb": null,
+  "rec_vram_gb": null,
+  "vram_note": "公式の必要GPUメモリの表はなし。重みはBF16で約72GB（総パラメータ約359億）、公式GGUFはQ4_K_Mが約21GB、Q8_0が約37GB、混合3bit版が約16GB（音声・視覚・TTS部は別ファイル、計約3GB）。公式は端末向けの最適化（LES 2.0）でメモリを42.4GiB→7.58GiBに減らし、M4 iPadで全二重がリアルタイムに動くと説明。",
+  "speed_note": "公式：LES 2.0でフレームごとの判断遅延（P95）が2.28秒→0.88秒。vLLM・vLLM-Omni・SGLang-Omni・llama.cpp・llama.cpp-omniに対応。",
   "bench": [
    {
-    "metric": "VoiceBench AlpacaEval",
-    "value": 4.8,
-    "note": "5点満点",
-    "source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    "metric": "Full-Duplex-Bench v1.5",
+    "value": 86.4,
+    "note": "開発元評価。同表のGPT-Live-1は80.1",
+    "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
    },
    {
-    "metric": "VoiceBench Speech TriviaQA",
-    "value": 75.5,
-    "note": "",
-    "source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    "metric": "Full-Duplex-Bench v3",
+    "value": 60.0,
+    "note": "開発元評価（会話中のツール実行）。同表のGemini 4 Liveは59.0",
+    "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
    },
    {
-    "metric": "Seed-TTS test-en WER",
-    "value": 2.38,
-    "note": "%、SIM-o 64.9",
-    "source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    "metric": "Omni-StreamingEval",
+    "value": 76.6,
+    "note": "開発元評価。同表のDoubao-Seed-Realtime-1.0は61.5",
+    "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
    },
    {
-    "metric": "Seed-TTS test-zh CER",
-    "value": 0.86,
-    "note": "%、SIM-o 74.5",
-    "source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    "metric": "VoiceBench",
+    "value": 88.8,
+    "note": "開発元評価（総合）。4.5の行のAlpacaEval値とは別の指標",
+    "source": "https://github.com/OpenBMB/MiniCPM-o/blob/main/assets/minicpmo5dot5/simplex_table_4.png"
    },
    {
     "metric": "MMAU",
-    "value": 76.9,
-    "note": "音声理解",
-    "source": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    "value": 79.6,
+    "note": "音声理解、開発元評価",
+    "source": "https://github.com/OpenBMB/MiniCPM-o/blob/main/assets/minicpmo5dot5/simplex_table_4.png"
+   },
+   {
+    "metric": "Seed-TTS-Eval test-en WER",
+    "value": 2.2,
+    "note": "%、開発元評価（中国語CERは1.0%）",
+    "source": "https://github.com/OpenBMB/MiniCPM-o/blob/main/assets/minicpmo5dot5/simplex_table_4.png"
    }
   ],
-  "quality_note": "9Bで視覚・音声・全二重ライブ対話を統合し、開発元は視覚言語でGemini 2.5 Flash相当、オムニ理解でQwen3-Omni-30B-A3B超と主張（自己評価）。ボイスクローン品質はCosyVoice2超と主張。家庭用GPUやMacで全二重が動く点が実用上の強み。音声会話は英中のみ。",
-  "ja_note": "音声会話の公式対応は英語・中国語のみで、日本語の音声入出力は公式記載なし。日本語での音声対話用途には推奨しにくい。",
+  "quality_note": "開発元は100B未満のオムニモデルで全二重の性能が最高と主張（自己評価）。4.5（9B）より大きいMoEで、会話を続けながら道具を使うエージェント機能が中心。日本語の評価値はない。",
+  "ja_note": "公式カードの対応言語は英語・中国語のみで、日本語の音声入出力の記載なし（4.5と同じ）。日本語の音声対話には推奨しにくい。",
   "license": "Apache-2.0",
   "commercial": "yes",
-  "license_note": "モデルカードは重み・コードともApache-2.0と記載（別途モデルライセンス文書へのリンクあり）。短い参照音声で声を複製できるため、本人同意のない声の利用に注意。",
-  "hf": "https://huggingface.co/openbmb/MiniCPM-o-4_5",
+  "license_note": "モデルカードに重み・コードともApache-2.0と明記。参照音声で声を指定できるため、本人同意のない声の利用に注意。",
+  "hf": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
   "tools": [
    "transformers",
+   "vLLM／vLLM-Omni",
+   "SGLang-Omni",
    "llama.cpp-omni",
-   "GGUF/int4量子化版",
-   "ローカルリアルタイムWebデモ（Mac/GPU）"
+   "GGUF／AWQ／GPTQ／INT4量子化版"
   ],
-  "summary_ja": "OpenBMBの9Bオムニモデルで、見る・聞く・話すを同時に行う全二重のライブ対話がGPU 12GB級やMacでも動きます。ただし音声会話は英語と中国語のみです。",
-  "best_for_ja": "英語・中国語での全二重ライブ音声＋映像アシスタント、エッジでのオムニ対話の試作",
+  "summary_ja": "OpenBMBの全二重オムニモデルの新版で、総35B・稼働3BのMoEになりました。見る・聞く・話すと同時に考えたり道具を使ったりできます。ただし音声会話は英語と中国語のみです。",
+  "best_for_ja": "英語・中国語での全二重の音声＋映像エージェント、会話を止めずに裏で作業させる試作",
   "supersedes": [
-   "MiniCPM-o 2.6"
+   "MiniCPM-o 4.5"
   ],
   "sources": [
-   "https://huggingface.co/openbmb/MiniCPM-o-4_5",
+   "https://huggingface.co/openbmb/MiniCPM-o-5_5",
    "https://github.com/OpenBMB/MiniCPM-o",
-   "https://alphaxiv.org/abs/2604.27393"
+   "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf"
   ],
   "confidence": "high",
   "rank": 5

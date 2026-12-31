@@ -139,7 +139,7 @@
    "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -170,7 +170,7 @@
    "https://developers.openai.com/api/docs/pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -200,7 +200,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -228,7 +228,7 @@
   "sources": [
    "https://developers.openai.com/api/docs/models/gpt-6-luna"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -261,7 +261,7 @@
    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -297,7 +297,7 @@
    "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -334,7 +334,7 @@
    "https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -369,7 +369,7 @@
    "https://artificialanalysis.ai/leaderboards/models",
    "https://ai.google.dev/gemini-api/docs/caching"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -793,13 +793,14 @@
   "summary_ja": "音声エージェント向けの低遅延文字起こし。",
   "availability_ja": "Public Preview（API／企業向け自己環境への導入）",
   "price_note": "$0.008／音声1分。",
-  "detail_note": "企業向け自己環境への導入と、重みの一般ダウンロードを区別。 12/21に後継のVoxtral Mini Transcribe Realtime 3.1（46言語、$0.008／分、Public Preview）が出たが、公式の言語ページは46言語の内訳を載せておらず日本語を確認できないため置換せず、台帳で保留（12/22）。 12/28も公式の言語ページはRealtimeの46言語の内訳を載せておらず、保留を継続。",
+  "detail_note": "企業向け自己環境への導入と、重みの一般ダウンロードを区別。 12/21に後継のVoxtral Mini Transcribe Realtime 3.1（46言語、$0.008／分、Public Preview）が出たが、公式の言語ページは46言語の内訳を載せておらず日本語を確認できないため置換せず、台帳で保留（12/22）。 12/28も公式の言語ページはRealtimeの46言語の内訳を載せておらず、保留を継続。 12/31も公式の言語ページ（Specs and limits › Languages）はRealtime 3.0の「46言語・方言」とだけ書き、内訳と3.1の記載がないため保留を継続（12/21以降のリリースノート追加なし）。",
   "context_note": null,
   "hf": "https://mistral.ai/news/voxtral-3/",
   "sources": [
-   "https://mistral.ai/news/voxtral-3/"
+   "https://mistral.ai/news/voxtral-3/",
+   "https://docs.mistral.ai/studio/audio/specs-and-limits/languages"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "企業向け自己環境への導入は公式へ相談。一般向けの重み配布は未確認。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -849,7 +850,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "claude-haiku-5-5",
@@ -872,7 +873,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "availability_ja": "API・サービス提供中（契約条件は公式で確認）",
   "id": "grok-4-7",
@@ -898,7 +899,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-api",
@@ -927,7 +928,7 @@
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "K3.1 Proの公式重みは公開済み（約1.56TB）。この行はAPI・会員サービスの提供条件。Highspeed専用の別重みは未確認。",
   "availability_ja": "Kimi.com・Kimi Work・Kimi Code・Kimi APIで提供中。",
   "id": "kimi-k3-1-pro-highspeed-api",
@@ -960,34 +961,36 @@
   "country": "CN",
   "release": "2026-12-22",
   "access": "api",
-  "availability_tier": "rollout",
+  "availability_tier": "general",
   "summary_ja": "Kimiで初めての軽量・高速版（Flash）。大量処理や待ち時間を短くしたい作業、K3.1 Proと組み合わせた並列のサブエージェント向け。AA Intelligence Index v5.1.1は43.7（Max、12/28取得）。",
-  "availability_ja": "12/22にKimi.com・Kimiアプリ・Kimi Work・Kimi Codeで提供開始（公式ブログ）。Kimi API Platformでは12/28時点で「まだ利用できない（営業窓口に問い合わせ）」表示で、公式は「APIと重みは数週間以内に公開」と説明。OpenRouterではMoonshot AI経路で12/25から利用できる。段階的展開として掲載。",
-  "price_note": "Kimi公式の料金表（米ドル、100万トークンあたり、文脈長による割増なし）：入力$0.30・キャッシュ入力$0.006・出力$1.20、キャッシュ書込は5分$0.30・1時間$0.60。ただし公式APIは営業経由のみ。OpenRouter（Moonshot AI経路）は入力$0.30・キャッシュ$0.006・出力$1.20。",
-  "detail_note": "K3.1 Proを置き換えるものではなく、下位の別の役割（公式）。画像・動画入力、推論強度（low〜max）、関数呼び出しに対応。公式は「maxでは考えすぎる・回答が長くなりがち・作業範囲外のファイルを見ることがある」と注意を記載。ベンチは公式の自己申告値のみ確認。重みは未公開（公開予定は公式ブログの記載のみ）。",
+  "availability_ja": "12/22にKimi.com・Kimiアプリ・Kimi Work・Kimi Codeで提供開始（公式ブログ）。その後Kimi API Platformでも一般提供が始まった（公式の変更履歴は「2026年12月 Kimi K3.2 Flash launched」、クイックスタートは残高があれば呼び出せる表示に変わり、12/28時点の「営業窓口のみ」の表示は消えた。公式APIの正確な開始日時は公式資料に記載がない）。OpenRouter（12/25〜）、Tencent TokenHubでも利用できる。",
+  "price_note": "Kimi公式の料金表（米ドル、100万トークンあたり、文脈長による割増なし）：入力$0.30・キャッシュ入力$0.006・出力$1.20、キャッシュ書込は5分$0.30・1時間$0.60。OpenRouter（Moonshot AI経路）は入力$0.30・キャッシュ$0.006・出力$1.20。Tencent TokenHub（中国元）は入力2・出力8・キャッシュ0.04、書込5分2・1時間4。",
+  "detail_note": "K3.1 Proを置き換えるものではなく、下位の別の役割（公式）。画像・動画入力、推論強度（low〜max）、関数呼び出しに対応。公式は「maxでは考えすぎる・回答が長くなりがち・作業範囲外のファイルを見ることがある」と注意を記載。ベンチは公式の自己申告値のみ確認。重みは未公開（公開予定は公式ブログの記載のみ）。 12/31：公式APIの一般提供を確認し、段階的展開（rollout）から通常（general）に変更。AAは推論強度別の行（Xhigh 40.7・High 39.5・Medium 33.1・Low 27.9）を追加、Maxは43.7のまま。",
   "context_note": "1,048,576トークン。OpenRouterの最大出力は943,718トークン。",
-  "local_note": "12/28時点でHugging Faceのmoonshotaiに重みはない（公式は数週間以内に公開予定と説明）。",
+  "local_note": "12/31時点でHugging Faceのmoonshotaiに重みはない（公式は数週間以内に公開予定と説明）。",
   "ja_note": "対応言語の一覧は公式に記載なし。日本語の個別評価もない。",
   "hf": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
   "sources": [
    "https://www.kimi.com/blog/kimi-k3-2-flash",
    "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
    "https://platform.kimi.ai/docs/pricing/chat",
+   "https://platform.kimi.ai/docs/platform-changelog.md",
+   "https://cloud.tencent.com/document/product/1823/130055/",
    "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
-  "release_note": "公式ブログの公開日（datePublished 2026-12-22）。アプリでの提供開始日で、APIの一般提供日ではない。OpenRouterの掲載（12/25 UTC）・AAの評価追加はデビュー日として使わない。"
+  "release_note": "公式ブログの公開日（datePublished 2026-12-22）。アプリでの提供開始日。公式APIの一般提供は12月下旬（公式の変更履歴は月のみ）。OpenRouterの掲載（12/25 UTC）・AAの評価追加はデビュー日として使わない。"
  },
  {
   "category": "llm",
   "access": "api",
   "commercial": "conditional",
   "license": "提供元の利用規約",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "同名系列の公開重みは公開モデル側に掲載。ここでは有料API経路を比較。",
   "availability_ja": "12/14からDeepSeek API（モデル名deepseek-flash）・Web・アプリで提供。呼び出し方法は1017版から変更なし。旧名deepseek-v4-flash・deepseek-v4-flash-vision-expも1214版に転送されFlashの料金で課金。重みも同日公開（公開モデル側）。",
   "id": "deepseek-v4-1-flash-1214-api",
@@ -1034,7 +1037,7 @@
    "https://ai.google.dev/gemini-api/docs/caching",
    "https://ai.google.dev/gemini-api/docs/deprecations"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1062,7 +1065,7 @@
    "https://research.meta.ai/blog/muse-wonder",
    "https://dev.meta.ai/docs/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1088,7 +1091,7 @@
    "https://research.meta.ai/blog/muse-wonder",
    "https://dev.meta.ai/docs/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1114,7 +1117,7 @@
    "https://dev.meta.ai/docs/models",
    "https://dev.meta.ai/products/meta-model-api"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1147,7 +1150,7 @@
    "https://dev.meta.ai/docs/pricing-rate-limits",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの公開は確認できない（公式の重み公開モデル一覧に含まれない）。掲載する提供経路はAPI・サービス。",
@@ -1176,7 +1179,7 @@
    "https://platform.claude.com/docs/en/about-claude/models/overview",
    "https://platform.claude.com/docs/en/about-claude/pricing"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1206,7 +1209,7 @@
    "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1238,7 +1241,7 @@
    "https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash",
    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1249,36 +1252,6 @@
   "context_note": "1Mトークン。APIの初提供日と8月27日の重み発表日、米国リージョン追加日を区別。",
   "availability_tier": "general",
   "release_note": "Alibaba Cloudの公式新着モデル表の提供日。評価追加日・米国リージョン追加日とは区別。"
- },
- {
-  "id": "mercury-3",
-  "name": "Mercury 3",
-  "category": "llm",
-  "series": "Inception Mercury",
-  "org": "Inception",
-  "country": "US",
-  "release": null,
-  "access": "api",
-  "summary_ja": "拡散型の言語モデルMercuryの現行旗艦。高速な推論・ツール操作・構造化出力向け。",
-  "availability_ja": "12/28が提供の最終日。Mercury API全体が2026-12-28まで利用可能で、その後はAPI・データとも利用できなくなると公式に告知（後継の記載なし）。旧Mercury 2.5は11/22時点でも公式モデルページに掲載があり、終了日は公式に確認できていない。",
-  "price_note": "導入割引中は100万トークン当たり入力$0.10・キャッシュ$0.01・出力$0.35。通常表示は$0.20・$0.02・$0.70。割引終了日は未確認。",
-  "hf": "https://www.inceptionlabs.ai/models",
-  "sources": [
-   "https://www.inceptionlabs.ai/models",
-   "https://www.inceptionlabs.ai/blog/introducing-mercury-3",
-   "https://docs.inceptionlabs.ai/support/wind-down"
-  ],
-  "verified_at": "2026-12-28",
-  "license": "提供元の利用規約",
-  "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
-  "supersedes": [
-   "Mercury 2.5"
-  ],
-  "context_note": "1Mトークン。",
-  "availability_tier": "general",
-  "release_note": "公式の初提供日を確定できていないため日付不明。AAへの評価追加日・資料の更新日は代用しない。",
-  "detail_note": "Mercury 2.5の料金・評価を流用しない。Mercury 3の1M文脈。API終了予定（12/28）を11/16に確認。割引終了日と正確な初公開日は未確認。 12/16も公式の終了告知（12/28まで）と50%割引表示（$0.10／$0.35）が継続。12/29以降に行と料金を削除する予定。 12/19も終了告知（12/28まで）と50%割引表示（$0.10／$0.35）が継続。 12/22も終了告知（12/28まで）と50%割引表示が継続。 12/28も終了告知（12/28まで、以後はAPI・ダッシュボード・データとも利用不可）と50%割引表示が継続。次回（12/31）の更新で行と料金を削除する。"
  },
  {
   "id": "solar-pro-4",
@@ -1297,7 +1270,7 @@
    "https://www.upstage.ai/pricing/api",
    "https://console.upstage.ai/docs/models/solar-pro-4"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -1326,7 +1299,7 @@
    "https://www.upstage.ai/pricing/api",
    "https://console.upstage.ai/docs/models/solar-mini-4"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2092,33 +2065,45 @@
   "voice_cloning_verified_at": "2026-12-16"
  },
  {
-  "id": "qwen-audio-3-1-tts-plus",
-  "name": "Qwen-Audio-3.1-TTS-Plus",
+  "id": "qwen-audio-4-tts",
+  "name": "Qwen-Audio-4-TTS",
   "category": "tts",
   "series": "Alibaba Qwen Audio TTS Plus",
   "org": "Alibaba Qwen",
   "country": "CN",
-  "release": null,
+  "release": "2026-12-30",
   "access": "api",
-  "summary_ja": "Qwen-Audioの上位音声合成。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
-  "hf": "https://www.alibabacloud.com/help/ja/model-studio/tts-model",
-  "sources": [
-   "https://www.alibabacloud.com/help/ja/model-studio/tts-model",
-   "https://www.alibabacloud.com/help/ja/model-studio/qwen-audio-tts-voice-list"
-  ],
-  "verified_at": "2026-11-01",
-  "license": "提供元の利用規約",
-  "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
-  "supersedes": [
-   "Qwen-Audio-3.0-TTS-Plus"
-  ],
-  "ja_note": "クローン音声は日本語対応。既定の旗艦話者やVoice Designにも同じ言語対応があると一括りにしない。",
-  "detail_note": "システム音声・クローン音声・デザイン音声で対応言語と作成工程が異なる。参照音声からのクローンは公式ガイドの条件を確認。",
   "availability_tier": "general",
-  "release_note": "AAには9/24、公式Model Studioの提供記録には10/21。初提供日・地域差を解消できず日付不明。"
+  "summary_ja": "Qwen-Audioの音声合成の新世代。声色と話し方を別々に指定でき、強調（<strong>）や尺の指定、感情・笑い声などのタグに対応。公式の推奨モデル。",
+  "availability_ja": "Alibaba Cloud Model Studio（シンガポール・北京）。ドイツ（EU）リージョンには未提供。リアルタイム（WebSocket）と非リアルタイム（HTTP）の両方で使える。プレビュー表記なし。",
+  "price_note": "シンガポール：$0.2／1万文字（米ドル、文字課金）、無料枠1万文字（90日）。北京：$0.197866／1万文字。旧Qwen-Audio-3.1-TTS-Plusは$0.3／1万文字（シンガポール）。",
+  "detail_note": "システム声とクローン声で指示文（instruction）・言語指定（language_hints）・単語単位のタイムスタンプが使える。クローン声2つから声色（speaker_timbre）と話し方（speaker_prosody）を組み合わせられる。尺指定は最大60秒。AAのTTS一覧には12/29付けで追加（AAのElo・英語中心の評価は日本語品質の根拠にしない）。",
+  "ja_note": "公式の言語一覧（Languages, dialects, and accents）に日本語（ja）があり、システム声とクローン声の両方が対象。クローン用の参照音声の言語にも日本語。日本語の既定話者（_v4の日本語名の声）は一覧になく、日本語の品質評価も公式記載なし。",
+  "voice_cloning": "zero-shot",
+  "voice_cloning_note": "Voice Cloning APIで参照音声（10〜20秒推奨、最長60秒、5秒以上の連続した読み上げ）から声を作る。対象話者の追加学習はなく、書き起こしの指定は求められていない。作った声は作成時のtarget_model（qwen-audio-4-tts）専用。文章から声を作るVoice Designは公式の対応モデル一覧に4-TTSがなく使えない（3.1系のみ）。日本語でのクローン品質は未確認。",
+  "voice_cloning_sources": [
+   "https://www.alibabacloud.com/help/en/model-studio/voice-cloning-user-guide",
+   "https://www.alibabacloud.com/help/en/model-studio/voice-design-user-guide",
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-http-api"
+  ],
+  "voice_cloning_verified_at": "2026-12-31",
+  "context_note": null,
+  "hf": "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
+  "sources": [
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-tts-voice-list",
+   "https://www.alibabacloud.com/help/en/model-studio/voice-cloning-user-guide",
+   "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  ],
+  "verified_at": "2026-12-31",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
+  "commercial": "conditional",
+  "license": "提供元の利用規約",
+  "release_note": "Alibaba Cloudの公式新着モデル表（シンガポール）の12/30。AAの12/29は評価追加日として扱う。AAに12/11から出ていたQwenAudio4-TTS-Previewとの関係は公式に記載なし。",
+  "supersedes": [
+   "Qwen-Audio-3.1-TTS-Plus"
+  ]
  },
  {
   "id": "qwen-audio-3-1-tts-flash",
@@ -2535,6 +2520,37 @@
   "release_note": "Meta公式ブログ（2026-12-16「Introducing Muse Video 2 and Muse Image 2」）。"
  },
  {
+  "id": "qwen-image-3-5",
+  "name": "Qwen-Image-3.5",
+  "category": "image",
+  "series": "Alibaba Qwen Image unified",
+  "org": "Alibaba Qwen",
+  "country": "CN",
+  "release": "2026-12-30",
+  "access": "api",
+  "summary_ja": "Alibabaの画像生成・編集を1つにまとめた新モデル。100回以上続けて編集しても変えていない部分が崩れにくく、最大10枚の参照画像と透過PNG（RGBA）出力に対応する。",
+  "availability_ja": "12/30からAlibaba Cloud Model Studio（qwen-image-3.5）で提供。シンガポール（International・Global）、米バージニア、独フランクフルト、東京、香港（Global）、北京（中国Elastic Zone）。1分60リクエスト・非同期10件まで。重みはHFに未公開（12/31確認）。",
+  "price_note": "Model Studio国際版（米ドル／枚、入力画像と出力画像を別々に課金）：シンガポールInternationalは入力$0.008、出力1K $0.012・2K $0.024。Global（シンガポール・米国・ドイツ・日本・香港・北京）は入力$0.007067、出力1K $0.011307・2K $0.022613。中国サイトの表記は入力0.05元、出力1K 0.08元・2K 0.16元。AAの表示は$12／1,000枚。",
+  "hf": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5",
+  "sources": [
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5",
+   "https://help.aliyun.com/en/model-studio/qwen-image-3-5",
+   "https://help.aliyun.com/en/model-studio/newly-released-models",
+   "https://help.aliyun.com/en/model-studio/model-pricing",
+   "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+   "https://artificialanalysis.ai/image/leaderboard/editing"
+  ],
+  "verified_at": "2026-12-31",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "local_note": "重みの一般配布は未確認（Qwen公式HFの最新画像モデルはQwen-Image-2.1系のまま）。掲載する提供経路はAPI・サービス。",
+  "supersedes": [],
+  "availability_tier": "general",
+  "context_note": "文章・画像入力→画像出力。出力1K・2K。参照画像は1回10枚まで（人物・商品・背景・画風を組み合わせ、範囲選択・マスク・ブラシ指示も可）。RGBA（アルファチャンネル付き）出力。",
+  "detail_note": "公式は前世代より推論が大幅に速く一貫性が高いと説明し、「数十言語」の文字描画をうたう（言語一覧はなく日本語は明記なし）。前世代の名前は書かれておらず、Qwen-Image-3.0-Pro・3.0もモデル一覧・料金表で提供が続くため、3.0-Proの行は残して別行にした。AAには12/30に追加され、T2I 1190（8位）、編集1196（5位）（2026-12-31取得、AA表示の公開日12/29）。",
+  "release_note": "Model Studioの新着モデル一覧（2026-12-30）。AAの表示は12/29。"
+ },
+ {
   "id": "mai-image-2-7-flash",
   "name": "MAI-Image-2.7-Flash",
   "category": "image",
@@ -2552,7 +2568,7 @@
    "https://ai.azure.com/catalog/models/MAI-Image-2.7-Flash",
    "https://artificialanalysis.ai/image/leaderboard/editing"
   ],
-  "verified_at": "2026-12-13",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
@@ -2561,7 +2577,7 @@
    "MAI-Image-2.5-Flash"
   ],
   "availability_tier": "preview",
-  "detail_note": "AAの画像編集1180（8位、範囲6〜9）、画像生成1163（15位、範囲12〜16）（2026-12-28取得。11/19時点は編集1179・7位、生成1158・11位）。日本語の記載なし。Microsoft Learn（MAI画像モデルの使い方）では12/13時点も「MAI-Image-2.7-Flash (Preview)」、版2026-11-02。12/22の検索でも一般提供の公式発表は見当たらない。",
+  "detail_note": "AAの画像編集1181（8位）、画像生成1163（16位）（2026-12-31取得。11/19時点は編集1179・7位、生成1158・11位）。日本語の記載なし。Microsoft Learn（MAI画像モデルの使い方）では12/13時点も「MAI-Image-2.7-Flash (Preview)」、版2026-11-02。12/22の検索でも一般提供の公式発表は見当たらない。",
   "release_note": "Microsoft発表（Ignite、11/17）で提供開始を確認。"
  },
  {
@@ -2802,9 +2818,40 @@
    "PixVerse V6"
   ],
   "context_note": "1〜60秒、480p／720p／1080p／2K、縦横比8種。文章→動画・画像→動画・参照→動画（API：画像30・動画5・音声5まで。発表では最大画像50・動画5・音声5）。1回で最大40ショット。",
-  "detail_note": "AAでT2V 1208（4位、範囲4〜5。上位はKling 4.5 Preview 1269、Muse Video 2 (720p) 1262、Seedance 2.6 1238）、I2V 1186（3位、範囲3〜5。上位はKling 4.5 Preview 1246、Seedance 2.6 1217）（2026-12-28取得、AA表示の公開日12/15）。公式発表は社内比較で主要モデルの約5分の1の生成時間と説明。12/13にPixVerse公式ブログでV7 Previewとして紹介記事あり。AAから12/16に外れた匿名のKung Fu Santa Previewとの関係は公式記載なし。音声は多言語対応と記載、日本語の明記なし。Max版は12/22時点でも見当たらず（60秒はベータのまま）、V6 Maxは別行で残す。",
+  "detail_note": "AAでT2V 1207（4位。上位はKling 4.5 Preview 1270、Muse Video 2 (720p) 1262、Seedance 2.6 1236）、I2V 1186（3位、範囲3〜5。上位はKling 4.5 Preview 1246、Seedance 2.6 1217）（2026-12-31取得、AA表示の公開日12/15）。公式発表は社内比較で主要モデルの約5分の1の生成時間と説明。12/13にPixVerse公式ブログでV7 Previewとして紹介記事あり。AAから12/16に外れた匿名のKung Fu Santa Previewとの関係は公式記載なし。音声は多言語対応と記載、日本語の明記なし。Max版は12/22時点でも見当たらず（60秒はベータのまま）、V6 Maxは別行で残す。",
   "availability_tier": "general",
   "release_note": "公式発表（2026-12-15、シンガポール発）。"
+ },
+ {
+  "id": "kling-4-5-preview",
+  "name": "Kling 4.5 Preview",
+  "category": "video",
+  "series": "Kling flagship",
+  "org": "Kuaishou（KlingAI）",
+  "country": "CN",
+  "release": "2026-12-14",
+  "access": "api",
+  "summary_ja": "快手の次世代動画モデルの先行版。1回で最長45秒の音声付き動画を作れ、日本語を含む多言語の台詞に対応。480pの下書きを確かめてから1080pに仕上げるDraftモードがある。",
+  "availability_ja": "12/14から有料会員の先行利用と、一部の企業・開発者向けAPI（12/15にAPIベータ、/text-to-video・/image-to-video/kling-4.5-preview）。12/25からAlibaba Cloud Model Studio（中国・北京）でも提供。正式版の日付は未発表で、一般提供のKling 4.0を現行として残す。",
+  "price_note": "Kling公式API（1 Unit=$0.157、出力1秒あたり、米ドル）：480p 0.42 Units（$0.066）、1080p 1.57 Units（$0.246）。Draftモードは480p下書きを480p単価、下書きからの1080p仕上げを$0.246／秒で別々に課金。AAの表示は$14.76／分。",
+  "hf": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+  "sources": [
+   "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+   "https://kling.ai/document-api/updates/api.md",
+   "https://kling.ai/document-api/pricing/base/video.md",
+   "https://help.aliyun.com/en/model-studio/newly-released-models",
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+   "https://artificialanalysis.ai/video/leaderboard/image-to-video"
+  ],
+  "verified_at": "2026-12-31",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
+  "supersedes": [],
+  "availability_tier": "limited",
+  "context_note": "3〜45秒、480p（Draft）・1080p、縦横比6種（21:9・16:9・4:3・1:1・3:4・9:16）と自動。文章→動画、画像→動画（12/25から参照画像9枚まで）。プロンプトは英字52,000字まで（API）。",
+  "detail_note": "AAのT2V 1270・I2V 1246で両方1位（2026-12-31取得、AAへの追加は12/23、AA表示の公開日12/14）。台詞は日本語・中国語・英語・韓国語など8言語に18言語を追加（公式ブログ）。12/25に公式APIで画像→動画の複数参照画像とプロンプト最適化スキルを追加。公式は正式版のKling 4.5を「お待ちください」と記載。",
+  "release_note": "Kling公式ブログ（2026-12-14、Preview公開）。正式版ではない。"
  },
  {
   "id": "pixverse-v6-max",
@@ -2968,60 +3015,69 @@
   "release_note": "公式ドキュメントは「2026年11月公開」。OpenRouterのID末尾（20261113）は日付として代用しない。"
  },
  {
-  "id": "qwen-audio-3-1-asr-flash",
-  "name": "Qwen-Audio-3.1-ASR-Flash",
+  "id": "qwen-audio-4-asr",
+  "name": "Qwen-Audio-4-ASR",
   "category": "asr",
   "series": "Alibaba Qwen Audio ASR 録音",
   "org": "Alibaba Qwen",
   "country": "CN",
-  "release": "2026-09-21",
+  "release": "2026-12-30",
   "access": "api",
-  "summary_ja": "Qwenの録音向け音声認識。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
-  "hf": "https://www.alibabacloud.com/help/en/model-studio/asr-model/",
+  "availability_tier": "general",
+  "summary_ja": "Qwenの録音向け音声認識の新世代（5分までの音声を同期処理）。話者ラベル・タイムスタンプ、言い直しなどの整理、ホットワードに対応。",
+  "availability_ja": "Alibaba Cloud Model Studio（シンガポール・北京・ドイツ〈EU〉）。5分を超える長い録音は従来のqwen-audio-3.1-asr-flash-filetrans（非同期）を使う。プレビュー表記なし。",
+  "price_note": "音声の長さで課金（無音も含む）：シンガポール$0.00003／秒（約$0.108／時間、米ドル）、無料枠36,000秒（90日）。北京$0.000028／秒、ドイツ$0.00003／秒。旧3.1-ASR-Flashはトークン課金（入力$0.15・出力$0.47／100万トークン）。",
+  "detail_note": "話者分離（diarization_enabled）、遠い／近いマイクの指定（acoustic_scene）、中国語の方言表現の保持に対応。SSEで逐次出力も可能。",
+  "ja_note": "公式の対応言語（153言語、言語の混在にも対応）に日本語を明記。言語の指定も自動判定も可。日本語の評価値は公式記載なし。",
+  "context_note": null,
+  "hf": "https://www.alibabacloud.com/help/en/model-studio/asr-model",
   "sources": [
-   "https://www.alibabacloud.com/help/en/model-studio/asr-model/",
+   "https://www.alibabacloud.com/help/en/model-studio/asr-model",
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-speech-recognition",
+   "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
   ],
-  "verified_at": "2026-11-01",
-  "license": "提供元の利用規約",
+  "verified_at": "2026-12-31",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
+  "license": "提供元の利用規約",
+  "release_note": "Alibaba Cloudの公式新着モデル表（シンガポール）の12/30。",
   "supersedes": [
-   "Qwen-Audio-3.0-ASR-Flash"
-  ],
-  "ja_note": "公式対応言語に日本語を明記。",
-  "detail_note": "話者分離等の機能は録音・Streaming・Messageで異なる。各版の対応表を確認。",
-  "release_note": "Alibaba Cloudの公式新着モデル表の提供日。評価追加日・米国リージョン追加日とは区別。"
+   "Qwen-Audio-3.1-ASR-Flash"
+  ]
  },
  {
-  "id": "qwen-audio-3-1-asr-flash-streaming",
-  "name": "Qwen-Audio-3.1-ASR-Flash-Streaming",
+  "id": "qwen-audio-4-asr-streaming",
+  "name": "Qwen-Audio-4-ASR-Streaming",
   "category": "asr",
   "series": "Alibaba Qwen Audio ASR ストリーミング",
   "org": "Alibaba Qwen",
   "country": "CN",
-  "release": "2026-09-21",
+  "release": "2026-12-30",
   "access": "api",
-  "summary_ja": "Qwenのストリーミング向け音声認識。",
-  "availability_ja": "API・サービスで提供中（地域・契約・利用枠は公式を確認）",
-  "price_note": "公式料金を確認（地域・プラン・生成条件で異なる）",
-  "hf": "https://www.alibabacloud.com/help/en/model-studio/asr-model/",
+  "availability_tier": "general",
+  "summary_ja": "Qwenのストリーミング音声認識の新世代。会議・授業・字幕向けで、文ごとの確定結果（途中結果は任意）、言い直しの整理、重なった発話の認識、ホットワードに対応。",
+  "availability_ja": "Alibaba Cloud Model Studio（シンガポール・北京）。リアルタイムの話者分離は招待制。プレビュー表記なし（AAの一覧では「Qwen-Audio-4-ASR-Streaming-Preview」の表記）。",
+  "price_note": "音声の長さで課金（最後の文の終わりまで、末尾の無音は除く）：シンガポール$0.00005／秒（約$0.18／時間、米ドル）、無料枠36,000秒（90日）。北京$0.000035／秒。",
+  "detail_note": "テキスト整理と話者分離は同時に使えない。短い音声入力向けのqwen-audio-3.1-asr-flash-messageは別の役割として継続。AAのストリーミング一覧の英語中心のWERは日本語精度の根拠にしない。",
+  "ja_note": "公式の対応言語（153言語）に日本語を明記。日本語の評価値は公式記載なし。",
+  "context_note": null,
+  "hf": "https://www.alibabacloud.com/help/en/model-studio/asr-model",
   "sources": [
-   "https://www.alibabacloud.com/help/en/model-studio/asr-model/",
-   "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+   "https://www.alibabacloud.com/help/en/model-studio/asr-model",
+   "https://www.alibabacloud.com/help/en/model-studio/qwen-real-time-speech-recognition",
+   "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+   "https://artificialanalysis.ai/speech-to-text/streaming"
   ],
-  "verified_at": "2026-11-01",
-  "license": "提供元の利用規約",
+  "verified_at": "2026-12-31",
+  "local_note": "一般向けの重み配布なし。API・サービスで利用。",
   "commercial": "conditional",
-  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
+  "license": "提供元の利用規約",
+  "release_note": "Alibaba Cloudの公式新着モデル表（シンガポール）の12/30。AAの表示（公開日なし）とは区別。",
   "supersedes": [
-   "Qwen-Audio-3.0-ASR-Flash-streaming"
-  ],
-  "ja_note": "公式対応言語に日本語を明記。",
-  "detail_note": "話者分離等の機能は録音・Streaming・Messageで異なる。各版の対応表を確認。",
-  "release_note": "Alibaba Cloudの公式新着モデル表の提供日。評価追加日・米国リージョン追加日とは区別。"
+   "Qwen-Audio-3.1-ASR-Flash-Streaming"
+  ]
  },
  {
   "id": "qwen-audio-3-1-asr-flash-message",
@@ -3305,7 +3361,7 @@
  },
  {
   "access": "api",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "commercial": "conditional",
   "license": "提供元の利用規約",
   "availability_tier": "general",
@@ -3320,7 +3376,7 @@
   "summary_ja": "混元Hy4の正式版。previewから画像理解・PC操作・長いエージェント作業を強化した。",
   "availability_ja": "Tencent Cloud ADP・TokenHub、WorkBuddy等で提供。",
   "price_note": "Tencent TokenHubの100万トークンあたり（中国元）：目録価格は入力6・出力18・キャッシュ0.3。2026-12-31 23:59（北京時間）まで目録価格の50%（入力3・出力9・キャッシュ0.15）で精算。previewの料金をそのまま転記しない。",
-  "detail_note": "正式版の重みは11月に公開（11/22確認、公開側のHy4行）。旧Hy4 previewの量子化・速度は流用しない。AA Intelligence Index v5.1.1は32.2（12/28取得、AA表記はTencent Hy4）。",
+  "detail_note": "正式版の重みは11月に公開（11/22確認、公開側のHy4行）。旧Hy4 previewの量子化・速度は流用しない。AA Intelligence Index v5.1.1は32.2（12/28取得、AA表記はTencent Hy4）。 12/31：料金文書（12/29 20:29更新）でも50%割引は12/31 23:59:59（北京時間）まで。2027-01-01から目録価格（入力6・出力18・キャッシュ0.3中国元）。",
   "context_note": "約105万トークン。出力最大65,536トークン。入口による違いを公式資料で確認。",
   "hf": "https://adp.tencent.com/zh/blog/tencent-cloud-adp-hunyuan-hy4-release",
   "sources": [
@@ -3426,6 +3482,34 @@
   "release_note": "10/27に限定研究プレビューとして発表、11/19にAPIで一般提供（Gemini API変更履歴）。release欄は初公開日の10/27のまま。"
  },
  {
+  "id": "happyoyster-1-5-adventure",
+  "name": "HappyOyster 1.5 Adventure",
+  "category": "video",
+  "series": "Alibaba HappyOyster",
+  "org": "Alibaba",
+  "country": "CN",
+  "release": "2026-12-22",
+  "access": "api",
+  "summary_ja": "文章と最初の1枚の画像から、操作しながら探索できる世界をリアルタイム映像で作る世界モデル。通常の動画生成とは用途が異なる。",
+  "availability_ja": "12/22からAlibaba Cloud Model Studio（happyoyster-1.5-adventure）で提供。シンガポール（International）・米バージニア（Global）・北京。ライブ映像として配信し、Android・iOS・Web向けSDKあり。",
+  "price_note": "Model Studio（米ドル）：シンガポールInternationalは世界の作成1回$0.0077、体験480p $0.0308／秒・720p $0.0462／秒。米国Global・北京は作成$0.007067、480p $0.028267／秒・720p $0.0424／秒。失敗したリクエストは課金なし。期間限定の割引は含まない。",
+  "hf": "https://www.alibabacloud.com/help/en/model-studio/happyoyster-1-5-adventure",
+  "sources": [
+   "https://www.alibabacloud.com/help/en/model-studio/happyoyster-1-5-adventure",
+   "https://www.alibabacloud.com/help/en/model-studio/happyoyster-overview",
+   "https://help.aliyun.com/en/model-studio/newly-released-models"
+  ],
+  "verified_at": "2026-12-31",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
+  "supersedes": [],
+  "availability_tier": "general",
+  "context_note": "入力は文章＋横長の最初の1枚。480p／720p、1セッション60〜600秒（1秒単位）。方向・カメラ・動作のコマンドと、1.5から自由な文章での指示に対応。",
+  "detail_note": "HappyOysterには探索型のAdventureのほか、台本に沿うDirecting、縦長で演じるActing（招待制プレビュー）がある。1.5は1.0（セッション60・90・120秒のみ）から解像度の選択、手を振る・拾うなどの動作、文章での指示、最長10分のセッションを追加。生成音声の有無・対応言語・fpsは公式に記載なし。3Dメッシュを書き出す3Dモデルではなく、Genie 4と同じく動画カテゴリの世界モデルとして掲載。",
+  "release_note": "Model Studioの新着モデル一覧（2026-12-22）。HappyOyster 1.0の初提供日は未確認。"
+ },
+ {
   "category": "video",
   "org": "Alibaba",
   "country": "CN",
@@ -3445,7 +3529,7 @@
   "series": "Alibaba HappyWan standard",
   "summary_ja": "文章・画像・動画・音声の参照（最大70件）から最長45秒の動画を作り、編集や延長もできるAlibabaの一体型動画モデル。",
   "price_note": "公式（人民元／秒。入力動画と出力動画の秒数に、出力解像度別の単価をかける。期間限定の割引は除く）：北京・東京など 480P 0.3、720P 0.6、1080P 1.2。シンガポール（国際）は480P 0.37471、720P 0.74942、1080P 1.49884。",
-  "detail_note": "文章→動画、開始・終了フレーム→動画、参照→動画、動画編集、動画の延長を1つのモデルで扱う。参照は画像50・動画10・音声10の計70件まで。HappyHorse 1.1・Wan 3.0との関係（後継か併存か）は公式に記載がないため、既存の行は残した。AAには12/14に追加され、T2V 1197（5位、範囲4〜5）、I2V 1184（5位、範囲3〜5）（2026-12-28取得、AA表示の公開日12/7・価格$12/分）。AAの行は「HappyWan」のみで、標準版とPrimeのどちらの計測かは記載なし。",
+  "detail_note": "文章→動画、開始・終了フレーム→動画、参照→動画、動画編集、動画の延長を1つのモデルで扱う。参照は画像50・動画10・音声10の計70件まで。HappyHorse 1.1・Wan 3.0との関係（後継か併存か）は公式に記載がないため、既存の行は残した。AAには12/14に追加され、T2V 1195（5位）、I2V 1184（5位）（2026-12-31取得、AA表示の公開日12/7・価格$12/分）。AAの行は「HappyWan」のみで、標準版とPrimeのどちらの計測かは記載なし。",
   "hf": "https://help.aliyun.com/en/model-studio/happywan",
   "sources": [
    "https://help.aliyun.com/en/model-studio/happywan",
@@ -3561,7 +3645,7 @@
    "https://developers.openai.com/api/docs/guides/daybreak",
    "https://developers.openai.com/api/docs/models/gpt-6.2-cyber"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3587,7 +3671,7 @@
    "https://developers.openai.com/api/docs/changelog",
    "https://developers.openai.com/api/docs/pricing"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3599,7 +3683,7 @@
   "availability_tier": "general",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "supersedes": [],
   "id": "glm-5-4-api",
   "name": "GLM-5.4",
@@ -3631,7 +3715,7 @@
   "availability_tier": "general",
   "license": "提供元の利用規約",
   "commercial": "conditional",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "supersedes": [],
   "id": "minimax-m4",
   "name": "MiniMax M4",
@@ -3675,7 +3759,7 @@
    "https://platform.minimax.io/docs/pricing/overview",
    "https://cloud.tencent.com/document/product/1823/130055/"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3705,7 +3789,7 @@
    "https://artificialanalysis.ai/leaderboards/models",
    "https://www.stdaily.com/web/gdxw/2026-12/03/content_623766.html"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "license": "提供元の利用規約",
   "commercial": "conditional",
   "supersedes": [],
@@ -3722,8 +3806,8 @@
   "access": "api",
   "summary_ja": "1回の要求で最大400万トークンを読める長文脈の推論モデル。コードベース全体や大量文書の読み込み、長いエージェント作業向け。AA Intelligence Index v5.1.1は37.5（12/28取得）。",
   "availability_ja": "12/21にSubQ API（subq-savant-1.5、Chat Completions／Responses）とOpenRouterで提供開始（公式ブログ）。公式文書ではSavant 1.5は「Early access」（APIキーごとに利用可否が異なる）、前版1.4は公開プレビュー。プレビュー扱いで掲載。",
-  "price_note": "100万トークンあたり（米ドル）：入力$0.10・キャッシュ$0.01・出力$0.50（定価）。プロンプト長による割増なし。画像入力は$0.20。推論トークンは出力として課金。12/27 23:59（米太平洋標準時、日本時間12/28 16:59）までは50%割引（入力$0.05・キャッシュ$0.005・出力$0.25）だった。月額プラン（Explorer $50／Adventurer $100、年払いは40%引き）は別。",
-  "detail_note": "Savant 1.4（12/2公開プレビュー）の後継。公式はSWE-Atlas-QnA-AA 73.7%、RULER 4Mで90.8%と説明（いずれもAA実施と記載）。推論は常時オン、temperatureは1固定（1.4の仕様）。旧1.4の評価値は引き継がない。 12/28：公式の料金表・モデル一覧は割引終了前の表示（50% off until December 27, 11:59 PM PST）のまま。状態表示は1.5が「Early access」、1.4が「Preview」で変化なし。",
+  "price_note": "100万トークンあたり（米ドル）：定価は入力$0.10・キャッシュ$0.01・出力$0.50。プロンプト長による割増なし。画像入力は$0.20。推論トークンは出力として課金。12/31時点の公式料金表は50%割引（入力$0.05・キャッシュ$0.005・出力$0.25）を2027-01-03 17:00（米太平洋標準時、日本時間1/4 10:00）まで延長して表示。月額プラン（Explorer $50／Adventurer $100、年払いは40%引き）は別。",
+  "detail_note": "Savant 1.4（12/2公開プレビュー）の後継。公式はSWE-Atlas-QnA-AA 73.7%、RULER 4Mで90.8%と説明（いずれもAA実施と記載）。推論は常時オン、temperatureは1固定（1.4の仕様）。旧1.4の評価値は引き継がない。 12/28：公式の料金表・モデル一覧は割引終了前の表示（50% off until December 27, 11:59 PM PST）のまま。状態表示は1.5が「Early access」、1.4が「Preview」で変化なし。 12/31：12/27で終わるとしていた50%割引を、公式料金表が1/3 17:00（PST）まで延長と表示（OpenRouterも$0.05／$0.25）。公式文書のモデル一覧は旧い「12/27まで」の表示のまま。状態表示は1.5が「Early access」で変化なし。",
   "context_note": "4,194,304トークン（400万）。入力はテキスト・画像、出力はテキスト。",
   "hf": "https://subq.ai/subq-savant-1-5",
   "sources": [
@@ -3734,7 +3818,7 @@
    "https://openrouter.ai/api/v1/models",
    "https://artificialanalysis.ai/leaderboards/models"
   ],
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "local_note": "重みの一般配布なし。API・サービスで利用。",
   "commercial": "conditional",
   "license": "提供元の利用規約",
@@ -3760,7 +3844,7 @@
   "availability_ja": "MiniMax APIで提供。重みが公開されたのは標準版のMiniMax-H3-Imageのみ（公開モデル側に掲載）。",
   "summary_ja": "MiniMax-H3-Imageの高速版。標準版と同じ生成・編集を短時間で返すAPI専用の段。",
   "price_note": "100万トークンあたり（米ドル）：テキスト入力$2.30、画像入力$3.00、画像出力$7.60。公式試算で1K画像の生成は約$0.035/枚。11/17 16:00 UTCまで16.6M画素以上の出力は50%引き。標準版は画像入力$1.50・出力$3.80。",
-  "detail_note": "AAの画像一覧でT2I 1068、編集1132（2026-12-28取得。11/13時点はT2I 1071・22位、編集1134・13位）。重みは非公開（AAも公開重みなし）。",
+  "detail_note": "AAの画像一覧でT2I 1068、編集1131（2026-12-31取得。11/13時点はT2I 1071・22位、編集1134・13位）。重みは非公開（AAも公開重みなし）。",
   "local_note": "重みの一般配布なし。API提供。",
   "hf": "https://platform.minimax.io/docs/guides/pricing-paygo",
   "sources": [
@@ -3789,7 +3873,7 @@
   "availability_ja": "火山方舟（中国）の画像生成APIで提供。海外のBytePlusでの提供・料金は未確認。",
   "summary_ja": "Seedream 5.0 Pro／Flashの能力を基に強化した画像生成・編集モデル。5.0 Pro・Flashは料金表に残るため別段として掲載。",
   "price_note": "火山方舟（人民元、1枚あたり）：入力画像0.05元、出力画像は総画素2.61M以下0.13元・2.61M超〜4.63M以下0.23元。",
-  "detail_note": "AAの画像一覧でT2I 1134、編集1155（2026-12-28取得。11/13時点はT2I 1135・10位、編集1159・6位）。",
+  "detail_note": "AAの画像一覧でT2I 1134、編集1153（2026-12-31取得。11/13時点はT2I 1135・10位、編集1159・6位）。",
   "local_note": "重みの一般配布なし。API提供。",
   "hf": "https://seed.bytedance.com/en/seedream5_5",
   "sources": [
@@ -4308,5 +4392,36 @@
   "license": "提供元の利用規約",
   "release_note": "公式文書に2.5の提供開始日の記載なし。AAの評価追加日（12/24）は提供開始日として使わない。",
   "supersedes": []
+ },
+ {
+  "id": "happyshrimp-2-0",
+  "name": "HappyShrimp 2.0",
+  "category": "music",
+  "series": "Alibaba HappyShrimp",
+  "org": "Alibaba（Alibaba Token Hub）",
+  "country": "CN",
+  "release": "2026-12-25",
+  "access": "api",
+  "summary_ja": "Alibabaの音楽生成モデル。歌詞付きの曲・インスト・カバーを作り、参照音源（最大3つ）の旋律や歌声を使った作り替えや、歌詞・旋律の部分編集もできる。",
+  "availability_ja": "12/25からAlibaba Cloud Model Studio（happyshrimp-2.0）で提供。APIは中国（北京）リージョンのみで、ワークスペース専用のエンドポイントが必要。",
+  "price_note": "Model Studio（中国・北京、人民元）：1曲0.2元（参照音源なし）、0.4元（参照音源あり。本数で値上がりしない）。曲の長さに関係なく1曲単位、入力は無料。",
+  "hf": "https://help.aliyun.com/en/model-studio/happyshrimp-guide",
+  "sources": [
+   "https://help.aliyun.com/en/model-studio/happyshrimp-guide",
+   "https://help.aliyun.com/en/model-studio/newly-released-models",
+   "https://help.aliyun.com/en/model-studio/model-pricing",
+   "https://www.alibabacloud.com/blog/603466"
+  ],
+  "verified_at": "2026-12-31",
+  "license": "提供元の利用規約",
+  "commercial": "conditional",
+  "local_note": "重みの一般配布は未確認。掲載する提供経路はAPI・サービス。",
+  "supersedes": [
+   "HappyShrimp 1.0"
+  ],
+  "availability_tier": "general",
+  "context_note": "10秒〜10分、44.1kHzのMP3とWAV。文章→曲（歌詞の自動生成・持ち込み）、インスト、参照→曲（旋律・歌声・画風の参照を最大3つ）、歌詞・旋律の部分編集。",
+  "detail_note": "1.0（8/18ベータ）は文章からの曲生成が中心だった。他人の声・曲・歌詞を参照に使うには権利者の許可が必要と公式に注記。対応する歌詞の言語の一覧はなく、日本語は未確認。AA音楽アリーナには未掲載（12/31時点）。",
+  "release_note": "Model Studioの新着モデル一覧（2026-12-25）。"
  }
 ]

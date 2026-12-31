@@ -1118,6 +1118,62 @@
   "rank": 16
  },
  {
+  "id": "mundus-dev",
+  "access": "open-weight",
+  "name": "Mundus Dev",
+  "org": "Sperid Labs（speridlabs）",
+  "country": "US",
+  "release": "2026-12-28",
+  "params_b": null,
+  "arch": "2段構成：パノラマ生成モデルiris-360で360°パノラマを作り、Mundus Devの重みで3D Gaussian Splatのシーンを生成。fast版は開始地点から見える範囲、dev版は隠れた部分まで生成",
+  "tasks": [
+   "scene"
+  ],
+  "spec": {
+   "output": "3D Gaussian Splat（.sog 圧縮8〜27MB、.ply 50〜190MB）。SuperSplat、Unreal Engine（実験的プラグイン）、Unity、Blender 5.3、three.js（Spark）で表示",
+   "inputs": "テキスト、写真1〜4枚（別の位置から撮影可）、写真＋テキスト、360°パノラマ（正距円筒、2:1、幅2048px以上）",
+   "other": "fast：RTX 4090で約1分（初回20GBダウンロード）。dev：RTX 4090で11〜15分（初回64GB、システムメモリ64GB推奨、32GBでも約1.5倍遅く動く）。dev版の場面は開始地点から0.5〜1.5mほどまでが破綻しにくく、静止シーンのみ（水・煙・人は動かない）。上位版Mundus Proは別構造でsperidlabsのプラットフォームのみ"
+  },
+  "features": {
+   "シーン生成": true,
+   "テキスト入力": true,
+   "複数視点入力": true,
+   "Gaussian Splat出力": true,
+   "メッシュ出力": false,
+   "商用可（制限なし）": false
+  },
+  "min_vram_gb": 24,
+  "rec_vram_gb": 24,
+  "vram_note": "公式：NVIDIA GPU 24GB（dev版は他のプロセスがGPUを使っていないこと）、Linux（x86-64）、ドライバ580以上。H100 80GBではfast 25〜45秒・dev 4〜7分",
+  "speed_note": "fast：RTX 4090で約1分、RTX 5090で1分未満。dev：RTX 4090で11〜15分、RTX 5090で6〜14分（重み読込後、公式計測、2〜5場面）",
+  "bench": [],
+  "quality_note": "家庭用の24GB GPU 1枚で、文章や写真から歩き回れる3D空間（Gaussian Splat）を作れる公開モデル。第三者評価はなく、公式も開始地点から離れると隙間や引き伸ばしが出ると明記。",
+  "ja_note": "モデルカードの言語は英語。日本語の文章入力の可否は未確認",
+  "license": "Mundus Dev Open Weights License Agreement",
+  "commercial": "conditional",
+  "license_note": "内部利用・評価・研究と非商用の再配布は可。出力の商用利用は、自社と関連会社の年間売上が500万ドル未満で、自前の環境で動かす場合に限り可。それ以外の商用利用は別途商用ライセンスが必要",
+  "price_note": null,
+  "hf": "https://huggingface.co/speridlabs/mundus-dev",
+  "tools": [
+   "公式Python（uv、MundusPipeline）",
+   "Hugging Face Spaces（fast版）",
+   "SuperSplat"
+  ],
+  "summary_ja": "米Sperid Labsの3D世界モデルの公開版（12/28）。文章や写真・360°パノラマから歩き回れる3D空間をGaussian Splatで作り、24GBのGPU 1枚で動く。",
+  "best_for_ja": "家庭用GPUで、文章や写真から3D空間を作ってゲームエンジンやWebで見たい場合（小規模事業者の商用を含む）",
+  "supersedes": [],
+  "sources": [
+   "https://huggingface.co/speridlabs/mundus-dev",
+   "https://speridlabs.com/research/mundus",
+   "https://github.com/speridlabs/mundus-dev",
+   "https://speridlabs.com/terms"
+  ],
+  "confidence": "medium",
+  "rank": 17,
+  "verified_at": "2026-12-31",
+  "notes": "公開日欄はHFのリポジトリ作成日（12/28）。国は利用規約の記載（米デラウェア州法人、本社マイアミ）による。"
+ },
+ {
   "id": "tripo-h3-5",
   "access": "api",
   "name": "Tripo H3.5",
@@ -1181,7 +1237,7 @@
   ],
   "confidence": "high",
   "rank": 17,
-  "verified_at": "2026-12-22",
+  "verified_at": "2026-12-31",
   "series": "Tripo high detail",
   "availability_tier": "general",
   "release_note": "公式変更履歴の2026年12月の項で「H3.5正式リリース」と記載（日付単位の記載なし）。それ以前はAPIのパブリックプレビュー。"
@@ -1319,12 +1375,12 @@
   "verified_at": "2026-12-16"
  },
  {
-  "id": "meshy-t2-5",
+  "id": "meshy-t3",
   "access": "api",
-  "name": "Meshy T2.5（Smart Topology）",
+  "name": "Meshy T3（Smart Topology）",
   "org": "Meshy",
   "country": "US",
-  "release": "2026-10-15",
+  "release": "2026-12-30",
   "params_b": null,
   "arch": "非公開",
   "tasks": [
@@ -1333,22 +1389,23 @@
    "texture"
   ],
   "spec": {
-   "output": "三角形のみの整ったローポリメッシュ（面数100〜30,000、既定15,000をtarget_polycountで指定）。テクスチャはMeshy N1（継ぎ目の少ない基本色）またはMeshy 7",
-   "other": "公式APIのSmart Topology系の最新一般提供版（ai_model: meshy-t2.5）。12/1に画像から面数を自動で決めるauto_polycountを追加。画像1枚またはテキストから生成（複数画像→3Dは非対応）。高速版のMeshy T2（既定4,000面、部品を分けて出力）も提供。12/20から別名meshy-smart-topology-latestと、ai_modelを省いたsmart-topology指定は、四角面主体のMeshy T3 Preview（meshy-t3-preview、メッシュ10クレジット）を実行するよう変わった。T2.5はai_model: meshy-t2.5の明示で引き続き使える（T3はプレビューのため台帳で追跡）"
+   "output": "四角面主体の整ったローポリメッシュ（既定7,500クワッド、100〜25,000クワッド。topology: triangleなら三角形100〜50,000、既定15,000）。OBJ・FBXは四角面を保持、GLB・STL・USDZ・3MFは三角形に分割。テクスチャはMeshy N1（基本色2K）またはMeshy 7（PBR、最大8K）",
+   "other": "12/30に公式APIで正式版（ai_model: meshy-t3、API v2・v1のImage to 3D・Text to 3D）。プレビュー版meshy-t3-previewを置き換え、面数の上限を引き上げた（旧プレビューは最大15,000クワッド）。別名meshy-smart-topology-latestとai_model省略時のsmart-topology指定もT3を実行。メッシュのみの生成は約10秒（公式の例）。三角形専用のMeshy T2.5（ai_model: meshy-t2.5、メッシュ5クレジット）と高速版T2も引き続き指定でき、公式はT2.5を指まで含むリグを付けるキャラクター向け（四角面メッシュではinclude_fingersのリグが400）と案内"
   },
   "features": {
    "綺麗なトポロジー": true,
+   "四角面（クワッド）メッシュ": true,
    "面数の指定": true,
    "テクスチャ生成": true,
    "テキスト入力": true,
-   "PBRテクスチャ": false
+   "PBRテクスチャ（Meshy 7併用）": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
   "vram_note": "API提供のためローカルGPU不要。",
-  "speed_note": "公式の数値なし。",
+  "speed_note": "公式の例でメッシュのみ約10秒（T2.5は約15秒）。",
   "bench": [],
-  "quality_note": "公式はT2より細部が鋭く入力画像に近い形と説明（自社比較）。第三者評価はない。高精細版Meshy 7.5を後から減面するより、ゲーム用の面数予算に合わせた形を直接作れる点が強み。",
+  "quality_note": "公式は四角面で3Dツールでの編集・細分化・リグ付けがしやすいと説明（自社比較）。第三者評価はない。高精細版Meshy 7.5を後から減面するより、面数予算に合わせた形を直接作れる。",
   "ja_note": null,
   "license": "API（利用規約）",
   "commercial": "yes",
@@ -1358,24 +1415,25 @@
    "REST API",
    "Webアプリ"
   ],
-  "price_note": "API：メッシュ5クレジット（T2と同額）、テクスチャはMeshy N1・Meshy 7とも10クレジット（Meshy 7の8Kは15）。T3 Previewはメッシュ10クレジット。プラン：Pro 月1,000クレジットほか（Meshy 7.5の行を参照）。",
-  "summary_ja": "Meshyのゲーム向けローポリ生成の最新版。指定した面数で整った三角形メッシュを作り、リグやアニメーションにつなげやすい。",
-  "best_for_ja": "リグを付けるゲームキャラクターや面数の決まったゲーム素材を、APIで量産したい場合",
+  "price_note": "API：メッシュ10クレジット（T3 Previewと同額。T2.5・T2は5）、Meshy N1テクスチャ付きで計20クレジット。プラン：Pro 月1,000クレジットほか（Meshy 7.5の行を参照）。",
+  "summary_ja": "Meshyのゲーム向けローポリ生成の最新版（12/30正式版）。指定した面数で四角面主体の整ったメッシュを作り、3Dツールで編集・リグ付けしやすい。",
+  "best_for_ja": "編集・細分化しやすい四角面のゲーム素材を、面数を決めてAPIで量産したい場合",
   "supersedes": [
+   "Meshy T2.5（Smart Topologyの既定）",
+   "Meshy T3 Preview",
    "Meshy T1／lowpoly（Smart Topologyの旧版）"
   ],
   "sources": [
    "https://docs.meshy.ai/api/v2/models.md",
    "https://docs.meshy.ai/en/api/changelog",
-   "https://docs.meshy.ai/llms.txt",
-   "https://docs.meshy.ai/api/pricing"
+   "https://docs.meshy.ai/api/pricing.md"
   ],
   "confidence": "high",
   "rank": null,
-  "verified_at": "2026-12-22",
+  "verified_at": "2026-12-31",
   "series": "Meshy smart topology",
   "availability_tier": "general",
-  "release_note": "2026-10-15は公式API変更履歴でImage to 3D・Text to 3Dへ追加された日（Webアプリでの提供日は未確認）"
+  "release_note": "2026-12-30は公式API変更履歴でmeshy-t3（正式版）が追加された日。プレビュー版は12/7追加。"
  },
  {
   "id": "rodin-gen-2-5",
@@ -1569,7 +1627,8 @@
   "confidence": "medium",
   "rank": 21,
   "series": "ByteDance Seed three dimensional",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "verified_at": "2026-12-31"
  },
  {
   "id": "marble-1-1",

@@ -37,8 +37,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1162,
-    "note": "全体3位（1位Wan 3.0 1175、2位Utopai X 1166）、オープンウェイト1位。768p版。2026-10-31時点。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1161,
+    "note": "全体3位（1位Wan 3.0 1175、2位Utopai X 1166）、オープンウェイト1位。768p版。2026-10-31時点。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -96,7 +96,7 @@
   "pick_reason": "AA Video Arena T2V（音声あり）全体3位・オープン1位。日本語のセリフに対応",
   "hl": {
    "label": "AA Arena",
-   "value": 1162
+   "value": 1161
   }
  },
  {
@@ -419,76 +419,65 @@
   "rank": 5
  },
  {
-  "id": "magi-2-preview",
+  "id": "magi-2-weights",
   "access": "open-weight",
-  "name": "MAGI-2 Preview",
+  "name": "MAGI-2（重み公開版）",
   "org": "Sand AI（Sand.ai）",
   "country": "CN",
-  "release": "2026-08-05",
-  "params_b": 114,
-  "arch": "MoE（MagiMoE）による音声・映像統合生成モデル。低解像度のpreview段→refiner段の2段構成。テキストエンコーダQwen3.5-27B、映像VAEはWan2.2のVAE、音声はStable Audio Open 1.0のVAE",
+  "release": "2026-12-28",
+  "params_b": 482,
+  "arch": "MoE（40層、隠れ次元6144。2〜37層が256エキスパート中8を使うMoE、前後各2層は密）。映像・音声・テキストのトークンを1本の系列で共通の時間軸に並べて同時生成。総482B・トークンあたり約27Bが有効。テキストエンコーダQwen3.5-27B、映像VAEはWan2.2、音声VAEはεar-VAE、独自の映像デコーダ（MAGI-2-TurboVAED）",
   "tasks": [
    "t2v",
    "i2v",
+   "r2v",
    "audio"
   ],
   "spec": {
-   "max_resolution": "1080p（refiner出力1088×1920）",
-   "max_duration_s": 10,
-   "fps": null,
-   "other": "現行リリースは10秒のみ対応。preview段は512×896。総パラメータ114B、トークンあたりのアクティブ約6B。チェックポイント合計約307GB"
+   "max_resolution": "720p（540p／720pを直接生成）",
+   "max_duration_s": 30,
+   "fps": 25,
+   "other": "25fpsまたは12.5fps、ステレオ44.1kHz音声を同時生成。16ステップ、CFGなし。文章→動画、文章＋先頭画像→動画、参照（画像・動画・音声）→動画。重みはbf16で約965GB（本体）＋テキストエンコーダ56GBなど。HFのsand-ai/MAGI-2に2026-12-28（UTC）に重みを公開（リポジトリ作成は12/20）。推論コードはGitHub（SandAI-org/MAGI-2）、vLLM-Omni（FP8／NVFP4量子化と層ごとのオフロード）・SGLang Diffusionも対応"
   },
   "features": {
    "音声同時生成": true,
-   "ComfyUI公式対応": false,
-   "プロンプト拡張用システムプロンプト同梱": true
+   "参照素材（画像・動画・音声）": true,
+   "公式量子化（FP8／NVFP4、vLLM-Omni経由）": true,
+   "商用利用は別契約": true
   },
-  "min_vram_gb": 640,
-  "rec_vram_gb": 640,
-  "vram_note": "公式要件はNVIDIA Hopper GPU 8基（H100 80GB×8で合計640GBとして記載）。1080pではpreviewとrefinerを80GB 1枚に同時に載せられず、段階間でオフロードすると明記。量子化版・ComfyUI対応はなし（2026-08時点）。個人GPUでは実質動かせない",
+  "min_vram_gb": 1920,
+  "rec_vram_gb": 1920,
+  "vram_note": "公式：約240GBのGPU 8基（各GPUに本体約146GB、ピーク約195GB、720p・30秒では約233GB）。80GB・141GBのGPUでは重みが載らないと明記。vLLM-OmniのFP8／NVFP4と層ごとのオフロードで80GB以上のGPUにも対応とされる（必要台数は公式未記載）。個人のPCでは動かせない",
   "speed_note": "公式の生成時間の記載なし",
-  "bench": [
-   {
-    "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1033,
-    "note": "全体15位。AAのAPI価格は「Coming soon」（2026-10-31時点）。値は2026-12-22取得に更新（順位・他モデルとの比較は旧時点の記述）",
-    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
-   },
-   {
-    "metric": "Artificial Analysis I2V Arena（音声あり, v1.1）ELO",
-    "value": 1046,
-    "note": "旧版v1.1での値（全体11位）。2026-10-31時点のI2V v2.1（音声あり）には未掲載。I2V v2.1（音声あり）にも掲載（12/10は968、12/13は965、12/22は967）",
-    "source": "https://artificialanalysis.ai/video/leaderboard/image-to-video/open-weights"
-   }
-  ],
-  "quality_note": "T2V（音声あり）はAAで15位。旧I2Vアリーナ（v1.1）ではオープンでH3に次ぐ2番手だったが、改版後のv2.1には未掲載。千億級のオープンMoE動画モデルとして話題になったが、Preview版で10秒固定、推論はtorchrun＋Dockerの公式パイプラインのみ",
-  "ja_note": null,
-  "license": "Apache-2.0",
-  "commercial": "yes",
-  "license_note": "HFモデルカードにApache 2.0と記載",
+  "bench": [],
+  "quality_note": "製品版MAGI-2の重みとして公開。AAの「MAGI-2」行（T2V 1149・I2V 1156、2026-12-31取得）は12/28以降このHFリポジトリを公開重みとして示すが、AAの計測はAPI版（11/24追加、1080p）で、重み公開版の540p／720p設定と同一かは未確認のため値は載せない。旧MAGI-2 Previewの行はAAの一覧から外れた",
+  "ja_note": "対応言語の記載なし。日本語の台詞品質は未確認",
+  "license": "MAGI Model Community License Agreement v1.0",
+  "commercial": "no",
+  "license_note": "非商用（個人の学習・創作、非営利の教育・研究・オープンソース）は無料。営利組織の利用（社内評価を含む）とホスティング提供は規模を問わず別途書面の許諾が必要。MAGI-2と出力で他モデルを学習・蒸留することは禁止。旧MAGI-2 PreviewのApache-2.0から条件が大きく変わった",
   "price_note": null,
-  "hf": "https://huggingface.co/sand-ai/MAGI-2-preview",
+  "hf": "https://huggingface.co/sand-ai/MAGI-2",
   "tools": [
    "公式PyTorch（torchrun）",
-   "Docker"
+   "Docker",
+   "vLLM-Omni",
+   "SGLang Diffusion"
   ],
-  "summary_ja": "Sand AIの114B MoE音声付き動画モデル（プレビュー版）で、品質はオープンで上位。H100級GPUが8基必要なため、個人のPCでは動かせない。",
-  "best_for_ja": "H100/H200クラスタを持つ研究機関・企業が、Apache 2.0で高品質な音声付きI2Vを自前運用したい場合",
+  "summary_ja": "Sand AIの動画モデルMAGI-2の重み公開版（12/28）。482BのMoEで、音声付き動画を最長30秒・720pまで作れる。非商用は無料だが商用は別契約で、動かすには240GB級GPUが8基必要。",
+  "best_for_ja": "大規模GPUクラスタを持つ研究機関が、最上位級の音声付き動画モデルを非商用で研究したい場合",
   "supersedes": [
-   "MAGI-1"
+   "MAGI-2 Preview"
   ],
   "sources": [
-   "https://huggingface.co/sand-ai/MAGI-2-preview",
-   "https://comfyui-wiki.com/en/news/2026-08-05-magi-2-preview",
-   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-   "https://artificialanalysis.ai/video/leaderboard/image-to-video/open-weights"
+   "https://huggingface.co/sand-ai/MAGI-2",
+   "https://github.com/SandAI-org/MAGI-2",
+   "https://huggingface.co/sand-ai/MAGI-2-TurboVAED",
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video"
   ],
   "confidence": "medium",
   "rank": 6,
-  "hl": {
-   "label": "AA Arena",
-   "value": 1033
-  }
+  "verified_at": "2026-12-31",
+  "release_note": "HFのsand-ai/MAGI-2で重みのコミット（「MAGI-2 model weights」）が2026-12-28 15:57 UTC。公式ブログ・告知は未確認。"
  },
  {
   "id": "magi-2",
@@ -511,19 +500,19 @@
    "max_resolution": "1080p",
    "max_duration_s": 30,
    "fps": null,
-   "other": "公式は1回で最長30秒のネイティブ1080p音声付き動画、マルチモーダル参照、精密な編集、自動のカメラ計画をうたう。Higgsfieldの案内では4〜30秒・1080pのみ、アスペクト比6種、参照は画像10・動画5・音声5まで、先頭／末尾フレーム指定あり。Sand.aiのAPIプラットフォーム（platform.sand.ai）とHiggsfieldで提供。8月公開の重み公開版MAGI-2 Previewとは別の製品版で、製品版の重み公開は公式に確認できない"
+   "other": "公式は1回で最長30秒のネイティブ1080p音声付き動画、マルチモーダル参照、精密な編集、自動のカメラ計画をうたう。Higgsfieldの案内では4〜30秒・1080pのみ、アスペクト比6種、参照は画像10・動画5・音声5まで、先頭／末尾フレーム指定あり。Sand.aiのAPIプラットフォーム（platform.sand.ai）とHiggsfieldで提供。12/28にMAGI-2の重み（482B MoE、540p／720p、非商用は無料・商用は別契約）がHFで公開された（別行「MAGI-2（重み公開版）」）。API版は1080p出力で、重み公開版と同じ設定かは公式に記載なし。12/31時点で公式サイトは新モデルMAGI-2.5（最長30秒・1080p）を告知しているが、APIの料金表はmagi-2のみ（MAGI-2.5は台帳で保留）"
   },
   "features": {
    "音声同時生成": true,
    "参照素材（画像・動画・音声）": true,
    "首尾フレーム指定": true,
-   "重み公開": false
+   "重み公開（別行、540p／720p）": true
   },
   "min_vram_gb": null,
   "rec_vram_gb": null,
-  "vram_note": "API・サービス提供のみ（重み公開版は別行のMAGI-2 Preview）",
+  "vram_note": "API・サービス提供（重み公開版は別行のMAGI-2（重み公開版））",
   "speed_note": null,
-  "price_note": "Sand.ai API（直販、platform.sand.ai）：magi-2・1080pで1秒$0.08（米ドル、12/1確認）。ただし直販は入金（Top-up）に未対応で、開始日は公式Xで告知予定と記載。Higgsfield API：10秒$0.80、15秒$1.20、30秒$2.40（1秒$0.08相当）。HiggsfieldのPlus会員（月$59・1,200クレジット）では10秒25クレジット。AAの表示も$4.80／分",
+  "price_note": "Sand.ai API（直販、platform.sand.ai）：magi-2・1080pで1秒$0.08（米ドル、12/1確認）。ただし直販は入金（Top-up）に未対応で、開始日は公式Xで告知予定と記載。Higgsfield API：10秒$0.80、15秒$1.20、30秒$2.40（1秒$0.08相当）。HiggsfieldのPlus会員（月$59・1,200クレジット）では10秒25クレジット。AAの表示も$4.80／分。12/31確認：公式料金表はmagi-2・1080pでリアルタイム$0.08／秒、バッチ$0.05／秒",
   "bench": [
    {
     "metric": "Artificial Analysis I2V Arena（音声あり, AA-Video-I2V v2.1）ELO",
@@ -548,7 +537,7 @@
    "Sand.ai API Platform",
    "Higgsfield"
   ],
-  "summary_ja": "中国Sand AIの動画モデル製品版。最長30秒・1080pの音声付き動画を一度に作れ、AAの画像からの動画生成で全体1位。現時点では重みは公開されていない。",
+  "summary_ja": "中国Sand AIの動画モデル製品版。最長30秒・1080pの音声付き動画をAPIで作れ、AAの画像からの動画生成で上位。12/28に重み（540p／720p）も公開された（別行）。",
   "best_for_ja": "画像から高品質な音声付き動画を比較的安くAPIで作りたい場合",
   "supersedes": [],
   "sources": [
@@ -556,7 +545,8 @@
    "https://platform.sand.ai/docs/model-pricing/",
    "https://higgsfield.ai/blog/higgsfield-magi-2",
    "https://artificialanalysis.ai/video/leaderboard/image-to-video",
-   "https://artificialanalysis.ai/video/leaderboard/text-to-video"
+   "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+   "https://huggingface.co/sand-ai/MAGI-2"
   ],
   "confidence": "medium",
   "hl": {
@@ -567,7 +557,7 @@
   "series": "Sand.ai MAGI video",
   "availability_tier": "general",
   "release_note": "公式サイト・APIドキュメントに日付の記載なし。Higgsfieldの告知記事は11/25、AAの表示は2026-11-24だが公式の裏付けがないため月まで（12/1再確認）",
-  "verified_at": "2026-12-01"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "cosmos3-super-image2video",
@@ -1489,8 +1479,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1238,
-    "note": "全体3位（範囲3〜3。1位Kling 4.5 Preview 1269、2位Muse Video 2 (720p) 1262）。AAへの追加は12/24（introducedAt）、AA表示の公開日12/16、AA表示の価格$37.32/分。2026-12-28取得",
+    "value": 1236,
+    "note": "全体3位（範囲3〜3。1位Kling 4.5 Preview 1269、2位Muse Video 2 (720p) 1262）。AAへの追加は12/24（introducedAt）、AA表示の公開日12/16、AA表示の価格$37.32/分。2026-12-28取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -1531,11 +1521,11 @@
   "rank": 19,
   "series": "ByteDance Seedance flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "release_note": "12/16に火山エンジンのFORCEで発表と報道。火山方舟の模型发布公告は2026年12月の項に「新发布」、BytePlusのチュートリアルは「一般提供、試用・API呼び出し可」と記載（12/22確認）。日付単位の提供開始日は公式で確認できないため月までにした（モデルIDの261215から推測しない）。 AAの表示の公開日は12/16（AAへの追加は12/24）だが、公式の提供開始日ではないため月までのままにした。",
   "hl": {
    "label": "AA T2V",
-   "value": 1238
+   "value": 1236
   }
  },
  {
@@ -1601,7 +1591,7 @@
   "rank": null,
   "series": "ByteDance Seedance Flash",
   "availability_tier": "general",
-  "verified_at": "2026-12-28",
+  "verified_at": "2026-12-31",
   "release_note": "火山方舟の模型发布公告で2026年12月の新発表。BytePlusのチュートリアル（12/27更新）では2.6系として2.6と並んで利用案内があり、12/22時点の「試用・APIは近日提供」の表記は消えた。料金表の割引は12/22 21:00（UTC+8）開始。日付単位の提供開始日は公式で確認できないため月までにした（モデルIDの261215から推測しない）。"
  },
  {
@@ -1680,7 +1670,7 @@
   ],
   "confidence": "high",
   "rank": 20,
-  "verified_at": "2026-12-16",
+  "verified_at": "2026-12-31",
   "series": "BFL FLUX Video standard",
   "availability_tier": "general",
   "hl": {
@@ -1776,8 +1766,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1149,
-    "note": "全体7位（2026-10-31時点）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1150,
+    "note": "全体7位（2026-10-31時点）。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -1819,7 +1809,7 @@
   "rank": 21,
   "hl": {
    "label": "AA Arena",
-   "value": 1149
+   "value": 1150
   },
   "series": "MiniMax Hailuo Max",
   "availability_tier": "general"
@@ -1859,8 +1849,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, v2.1）ELO",
-    "value": 1149,
-    "note": "全体5位（範囲3〜8、11/13取得）。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1148,
+    "note": "全体5位（範囲3〜8、11/13取得）。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -1897,7 +1887,7 @@
   "availability_tier": "general",
   "hl": {
    "label": "AA T2V",
-   "value": 1149
+   "value": 1148
   }
  },
  {
@@ -1993,7 +1983,7 @@
    "max_resolution": "4K（1080p・4KでHDR出力可。APIは11/19から4K・HDRに対応）",
    "max_duration_s": 30,
    "fps": null,
-   "other": "1回の生成で3〜30秒。動画延長で合計最大2分（予定）。Omni Referenceで参照素材を最大15件（画像10・動画5・被写体7まで）、キーフレーム最大10枚、プロンプト最大8,000トークン。Kling MCP/CLIに対応。2026-09-28に年額Ultra会員向けにKling 4.0 Flash（約20秒・720pまで）を先行提供し、2026-10-15に全ユーザーへ正式公開。公式APIはKling 4.0 Flash（11/4）、アスペクト比4:3・3:4（11/14）、4K・HDR（11/19、settings.dynamic_range）の順に追加（公式API更新履歴）"
+   "other": "1回の生成で3〜30秒。動画延長で合計最大2分（予定）。Omni Referenceで参照素材を最大15件（画像10・動画5・被写体7まで）、キーフレーム最大10枚、プロンプト最大8,000トークン。Kling MCP/CLIに対応。2026-09-28に年額Ultra会員向けにKling 4.0 Flash（約20秒・720pまで）を先行提供し、2026-10-15に全ユーザーへ正式公開。公式APIはKling 4.0 Flash（11/4）、アスペクト比4:3・3:4（11/14）、4K・HDR（11/19、settings.dynamic_range）の順に追加（公式API更新履歴）。限定提供の後継Kling 4.5 Preview（12/14）は別行で掲載し、正式版が出るまでKling 4.0を一般提供の現行として維持"
   },
   "features": {
    "音声同時生成（ステレオ）": true,
@@ -2008,8 +1998,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis T2V Arena（音声あり, AA-Video-T2V v2.1）ELO",
-    "value": 1143,
-    "note": "全体11位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-28取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 1144,
+    "note": "全体11位（首位Wan 3.0 1175）。2026-12-01取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video"
    },
    {
@@ -2052,7 +2042,7 @@
   },
   "series": "Kling flagship",
   "availability_tier": "general",
-  "verified_at": "2026-12-01"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "runway-gen-4-5",
@@ -2261,7 +2251,7 @@
   },
   "series": "Vidu flagship",
   "availability_tier": "general",
-  "verified_at": "2026-11-07"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "scail-2",

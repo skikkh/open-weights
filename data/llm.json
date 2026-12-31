@@ -1,5 +1,237 @@
 [
  {
+  "id": "xing4-1-flash",
+  "name": "Xing4.1-Flash",
+  "short": "Xing4.1 Flash",
+  "family": "Xing（旧TeleChat）",
+  "org": "China Telecom Artificial Intelligence Technology（中国電信のAI子会社。XingChen-AGI、旧TeleChat）",
+  "country": "CN",
+  "release": "2026-12-30",
+  "arch": "MoE（MLA＋DeepSeek Sparse Attention＋IndexShare（4層ごとに疎注意の選択結果を共有）、専門家256中8＋共有1、45層）",
+  "total_b": 286.1,
+  "active_b": 17,
+  "native_precision": "BF16（学習時はMindSpore形式、HFはTransformers形式に変換した重み）",
+  "weights_gb": 572.3,
+  "q4_gb": 161.7,
+  "context_k": 1048.576,
+  "modality": [
+   "text"
+  ],
+  "mode": "hybrid",
+  "license": "Apache License 2.0",
+  "commercial": "yes",
+  "license_note": "Apache-2.0。",
+  "hf": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+  "summary_ja": "中国電信のAI子会社が公開したXing 4系列の改良版（総285B、稼働17B）。11月のXing4.1-Previewと同じ規模で、疎注意の選択結果を層の間で共有するIndexShareを加えた。Huawei Ascend 910C 8,192基とMindSporeで学習し、エージェント型のコーディング・長い作業向け。AA Intelligence Index v5.1.1は32.6。",
+  "strengths": [
+   "coding",
+   "agent",
+   "tool-use",
+   "long-context"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": null,
+   "hle": null,
+   "aime": null,
+   "lcb": null,
+   "mmlu_pro": 86.8,
+   "terminal_bench2": null,
+   "tau2": null,
+   "browsecomp": null
+  },
+  "bench_note": "公式モデルカード（12/30）。Terminal-Bench 4.1 50・Terminal-Bench-Science 0.1 32・AutomationBench-AA 70・AA-Omniscience正答率41はAAの値の引用。そのほかは開発元の内部評価：SWE-Bench ProMax 65.6、SWE-Bench Science 56.3、CyberGym 89.8、Toolathlon 78.09、IFBench 80、HLE-Diamond（ツールあり・テキストのみ）70。比較表はDeepSeek-V4.1-Flash-1017・GLM-5.3（旧版）。aa_indexはAA v5.1.1（12/31取得）。Nejumiは未掲載。Previewの値（Terminal-Bench 2.1 80.8、GPQA 89.3など）は引き継いでいない。",
+  "aa_index": 32.6,
+  "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の対応明記・評価はない。",
+  "deploy_note_ja": "BF16で約572GB（公式は80GB級GPU×8）。vLLMは公式の外部プラグイン、SGLangはPR #63234（12/30）から自前でビルド、Ascend向けにvLLM-Ascendの手順あり。公式の量子化版・GGUFはない（12/31時点）。第三者の版：IQ3_XXS GGUF（約113GB、パッチを当てたAbyssが必要）、oMLX 4bit（約162GB）、Basalt向けNVFP4（約163GB、実行環境は未公開）。",
+  "engines": [
+   "vLLM",
+   "SGLang",
+   "Transformers",
+   "vLLM-Ascend",
+   "Abyss（パッチ版）"
+  ],
+  "supersedes": [
+   "Xing4.1-Preview"
+  ],
+  "notes": "HFのリポジトリは2026-12-30 07:27 UTCに作成、重みは同日にアップロード。公式の発表文は確認できず、HFの公開日をreleaseとした。技術報告はXing4.1-Previewと同じarXiv 2611.22115。カードは「Xing 4系列のエージェント・コーディング向けの改良版」と説明し、規模・構造がPreviewと同じため同系列の後継として置換。小型のXing4.0-29B-A4Bは役割（サイズ）の違う現行版として残す。",
+  "sources": [
+   "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+   "https://huggingface.co/XingChen-AGI/Xing4.1-Flash/blob/main/README_ZH.md",
+   "https://huggingface.co/papers/2611.22115",
+   "https://github.com/XingChen-AGI/xing4-vllm-plugin",
+   "https://artificialanalysis.ai/leaderboards/models"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-31",
+  "local_q": {
+   "summary_ja": "公式の量子化版はまだない。第三者のIQ3_XXS（約113GB）でRTX 5090 32GB＋メインメモリ96GBの1台で動いた報告があるが、思考ありで1回の応答に中央値23秒かかり、生成速度（tok/s）の記載はない。",
+   "quants": [
+    {
+     "name": "IQ3_XXS（wsjwong、専門家IQ3_XXS・ほかQ8_0）",
+     "bits": 3.16,
+     "size_gb": 113.2,
+     "source": "https://huggingface.co/wsjwong/Xing4.1-Flash-IQ3_XXS-GGUF",
+     "note": "実験的。IndexShare用のパッチを当てたAbyssが必要。MTP層は除外"
+    },
+    {
+     "name": "oQ4e（rbourgeat、oMLX 4bit）",
+     "bits": 4.52,
+     "size_gb": 161.7,
+     "source": "https://huggingface.co/rbourgeat/Xing4.1-Flash-oQ4e",
+     "note": "Apple Silicon（oMLX）向け。MTP層は除外"
+    },
+    {
+     "name": "NVFP4（florian862-art、Basalt向け）",
+     "bits": 4.55,
+     "size_gb": 162.8,
+     "source": "https://huggingface.co/florian862-art/Xing4.1-Flash-NVFP4-Basalt-Exp",
+     "note": "試験用。公開版のBasaltはまだ非対応と配布者が明記"
+    },
+    {
+     "name": "BF16（公式）",
+     "bits": 16.0,
+     "size_gb": 572.3,
+     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+    }
+   ],
+   "reports": [
+    {
+     "hardware": "RTX 5090 32GB＋DDR5 96GB（Ryzen 7 9800X3D）",
+     "quant": "IQ3_XXS（Abyssのパッチ版、16K文脈、思考あり）",
+     "gen_tok_s": null,
+     "source": "https://huggingface.co/wsjwong/Xing4.1-Flash-IQ3_XXS-GGUF/blob/main/NOTES.md"
+    }
+   ],
+   "note_ja": "bitsは実ファイル容量×8÷HF集計286.1Bの実効値。容量は12/31にHFのファイル一覧で確認。RTX 5090の報告は68問中54問に合格、1回の応答は中央値23.02秒（読み込み・思考・やり直し込み）で、tok/sではないため数値欄は空欄。GPUの空きは約1.4GiBで余裕は小さいと配布者が記載。"
+  }
+ },
+ {
+  "id": "llada3-0-air-preview",
+  "name": "LLaDA3.0-Air-Preview",
+  "short": "LLaDA3.0 Air",
+  "family": "LLaDA（拡散言語モデル）",
+  "org": "Ant Group（inclusionAI）",
+  "country": "CN",
+  "release": "2026-12-30",
+  "arch": "MoE（Ling-3.2-airのKDA線形注意＋Gated MLAを継続学習。ブロック拡散で下書きし自己回帰で検証する自己投機デコード、ブロック内は双方向のBiKDA）",
+  "total_b": 124.9,
+  "active_b": 5.5,
+  "native_precision": "BF16",
+  "weights_gb": 249.8,
+  "context_k": 262.144,
+  "modality": [
+   "text",
+   "image"
+  ],
+  "mode": "thinking",
+  "license": "MIT",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+  "summary_ja": "Ling-3.2-air（総124B、稼働5.5B）を、次の語の予測とブロック拡散の両方で継続学習した画像対応モデルのプレビュー版。同じモデルが拡散で複数の語をまとめて下書きし、通常の1回の計算で検証するため、別のドラフトモデルなしで通常の生成より2.4〜3.3倍速いと開発元は説明している。",
+  "strengths": [
+   "efficiency",
+   "reasoning",
+   "vision",
+   "agent"
+  ],
+  "bench": {
+   "swe_verified": null,
+   "gpqa": 86.11,
+   "hle": 27.34,
+   "aime": 93.33,
+   "lcb": 79.52,
+   "mmlu_pro": null,
+   "terminal_bench2": 73.03,
+   "tau2": null,
+   "browsecomp": 82.57
+  },
+  "bench_note": "公式モデルカード（自己申告、第三者による再現なし）。aimeはAIME 2026、lcbはLiveCodeBench v6、hleはテキストのみ、terminal_bench2はTerminal-Bench 2.1。ほかにSWE-bench Pro 51.98、AutomationBench v1.0.6 68.76、MMMU-Pro Vision 75.66、OmniDocBench 1.5 90.82。速度は同じBF16モデルの通常生成との比較で、一般3.27倍・エージェント2.44倍（1ステップあたり）・画像2.58倍（いずれもエンドツーエンド）。AA・Nejumiには未掲載（12/31確認）。",
+  "aa_index": null,
+  "japanese_note": "モデルカードの言語表記は中国語・英語。日本語の対応明記・評価はない。",
+  "deploy_note_ja": "BF16で約250GB（公式の目安は約233GiB）。SGLangの専用ブランチ（asahi/llada3_moe）で、BF16とFlashAttention-3に対応したGPU4枚・同時1リクエストの手順。標準は262,144トークン、YaRN 4倍で約1Mまで拡張可。量子化版・llama.cpp対応は未確認。",
+  "engines": [
+   "SGLang（専用ブランチ）"
+  ],
+  "supersedes": [],
+  "notes": "HFのリポジトリは2026-12-30 08:16 UTCに作成。カードのbase_modelは同じ組織のLing-3.2-airで、継続学習した別役割（拡散による高速生成）のモデルとして別行にした（Ling-3.2-airは残す）。同時公開のLLaDA3.0-Liveは音声対話・音声合成のモデルで、この行には含めない。",
+  "sources": [
+   "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+   "https://www.inclusion-ai.org/LLaDA3.0/",
+   "https://huggingface.co/collections/inclusionAI/llada30"
+  ],
+  "confidence": "medium",
+  "verified_at": "2026-12-31",
+  "q4_unverified": true
+ },
+ {
+  "id": "sci-llm-jp-4-8b-thinking",
+  "name": "sci-llm-jp-4-8b-thinking",
+  "short": "sci-llm-jp-4-8b",
+  "family": "LLM-jp",
+  "org": "国立情報学研究所（NII）大規模言語モデル研究開発センター（LLMC）",
+  "country": "JP",
+  "release": "2026-12-28",
+  "arch": "Dense",
+  "total_b": 8.6,
+  "active_b": null,
+  "native_precision": "BF16",
+  "weights_gb": 17.2,
+  "q4_gb": 5.3,
+  "context_k": 64,
+  "modality": [
+   "text"
+  ],
+  "mode": "thinking",
+  "from_scratch": true,
+  "base_model": "llm-jp-4-8b-base",
+  "license": "Apache License 2.0",
+  "commercial": "yes",
+  "license_note": null,
+  "hf": "https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking",
+  "summary_ja": "LLM-jpの学術分野ワーキンググループが作った、日本語・英語の科学・学術向け8B推論モデル。llm-jp-4-8b-base（NIIがゼロから事前学習）に学術論文中心の1,500億トークンを追加学習し、長い推論・ツール利用のSFTと2段の強化学習を加えた。開発元の科学ベンチ（11課題）平均は64.9で、llm-jp-4.1-8b-thinking（53.2）・Qwen3-8B（59.9）より高く、Qwen3.5-9B（73.6）には届かない。",
+  "strengths": [
+   "japanese",
+   "reasoning",
+   "math",
+   "efficiency"
+  ],
+  "jp_bench": {
+   "nejumi": null,
+   "swallow_avg": null,
+   "jmmlu": null,
+   "ja_mtbench": null,
+   "other": "LLM-jp SciBench v1.1（開発元、11課題平均）: 64.9（llm-jp-4.1-8b-thinking 53.2、Qwen3-8B 59.9、Qwen3.5-9B 73.6）。GPQA Diamond日本語版68.6、MMLU-ProX JA 70.7、JMedQA 83.3"
+  },
+  "jp_bench_note": "値はモデルカード・技術ブログ（2026-12-28）の自己申告（reasoning_effort=high）。Nejumi・Swallow LBには未掲載",
+  "bench": {
+   "gpqa": 68.5,
+   "mmlu_pro": 73.9,
+   "aime": 75.4,
+   "lcb": null,
+   "swe_verified": null
+  },
+  "bench_note": "公式モデルカード（自己申告）。gpqaはGPQA Diamond英語版（8回平均）、aimeはAIME 2026（8回平均、Swallowのプロンプト）。ほかにAIME 2024 80.4・2025 73.8、OlympiadBench 69.4、SciCode-Verified（小問単位）46.7、HLE-Diamond 3.2。",
+  "aa_index": null,
+  "japanese_note": "日本語・英語の両方で評価（GPQA日本語版・MMLU-ProX JA・JMedQA）。日本語の入力でも推論は主に英語で行い、答えは質問の言語で返す。日本語の学習データの多くは機械翻訳のため、翻訳調になることがあるとカードに記載。研究開発用で本番サービスへの直接利用は想定していない。医療診断・法務・金融の判断には使わないよう明記。",
+  "deploy_note_ja": "BF16で約17GBのため24GB GPU1枚。トークナイザー・チャットテンプレート・vLLMのパーサーはLLM-jp-4と共通。推奨はreasoning_effort=high・最大65,536トークン（難しい数学では推論が数万トークンになる）。公式の量子化版はなく、第三者のimatrix GGUF（Q4_K_M 約5.3GB）がある。",
+  "engines": [
+   "vLLM",
+   "Transformers",
+   "llama.cpp（第三者GGUF）"
+  ],
+  "supersedes": [],
+  "notes": "llm-jp-4.2-8b-thinking（汎用）とは役割の違う科学・学術特化版として別行にした。HFリポジトリ作成と重みのアップロードは12/27、技術ブログ（英語）での公開告知は12/28（日本語版は準備中）。12/28の台帳ではllm-jp-4-8b-baseの派生・特化として選定範囲外にしたが、土台は同じNIIのゼロから学習したモデルで、国産の分野特化版（PLaMo 3.0 Finなど）を載せる方針に合わせて12/31に追加した。",
+  "sources": [
+   "https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking",
+   "https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking",
+   "https://huggingface.co/T0MANnn/sci-llm-jp-4-8b-thinking-imatrix-GGUF"
+  ],
+  "confidence": "high",
+  "verified_at": "2026-12-31"
+ },
+ {
   "id": "glm-5-4",
   "name": "GLM-5.4",
   "short": "GLM-5.4",
@@ -448,7 +680,7 @@
   "bench_note": "公式モデルカード（NVIDIA測定、1回ずつ、ループ4回）。aimeはAIME25、terminal_bench2欄はTerminal-Bench 2.1。ループ1回ではGPQA 65.7・AIME25 74.8・SWE-bench Verified 47.1・LCB v6 57.8。ほかにτ³-Banking 19.7、AA-LCR 73.0、IFBench 76.0（ループ4回）。",
   "aa_index": null,
   "japanese_note": "公式カードの対応言語は英語のみ。日本語での評価は未確認。",
-  "deploy_note_ja": "BF16で約8.2GB、公式NVFP4は約3.5GB（Blackwell世代GPU向け）。公式GGUFはBF16（約8.2GB）のみ。vLLMはPR #69214（審査中）の分岐版、llama.cppはPR #32766の分岐版が必要とカードに記載。最後のループのKVだけを保持する設定で、ループを増やしても注意のKVメモリは1回分のまま。",
+  "deploy_note_ja": "BF16で約8.2GB、公式NVFP4は約3.5GB（Blackwell世代GPU向け）。公式GGUFはBF16（約8.2GB）に加え、12/28にNVFP4版（約4.6GB）が出た。vLLMはPR #69214（審査中）の分岐版、llama.cppはPR #32766の分岐版（nemotron-academiaブランチ）が必要とカードに記載（12/31時点も同じ）。最後のループのKVだけを保持する設定で、ループを増やしても注意のKVメモリは1回分のまま。",
   "engines": [
    "vLLM",
    "llama.cpp",
@@ -462,7 +694,8 @@
    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
    "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
    "https://research.nvidia.com/labs/nemotron/dory2.0/",
-   "https://openmdw.ai/license/1-1/"
+   "https://openmdw.ai/license/1-1/",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF"
   ],
   "confidence": "high",
   "verified_at": "2026-12-28",
@@ -3116,8 +3349,16 @@
   "confidence": "medium",
   "verified_at": "2026-12-28",
   "local_q": {
-   "summary_ja": "公式系GGUF（AngelSlim）でM5 Max 128GBが約48 tok/s（Q4_K_M）、RTX Spark 128GBが約32 tok/s（SPARK-4Bit-Fast）と、128GB機で実用速度が出る報告（いずれも開発元側の測定、llama.cppは未統合のPR版）。Strataなら64GBのMac miniでも約17 tok/s。",
+   "summary_ja": "公式系GGUF（AngelSlim）でM5 Max 128GBが約48 tok/s（Q4_K_M）、RTX Spark 128GBが約32 tok/s（SPARK-4Bit-Fast）と、128GB機で実用速度が出る報告（いずれも開発元側の測定、llama.cppは未統合のPR版）。Strataなら64GBのMac miniでも約17 tok/s。12/30には2bit級（STQ-2.25）でRTX 5080 16GB＋メモリ64GBの機械が約83 tok/sという配布者の報告も出た。",
    "quants": [
+    {
+     "name": "STQ-2.25（Ouroboros、専門家平均2.25bit・Basalt／Nest-LLM形式）",
+     "bits": null,
+     "size_gb": 117.36,
+     "resident_gb": 54.0,
+     "source": "https://huggingface.co/ouroborosofficial/Hy4.1-flash-220B-STQ-2.25-64GB",
+     "note": "Engram表（63.4GB、FP8）はSSDから読む。本体54.0GB"
+    },
     {
      "name": "IQ2_CH（AngelSlim公式）",
      "bits": 4.58,
@@ -3194,9 +3435,15 @@
      "quant": "IQ2（Strata、MTP k=2、8K文脈）",
      "gen_tok_s": 17.3,
      "source": "https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF"
+    },
+    {
+     "hardware": "RTX 5080 16GB＋DDR5 64GB（Ryzen 9 9950X3D）",
+     "quant": "STQ-2.25（Nest-LLM、DFly2.1併用、Engram表はSSD）",
+     "gen_tok_s": 83.4,
+     "source": "https://huggingface.co/ouroborosofficial/Hy4.1-flash-220B-STQ-2.25-64GB"
     }
    ],
-   "note_ja": "bitsはAngelSlimのカードのbpw（Engram表込み）。IQ2_CH・INT4はファイル容量×8÷総パラメータ約220.3Bの概算。各版とも約63GBのEngram表は共通。速度はいずれも配布者・開発元側の自己計測。Strataの16GiB予算の測定はGPUの機種の記載がない。"
+   "note_ja": "bitsはAngelSlimのカードのbpw（Engram表込み）。IQ2_CH・INT4はファイル容量×8÷総パラメータ約220.3Bの概算。各版とも約63GBのEngram表は共通。速度はいずれも配布者・開発元側の自己計測。Strataの16GiB予算の測定はGPUの機種の記載がない。 STQ-2.25の83.4 tok/sは配布者の自己計測（会話・構造化・文章の3種の合計値、温めた状態で86.8）で、BF16との次の語の一致率は80.4%と配布者が記載（品質低下あり）。"
   }
  },
  {
@@ -10528,94 +10775,6 @@
   "confidence": "medium",
   "verified_at": "2026-11-28",
   "q4_unverified": true
- },
- {
-  "id": "xing4-1-preview",
-  "name": "Xing4.1-Preview",
-  "short": "Xing4.1 Preview",
-  "family": "Xing（旧TeleChat）",
-  "org": "China Telecom Artificial Intelligence Technology（中国電信のAI子会社。XingChen-AGI、旧TeleChat）",
-  "country": "CN",
-  "release": "2026-11-25",
-  "arch": "MoE（MLA＋DeepSeek Sparse Attention、専門家256中8＋共有1、45層）",
-  "total_b": 286.5,
-  "active_b": 17,
-  "native_precision": "BF16（公式FP8・NVFP4・MindSpore形式版あり）",
-  "weights_gb": 573.2,
-  "q4_gb": 184.2,
-  "context_k": 1048.576,
-  "modality": [
-   "text"
-  ],
-  "mode": "hybrid",
-  "license": "Apache License 2.0",
-  "commercial": "yes",
-  "license_note": "Apache-2.0。",
-  "hf": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
-  "summary_ja": "中国電信のAI子会社がXingシリーズの旗艦として公開した285B MoE（稼働17B）のプレビュー版。Huawei Ascend 910C 8,192基とMindSporeだけで学習し、エージェント型のコーディングと長い作業向けに調整、1M文脈に対応。公表値はTerminal-Bench 2.1 80.8、GPQA Diamond 89.3で、同じ表のGLM-5.3-Flashに近い。",
-  "strengths": [
-   "coding",
-   "agent",
-   "tool-use",
-   "long-context"
-  ],
-  "bench": {
-   "swe_verified": null,
-   "gpqa": 89.34,
-   "hle": null,
-   "aime": 92.0,
-   "lcb": null,
-   "mmlu_pro": 85.2,
-   "terminal_bench2": 80.8,
-   "tau2": null,
-   "browsecomp": null
-  },
-  "bench_note": "公式モデルカード（自己申告、第三者による再現なし）。terminal_bench2はTerminal-Bench 2.1（terminus-2、比較モデルはClaude Code）、aimeはAIME 2026。ほかにSWE-Bench Pro V2（Hard51）74.5、Terminal-Bench 4.0 28.7、HLE-diamond（ツールあり・テキストのみ）52.3、SciCode 53.95、AA-LCR 79.67。同じ表のGLM-5.3-FlashはTerminal-Bench 2.1 84.3、GPQA 88.8。AA指数・Nejumiは未掲載（12/1確認）。",
-  "aa_index": null,
-  "japanese_note": "モデルカードの言語表記は英語・中国語。日本語の対応明記・評価はない。",
-  "deploy_note_ja": "BF16で約573GB（公式は80GB級GPU×8）。公式FP8は約295GB、公式NVFP4は約184GB。vLLMは公式の外部プラグイン、SGLangは本体のmainブランチで対応、Ascend向けにvLLM-Ascendの手順あり。公式はllama.cpp・KTransformersはXing4.0系のみ対応でXing4.1-Previewには使えないとしており、GGUF・MLX版は未確認。",
-  "engines": [
-   "vLLM",
-   "SGLang",
-   "Transformers",
-   "vLLM-Ascend"
-  ],
-  "supersedes": [],
-  "notes": "HFのメインリポジトリは2026-11-25 03:40 UTCにアップロード（NVFP4・FP8版のリポジトリ作成は11/23）。公式の発表日は確認できず、HFの公開日をreleaseとした。技術報告はarXiv 2611.22115。Xing4.0とは構造が違う（MLA＋DSA）。小型のXing4.0-29B-A4Bは役割（サイズ）の違う現行版として残す。FlagOSによる各社チップ向け変換版（W8A8等）は対象外。",
-  "sources": [
-   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
-   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
-   "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-FP8",
-   "https://github.com/XingChen-AGI/Xing4.1-Preview",
-   "https://huggingface.co/papers/2611.22115"
-  ],
-  "confidence": "medium",
-  "verified_at": "2026-12-01",
-  "local_q": {
-   "summary_ja": "最小は公式NVFP4（約184GB）で、ファイル容量では256GB機に収まるが、NVFP4はBlackwell世代のGPU向けで、llama.cpp・MLXは非対応（公式）。ローカルでの実行報告はまだない。",
-   "quants": [
-    {
-     "name": "公式NVFP4",
-     "bits": 5.14,
-     "size_gb": 184.2,
-     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4"
-    },
-    {
-     "name": "公式FP8",
-     "bits": 8.22,
-     "size_gb": 294.5,
-     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-FP8"
-    },
-    {
-     "name": "BF16（公式）",
-     "bits": 16.0,
-     "size_gb": 573.2,
-     "source": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
-    }
-   ],
-   "reports": [],
-   "note_ja": "bitsは実ファイル容量÷HF集計286.5Bの実効値。容量は12/1にHFのファイル一覧で確認。"
-  }
  },
  {
   "id": "minicpm5-15b-a2-5b",

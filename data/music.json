@@ -704,8 +704,8 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 941,
-    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得。値は2026-12-16取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 939,
+    "note": "AA表記は『Stable Audio 3 Small』。±21。Medium=996。2026-10-20取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -740,7 +740,7 @@
   "rank": 9,
   "hl": {
    "label": "AA Arena",
-   "value": 941
+   "value": 939
   }
  },
  {
@@ -1135,8 +1135,21 @@
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表",
   "price_note": "v6.1・v6.1-wildはPro／Premier／Platinum（加入者に12/14から順次提供）。Max Modeは追加クレジット。プラン料金・商用権は公式を確認。",
-  "bench": [],
-  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。AAの音楽アリーナは12/19時点でv6.1未掲載（旧v6の値は引き継がない）。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Music Arena ボーカル Elo",
+    "value": 1150,
+    "note": "3位（範囲1〜5。1位Mureka V9.6 1167、2位ACE Music v1 1155、旧Suno v6 1149）。AAへの追加は12/28（UTC 10時ごろ）。2026-12-31取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
+   },
+   {
+    "metric": "Artificial Analysis Music Arena インスト Elo",
+    "value": 1148,
+    "note": "1位（範囲1〜3。2位旧Suno v6 1147、3位Mureka V9.6 1141）。2026-12-31取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
+   }
+  ],
+  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。AAの音楽アリーナには12/28に追加され、ボーカル1150・インスト1148（2026-12-31取得）。旧v6はボーカル1149・インスト1147。",
   "ja_note": "公式は「多言語の発音を改善」とするが日本語の明記・定量評価はなし。前世代の日本語歌唱はHeartMuLa論文の日本語ベンチ（Suno v5 PER 0.35、v4.5 0.29）で確認できる程度",
   "license": "サービス利用規約（Suno）",
   "commercial": "conditional",
@@ -1159,14 +1172,20 @@
    "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
    "https://suno.com/v6.1",
    "https://www.musicbusinessworldwide.com/suno-rolls-out-v6-1-ai-music-models-after-users-complain-of-muffled-audio/",
-   "https://suno.com/pricing"
+   "https://suno.com/pricing",
+   "https://artificialanalysis.ai/music/leaderboard/vocals",
+   "https://artificialanalysis.ai/music/leaderboard/instrumental"
   ],
   "confidence": "medium",
   "rank": 15,
-  "verified_at": "2026-12-19",
+  "verified_at": "2026-12-31",
   "series": "Suno standard",
   "availability_ja": "Web・アプリのサービス（Pro／Premier／Platinum加入者に12/14から順次提供）。一般向け公式APIは未提供。旧v6・v6-wildも当面選択可との報道あり。",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "hl": {
+   "label": "AA Arena",
+   "value": 1150
+  }
  },
  {
   "id": "suno-v6-1-wild",
@@ -1201,8 +1220,21 @@
   "vram_note": "クラウドAPI/サービスのため自前GPU不要",
   "speed_note": "非公表",
   "price_note": "v6.1・v6.1-wildはPro／Premier／Platinum（加入者に12/14から順次提供）。Max Modeは追加クレジット。プラン料金・商用権は公式を確認。",
-  "bench": [],
-  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。wildは1回の生成で旋律の変化を大きくし、実験的なジャンル向け。AAの音楽アリーナは12/19時点でv6.1未掲載（旧v6の値は引き継がない）。",
+  "bench": [
+   {
+    "metric": "Artificial Analysis Music Arena ボーカル Elo",
+    "value": 1102,
+    "note": "6位（範囲6〜8。旧v6-wildはAA未掲載）。AAへの追加は12/28（UTC 10時ごろ）。2026-12-31取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
+   },
+   {
+    "metric": "Artificial Analysis Music Arena インスト Elo",
+    "value": 1092,
+    "note": "5位（範囲4〜8）。2026-12-31取得",
+    "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
+   }
+  ],
+  "quality_note": "公式説明（12/14）：v6で指摘されたこもった音・長い曲後半の劣化を改善、ボーカルの明瞭さと多言語の発音、ステム分離のにじみ、長いプロンプト・MIDI／譜面条件・括弧の演出指示への追従を改善。Varietyでスタイル指定からの離れ具合を調整。wildは1回の生成で旋律の変化を大きくし、実験的なジャンル向け。AAの音楽アリーナには12/28に追加され、ボーカル1102・インスト1092（2026-12-31取得）。旧v6はボーカル1149・インスト1147。",
   "ja_note": "公式は「多言語の発音を改善」とするが日本語の明記・定量評価はなし。前世代の日本語歌唱はHeartMuLa論文の日本語ベンチ（Suno v5 PER 0.35、v4.5 0.29）で確認できる程度",
   "license": "サービス利用規約（Suno）",
   "commercial": "conditional",
@@ -1225,14 +1257,20 @@
    "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
    "https://suno.com/v6.1",
    "https://www.musicbusinessworldwide.com/suno-rolls-out-v6-1-ai-music-models-after-users-complain-of-muffled-audio/",
-   "https://suno.com/pricing"
+   "https://suno.com/pricing",
+   "https://artificialanalysis.ai/music/leaderboard/vocals",
+   "https://artificialanalysis.ai/music/leaderboard/instrumental"
   ],
   "confidence": "medium",
   "rank": 15,
-  "verified_at": "2026-12-19",
+  "verified_at": "2026-12-31",
   "series": "Suno wild",
   "availability_ja": "Web・アプリのサービス（Pro／Premier／Platinum加入者に12/14から順次提供）。一般向け公式APIは未提供。旧v6・v6-wildも当面選択可との報道あり。",
-  "availability_tier": "general"
+  "availability_tier": "general",
+  "hl": {
+   "label": "AA Arena",
+   "value": 1102
+  }
  },
  {
   "id": "suno-v6-mini",
@@ -1331,14 +1369,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1166,
-    "note": "1位（2位ACE Music v1 1155、Suno v6 1148）。AAへの追加は12/17。2026-12-22取得",
+    "value": 1167,
+    "note": "1位（2位ACE Music v1 1155、Suno v6 1148）。AAへの追加は12/17。2026-12-22取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1144,
-    "note": "2位（1位Suno v6 1145）。2026-12-22取得",
+    "value": 1141,
+    "note": "2位（1位Suno v6 1145）。2026-12-22取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1378,12 +1416,12 @@
   "rank": 16,
   "hl": {
    "label": "AA Arena",
-   "value": 1166
+   "value": 1167
   },
   "series": "Mureka flagship",
   "availability_tier": "general",
   "release_note": "初公開日の公式記載なし。Mureka APIのモデル一覧（model=mureka-9.6）とAPIプラットフォームの告知「Introducing Mureka V9.6」で提供を確認（12/22）。AAへの追加は12/17で、公開日とはしない。",
-  "verified_at": "2026-12-22"
+  "verified_at": "2026-12-31"
  },
  {
   "id": "lyria-4",
@@ -1419,14 +1457,14 @@
   "bench": [
    {
     "metric": "Artificial Analysis Music Arena ボーカル Elo",
-    "value": 1010,
-    "note": "AA-Music v1.1。全体11位（範囲10〜15）。12/22以降にAAへ追加。旧Lyria 3.5は1054、Lyria 3 Proは1050。2026-12-28取得",
+    "value": 1011,
+    "note": "AA-Music v1.1。全体11位（範囲10〜15）。12/22以降にAAへ追加。旧Lyria 3.5は1054、Lyria 3 Proは1050。2026-12-28取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/vocals"
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1071,
-    "note": "AA-Music v1.1。全体7位（範囲4〜8）。旧Lyria 3.5は1069。2026-12-28取得",
+    "value": 1070,
+    "note": "AA-Music v1.1。全体7位（範囲4〜8）。旧Lyria 3.5は1069。2026-12-28取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
@@ -1463,7 +1501,7 @@
   "verified_at": "2026-12-28",
   "hl": {
    "label": "AA インスト",
-   "value": 1071
+   "value": 1070
   }
  },
  {
@@ -1507,8 +1545,8 @@
    },
    {
     "metric": "Artificial Analysis Music Arena インスト Elo",
-    "value": 1000,
-    "note": "8〜15位帯。2026-10-20取得。値は2026-12-19取得に更新（順位・他モデルとの比較は旧時点の記述）",
+    "value": 999,
+    "note": "8〜15位帯。2026-10-20取得。値は2026-12-31取得に更新（順位・他モデルとの比較は旧時点の記述）",
     "source": "https://artificialanalysis.ai/music/leaderboard/instrumental"
    }
   ],
