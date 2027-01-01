@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "unit_tokens": 1000000,
  "scope_ja": "テキストLLMの有料API。100万トークン単価。音声・画像・動画の秒・文字・枚数課金は各カテゴリに掲載。",
  "classes": [
@@ -101,6 +101,12 @@
   },
   {
    "id": "grok-4-7",
+   "developer": "xAI",
+   "family": "Grok",
+   "class": "frontier"
+  },
+  {
+   "id": "grok-5-beta",
    "developer": "xAI",
    "family": "Grok",
    "class": "frontier"
@@ -714,11 +720,11 @@
     "cache_write_short": 12.5,
     "cache_write_long": 25
    },
-   "verified_at": "2026-12-31",
+   "verified_at": "2027-01-01",
    "sources": [
     "https://developers.openai.com/api/docs/pricing"
    ],
-   "note_ja": "単価は公表。利用審査・提供条件があるため通常APIの費用順位には混ぜない。入力27.2万トークン超は入力$20・出力$75・キャッシュ読込$2・書込30分$25／12時間$50。公式は販促価格で少なくとも2026-12-31まで適用と注記（終了後の単価は未公表）。11/16時点の$15／$75から値下げ（改定日は変更履歴に記載なし）。",
+   "note_ja": "単価は公表。利用審査・提供条件があるため通常APIの費用順位には混ぜない。入力27.2万トークン超は入力$20・出力$75・キャッシュ読込$2・書込30分$25／12時間$50。公式は販促価格で少なくとも2026-12-31まで適用と注記（終了後の単価は未公表）。11/16時点の$15／$75から値下げ（改定日は変更履歴に記載なし）。 1/1時点の料金表も同じ単価・同じ注記（「少なくとも2026-12-31まで」）のまま。",
    "unavailable_ja": "限定アクセス・利用審査あり",
    "tiers": [
     {
@@ -1116,7 +1122,7 @@
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-31",
+   "verified_at": "2027-01-01",
    "sources": [
     "https://docs.x.ai/developers/pricing"
    ],
@@ -1131,6 +1137,43 @@
       "input": 4,
       "output": 12,
       "cache_read": 1,
+      "cache_write_short": null,
+      "cache_write_long": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "grok-5-beta--xai--102",
+   "model_id": "grok-5-beta",
+   "provider_id": "xai",
+   "plan": "standard",
+   "currency": "USD",
+   "status": "limited",
+   "rates": {
+    "input": 1,
+    "output": 3,
+    "cache_read": 0.1,
+    "cache_write_short": null,
+    "cache_write_long": null
+   },
+   "verified_at": "2027-01-01",
+   "sources": [
+    "https://docs.x.ai/developers/models/grok-5-beta",
+    "https://docs.x.ai/developers/pricing"
+   ],
+   "note_ja": "ベータ期間の50%引き価格（定価は入力$2・キャッシュ$0.20・出力$6）。選ばれた企業チームのみのベータで、通常APIの費用順位には混ぜない。プロンプト25.6万トークン以上はリクエスト全体が長文料金。割引の終了日は未公表。",
+   "unavailable_ja": "限定ベータ（選ばれた企業チームのみ）",
+   "context": 576000,
+   "tiers": [
+    {
+     "over_input": 256000,
+     "inclusive": true,
+     "label": "入力25.6万以上の長文料金",
+     "rates": {
+      "input": 2,
+      "output": 6,
+      "cache_read": 0.2,
       "cache_write_short": null,
       "cache_write_long": null
      }
@@ -1483,33 +1526,20 @@
    "currency": "CNY",
    "status": "available",
    "rates": {
-    "input": 3,
-    "output": 9,
-    "cache_read": 0.15,
+    "input": 6,
+    "output": 18,
+    "cache_read": 0.3,
     "cache_write_short": null,
     "cache_write_long": null
    },
-   "verified_at": "2026-12-31",
+   "verified_at": "2027-01-01",
    "sources": [
     "https://cloud.tencent.com/document/product/1823/130055/"
    ],
-   "note_ja": "12/31 23:59:59（北京時間）まで50%割引（料金文書12/24 21:08更新版でも同じ）。2027/1/1から通常単価の入力6・出力18・キャッシュ0.3中国元へ戻る。 12/29 20:29更新版でも同じ。",
+   "note_ja": "目録価格（中国元）。12/31 23:59:59（北京時間）までの50%割引（入力3・出力9・キャッシュ0.15）は予定どおり終了し、2027/1/1から通常単価。",
    "context": 1048576,
    "max_input": 960000,
-   "max_output": 64000,
-   "future_rates": [
-    {
-     "from": "2027-01-01",
-     "label": "割引終了後",
-     "rates": {
-      "input": 6,
-      "output": 18,
-      "cache_read": 0.3,
-      "cache_write_short": null,
-      "cache_write_long": null
-     }
-    }
-   ]
+   "max_output": 64000
   },
   {
    "id": "kimi-k3-1-pro-api--tencent--42",

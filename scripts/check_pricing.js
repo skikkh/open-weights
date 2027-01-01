@@ -51,9 +51,10 @@ test("無料と0リクエストを正しく扱う", () => {
 });
 test("導入価格の終了日", () => {
  assert.equal(estimate(quote("gemini-4-carbon", "google"), usage(1000), "2026-12-01").rates.input, 4);
- const q = quote("tencent-hy4-api", "tencent");
- assert.equal(estimate(q, usage(1000), "2026-12-31").rates.input, 3);
- assert.equal(estimate(q, usage(1000), "2027-01-01").rates.input, 6);
+ const q = quote("subq-savant-1-5", "subquadratic");
+ assert.equal(estimate(q, usage(1000), "2027-01-03").rates.input, .05);
+ assert.equal(estimate(q, usage(1000), "2027-01-04").rates.input, .1);
+ assert.equal(estimate(quote("tencent-hy4-api", "tencent"), usage(1000), "2027-01-01").rates.input, 6);
 });
 test("長文・出力上限を越える見積を出さない", () => {
  const q = { status: "available", rates: { input: 1, output: 1 }, context: 100, max_output: 20 };
@@ -67,6 +68,7 @@ test("負数・NaN・小数・100%超を拒否", () => {
 test("限定提供・会費を0円の従量料金にしない", () => {
  assert.ok(estimate(quote("muse-wonder-full", "meta"), usage(1000)).error);
  assert.ok(estimate(quote("gpt-6-cyber", "openai"), usage(1000)).error);
+ assert.ok(estimate(quote("grok-5-beta", "xai"), usage(1000)).error);
 });
 test("換算レートなし・ゼロで異通貨を比較しない", () => {
  assert.equal(P.convert(60, "JPY", "USD", {}), null);
